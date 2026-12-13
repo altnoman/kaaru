@@ -12,6 +12,8 @@ import { setDocked, useDockSlot } from "@/lib/hero-dock"
 const PHONE = "@media (max-width: 639px)"
 const COMPACT = "@media (max-width: 1039px)"
 const REDUCED = "@media (prefers-reduced-motion: reduce)"
+// No keyboard to press the shortcut with: phones, and touch screens without a mouse.
+const NO_KEYS = "@media (max-width: 639px), (hover: none)"
 
 // Placeholder examples, one every few seconds; they show the kinds of words search knows.
 const EXAMPLES = ["dark gauges", "compact tables", "Graphite sidebars", "line charts", "light KPI tiles", "Linen top bars", "tab bars", "roomy cards"]
@@ -204,6 +206,8 @@ type ControlsProps = Shared & {
 /** The field, the color button and its swatches, at hero size or at top-bar size. */
 function Controls({ size, placeholder, inputRef, hidden, onFocusChange, query, onQuery, color, onColor, colorCounts }: ControlsProps) {
   const [open, setOpen] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [mac, setMac] = useState(true)
   const wrap = useRef<HTMLDivElement>(null)
   const popId = useId()
   const inputId = useId()
@@ -228,14 +232,23 @@ function Controls({ size, placeholder, inputRef, hidden, onFocusChange, query, o
     if (hidden) setOpen(false)
   }, [hidden])
 
+  useEffect(() => {
+    setMac(/Mac|iPhone|iPad/.test(navigator.platform))
+  }, [])
+
   return (
     <div
       ref={wrap}
       role="search"
       inert={hidden || undefined}
-      onFocus={() => onFocusChange?.(true)}
+      onFocus={() => {
+        setFocused(true)
+        onFocusChange?.(true)
+      }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) onFocusChange?.(false)
+        if (e.currentTarget.contains(e.relatedTarget as Node | null)) return
+        setFocused(false)
+        onFocusChange?.(false)
       }}
       {...stylex.props(styles.searchRow, dock && styles.searchRowDock)}
     >
@@ -271,6 +284,11 @@ function Controls({ size, placeholder, inputRef, hidden, onFocusChange, query, o
           <button type="button" onClick={() => onQuery("")} aria-label="Clear search" {...stylex.props(styles.clear, dock && styles.clearDock)}>
             <HugeiconsIcon icon={Cancel01Icon} size={dock ? 15 : 16} strokeWidth={1.7} />
           </button>
+        ) : dock && !focused ? (
+          // The bar's search used to be the ⌘K button; the docked field keeps the hint.
+          <kbd aria-hidden {...stylex.props(styles.kbd)}>
+            {mac ? "⌘K" : "Ctrl K"}
+          </kbd>
         ) : null}
       </label>
 
@@ -424,6 +442,16 @@ const styles = stylex.create({
     cursor: "pointer",
   },
   clearDock: { width: 30, height: 30 },
+  kbd: {
+    display: { default: "inline-flex", [NO_KEYS]: "none" },
+    flexShrink: 0,
+    alignItems: "center",
+    paddingInline: 10,
+    fontFamily: "inherit",
+    fontSize: 12,
+    color: "var(--k-faint)",
+    pointerEvents: "none",
+  },
   chip: {
     flexShrink: 0,
     display: "inline-flex",
