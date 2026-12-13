@@ -6,8 +6,9 @@ import { families, variants } from "@/lib/catalog"
 export default function Home() {
   return (
     <Browse
-      title="Pick a look, then the parts"
-      subtitle={`${variants.length} components in ${families.length} looks. Every look draws the same parts with the same props, so an agent can swap one look for another without touching the data.`}
+      hero
+      title="Find the look for your next screen"
+      subtitle={`${variants.length} components in ${families.length} looks, all sharing one set of props per part. Search by words or by color, save what fits, add it in one command.`}
       rail={<CatalogRail />}
       items={browseItems(variants, "all")}
       facets={["look", "type", "theme", "density"]}

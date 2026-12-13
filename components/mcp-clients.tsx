@@ -156,7 +156,7 @@ const styles = stylex.create({
     flexDirection: "column",
     gap: 20,
     position: "sticky",
-    top: 96,
+    top: 92,
   },
   group: { display: "flex", flexDirection: "column", gap: 2 },
   groupLabel: {

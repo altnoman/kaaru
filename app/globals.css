@@ -17,6 +17,7 @@
   --k-faint: #85847e;
   --k-focus: #17181a;
   --k-scrim: rgba(23, 24, 26, 0.28);
+  --k-bar: rgba(255, 255, 255, 0.82);
   --k-show-light: inline-flex;
   --k-show-dark: none;
   color-scheme: light;
@@ -38,6 +39,7 @@
     --k-faint: #6b6b6b;
     --k-focus: #fafafa;
     --k-scrim: rgba(0, 0, 0, 0.6);
+    --k-bar: rgba(0, 0, 0, 0.74);
     --k-show-light: none;
     --k-show-dark: inline-flex;
     color-scheme: dark;
@@ -59,6 +61,7 @@
   --k-faint: #6b6b6b;
   --k-focus: #fafafa;
   --k-scrim: rgba(0, 0, 0, 0.6);
+  --k-bar: rgba(0, 0, 0, 0.74);
   --k-show-light: none;
   --k-show-dark: inline-flex;
   color-scheme: dark;
@@ -76,6 +79,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+html {
+  /* Anchored sections land below the sticky top bar. */
+  scroll-padding-top: 88px;
 }
 
 body {

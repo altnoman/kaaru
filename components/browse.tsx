@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import * as stylex from "@stylexjs/stylex"
 
+import { matchesColor, SWATCHES } from "@/lib/colors"
 import { ColumnToggle, FilterPills, FilterSelect, type Option, type OptionGroup } from "./filters"
+import { HeroSearch } from "./hero-search"
 import { PageHead } from "./page-head"
 import { RailLayout } from "./rail-layout"
 
@@ -16,10 +18,13 @@ export type BrowseItem = {
   group: string
   theme: string
   density: string
+  /** Lowercase words search matches against: names, look, part, tags, typeface, use. */
+  text: string
+  accents: string[]
   node: ReactNode
 }
 
-type Facet = "look" | "type" | "theme" | "density"
+type Facet = "look" | "type" | "theme" | "density" | "color" | "q"
 type State = Record<Facet, string>
 
 type Props = {
@@ -36,10 +41,12 @@ type Props = {
   after?: ReactNode
   /** Page actions, at the start of the head's right side. */
   actions?: ReactNode
+  /** Lead with a large search field and search by color instead of the page title (home). */
+  hero?: boolean
 }
 
 const ALL = "all"
-const EMPTY: State = { look: ALL, type: ALL, theme: ALL, density: ALL }
+const EMPTY: State = { look: ALL, type: ALL, theme: ALL, density: ALL, color: ALL, q: ALL }
 const PAGE = 36
 const COLS_KEY = "kaaru-cols"
 
@@ -50,7 +57,17 @@ const DESKTOP = "@media (min-width: 1100px)"
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
+// "gauges" finds "gauge": each word may match with or without a trailing s.
+const words = (q: string) =>
+  q
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w))
+
 function matches(i: BrowseItem, s: State, skip?: Facet) {
+  if (skip !== "q" && s.q !== ALL && !words(s.q).every((w) => i.text.includes(w))) return false
+  if (skip !== "color" && s.color !== ALL && !matchesColor(i.accents, s.color)) return false
   if (skip !== "look" && s.look !== ALL && i.family !== s.look) return false
   if (skip !== "type" && s.type !== ALL) {
     const [kind, v] = s.type.split(":")
@@ -62,31 +79,35 @@ function matches(i: BrowseItem, s: State, skip?: Facet) {
 }
 
 /** Grid of live previews with Look, Type, Theme and Density filters, counts, and 2–4 per row. */
-export function Browse({ title, subtitle, eyebrow, rail, items, facets, grouped = false, after, actions }: Props) {
+export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFacets, grouped = false, after, actions, hero = false }: Props) {
+  // The hero adds free text and color to the page's filters.
+  const facets = useMemo<Facet[]>(() => (hero ? [...pageFacets, "q", "color"] : pageFacets), [hero, pageFacets])
   const [state, setState] = useState<State>(EMPTY)
   const [cols, setCols] = useState(3)
   const [limit, setLimit] = useState(PAGE)
   const sentinel = useRef<HTMLDivElement>(null)
 
   // Filters live in the query string so a filtered view can be shared; read them once on load.
-  const loaded = useRef(false)
+  // ready flips in the same render as the state read from the link, so the sync below never
+  // writes the empty starting state over a shared link like ?color=blue.
+  const [ready, setReady] = useState(false)
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
     const next = { ...EMPTY }
     for (const f of facets) next[f] = q.get(f) ?? ALL
     setState(next)
-    loaded.current = true
+    setReady(true)
     const saved = Number(localStorage.getItem(COLS_KEY))
     if (saved >= 2 && saved <= 4) setCols(saved)
   }, [facets])
 
   useEffect(() => {
-    if (!loaded.current) return
+    if (!ready) return
     const q = new URLSearchParams(window.location.search)
     for (const f of facets) (state[f] === ALL ? q.delete(f) : q.set(f, state[f]))
     const qs = q.toString()
     window.history.replaceState(window.history.state, "", qs ? `?${qs}` : window.location.pathname)
-  }, [state, facets])
+  }, [state, facets, ready])
 
   const update = useCallback((facet: Facet, value: string) => {
     setState((s) => ({ ...s, [facet]: value }))
@@ -101,7 +122,13 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets, grouped 
   }
 
   const shown = useMemo(() => items.filter((i) => matches(i, state)), [items, state])
-  const active = facets.some((f) => state[f] !== ALL)
+  const active = facets.some((f) => f !== "q" && f !== "color" && state[f] !== ALL)
+
+  const colorCounts = useMemo(() => {
+    const out: Record<string, number> = {}
+    for (const sw of SWATCHES) out[sw.id] = items.filter((i) => matches(i, state, "color") && matchesColor(i.accents, sw.id)).length
+    return out
+  }, [items, state])
 
   // Counts for each facet respect every other active filter, so a number always means
   // "this many if you pick it".
@@ -167,7 +194,7 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets, grouped 
         <button
           type="button"
           onClick={() => {
-            for (const f of facets) update(f, ALL)
+            for (const f of facets) if (f !== "q" && f !== "color") update(f, ALL)
           }}
           {...stylex.props(styles.clear)}
         >
@@ -193,27 +220,39 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets, grouped 
 
   return (
     <>
+      {hero ? (
+        <HeroSearch
+          title={title}
+          subtitle={typeof subtitle === "string" ? subtitle : ""}
+          query={state.q === ALL ? "" : state.q}
+          onQuery={(q) => update("q", q.trim() ? q : ALL)}
+          color={state.color}
+          onColor={(c) => update("color", c)}
+          colorCounts={colorCounts}
+        />
+      ) : (
       <PageHead
         title={title}
         subtitle={subtitle}
         eyebrow={eyebrow}
-        side={
+        side={actions}
+      />
+      )}
+
+      <RailLayout
+        rail={rail}
+        toolbar={toolbar}
+        toolbarEnd={
           <>
-            {actions}
             <p {...stylex.props(styles.showing)} aria-live="polite">
-              <span>Showing</span>
-              <span {...stylex.props(styles.showingValue)}>
-                {shown.length} {shown.length === 1 ? "component" : "components"}
-              </span>
+              {shown.length} {shown.length === 1 ? "component" : "components"}
             </p>
             <div {...stylex.props(styles.colsSlot)}>
               <ColumnToggle value={cols} onChange={chooseCols} />
             </div>
           </>
         }
-      />
-
-      <RailLayout rail={rail} toolbar={toolbar}>
+      >
         {shown.length === 0 ? (
           <div {...stylex.props(styles.empty)}>
             <p {...stylex.props(styles.emptyTitle)}>Nothing matches these filters</p>
@@ -250,14 +289,12 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets, grouped 
 const styles = stylex.create({
   showing: {
     margin: 0,
-    display: "flex",
-    flexDirection: "column",
-    alignItems: { default: "flex-end", [PHONE]: "flex-start" },
-    fontSize: 12,
-    lineHeight: "16px",
-    color: "var(--k-faint)",
+    fontSize: 13,
+    lineHeight: "20px",
+    color: "var(--k-muted)",
+    whiteSpace: "nowrap",
+    fontVariantNumeric: "tabular-nums",
   },
-  showingValue: { color: "var(--k-text)", fontVariantNumeric: "tabular-nums" },
   colsSlot: { display: { default: "none", [DESKTOP]: "block" } },
   grid: { listStyle: "none", margin: 0, padding: 0, display: "grid", columnGap: 20, rowGap: 32 },
   cols2: { gridTemplateColumns: { default: "repeat(2, minmax(0, 1fr))", [PHONE]: "minmax(0, 1fr)" } },

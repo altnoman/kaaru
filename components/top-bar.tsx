@@ -7,6 +7,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Menu01Icon } from "@hugeicons/core-free-icons"
 
+import { Collection } from "./collection"
 import { KaaruLogo } from "./logo"
 import { Search } from "./search"
 import { Sheet } from "./sheet"
@@ -45,6 +46,14 @@ export function TopBar() {
 
   return (
     <header {...stylex.props(styles.bar)}>
+      {/* Progressive blur: stacked layers, each blurring more and masked to a lower band, so the
+          page fades into the bar instead of meeting a hard edge. */}
+      <div aria-hidden {...stylex.props(styles.blur)}>
+        {[styles.blur0, styles.blur1, styles.blur2, styles.blur3, styles.blur4].map((layer, i) => (
+          <span key={i} {...stylex.props(styles.blurLayer, layer)} />
+        ))}
+        <span {...stylex.props(styles.tint)} />
+      </div>
       <div {...stylex.props(styles.left)}>
         <Link href="/" aria-label="Kaaru home" {...stylex.props(styles.home)}>
           <KaaruLogo size={22} />
@@ -82,6 +91,7 @@ export function TopBar() {
             </a>
           ))}
         </nav>
+        <Collection />
         <ThemeToggle />
         <button
           type="button"
@@ -129,8 +139,10 @@ export function TopBar() {
 
 const styles = stylex.create({
   bar: {
-    position: "relative",
-    zIndex: 10,
+    // Stays on top while the page scrolls under it.
+    position: "sticky",
+    top: 0,
+    zIndex: 20,
     display: "grid",
     // Search is centered while it is a pill; once it shrinks to an icon it joins the right side.
     gridTemplateColumns: { default: "minmax(0, 1fr) auto minmax(0, 1fr)", [COMPACT]: "minmax(0, 1fr) auto auto" },
@@ -138,7 +150,18 @@ const styles = stylex.create({
     columnGap: { default: 12, [COMPACT]: 4 },
     height: { default: 72, [PHONE]: 56 },
     paddingInline: { default: 20, [PHONE]: 12 },
-    backgroundColor: "var(--k-canvas)",
+  },
+  blur: { position: "absolute", insetInline: 0, top: 0, height: "calc(100% + 24px)", zIndex: -1, pointerEvents: "none" },
+  blurLayer: { position: "absolute", inset: 0 },
+  blur0: { backdropFilter: "blur(1px)", maskImage: "linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%)" },
+  blur1: { backdropFilter: "blur(2px)", maskImage: "linear-gradient(to bottom, #000 0%, #000 50%, transparent 85%)" },
+  blur2: { backdropFilter: "blur(4px)", maskImage: "linear-gradient(to bottom, #000 0%, #000 40%, transparent 72%)" },
+  blur3: { backdropFilter: "blur(8px)", maskImage: "linear-gradient(to bottom, #000 0%, #000 30%, transparent 60%)" },
+  blur4: { backdropFilter: "blur(16px)", maskImage: "linear-gradient(to bottom, #000 0%, transparent 48%)" },
+  tint: {
+    position: "absolute",
+    inset: 0,
+    backgroundImage: "linear-gradient(to bottom, var(--k-bar) 0%, var(--k-bar) 45%, transparent 100%)",
   },
   left: { display: "flex", alignItems: "center", gap: 16, minWidth: 0 },
   home: {

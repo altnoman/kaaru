@@ -15,6 +15,23 @@ export function browseItems(list: Variant[], context: TileContext): BrowseItem[]
       group: c?.group ?? "Other",
       theme: v.tags.theme,
       density: v.tags.density,
+      text: [
+        v.id,
+        v.title,
+        v.description,
+        v.familyTitle,
+        c?.title,
+        c?.group,
+        v.tags.theme,
+        v.tags.density,
+        ...(v.tags.style ?? []),
+        ...(v.fonts ?? []),
+        ...v.useWhen,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase(),
+      accents: v.accents,
       node: <VariantTile variant={v} context={context} />,
     }
   })

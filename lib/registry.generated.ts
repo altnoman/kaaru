@@ -434,6 +434,8 @@ export type Variant = {
   preview: { width: number; height: number }
   source: string
   fonts?: string[]
+  /** Up to three saturated colors from the component's source, most used first. */
+  accents: string[]
 }
 
 export type Category = {
@@ -2075,7 +2077,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#1754ea",
+      "#d6336c",
+      "#ebfe64"
+    ]
   },
   {
     "id": "sidebar/busylamp",
@@ -2115,7 +2122,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#e4f24a"
+    ]
   },
   {
     "id": "sidebar/crossbar",
@@ -2154,7 +2164,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": [
+      "#ff5401"
+    ]
   },
   {
     "id": "sidebar/dialtone",
@@ -2195,7 +2208,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": []
   },
   {
     "id": "sidebar/graphite",
@@ -2235,6 +2249,11 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#1a9ceb",
+      "#14b46e",
+      "#ee3d5b"
     ]
   },
   {
@@ -2278,6 +2297,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#ff7a3d"
     ]
   },
   {
@@ -2318,6 +2340,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -2357,7 +2382,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#76fb91"
+    ]
   },
   {
     "id": "sidebar/multiplex",
@@ -2396,7 +2424,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "sidebar/offhook",
@@ -2436,6 +2467,9 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#e1382d"
     ]
   },
   {
@@ -2475,7 +2509,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#ff6a13"
+    ]
   },
   {
     "id": "sidebar/ringback",
@@ -2515,6 +2552,9 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#c3ff00"
     ]
   },
   {
@@ -2555,7 +2595,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00",
+      "#ff7a6b"
+    ]
   },
   {
     "id": "sidebar/switchboard",
@@ -2594,7 +2638,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#e97819",
+      "#3ddc68",
+      "#e65753"
+    ]
   },
   {
     "id": "sidebar/whisper",
@@ -2634,7 +2683,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#2f7cf6"
+    ]
   },
   {
     "id": "top-bar/airtime",
@@ -2674,7 +2726,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#ddf247",
+      "#ff6fb1",
+      "#f7e3a1"
+    ]
   },
   {
     "id": "top-bar/busylamp",
@@ -2715,7 +2772,10 @@ export const variants: Variant[] = [
       "Urbanist",
       "Geist Mono"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#e4f24a"
+    ]
   },
   {
     "id": "top-bar/crossbar",
@@ -2754,7 +2814,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": [
+      "#ff5401"
+    ]
   },
   {
     "id": "top-bar/dialtone",
@@ -2794,7 +2857,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": []
   },
   {
     "id": "top-bar/graphite",
@@ -2833,6 +2897,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#1a9ceb"
     ]
   },
   {
@@ -2874,6 +2941,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#ff7a3d"
     ]
   },
   {
@@ -2914,7 +2984,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#edf25c"
+    ]
   },
   {
     "id": "top-bar/keepalive",
@@ -2953,7 +3026,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44"
+    ]
   },
   {
     "id": "top-bar/linen",
@@ -2993,6 +3069,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -3033,7 +3112,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#76fb91",
+      "#f54e46"
+    ]
   },
   {
     "id": "top-bar/multiplex",
@@ -3073,7 +3156,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "top-bar/offhook",
@@ -3112,6 +3198,9 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#e1382d"
     ]
   },
   {
@@ -3152,7 +3241,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64"
+    ]
   },
   {
     "id": "top-bar/patchbay",
@@ -3191,7 +3283,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#d42e74",
+      "#fff35e"
+    ]
   },
   {
     "id": "top-bar/pickup",
@@ -3231,7 +3327,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#ff6a13"
+    ]
   },
   {
     "id": "top-bar/ratedeck",
@@ -3271,6 +3370,10 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#0b5e78",
+      "#f04452"
     ]
   },
   {
@@ -3311,6 +3414,9 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#c3ff00"
     ]
   },
   {
@@ -3350,7 +3456,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00",
+      "#ff7a6b"
+    ]
   },
   {
     "id": "top-bar/switchboard",
@@ -3389,7 +3499,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68",
+      "#e65753"
+    ]
   },
   {
     "id": "top-bar/tandem",
@@ -3429,6 +3543,10 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff",
+      "#90ff00"
     ]
   },
   {
@@ -3470,6 +3588,10 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#fdc985",
+      "#dff3a6"
     ]
   },
   {
@@ -3510,6 +3632,9 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00"
     ]
   },
   {
@@ -3550,7 +3675,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#1e63e0"
+    ]
   },
   {
     "id": "header/airtime",
@@ -3588,7 +3716,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#ddf247"
+    ]
   },
   {
     "id": "header/backhaul",
@@ -3628,7 +3759,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#1754ea",
+      "#ebfe64",
+      "#5cd786"
+    ]
   },
   {
     "id": "header/busylamp",
@@ -3667,7 +3803,8 @@ export const variants: Variant[] = [
       "Urbanist",
       "Geist Mono"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": []
   },
   {
     "id": "header/crossbar",
@@ -3705,7 +3842,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": []
   },
   {
     "id": "header/dialtone",
@@ -3745,7 +3883,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": []
   },
   {
     "id": "header/graphite",
@@ -3782,6 +3921,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#d9101e"
     ]
   },
   {
@@ -3822,6 +3964,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#c85028"
     ]
   },
   {
@@ -3862,7 +4007,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": []
   },
   {
     "id": "header/keepalive",
@@ -3901,7 +4047,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44"
+    ]
   },
   {
     "id": "header/linen",
@@ -3941,6 +4090,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -3981,7 +4133,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": []
   },
   {
     "id": "header/multiplex",
@@ -4021,7 +4174,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "header/offhook",
@@ -4061,6 +4217,9 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#d4331f"
     ]
   },
   {
@@ -4099,7 +4258,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64"
+    ]
   },
   {
     "id": "header/patchbay",
@@ -4136,7 +4298,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#f24c92"
+    ]
   },
   {
     "id": "header/pickup",
@@ -4174,7 +4339,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#cc4808",
+      "#14304f"
+    ]
   },
   {
     "id": "header/ratedeck",
@@ -4212,6 +4381,9 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#0b5e78"
     ]
   },
   {
@@ -4250,6 +4422,9 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#c3ff00"
     ]
   },
   {
@@ -4288,7 +4463,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#1c3f78"
+    ]
   },
   {
     "id": "header/switchboard",
@@ -4327,7 +4505,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68"
+    ]
   },
   {
     "id": "header/tandem",
@@ -4365,6 +4546,9 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff"
     ]
   },
   {
@@ -4403,6 +4587,9 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#dff3a6"
     ]
   },
   {
@@ -4442,6 +4629,9 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00"
     ]
   },
   {
@@ -4480,7 +4670,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#1e63e0",
+      "#33a065"
+    ]
   },
   {
     "id": "card/airtime",
@@ -4518,7 +4712,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#ddf247"
+    ]
   },
   {
     "id": "card/backhaul",
@@ -4556,7 +4753,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#1754ea"
+    ]
   },
   {
     "id": "card/busylamp",
@@ -4594,7 +4794,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": []
   },
   {
     "id": "card/crossbar",
@@ -4631,7 +4832,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": []
   },
   {
     "id": "card/dialtone",
@@ -4670,7 +4872,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": []
   },
   {
     "id": "card/graphite",
@@ -4707,7 +4910,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "card/hookflash",
@@ -4744,6 +4948,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#5a281e"
     ]
   },
   {
@@ -4784,7 +4991,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": []
   },
   {
     "id": "card/keepalive",
@@ -4823,7 +5031,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": []
   },
   {
     "id": "card/linen",
@@ -4860,6 +5069,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -4898,7 +5110,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": []
   },
   {
     "id": "card/multiplex",
@@ -4936,7 +5149,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": []
   },
   {
     "id": "card/offhook",
@@ -4976,7 +5190,8 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "card/partyline",
@@ -5016,7 +5231,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64"
+    ]
   },
   {
     "id": "card/patchbay",
@@ -5053,7 +5271,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#d42e74"
+    ]
   },
   {
     "id": "card/pickup",
@@ -5090,7 +5311,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#cc4808"
+    ]
   },
   {
     "id": "card/ratedeck",
@@ -5128,6 +5352,9 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#006889"
     ]
   },
   {
@@ -5166,7 +5393,8 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "card/sidetone",
@@ -5203,7 +5431,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00"
+    ]
   },
   {
     "id": "card/switchboard",
@@ -5240,7 +5471,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68"
+    ]
   },
   {
     "id": "card/tandem",
@@ -5278,6 +5512,9 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff"
     ]
   },
   {
@@ -5316,7 +5553,8 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "card/wallboard",
@@ -5354,6 +5592,9 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00"
     ]
   },
   {
@@ -5392,7 +5633,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#1e63e0"
+    ]
   },
   {
     "id": "drawer/airtime",
@@ -5432,7 +5676,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#ddf247",
+      "#48d07a",
+      "#f3bd57"
+    ]
   },
   {
     "id": "drawer/backhaul",
@@ -5472,7 +5721,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#1754ea",
+      "#13803a",
+      "#8c5410"
+    ]
   },
   {
     "id": "drawer/busylamp",
@@ -5513,7 +5767,12 @@ export const variants: Variant[] = [
       "Urbanist",
       "Geist Mono"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#2cd74b",
+      "#f5a524",
+      "#fa9687"
+    ]
   },
   {
     "id": "drawer/crossbar",
@@ -5552,7 +5811,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": [
+      "#ff5401"
+    ]
   },
   {
     "id": "drawer/hookflash",
@@ -5592,6 +5854,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#5a281e"
     ]
   },
   {
@@ -5632,7 +5897,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#2e8a47",
+      "#b66f0a",
+      "#d3402a"
+    ]
   },
   {
     "id": "drawer/keepalive",
@@ -5672,7 +5942,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#3e5c0c",
+      "#8a4b00",
+      "#b42318"
+    ]
   },
   {
     "id": "drawer/linen",
@@ -5712,6 +5987,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#1d518d"
     ]
   },
   {
@@ -5752,7 +6030,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#76fb91",
+      "#d9eb7a",
+      "#f54e46"
+    ]
   },
   {
     "id": "drawer/multiplex",
@@ -5792,7 +6075,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "drawer/offhook",
@@ -5832,6 +6118,10 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#2f6b3a",
+      "#c2321e"
     ]
   },
   {
@@ -5872,7 +6162,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64",
+      "#c99a3a"
+    ]
   },
   {
     "id": "drawer/patchbay",
@@ -5911,7 +6205,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#fff35e",
+      "#f24c92",
+      "#c2332e"
+    ]
   },
   {
     "id": "drawer/pickup",
@@ -5951,7 +6250,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#9fc0de",
+      "#b2f9fd",
+      "#ff6a13"
+    ]
   },
   {
     "id": "drawer/ratedeck",
@@ -5991,6 +6295,11 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#006889",
+      "#327341",
+      "#e08414"
     ]
   },
   {
@@ -6031,6 +6340,10 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#c3ff00",
+      "#f04820"
     ]
   },
   {
@@ -6071,7 +6384,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00",
+      "#ff7a6b",
+      "#ffc247"
+    ]
   },
   {
     "id": "drawer/switchboard",
@@ -6110,7 +6428,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68",
+      "#f2b45a",
+      "#ff7a72"
+    ]
   },
   {
     "id": "drawer/tandem",
@@ -6150,6 +6473,11 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff",
+      "#90ff00",
+      "#ffcb2e"
     ]
   },
   {
@@ -6190,6 +6518,11 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#3b6b1e",
+      "#fdc985",
+      "#eaf7b4"
     ]
   },
   {
@@ -6230,6 +6563,11 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00",
+      "#276b4d",
+      "#c62d1f"
     ]
   },
   {
@@ -6270,7 +6608,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#1e63e0",
+      "#33a065",
+      "#e5a23a"
+    ]
   },
   {
     "id": "mobile-header/airtime",
@@ -6310,7 +6653,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#f7e3a1",
+      "#ddf247",
+      "#f6c1dd"
+    ]
   },
   {
     "id": "mobile-header/backhaul",
@@ -6350,7 +6698,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#ebfe64",
+      "#1754ea"
+    ]
   },
   {
     "id": "mobile-header/busylamp",
@@ -6390,7 +6742,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#f2c46b"
+    ]
   },
   {
     "id": "mobile-header/dialtone",
@@ -6430,7 +6785,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": []
   },
   {
     "id": "mobile-header/graphite",
@@ -6467,7 +6823,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "mobile-header/hookflash",
@@ -6507,6 +6864,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#ff7a3d"
     ]
   },
   {
@@ -6546,7 +6906,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": []
   },
   {
     "id": "mobile-header/keepalive",
@@ -6585,7 +6946,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44"
+    ]
   },
   {
     "id": "mobile-header/linen",
@@ -6625,6 +6989,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -6665,7 +7032,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": []
   },
   {
     "id": "mobile-header/offhook",
@@ -6705,7 +7073,8 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "mobile-header/partyline",
@@ -6743,7 +7112,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64"
+    ]
   },
   {
     "id": "mobile-header/patchbay",
@@ -6782,7 +7154,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#fff35e",
+      "#d42e74"
+    ]
   },
   {
     "id": "mobile-header/sidetone",
@@ -6821,7 +7197,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00"
+    ]
   },
   {
     "id": "mobile-header/switchboard",
@@ -6860,7 +7239,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68"
+    ]
   },
   {
     "id": "mobile-header/tandem",
@@ -6900,6 +7282,10 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff",
+      "#90ff00"
     ]
   },
   {
@@ -6940,6 +7326,9 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00"
     ]
   },
   {
@@ -6980,7 +7369,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#1e63e0"
+    ]
   },
   {
     "id": "tab-bar/airtime",
@@ -7020,7 +7412,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#ddf247",
+      "#ff6fb1"
+    ]
   },
   {
     "id": "tab-bar/backhaul",
@@ -7059,7 +7455,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#1754ea",
+      "#d6336c"
+    ]
   },
   {
     "id": "tab-bar/busylamp",
@@ -7099,7 +7499,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#e4f24a"
+    ]
   },
   {
     "id": "tab-bar/dialtone",
@@ -7139,7 +7542,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": [
+      "#e5482c"
+    ]
   },
   {
     "id": "tab-bar/graphite",
@@ -7179,7 +7585,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "tab-bar/hookflash",
@@ -7218,6 +7625,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#ff7a3d"
     ]
   },
   {
@@ -7258,7 +7668,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#edf25c"
+    ]
   },
   {
     "id": "tab-bar/keepalive",
@@ -7296,7 +7709,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44"
+    ]
   },
   {
     "id": "tab-bar/linen",
@@ -7336,6 +7752,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -7375,7 +7794,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "tab-bar/offhook",
@@ -7415,6 +7837,9 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#d4331f"
     ]
   },
   {
@@ -7454,7 +7879,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64"
+    ]
   },
   {
     "id": "tab-bar/patchbay",
@@ -7492,7 +7920,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#d42e74"
+    ]
   },
   {
     "id": "tab-bar/pickup",
@@ -7531,7 +7962,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#cc4808"
+    ]
   },
   {
     "id": "tab-bar/ringback",
@@ -7571,6 +8005,9 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#c3ff00"
     ]
   },
   {
@@ -7610,7 +8047,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00",
+      "#ff7a6b"
+    ]
   },
   {
     "id": "tab-bar/switchboard",
@@ -7649,7 +8090,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68",
+      "#e65753"
+    ]
   },
   {
     "id": "tab-bar/tandem",
@@ -7688,6 +8133,10 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff",
+      "#90ff00"
     ]
   },
   {
@@ -7728,6 +8177,9 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#fdc985"
     ]
   },
   {
@@ -7768,6 +8220,9 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00"
     ]
   },
   {
@@ -7808,7 +8263,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#2f7cf6"
+    ]
   },
   {
     "id": "workspace-switcher/graphite",
@@ -7848,7 +8306,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "tabs/crossbar",
@@ -7885,7 +8344,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": []
   },
   {
     "id": "tabs/graphite",
@@ -7923,7 +8383,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "tabs/hookflash",
@@ -7961,6 +8422,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#c85028"
     ]
   },
   {
@@ -7998,7 +8462,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#edf25c"
+    ]
   },
   {
     "id": "tabs/keepalive",
@@ -8035,7 +8502,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44"
+    ]
   },
   {
     "id": "tabs/linen",
@@ -8072,6 +8542,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#1d518d"
     ]
   },
   {
@@ -8110,6 +8583,9 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#e1382d"
     ]
   },
   {
@@ -8147,7 +8623,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64"
+    ]
   },
   {
     "id": "tabs/pickup",
@@ -8184,7 +8663,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#cc4808"
+    ]
   },
   {
     "id": "tabs/ratedeck",
@@ -8221,6 +8703,9 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#006889"
     ]
   },
   {
@@ -8258,7 +8743,8 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "tabs/sidetone",
@@ -8295,7 +8781,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00"
+    ]
   },
   {
     "id": "tabs/switchboard",
@@ -8332,7 +8821,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68"
+    ]
   },
   {
     "id": "tabs/tandem",
@@ -8370,6 +8862,9 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff"
     ]
   },
   {
@@ -8408,7 +8903,8 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "tabs/wallboard",
@@ -8445,6 +8941,9 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00"
     ]
   },
   {
@@ -8484,7 +8983,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44"
+    ]
   },
   {
     "id": "filter-bar/linen",
@@ -8524,6 +9026,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#1d518d"
     ]
   },
   {
@@ -8564,7 +9069,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#ddf247"
+    ]
   },
   {
     "id": "quick-actions/backhaul",
@@ -8604,7 +9112,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#1754ea"
+    ]
   },
   {
     "id": "quick-actions/busylamp",
@@ -8644,7 +9155,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#e4f24a"
+    ]
   },
   {
     "id": "quick-actions/crossbar",
@@ -8683,7 +9197,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": []
   },
   {
     "id": "quick-actions/dialtone",
@@ -8722,7 +9237,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": []
   },
   {
     "id": "quick-actions/graphite",
@@ -8761,6 +9277,11 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#1a9ceb",
+      "#14b46e",
+      "#ee3d5b"
     ]
   },
   {
@@ -8800,6 +9321,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#ff7a3d"
     ]
   },
   {
@@ -8840,7 +9364,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#edf25c"
+    ]
   },
   {
     "id": "quick-actions/keepalive",
@@ -8879,7 +9406,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44"
+    ]
   },
   {
     "id": "quick-actions/loopback",
@@ -8919,7 +9449,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": []
   },
   {
     "id": "quick-actions/multiplex",
@@ -8958,7 +9489,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": []
   },
   {
     "id": "quick-actions/offhook",
@@ -8998,7 +9530,8 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "quick-actions/partyline",
@@ -9036,7 +9569,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64"
+    ]
   },
   {
     "id": "quick-actions/patchbay",
@@ -9075,7 +9611,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#d42e74"
+    ]
   },
   {
     "id": "quick-actions/ratedeck",
@@ -9115,6 +9654,9 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#006889"
     ]
   },
   {
@@ -9154,7 +9696,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00"
+    ]
   },
   {
     "id": "quick-actions/switchboard",
@@ -9193,7 +9738,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68"
+    ]
   },
   {
     "id": "quick-actions/tandem",
@@ -9231,6 +9779,9 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff"
     ]
   },
   {
@@ -9271,7 +9822,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#1e63e0"
+    ]
   },
   {
     "id": "command-palette/linen",
@@ -9311,7 +9865,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "kpi/airtime",
@@ -9351,7 +9906,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#6bdb98",
+      "#ff8a75"
+    ]
   },
   {
     "id": "kpi/backhaul",
@@ -9389,7 +9948,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#1754ea",
+      "#13803a",
+      "#c2255c"
+    ]
   },
   {
     "id": "kpi/busylamp",
@@ -9428,7 +9992,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#9fa750",
+      "#2cd74b",
+      "#fa9687"
+    ]
   },
   {
     "id": "kpi/crossbar",
@@ -9466,7 +10035,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": [
+      "#ff5401"
+    ]
   },
   {
     "id": "kpi/dialtone",
@@ -9507,7 +10079,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": [
+      "#3ccf55",
+      "#f26a4f"
+    ]
   },
   {
     "id": "kpi/graphite",
@@ -9545,7 +10121,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "kpi/hookflash",
@@ -9583,7 +10160,8 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "kpi/huntgroup",
@@ -9623,7 +10201,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#8f6bd6",
+      "#2e8a47",
+      "#d3402a"
+    ]
   },
   {
     "id": "kpi/keepalive",
@@ -9661,7 +10244,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44",
+      "#b42318"
+    ]
   },
   {
     "id": "kpi/linen",
@@ -9701,7 +10288,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "kpi/loopback",
@@ -9739,7 +10327,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#176f35",
+      "#b3322b"
+    ]
   },
   {
     "id": "kpi/multiplex",
@@ -9777,7 +10369,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "kpi/offhook",
@@ -9815,6 +10410,10 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#2f6b3a",
+      "#c2321e"
     ]
   },
   {
@@ -9853,7 +10452,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64",
+      "#f2c14e"
+    ]
   },
   {
     "id": "kpi/patchbay",
@@ -9890,7 +10493,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#c2332e"
+    ]
   },
   {
     "id": "kpi/pickup",
@@ -9930,7 +10536,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#ff7a28",
+      "#f6bf17"
+    ]
   },
   {
     "id": "kpi/ratedeck",
@@ -9968,6 +10578,11 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#9fd6e4",
+      "#ffd9a0",
+      "#f04452"
     ]
   },
   {
@@ -10005,6 +10620,10 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#3f6b00",
+      "#c23a17"
     ]
   },
   {
@@ -10043,7 +10662,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00"
+    ]
   },
   {
     "id": "kpi/switchboard",
@@ -10080,7 +10702,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#4fbf8f",
+      "#3ddc68",
+      "#ff7a72"
+    ]
   },
   {
     "id": "kpi/tandem",
@@ -10118,6 +10745,10 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#90ff00",
+      "#ffcb2e"
     ]
   },
   {
@@ -10156,6 +10787,11 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#2e7f70",
+      "#3b6b1e",
+      "#94420f"
     ]
   },
   {
@@ -10195,6 +10831,9 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00"
     ]
   },
   {
@@ -10233,7 +10872,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#2f7cf6",
+      "#2b7a4b"
+    ]
   },
   {
     "id": "stat-row/graphite",
@@ -10271,6 +10914,10 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#1a8fdb",
+      "#e3202e"
     ]
   },
   {
@@ -10311,6 +10958,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -10350,7 +11000,12 @@ export const variants: Variant[] = [
       "Urbanist",
       "Geist Mono"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#2cd74b",
+      "#f5a524",
+      "#fa9687"
+    ]
   },
   {
     "id": "live-now/crossbar",
@@ -10387,7 +11042,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": [
+      "#ff5401"
+    ]
   },
   {
     "id": "live-now/dialtone",
@@ -10429,7 +11087,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": [
+      "#e3cc2c",
+      "#96a9d8",
+      "#c2b3dc"
+    ]
   },
   {
     "id": "live-now/hookflash",
@@ -10469,6 +11132,11 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#ffc857",
+      "#ff7a3d",
+      "#f0508a"
     ]
   },
   {
@@ -10507,7 +11175,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "live-now/patchbay",
@@ -10544,7 +11215,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#8a47b3",
+      "#fff35e",
+      "#f24c92"
+    ]
   },
   {
     "id": "live-now/pickup",
@@ -10582,7 +11258,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#ff6a13",
+      "#f6bf17"
+    ]
   },
   {
     "id": "live-now/ratedeck",
@@ -10622,6 +11302,11 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#f04452",
+      "#327341",
+      "#e08414"
     ]
   },
   {
@@ -10660,6 +11345,10 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#c3ff00",
+      "#ff6a45"
     ]
   },
   {
@@ -10697,7 +11386,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#f2b45a",
+      "#e65753",
+      "#7cc4cc"
+    ]
   },
   {
     "id": "live-now/tandem",
@@ -10735,6 +11429,11 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#90ff00",
+      "#ffcb2e",
+      "#c9a2f2"
     ]
   },
   {
@@ -10774,6 +11473,9 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#e85200"
     ]
   },
   {
@@ -10812,7 +11514,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#5fd08e",
+      "#f2b85a",
+      "#7db6ff"
+    ]
   },
   {
     "id": "balance/airtime",
@@ -10851,7 +11558,12 @@ export const variants: Variant[] = [
       "Outfit",
       "Doto"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#9fd86c",
+      "#f7d96b",
+      "#ddf247"
+    ]
   },
   {
     "id": "balance/busylamp",
@@ -10891,7 +11603,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#e4f24a",
+      "#f5a524"
+    ]
   },
   {
     "id": "balance/crossbar",
@@ -10929,7 +11645,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": [
+      "#0135fd",
+      "#35cffa",
+      "#f2e58c"
+    ]
   },
   {
     "id": "balance/dialtone",
@@ -10968,7 +11689,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": [
+      "#d8c3a8",
+      "#ead42a"
+    ]
   },
   {
     "id": "balance/hookflash",
@@ -11010,6 +11735,9 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist",
       "Doto"
+    ],
+    "accents": [
+      "#ff7a3d"
     ]
   },
   {
@@ -11048,7 +11776,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44",
+      "#e9675a",
+      "#fba94c"
+    ]
   },
   {
     "id": "balance/loopback",
@@ -11088,7 +11821,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#2a50ff",
+      "#e2ff4d"
+    ]
   },
   {
     "id": "balance/multiplex",
@@ -11128,7 +11865,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#45461a"
+    ]
   },
   {
     "id": "balance/offhook",
@@ -11168,6 +11908,10 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#ff6247",
+      "#7fd58f"
     ]
   },
   {
@@ -11208,7 +11952,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64",
+      "#f2c14e"
+    ]
   },
   {
     "id": "balance/ringback",
@@ -11246,6 +11994,9 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#c3ff00"
     ]
   },
   {
@@ -11283,7 +12034,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#e65753",
+      "#4fbf8f",
+      "#f2b45a"
+    ]
   },
   {
     "id": "balance/trunkcall",
@@ -11323,6 +12079,9 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#dff3a6"
     ]
   },
   {
@@ -11361,7 +12120,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#48d07a",
+      "#f3bd57",
+      "#ff6fb1"
+    ]
   },
   {
     "id": "table/backhaul",
@@ -11399,7 +12163,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#13803a",
+      "#8c5410",
+      "#c2255c"
+    ]
   },
   {
     "id": "table/busylamp",
@@ -11438,7 +12207,12 @@ export const variants: Variant[] = [
       "Urbanist",
       "Geist Mono"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#e4f24a",
+      "#2cd74b",
+      "#f5a524"
+    ]
   },
   {
     "id": "table/crossbar",
@@ -11475,7 +12249,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": [
+      "#ff5401"
+    ]
   },
   {
     "id": "table/dialtone",
@@ -11513,7 +12290,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": [
+      "#16772b",
+      "#8a5a00",
+      "#c23a20"
+    ]
   },
   {
     "id": "table/graphite",
@@ -11551,7 +12333,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "table/hookflash",
@@ -11590,6 +12373,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#ff7a3d"
     ]
   },
   {
@@ -11628,7 +12414,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#edf25c",
+      "#f06a4f",
+      "#f3b562"
+    ]
   },
   {
     "id": "table/linen",
@@ -11668,6 +12459,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#1d518d"
     ]
   },
   {
@@ -11706,7 +12500,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#76fb91",
+      "#d9eb7a",
+      "#f54e46"
+    ]
   },
   {
     "id": "table/multiplex",
@@ -11744,7 +12543,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "table/offhook",
@@ -11782,6 +12584,10 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#2f6b3a",
+      "#c2321e"
     ]
   },
   {
@@ -11820,7 +12626,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#f2c14e",
+      "#6ecc64"
+    ]
   },
   {
     "id": "table/patchbay",
@@ -11857,7 +12667,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#c2332e",
+      "#d42e74"
+    ]
   },
   {
     "id": "table/ratedeck",
@@ -11895,6 +12709,11 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#327341",
+      "#e08414",
+      "#f04452"
     ]
   },
   {
@@ -11932,6 +12751,10 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#f04820",
+      "#c3ff00"
     ]
   },
   {
@@ -11969,7 +12792,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00",
+      "#ffc247",
+      "#ff7a6b"
+    ]
   },
   {
     "id": "table/switchboard",
@@ -12006,7 +12834,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#1d3e2e",
+      "#f2b45a",
+      "#ff7a72"
+    ]
   },
   {
     "id": "table/tandem",
@@ -12044,6 +12877,11 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#90ff00",
+      "#ffcb2e",
+      "#7000ff"
     ]
   },
   {
@@ -12082,6 +12920,10 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#94420f",
+      "#dff3a6"
     ]
   },
   {
@@ -12120,6 +12962,11 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00",
+      "#3e9c8a",
+      "#8e6bd6"
     ]
   },
   {
@@ -12158,7 +13005,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#2b7a4b",
+      "#8f5e00",
+      "#1d5fd0"
+    ]
   },
   {
     "id": "list/airtime",
@@ -12198,7 +13050,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#b0301c",
+      "#f6d98a",
+      "#f2a9cf"
+    ]
   },
   {
     "id": "list/backhaul",
@@ -12238,7 +13095,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#1754ea",
+      "#c2255c",
+      "#8c5410"
+    ]
   },
   {
     "id": "list/busylamp",
@@ -12278,7 +13140,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#fa9687",
+      "#f5a524",
+      "#2cd74b"
+    ]
   },
   {
     "id": "list/crossbar",
@@ -12317,7 +13184,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": [
+      "#ff5401"
+    ]
   },
   {
     "id": "list/dialtone",
@@ -12357,7 +13227,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": [
+      "#e5482c",
+      "#8a5a00",
+      "#16772b"
+    ]
   },
   {
     "id": "list/graphite",
@@ -12394,7 +13269,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "list/hookflash",
@@ -12435,6 +13311,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist",
       "Doto"
+    ],
+    "accents": [
+      "#ff7a3d",
+      "#a3213f"
     ]
   },
   {
@@ -12476,7 +13356,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#edf25c",
+      "#f6c870",
+      "#ea8da8"
+    ]
   },
   {
     "id": "list/huntgroup-status",
@@ -12516,7 +13401,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#2e8a47",
+      "#b66f0a",
+      "#d3402a"
+    ]
   },
   {
     "id": "list/keepalive",
@@ -12556,7 +13446,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#a4d3f9",
+      "#b42318",
+      "#3e5c0c"
+    ]
   },
   {
     "id": "list/keepalive-changes",
@@ -12595,7 +13490,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44",
+      "#fdd63e",
+      "#e9675a"
+    ]
   },
   {
     "id": "list/loopback",
@@ -12635,7 +13535,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#d9eb7a",
+      "#76fb91"
+    ]
   },
   {
     "id": "list/multiplex",
@@ -12675,7 +13579,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "list/offhook",
@@ -12715,6 +13622,10 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#2f6b3a",
+      "#e1382d"
     ]
   },
   {
@@ -12754,7 +13665,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#f2c14e",
+      "#6ecc64"
+    ]
   },
   {
     "id": "list/partyline-attention",
@@ -12794,7 +13709,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64",
+      "#f2c14e"
+    ]
   },
   {
     "id": "list/patchbay",
@@ -12831,7 +13750,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#f24c92",
+      "#fff35e"
+    ]
   },
   {
     "id": "list/patchbay-gateways",
@@ -12868,7 +13791,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#f24c92",
+      "#fff35e",
+      "#c2332e"
+    ]
   },
   {
     "id": "list/pickup",
@@ -12908,7 +13836,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#cc4808",
+      "#14304f"
+    ]
   },
   {
     "id": "list/ratedeck",
@@ -12948,6 +13880,11 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#f04452",
+      "#006889",
+      "#b05f00"
     ]
   },
   {
@@ -12988,6 +13925,10 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#f04820",
+      "#c3ff00"
     ]
   },
   {
@@ -13027,7 +13968,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00",
+      "#ff7a6b",
+      "#ffc247"
+    ]
   },
   {
     "id": "list/switchboard",
@@ -13066,7 +14012,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68",
+      "#ff7a72",
+      "#f2b45a"
+    ]
   },
   {
     "id": "list/tandem",
@@ -13106,6 +14057,11 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff",
+      "#90ff00",
+      "#ffcb2e"
     ]
   },
   {
@@ -13146,6 +14102,10 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#fdc985",
+      "#dff3a6"
     ]
   },
   {
@@ -13186,6 +14146,10 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#3b6b1e",
+      "#94420f"
     ]
   },
   {
@@ -13224,6 +14188,11 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#1f4436",
+      "#ff6a00",
+      "#c62d1f"
     ]
   },
   {
@@ -13264,6 +14233,11 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00",
+      "#1f5c41",
+      "#a8261a"
     ]
   },
   {
@@ -13304,7 +14278,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#1e63e0",
+      "#2b7a4b"
+    ]
   },
   {
     "id": "action-queue/linen",
@@ -13343,6 +14321,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#1d518d"
     ]
   },
   {
@@ -13383,6 +14364,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#1d518d"
     ]
   },
   {
@@ -13421,6 +14405,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -13460,7 +14447,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": [
+      "#3ccf55",
+      "#f26a4f"
+    ]
   },
   {
     "id": "chart-line/graphite",
@@ -13497,6 +14488,10 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#7cc3f2",
+      "#e3202e"
     ]
   },
   {
@@ -13536,6 +14531,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -13574,6 +14572,10 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#90ff00",
+      "#c9a2f2"
     ]
   },
   {
@@ -13613,6 +14615,11 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00",
+      "#4fb8a1",
+      "#8484f0"
     ]
   },
   {
@@ -13651,7 +14658,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#ddf247"
+    ]
   },
   {
     "id": "chart-bar/backhaul",
@@ -13689,7 +14699,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#1754ea"
+    ]
   },
   {
     "id": "chart-bar/busylamp",
@@ -13727,7 +14740,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#0062b8"
+    ]
   },
   {
     "id": "chart-bar/crossbar",
@@ -13764,7 +14780,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": [
+      "#ff5401"
+    ]
   },
   {
     "id": "chart-bar/dialtone",
@@ -13802,7 +14821,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": []
   },
   {
     "id": "chart-bar/graphite",
@@ -13839,7 +14859,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "chart-bar/keepalive",
@@ -13877,7 +14898,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#e9675a",
+      "#dcff44"
+    ]
   },
   {
     "id": "chart-bar/linen",
@@ -13915,6 +14940,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -13953,6 +14981,9 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#e1382d"
     ]
   },
   {
@@ -13990,7 +15021,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64"
+    ]
   },
   {
     "id": "chart-bar/pickup",
@@ -14028,7 +15062,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#ff6a13"
+    ]
   },
   {
     "id": "chart-bar/ratedeck",
@@ -14066,6 +15103,10 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#006889",
+      "#f04452"
     ]
   },
   {
@@ -14103,6 +15144,9 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#f04820"
     ]
   },
   {
@@ -14141,7 +15185,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00"
+    ]
   },
   {
     "id": "chart-bar/switchboard",
@@ -14178,7 +15225,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#4fbf8f",
+      "#3ddc68"
+    ]
   },
   {
     "id": "chart-bar/tandem",
@@ -14216,6 +15267,9 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff"
     ]
   },
   {
@@ -14254,6 +15308,10 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00",
+      "#8e6bd6"
     ]
   },
   {
@@ -14292,7 +15350,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#1e63e0"
+    ]
   },
   {
     "id": "chart-stacked/backhaul",
@@ -14330,7 +15391,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#d6336c",
+      "#1754ea"
+    ]
   },
   {
     "id": "chart-stacked/busylamp",
@@ -14367,7 +15432,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#0062b8",
+      "#d9603e",
+      "#a8860e"
+    ]
   },
   {
     "id": "chart-stacked/crossbar",
@@ -14405,7 +15475,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": [
+      "#ff5401"
+    ]
   },
   {
     "id": "chart-stacked/hookflash",
@@ -14443,6 +15516,10 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#5a281e",
+      "#ffb36b"
     ]
   },
   {
@@ -14482,7 +15559,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#edf25c",
+      "#8f6bd6",
+      "#db4a2f"
+    ]
   },
   {
     "id": "chart-stacked/keepalive",
@@ -14520,7 +15602,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#e9675a",
+      "#dcff44"
+    ]
   },
   {
     "id": "chart-stacked/linen",
@@ -14560,6 +15646,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -14598,7 +15687,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#76fb91"
+    ]
   },
   {
     "id": "chart-stacked/multiplex",
@@ -14636,7 +15728,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "chart-stacked/offhook",
@@ -14675,6 +15770,9 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#e1382d"
     ]
   },
   {
@@ -14713,7 +15811,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64",
+      "#b48cf0",
+      "#c99a3a"
+    ]
   },
   {
     "id": "chart-stacked/patchbay",
@@ -14751,7 +15854,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#a6cadc"
+    ]
   },
   {
     "id": "chart-stacked/ratedeck",
@@ -14789,6 +15895,11 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#327341",
+      "#f04452",
+      "#2f89c8"
     ]
   },
   {
@@ -14827,6 +15938,9 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#f04820"
     ]
   },
   {
@@ -14865,7 +15979,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00"
+    ]
   },
   {
     "id": "chart-stacked/switchboard",
@@ -14902,7 +16019,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#4fbf8f",
+      "#7cc4cc",
+      "#3ddc68"
+    ]
   },
   {
     "id": "chart-stacked/tandem",
@@ -14940,6 +16062,10 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#90ff00",
+      "#c9a2f2"
     ]
   },
   {
@@ -14978,6 +16104,10 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#2e7f70",
+      "#ba6519"
     ]
   },
   {
@@ -15016,7 +16146,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#2f7cf6"
+    ]
   },
   {
     "id": "breakdown/graphite",
@@ -15053,6 +16186,10 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#e3202e",
+      "#1a8fdb"
     ]
   },
   {
@@ -15090,6 +16227,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#1a8fdb"
     ]
   },
   {
@@ -15127,6 +16267,10 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#e3202e",
+      "#1a8fdb"
     ]
   },
   {
@@ -15166,6 +16310,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#1d518d"
     ]
   },
   {
@@ -15204,6 +16351,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -15241,6 +16391,10 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#1a8fdb",
+      "#e3202e"
     ]
   },
   {
@@ -15278,6 +16432,10 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#1a8fdb",
+      "#e3202e"
     ]
   },
   {
@@ -15316,7 +16474,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "airtime"
+    "source": "airtime",
+    "accents": [
+      "#f2e07a",
+      "#7dbe6a",
+      "#f6c58a"
+    ]
   },
   {
     "id": "chart-donut/hookflash",
@@ -15354,6 +16517,10 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#c8312a",
+      "#ffb36b"
     ]
   },
   {
@@ -15393,7 +16560,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#8f6bd6",
+      "#ea8da8",
+      "#f3b562"
+    ]
   },
   {
     "id": "chart-donut/keepalive",
@@ -15430,7 +16602,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#dcff44",
+      "#e9675a",
+      "#fdd63e"
+    ]
   },
   {
     "id": "chart-donut/loopback",
@@ -15468,7 +16645,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#76fb91"
+    ]
   },
   {
     "id": "chart-donut/multiplex",
@@ -15506,7 +16686,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "chart-donut/offhook",
@@ -15543,6 +16726,9 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#e1382d"
     ]
   },
   {
@@ -15580,7 +16766,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#f24c92"
+    ]
   },
   {
     "id": "chart-donut/pickup",
@@ -15618,7 +16807,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#ff6a13",
+      "#f6bf17"
+    ]
   },
   {
     "id": "chart-donut/ratedeck",
@@ -15656,6 +16849,11 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#327341",
+      "#f04452",
+      "#2f89c8"
     ]
   },
   {
@@ -15693,7 +16891,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#5fd08f",
+      "#7cc4cc",
+      "#e65753"
+    ]
   },
   {
     "id": "chart-donut/tandem",
@@ -15731,6 +16934,10 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#c9a2f2",
+      "#90ff00"
     ]
   },
   {
@@ -15769,6 +16976,10 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#2e7f70",
+      "#ba6519"
     ]
   },
   {
@@ -15807,6 +17018,11 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff7a2e",
+      "#4fb8a1",
+      "#a88bea"
     ]
   },
   {
@@ -15845,7 +17061,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#5fd08e",
+      "#7db6ff",
+      "#f2b85a"
+    ]
   },
   {
     "id": "tally/graphite",
@@ -15882,6 +17103,10 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#1a8fdb",
+      "#e3202e"
     ]
   },
   {
@@ -15926,6 +17151,10 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#d71920",
+      "#9a7433"
     ]
   },
   {
@@ -15963,6 +17192,10 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#1a8fdb",
+      "#e3202e"
     ]
   },
   {
@@ -16000,7 +17233,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#b996ec"
+    ]
   },
   {
     "id": "heatmap/ringback",
@@ -16037,6 +17273,9 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#c3ff00"
     ]
   },
   {
@@ -16074,7 +17313,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68",
+      "#2e6b55"
+    ]
   },
   {
     "id": "lane-timeline/linen",
@@ -16112,6 +17355,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -16152,6 +17398,10 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
+    ],
+    "accents": [
+      "#1a8fdb",
+      "#e3202e"
     ]
   },
   {
@@ -16190,7 +17440,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#5cd786",
+      "#c2255c"
+    ]
   },
   {
     "id": "gauge/busylamp",
@@ -16228,7 +17482,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#e4f24a",
+      "#f5a524"
+    ]
   },
   {
     "id": "gauge/hookflash",
@@ -16268,6 +17526,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#ff7a3d"
     ]
   },
   {
@@ -16307,7 +17568,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#2e8a47",
+      "#edf25c"
+    ]
   },
   {
     "id": "gauge/huntgroup-score",
@@ -16347,7 +17612,12 @@ export const variants: Variant[] = [
       "Urbanist",
       "Doto"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#f4ee80",
+      "#b9e2a6",
+      "#6fc39b"
+    ]
   },
   {
     "id": "gauge/loopback",
@@ -16385,7 +17655,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#76fb91",
+      "#f54e46"
+    ]
   },
   {
     "id": "gauge/patchbay",
@@ -16422,7 +17696,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#f24c92"
+    ]
   },
   {
     "id": "gauge/pickup",
@@ -16460,7 +17737,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "pickup"
+    "source": "pickup",
+    "accents": [
+      "#ff6a13"
+    ]
   },
   {
     "id": "gauge/sidetone",
@@ -16498,7 +17778,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00",
+      "#ffc247"
+    ]
   },
   {
     "id": "gauge/switchboard",
@@ -16535,7 +17819,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#3ddc68",
+      "#e65753"
+    ]
   },
   {
     "id": "gauge/wallboard",
@@ -16573,6 +17861,10 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00",
+      "#276b4d"
     ]
   },
   {
@@ -16611,7 +17903,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#5a87f0"
+    ]
   },
   {
     "id": "meter/busylamp",
@@ -16648,7 +17943,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "busylamp"
+    "source": "busylamp",
+    "accents": [
+      "#f5a524"
+    ]
   },
   {
     "id": "meter/crossbar",
@@ -16685,7 +17983,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "crossbar"
+    "source": "crossbar",
+    "accents": []
   },
   {
     "id": "meter/dialtone",
@@ -16722,7 +18021,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "dialtone"
+    "source": "dialtone",
+    "accents": [
+      "#f26a4f"
+    ]
   },
   {
     "id": "meter/graphite",
@@ -16759,7 +18061,8 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "SF Pro"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "meter/hookflash",
@@ -16796,6 +18099,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#5a281e"
     ]
   },
   {
@@ -16834,7 +18140,12 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "huntgroup"
+    "source": "huntgroup",
+    "accents": [
+      "#db4a2f",
+      "#edf25c",
+      "#b66f0a"
+    ]
   },
   {
     "id": "meter/keepalive",
@@ -16871,7 +18182,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#fba94c",
+      "#e9675a"
+    ]
   },
   {
     "id": "meter/linen",
@@ -16909,6 +18224,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   },
   {
@@ -16947,7 +18265,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "loopback"
+    "source": "loopback",
+    "accents": [
+      "#76fb91"
+    ]
   },
   {
     "id": "meter/multiplex",
@@ -16985,7 +18306,8 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": []
   },
   {
     "id": "meter/offhook",
@@ -17022,6 +18344,9 @@ export const variants: Variant[] = [
     "source": "offhook",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#e1382d"
     ]
   },
   {
@@ -17060,7 +18385,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64",
+      "#f2c14e"
+    ]
   },
   {
     "id": "meter/patchbay",
@@ -17097,7 +18426,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#fc524c"
+    ]
   },
   {
     "id": "meter/ratedeck",
@@ -17135,6 +18467,9 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#f04452"
     ]
   },
   {
@@ -17172,7 +18507,8 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "meter/sidetone",
@@ -17210,7 +18546,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00",
+      "#ffc247"
+    ]
   },
   {
     "id": "meter/switchboard",
@@ -17247,7 +18587,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#4fbf8f",
+      "#f2b45a"
+    ]
   },
   {
     "id": "meter/tandem",
@@ -17285,6 +18629,9 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#7000ff"
     ]
   },
   {
@@ -17323,7 +18670,8 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
-    ]
+    ],
+    "accents": []
   },
   {
     "id": "meter/wallboard",
@@ -17362,6 +18710,9 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#e85200"
     ]
   },
   {
@@ -17400,7 +18751,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#2f7cf6",
+      "#33a065"
+    ]
   },
   {
     "id": "sparkline/backhaul",
@@ -17438,7 +18793,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Geist"
     ],
-    "source": "backhaul"
+    "source": "backhaul",
+    "accents": [
+      "#1754ea",
+      "#d6336c"
+    ]
   },
   {
     "id": "sparkline/hookflash",
@@ -17475,6 +18834,9 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#ff7a3d"
     ]
   },
   {
@@ -17512,7 +18874,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "keepalive"
+    "source": "keepalive",
+    "accents": [
+      "#b42318"
+    ]
   },
   {
     "id": "sparkline/multiplex",
@@ -17550,7 +18915,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Outfit"
     ],
-    "source": "multiplex"
+    "source": "multiplex",
+    "accents": [
+      "#f1f42b"
+    ]
   },
   {
     "id": "sparkline/partyline",
@@ -17587,7 +18955,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "partyline"
+    "source": "partyline",
+    "accents": [
+      "#6ecc64",
+      "#f2c14e"
+    ]
   },
   {
     "id": "sparkline/patchbay",
@@ -17624,7 +18996,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "patchbay"
+    "source": "patchbay",
+    "accents": [
+      "#fc524c"
+    ]
   },
   {
     "id": "sparkline/ratedeck",
@@ -17661,6 +19036,10 @@ export const variants: Variant[] = [
     "source": "ratedeck",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#327341",
+      "#f04452"
     ]
   },
   {
@@ -17698,6 +19077,10 @@ export const variants: Variant[] = [
     "source": "ringback",
     "fonts": [
       "Outfit"
+    ],
+    "accents": [
+      "#c3ff00",
+      "#f04820"
     ]
   },
   {
@@ -17734,7 +19117,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Lexend"
     ],
-    "source": "switchboard"
+    "source": "switchboard",
+    "accents": [
+      "#4fbf8f",
+      "#e65753"
+    ]
   },
   {
     "id": "sparkline/tandem",
@@ -17772,6 +19159,10 @@ export const variants: Variant[] = [
     "source": "tandem",
     "fonts": [
       "Urbanist"
+    ],
+    "accents": [
+      "#90ff00",
+      "#ffcb2e"
     ]
   },
   {
@@ -17809,6 +19200,10 @@ export const variants: Variant[] = [
     "source": "trunkcall",
     "fonts": [
       "Manrope"
+    ],
+    "accents": [
+      "#2e7f70",
+      "#ba6519"
     ]
   },
   {
@@ -17846,6 +19241,10 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ],
+    "accents": [
+      "#276b4d",
+      "#c2410c"
     ]
   },
   {
@@ -17883,7 +19282,11 @@ export const variants: Variant[] = [
     "fonts": [
       "Figtree"
     ],
-    "source": "whisper"
+    "source": "whisper",
+    "accents": [
+      "#2b7a4b",
+      "#1d5fd0"
+    ]
   },
   {
     "id": "verdict/linen",
@@ -17921,6 +19324,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#1d518d"
     ]
   },
   {
@@ -17961,6 +19367,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#1d518d"
     ]
   },
   {
@@ -18000,7 +19409,10 @@ export const variants: Variant[] = [
     "fonts": [
       "Urbanist"
     ],
-    "source": "sidetone"
+    "source": "sidetone",
+    "accents": [
+      "#d7ff00"
+    ]
   },
   {
     "id": "notifications/linen",
@@ -18040,6 +19452,9 @@ export const variants: Variant[] = [
     "source": "client project",
     "fonts": [
       "Geist"
+    ],
+    "accents": [
+      "#3284f6"
     ]
   }
 ]

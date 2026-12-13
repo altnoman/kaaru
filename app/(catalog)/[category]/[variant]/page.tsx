@@ -7,6 +7,7 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
 
 import { CodeBlock } from "@/components/code-block"
 import { CopyButton } from "@/components/copy-button"
+import { SaveButton } from "@/components/save-button"
 import { PageHead } from "@/components/page-head"
 import { VariantTile, type TileContext } from "@/components/variant-tile"
 import { WidthPreview } from "@/components/width-preview"
@@ -104,7 +105,12 @@ export default async function VariantPage({ params }: Params) {
         }
         title={variant.title === variant.familyTitle ? `${variant.title} ${lower(category.title)}` : variant.title}
         subtitle={variant.description}
-        side={<CopyButton text={agentBrief(variant, category)} label="Copy for agent" variant="solid" />}
+        side={
+          <>
+            <SaveButton id={variant.id} name={variant.title} variant="pill" />
+            <CopyButton text={agentBrief(variant, category)} label="Copy for agent" variant="solid" />
+          </>
+        }
       />
 
       <div {...stylex.props(styles.layout)}>

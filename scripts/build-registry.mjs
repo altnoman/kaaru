@@ -33,6 +33,39 @@ const propsOf = (contract) =>
 const titleCase = (s) => s.split(/[-_]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
 
 const categories = []
+
+// Accent colors for search by color: the saturated colors a component's source draws with,
+// most used first, one per hue (grays, near-black and near-white are left out).
+function hsl(hex) {
+  const n = parseInt(hex, 16)
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min
+  if (!d) return { h: 0, s: 0, l }
+  const s = d / (1 - Math.abs(2 * l - 1))
+  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4
+  return { h: (h * 60 + 360) % 360, s, l }
+}
+function accentsOf(src) {
+  const counts = new Map()
+  const add = (hex) => counts.set(hex, (counts.get(hex) ?? 0) + 1)
+  for (const m of src.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {
+    const h = m[1].length === 3 ? [...m[1]].map((c) => c + c).join("") : m[1]
+    add(h.toLowerCase())
+  }
+  for (const m of src.matchAll(/rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/gi)) {
+    add(m.slice(1, 4).map((x) => Math.min(255, Number(x)).toString(16).padStart(2, "0")).join(""))
+  }
+  const picked = []
+  for (const [hex] of [...counts].sort((a, b) => b[1] - a[1])) {
+    const c = hsl(hex)
+    if (c.s < 0.35 || c.l < 0.16 || c.l > 0.88) continue
+    if (picked.some((p) => Math.min(Math.abs(p.h - c.h), 360 - Math.abs(p.h - c.h)) < 18)) continue
+    picked.push({ hex: `#${hex}`, h: c.h })
+    if (picked.length === 3) break
+  }
+  return picked.map((p) => p.hex)
+}
+
 const variants = []
 
 for (const cat of categoryList) {
@@ -59,6 +92,7 @@ for (const cat of categoryList) {
       familyTitle: titleCase(family),
       ...meta,
       hasExample: existsSync(join(dir, slug, "example.tsx")),
+      accents: accentsOf(component),
       component,
     })
   }
@@ -224,6 +258,8 @@ export type Variant = {
   preview: { width: number; height: number }
   source: string
   fonts?: string[]
+  /** Up to three saturated colors from the component's source, most used first. */
+  accents: string[]
 }
 
 export type Category = {

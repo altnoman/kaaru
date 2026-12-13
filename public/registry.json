@@ -268,6 +268,11 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#1754ea",
+            "#d6336c",
+            "#ebfe64"
+          ],
           "add": "npx kaaru add sidebar/backhaul"
         },
         {
@@ -307,6 +312,9 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#e4f24a"
+          ],
           "add": "npx kaaru add sidebar/busylamp"
         },
         {
@@ -345,6 +353,9 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [
+            "#ff5401"
+          ],
           "add": "npx kaaru add sidebar/crossbar"
         },
         {
@@ -385,6 +396,7 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [],
           "add": "npx kaaru add sidebar/dialtone"
         },
         {
@@ -423,6 +435,11 @@
           "source": "client project",
           "fonts": [
             "SF Pro"
+          ],
+          "accents": [
+            "#1a9ceb",
+            "#14b46e",
+            "#ee3d5b"
           ],
           "add": "npx kaaru add sidebar/graphite"
         },
@@ -466,6 +483,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#ff7a3d"
+          ],
           "add": "npx kaaru add sidebar/hookflash"
         },
         {
@@ -505,6 +525,9 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#3284f6"
+          ],
           "add": "npx kaaru add sidebar/linen"
         },
         {
@@ -543,6 +566,9 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#76fb91"
+          ],
           "add": "npx kaaru add sidebar/loopback"
         },
         {
@@ -581,6 +607,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add sidebar/multiplex"
         },
         {
@@ -620,6 +649,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#e1382d"
+          ],
           "add": "npx kaaru add sidebar/offhook"
         },
         {
@@ -658,6 +690,9 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#ff6a13"
+          ],
           "add": "npx kaaru add sidebar/pickup"
         },
         {
@@ -696,6 +731,9 @@
           "source": "ringback",
           "fonts": [
             "Outfit"
+          ],
+          "accents": [
+            "#c3ff00"
           ],
           "add": "npx kaaru add sidebar/ringback"
         },
@@ -736,6 +774,10 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00",
+            "#ff7a6b"
+          ],
           "add": "npx kaaru add sidebar/sidetone"
         },
         {
@@ -774,6 +816,11 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#e97819",
+            "#3ddc68",
+            "#e65753"
+          ],
           "add": "npx kaaru add sidebar/switchboard"
         },
         {
@@ -813,6 +860,9 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#2f7cf6"
+          ],
           "add": "npx kaaru add sidebar/whisper"
         }
       ]
@@ -861,6 +911,11 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#ddf247",
+            "#ff6fb1",
+            "#f7e3a1"
+          ],
           "add": "npx kaaru add top-bar/airtime"
         },
         {
@@ -901,6 +956,9 @@
             "Geist Mono"
           ],
           "source": "busylamp",
+          "accents": [
+            "#e4f24a"
+          ],
           "add": "npx kaaru add top-bar/busylamp"
         },
         {
@@ -939,6 +997,9 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [
+            "#ff5401"
+          ],
           "add": "npx kaaru add top-bar/crossbar"
         },
         {
@@ -978,6 +1039,7 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [],
           "add": "npx kaaru add top-bar/dialtone"
         },
         {
@@ -1015,6 +1077,9 @@
           "source": "client project",
           "fonts": [
             "SF Pro"
+          ],
+          "accents": [
+            "#1a9ceb"
           ],
           "add": "npx kaaru add top-bar/graphite"
         },
@@ -1056,6 +1121,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#ff7a3d"
+          ],
           "add": "npx kaaru add top-bar/hookflash"
         },
         {
@@ -1095,6 +1163,9 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#edf25c"
+          ],
           "add": "npx kaaru add top-bar/huntgroup"
         },
         {
@@ -1133,6 +1204,9 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44"
+          ],
           "add": "npx kaaru add top-bar/keepalive"
         },
         {
@@ -1171,6 +1245,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#3284f6"
           ],
           "add": "npx kaaru add top-bar/linen"
         },
@@ -1211,6 +1288,10 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#76fb91",
+            "#f54e46"
+          ],
           "add": "npx kaaru add top-bar/loopback"
         },
         {
@@ -1250,6 +1331,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add top-bar/multiplex"
         },
         {
@@ -1287,6 +1371,9 @@
           "source": "offhook",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#e1382d"
           ],
           "add": "npx kaaru add top-bar/offhook"
         },
@@ -1327,6 +1414,9 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64"
+          ],
           "add": "npx kaaru add top-bar/partyline"
         },
         {
@@ -1365,6 +1455,10 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#d42e74",
+            "#fff35e"
+          ],
           "add": "npx kaaru add top-bar/patchbay"
         },
         {
@@ -1404,6 +1498,9 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#ff6a13"
+          ],
           "add": "npx kaaru add top-bar/pickup"
         },
         {
@@ -1442,6 +1539,10 @@
           "source": "ratedeck",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#0b5e78",
+            "#f04452"
           ],
           "add": "npx kaaru add top-bar/ratedeck"
         },
@@ -1482,6 +1583,9 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [
+            "#c3ff00"
+          ],
           "add": "npx kaaru add top-bar/ringback"
         },
         {
@@ -1520,6 +1624,10 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00",
+            "#ff7a6b"
+          ],
           "add": "npx kaaru add top-bar/sidetone"
         },
         {
@@ -1558,6 +1666,10 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68",
+            "#e65753"
+          ],
           "add": "npx kaaru add top-bar/switchboard"
         },
         {
@@ -1596,6 +1708,10 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#7000ff",
+            "#90ff00"
           ],
           "add": "npx kaaru add top-bar/tandem"
         },
@@ -1637,6 +1753,10 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [
+            "#fdc985",
+            "#dff3a6"
+          ],
           "add": "npx kaaru add top-bar/trunkcall"
         },
         {
@@ -1675,6 +1795,9 @@
           "source": "wallboard",
           "fonts": [
             "Inter Tight"
+          ],
+          "accents": [
+            "#ff6a00"
           ],
           "add": "npx kaaru add top-bar/wallboard"
         },
@@ -1715,6 +1838,9 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#1e63e0"
+          ],
           "add": "npx kaaru add top-bar/whisper"
         }
       ]
@@ -1761,6 +1887,9 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#ddf247"
+          ],
           "add": "npx kaaru add header/airtime"
         },
         {
@@ -1800,6 +1929,11 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#1754ea",
+            "#ebfe64",
+            "#5cd786"
+          ],
           "add": "npx kaaru add header/backhaul"
         },
         {
@@ -1838,6 +1972,7 @@
             "Geist Mono"
           ],
           "source": "busylamp",
+          "accents": [],
           "add": "npx kaaru add header/busylamp"
         },
         {
@@ -1875,6 +2010,7 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [],
           "add": "npx kaaru add header/crossbar"
         },
         {
@@ -1914,6 +2050,7 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [],
           "add": "npx kaaru add header/dialtone"
         },
         {
@@ -1949,6 +2086,9 @@
           "source": "client project",
           "fonts": [
             "SF Pro"
+          ],
+          "accents": [
+            "#d9101e"
           ],
           "add": "npx kaaru add header/graphite"
         },
@@ -1989,6 +2129,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#c85028"
+          ],
           "add": "npx kaaru add header/hookflash"
         },
         {
@@ -2028,6 +2171,7 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [],
           "add": "npx kaaru add header/huntgroup"
         },
         {
@@ -2066,6 +2210,9 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44"
+          ],
           "add": "npx kaaru add header/keepalive"
         },
         {
@@ -2104,6 +2251,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#3284f6"
           ],
           "add": "npx kaaru add header/linen"
         },
@@ -2144,6 +2294,7 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [],
           "add": "npx kaaru add header/loopback"
         },
         {
@@ -2183,6 +2334,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add header/multiplex"
         },
         {
@@ -2222,6 +2376,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#d4331f"
+          ],
           "add": "npx kaaru add header/offhook"
         },
         {
@@ -2259,6 +2416,9 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64"
+          ],
           "add": "npx kaaru add header/partyline"
         },
         {
@@ -2295,6 +2455,9 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#f24c92"
+          ],
           "add": "npx kaaru add header/patchbay"
         },
         {
@@ -2332,6 +2495,10 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#cc4808",
+            "#14304f"
+          ],
           "add": "npx kaaru add header/pickup"
         },
         {
@@ -2368,6 +2535,9 @@
           "source": "ratedeck",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#0b5e78"
           ],
           "add": "npx kaaru add header/ratedeck"
         },
@@ -2406,6 +2576,9 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [
+            "#c3ff00"
+          ],
           "add": "npx kaaru add header/ringback"
         },
         {
@@ -2443,6 +2616,9 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#1c3f78"
+          ],
           "add": "npx kaaru add header/sidetone"
         },
         {
@@ -2481,6 +2657,9 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68"
+          ],
           "add": "npx kaaru add header/switchboard"
         },
         {
@@ -2518,6 +2697,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#7000ff"
+          ],
           "add": "npx kaaru add header/tandem"
         },
         {
@@ -2554,6 +2736,9 @@
           "source": "trunkcall",
           "fonts": [
             "Manrope"
+          ],
+          "accents": [
+            "#dff3a6"
           ],
           "add": "npx kaaru add header/trunkcall"
         },
@@ -2593,6 +2778,9 @@
           "fonts": [
             "Inter Tight"
           ],
+          "accents": [
+            "#ff6a00"
+          ],
           "add": "npx kaaru add header/wallboard"
         },
         {
@@ -2630,6 +2818,10 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#1e63e0",
+            "#33a065"
+          ],
           "add": "npx kaaru add header/whisper"
         }
       ]
@@ -2676,6 +2868,9 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#ddf247"
+          ],
           "add": "npx kaaru add card/airtime"
         },
         {
@@ -2713,6 +2908,9 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#1754ea"
+          ],
           "add": "npx kaaru add card/backhaul"
         },
         {
@@ -2750,6 +2948,7 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [],
           "add": "npx kaaru add card/busylamp"
         },
         {
@@ -2786,6 +2985,7 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [],
           "add": "npx kaaru add card/crossbar"
         },
         {
@@ -2824,6 +3024,7 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [],
           "add": "npx kaaru add card/dialtone"
         },
         {
@@ -2860,6 +3061,7 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [],
           "add": "npx kaaru add card/graphite"
         },
         {
@@ -2895,6 +3097,9 @@
           "source": "hookflash",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#5a281e"
           ],
           "add": "npx kaaru add card/hookflash"
         },
@@ -2935,6 +3140,7 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [],
           "add": "npx kaaru add card/huntgroup"
         },
         {
@@ -2973,6 +3179,7 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [],
           "add": "npx kaaru add card/keepalive"
         },
         {
@@ -3008,6 +3215,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#3284f6"
           ],
           "add": "npx kaaru add card/linen"
         },
@@ -3046,6 +3256,7 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [],
           "add": "npx kaaru add card/loopback"
         },
         {
@@ -3083,6 +3294,7 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [],
           "add": "npx kaaru add card/multiplex"
         },
         {
@@ -3122,6 +3334,7 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [],
           "add": "npx kaaru add card/offhook"
         },
         {
@@ -3161,6 +3374,9 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64"
+          ],
           "add": "npx kaaru add card/partyline"
         },
         {
@@ -3197,6 +3413,9 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#d42e74"
+          ],
           "add": "npx kaaru add card/patchbay"
         },
         {
@@ -3233,6 +3452,9 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#cc4808"
+          ],
           "add": "npx kaaru add card/pickup"
         },
         {
@@ -3269,6 +3491,9 @@
           "source": "ratedeck",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#006889"
           ],
           "add": "npx kaaru add card/ratedeck"
         },
@@ -3307,6 +3532,7 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [],
           "add": "npx kaaru add card/ringback"
         },
         {
@@ -3343,6 +3569,9 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00"
+          ],
           "add": "npx kaaru add card/sidetone"
         },
         {
@@ -3379,6 +3608,9 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68"
+          ],
           "add": "npx kaaru add card/switchboard"
         },
         {
@@ -3415,6 +3647,9 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#7000ff"
           ],
           "add": "npx kaaru add card/tandem"
         },
@@ -3453,6 +3688,7 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [],
           "add": "npx kaaru add card/trunkcall"
         },
         {
@@ -3489,6 +3725,9 @@
           "source": "wallboard",
           "fonts": [
             "Inter Tight"
+          ],
+          "accents": [
+            "#ff6a00"
           ],
           "add": "npx kaaru add card/wallboard"
         },
@@ -3527,6 +3766,9 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#1e63e0"
+          ],
           "add": "npx kaaru add card/whisper"
         }
       ]
@@ -3575,6 +3817,11 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#ddf247",
+            "#48d07a",
+            "#f3bd57"
+          ],
           "add": "npx kaaru add drawer/airtime"
         },
         {
@@ -3614,6 +3861,11 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#1754ea",
+            "#13803a",
+            "#8c5410"
+          ],
           "add": "npx kaaru add drawer/backhaul"
         },
         {
@@ -3654,6 +3906,11 @@
             "Geist Mono"
           ],
           "source": "busylamp",
+          "accents": [
+            "#2cd74b",
+            "#f5a524",
+            "#fa9687"
+          ],
           "add": "npx kaaru add drawer/busylamp"
         },
         {
@@ -3692,6 +3949,9 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [
+            "#ff5401"
+          ],
           "add": "npx kaaru add drawer/crossbar"
         },
         {
@@ -3730,6 +3990,9 @@
           "source": "hookflash",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#5a281e"
           ],
           "add": "npx kaaru add drawer/hookflash"
         },
@@ -3770,6 +4033,11 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#2e8a47",
+            "#b66f0a",
+            "#d3402a"
+          ],
           "add": "npx kaaru add drawer/huntgroup"
         },
         {
@@ -3809,6 +4077,11 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#3e5c0c",
+            "#8a4b00",
+            "#b42318"
+          ],
           "add": "npx kaaru add drawer/keepalive"
         },
         {
@@ -3847,6 +4120,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#1d518d"
           ],
           "add": "npx kaaru add drawer/linen"
         },
@@ -3887,6 +4163,11 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#76fb91",
+            "#d9eb7a",
+            "#f54e46"
+          ],
           "add": "npx kaaru add drawer/loopback"
         },
         {
@@ -3926,6 +4207,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add drawer/multiplex"
         },
         {
@@ -3964,6 +4248,10 @@
           "source": "offhook",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#2f6b3a",
+            "#c2321e"
           ],
           "add": "npx kaaru add drawer/offhook"
         },
@@ -4004,6 +4292,10 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64",
+            "#c99a3a"
+          ],
           "add": "npx kaaru add drawer/partyline"
         },
         {
@@ -4042,6 +4334,11 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#fff35e",
+            "#f24c92",
+            "#c2332e"
+          ],
           "add": "npx kaaru add drawer/patchbay"
         },
         {
@@ -4081,6 +4378,11 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#9fc0de",
+            "#b2f9fd",
+            "#ff6a13"
+          ],
           "add": "npx kaaru add drawer/pickup"
         },
         {
@@ -4119,6 +4421,11 @@
           "source": "ratedeck",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#006889",
+            "#327341",
+            "#e08414"
           ],
           "add": "npx kaaru add drawer/ratedeck"
         },
@@ -4159,6 +4466,10 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [
+            "#c3ff00",
+            "#f04820"
+          ],
           "add": "npx kaaru add drawer/ringback"
         },
         {
@@ -4198,6 +4509,11 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00",
+            "#ff7a6b",
+            "#ffc247"
+          ],
           "add": "npx kaaru add drawer/sidetone"
         },
         {
@@ -4236,6 +4552,11 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68",
+            "#f2b45a",
+            "#ff7a72"
+          ],
           "add": "npx kaaru add drawer/switchboard"
         },
         {
@@ -4274,6 +4595,11 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#7000ff",
+            "#90ff00",
+            "#ffcb2e"
           ],
           "add": "npx kaaru add drawer/tandem"
         },
@@ -4314,6 +4640,11 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [
+            "#3b6b1e",
+            "#fdc985",
+            "#eaf7b4"
+          ],
           "add": "npx kaaru add drawer/trunkcall"
         },
         {
@@ -4352,6 +4683,11 @@
           "source": "wallboard",
           "fonts": [
             "Inter Tight"
+          ],
+          "accents": [
+            "#ff6a00",
+            "#276b4d",
+            "#c62d1f"
           ],
           "add": "npx kaaru add drawer/wallboard"
         },
@@ -4392,6 +4728,11 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#1e63e0",
+            "#33a065",
+            "#e5a23a"
+          ],
           "add": "npx kaaru add drawer/whisper"
         }
       ]
@@ -4440,6 +4781,11 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#f7e3a1",
+            "#ddf247",
+            "#f6c1dd"
+          ],
           "add": "npx kaaru add mobile-header/airtime"
         },
         {
@@ -4479,6 +4825,10 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#ebfe64",
+            "#1754ea"
+          ],
           "add": "npx kaaru add mobile-header/backhaul"
         },
         {
@@ -4518,6 +4868,9 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#f2c46b"
+          ],
           "add": "npx kaaru add mobile-header/busylamp"
         },
         {
@@ -4557,6 +4910,7 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [],
           "add": "npx kaaru add mobile-header/dialtone"
         },
         {
@@ -4593,6 +4947,7 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [],
           "add": "npx kaaru add mobile-header/graphite"
         },
         {
@@ -4632,6 +4987,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#ff7a3d"
+          ],
           "add": "npx kaaru add mobile-header/hookflash"
         },
         {
@@ -4670,6 +5028,7 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [],
           "add": "npx kaaru add mobile-header/huntgroup"
         },
         {
@@ -4708,6 +5067,9 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44"
+          ],
           "add": "npx kaaru add mobile-header/keepalive"
         },
         {
@@ -4746,6 +5108,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#3284f6"
           ],
           "add": "npx kaaru add mobile-header/linen"
         },
@@ -4786,6 +5151,7 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [],
           "add": "npx kaaru add mobile-header/multiplex"
         },
         {
@@ -4825,6 +5191,7 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [],
           "add": "npx kaaru add mobile-header/offhook"
         },
         {
@@ -4862,6 +5229,9 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64"
+          ],
           "add": "npx kaaru add mobile-header/partyline"
         },
         {
@@ -4900,6 +5270,10 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#fff35e",
+            "#d42e74"
+          ],
           "add": "npx kaaru add mobile-header/patchbay"
         },
         {
@@ -4938,6 +5312,9 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00"
+          ],
           "add": "npx kaaru add mobile-header/sidetone"
         },
         {
@@ -4976,6 +5353,9 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68"
+          ],
           "add": "npx kaaru add mobile-header/switchboard"
         },
         {
@@ -5014,6 +5394,10 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#7000ff",
+            "#90ff00"
           ],
           "add": "npx kaaru add mobile-header/tandem"
         },
@@ -5054,6 +5438,9 @@
           "fonts": [
             "Inter Tight"
           ],
+          "accents": [
+            "#ff6a00"
+          ],
           "add": "npx kaaru add mobile-header/wallboard"
         },
         {
@@ -5093,6 +5480,9 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#1e63e0"
+          ],
           "add": "npx kaaru add mobile-header/whisper"
         }
       ]
@@ -5141,6 +5531,10 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#ddf247",
+            "#ff6fb1"
+          ],
           "add": "npx kaaru add tab-bar/airtime"
         },
         {
@@ -5179,6 +5573,10 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#1754ea",
+            "#d6336c"
+          ],
           "add": "npx kaaru add tab-bar/backhaul"
         },
         {
@@ -5218,6 +5616,9 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#e4f24a"
+          ],
           "add": "npx kaaru add tab-bar/busylamp"
         },
         {
@@ -5257,6 +5658,9 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [
+            "#e5482c"
+          ],
           "add": "npx kaaru add tab-bar/dialtone"
         },
         {
@@ -5296,6 +5700,7 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [],
           "add": "npx kaaru add tab-bar/graphite"
         },
         {
@@ -5333,6 +5738,9 @@
           "source": "hookflash",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#ff7a3d"
           ],
           "add": "npx kaaru add tab-bar/hookflash"
         },
@@ -5373,6 +5781,9 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#edf25c"
+          ],
           "add": "npx kaaru add tab-bar/huntgroup"
         },
         {
@@ -5410,6 +5821,9 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44"
+          ],
           "add": "npx kaaru add tab-bar/keepalive"
         },
         {
@@ -5449,6 +5863,9 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#3284f6"
+          ],
           "add": "npx kaaru add tab-bar/linen"
         },
         {
@@ -5487,6 +5904,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add tab-bar/multiplex"
         },
         {
@@ -5526,6 +5946,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#d4331f"
+          ],
           "add": "npx kaaru add tab-bar/offhook"
         },
         {
@@ -5564,6 +5987,9 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64"
+          ],
           "add": "npx kaaru add tab-bar/partyline"
         },
         {
@@ -5601,6 +6027,9 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#d42e74"
+          ],
           "add": "npx kaaru add tab-bar/patchbay"
         },
         {
@@ -5639,6 +6068,9 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#cc4808"
+          ],
           "add": "npx kaaru add tab-bar/pickup"
         },
         {
@@ -5678,6 +6110,9 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [
+            "#c3ff00"
+          ],
           "add": "npx kaaru add tab-bar/ringback"
         },
         {
@@ -5716,6 +6151,10 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00",
+            "#ff7a6b"
+          ],
           "add": "npx kaaru add tab-bar/sidetone"
         },
         {
@@ -5754,6 +6193,10 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68",
+            "#e65753"
+          ],
           "add": "npx kaaru add tab-bar/switchboard"
         },
         {
@@ -5791,6 +6234,10 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#7000ff",
+            "#90ff00"
           ],
           "add": "npx kaaru add tab-bar/tandem"
         },
@@ -5831,6 +6278,9 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [
+            "#fdc985"
+          ],
           "add": "npx kaaru add tab-bar/trunkcall"
         },
         {
@@ -5869,6 +6319,9 @@
           "source": "wallboard",
           "fonts": [
             "Inter Tight"
+          ],
+          "accents": [
+            "#ff6a00"
           ],
           "add": "npx kaaru add tab-bar/wallboard"
         },
@@ -5909,6 +6362,9 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#2f7cf6"
+          ],
           "add": "npx kaaru add tab-bar/whisper"
         }
       ]
@@ -5957,6 +6413,7 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [],
           "add": "npx kaaru add workspace-switcher/graphite"
         }
       ]
@@ -6002,6 +6459,7 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [],
           "add": "npx kaaru add tabs/crossbar"
         },
         {
@@ -6039,6 +6497,7 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [],
           "add": "npx kaaru add tabs/graphite"
         },
         {
@@ -6076,6 +6535,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#c85028"
+          ],
           "add": "npx kaaru add tabs/hookflash"
         },
         {
@@ -6112,6 +6574,9 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#edf25c"
+          ],
           "add": "npx kaaru add tabs/huntgroup"
         },
         {
@@ -6148,6 +6613,9 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44"
+          ],
           "add": "npx kaaru add tabs/keepalive"
         },
         {
@@ -6183,6 +6651,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#1d518d"
           ],
           "add": "npx kaaru add tabs/linen"
         },
@@ -6221,6 +6692,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#e1382d"
+          ],
           "add": "npx kaaru add tabs/offhook"
         },
         {
@@ -6257,6 +6731,9 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64"
+          ],
           "add": "npx kaaru add tabs/partyline"
         },
         {
@@ -6293,6 +6770,9 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#cc4808"
+          ],
           "add": "npx kaaru add tabs/pickup"
         },
         {
@@ -6328,6 +6808,9 @@
           "source": "ratedeck",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#006889"
           ],
           "add": "npx kaaru add tabs/ratedeck"
         },
@@ -6365,6 +6848,7 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [],
           "add": "npx kaaru add tabs/ringback"
         },
         {
@@ -6401,6 +6885,9 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00"
+          ],
           "add": "npx kaaru add tabs/sidetone"
         },
         {
@@ -6437,6 +6924,9 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68"
+          ],
           "add": "npx kaaru add tabs/switchboard"
         },
         {
@@ -6473,6 +6963,9 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#7000ff"
           ],
           "add": "npx kaaru add tabs/tandem"
         },
@@ -6511,6 +7004,7 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [],
           "add": "npx kaaru add tabs/trunkcall"
         },
         {
@@ -6546,6 +7040,9 @@
           "source": "wallboard",
           "fonts": [
             "Inter Tight"
+          ],
+          "accents": [
+            "#ff6a00"
           ],
           "add": "npx kaaru add tabs/wallboard"
         }
@@ -6594,6 +7091,9 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44"
+          ],
           "add": "npx kaaru add filter-bar/keepalive"
         },
         {
@@ -6632,6 +7132,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#1d518d"
           ],
           "add": "npx kaaru add filter-bar/linen"
         }
@@ -6681,6 +7184,9 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#ddf247"
+          ],
           "add": "npx kaaru add quick-actions/airtime"
         },
         {
@@ -6720,6 +7226,9 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#1754ea"
+          ],
           "add": "npx kaaru add quick-actions/backhaul"
         },
         {
@@ -6759,6 +7268,9 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#e4f24a"
+          ],
           "add": "npx kaaru add quick-actions/busylamp"
         },
         {
@@ -6797,6 +7309,7 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [],
           "add": "npx kaaru add quick-actions/crossbar"
         },
         {
@@ -6835,6 +7348,7 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [],
           "add": "npx kaaru add quick-actions/dialtone"
         },
         {
@@ -6873,6 +7387,11 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [
+            "#1a9ceb",
+            "#14b46e",
+            "#ee3d5b"
+          ],
           "add": "npx kaaru add quick-actions/graphite"
         },
         {
@@ -6910,6 +7429,9 @@
           "source": "hookflash",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#ff7a3d"
           ],
           "add": "npx kaaru add quick-actions/hookflash"
         },
@@ -6950,6 +7472,9 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#edf25c"
+          ],
           "add": "npx kaaru add quick-actions/huntgroup"
         },
         {
@@ -6988,6 +7513,9 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44"
+          ],
           "add": "npx kaaru add quick-actions/keepalive"
         },
         {
@@ -7027,6 +7555,7 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [],
           "add": "npx kaaru add quick-actions/loopback"
         },
         {
@@ -7065,6 +7594,7 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [],
           "add": "npx kaaru add quick-actions/multiplex"
         },
         {
@@ -7104,6 +7634,7 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [],
           "add": "npx kaaru add quick-actions/offhook"
         },
         {
@@ -7141,6 +7672,9 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64"
+          ],
           "add": "npx kaaru add quick-actions/partyline"
         },
         {
@@ -7179,6 +7713,9 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#d42e74"
+          ],
           "add": "npx kaaru add quick-actions/patchbay"
         },
         {
@@ -7218,6 +7755,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#006889"
+          ],
           "add": "npx kaaru add quick-actions/ratedeck"
         },
         {
@@ -7256,6 +7796,9 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00"
+          ],
           "add": "npx kaaru add quick-actions/sidetone"
         },
         {
@@ -7294,6 +7837,9 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68"
+          ],
           "add": "npx kaaru add quick-actions/switchboard"
         },
         {
@@ -7330,6 +7876,9 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#7000ff"
           ],
           "add": "npx kaaru add quick-actions/tandem"
         },
@@ -7370,6 +7919,9 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#1e63e0"
+          ],
           "add": "npx kaaru add quick-actions/whisper"
         }
       ]
@@ -7418,6 +7970,7 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [],
           "add": "npx kaaru add command-palette/linen"
         }
       ]
@@ -7466,6 +8019,10 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#6bdb98",
+            "#ff8a75"
+          ],
           "add": "npx kaaru add kpi/airtime"
         },
         {
@@ -7503,6 +8060,11 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#1754ea",
+            "#13803a",
+            "#c2255c"
+          ],
           "add": "npx kaaru add kpi/backhaul"
         },
         {
@@ -7541,6 +8103,11 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#9fa750",
+            "#2cd74b",
+            "#fa9687"
+          ],
           "add": "npx kaaru add kpi/busylamp"
         },
         {
@@ -7578,6 +8145,9 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [
+            "#ff5401"
+          ],
           "add": "npx kaaru add kpi/crossbar"
         },
         {
@@ -7618,6 +8188,10 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [
+            "#3ccf55",
+            "#f26a4f"
+          ],
           "add": "npx kaaru add kpi/dialtone"
         },
         {
@@ -7655,6 +8229,7 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [],
           "add": "npx kaaru add kpi/graphite"
         },
         {
@@ -7692,6 +8267,7 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [],
           "add": "npx kaaru add kpi/hookflash"
         },
         {
@@ -7731,6 +8307,11 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#8f6bd6",
+            "#2e8a47",
+            "#d3402a"
+          ],
           "add": "npx kaaru add kpi/huntgroup"
         },
         {
@@ -7768,6 +8349,10 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44",
+            "#b42318"
+          ],
           "add": "npx kaaru add kpi/keepalive"
         },
         {
@@ -7807,6 +8392,7 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [],
           "add": "npx kaaru add kpi/linen"
         },
         {
@@ -7844,6 +8430,10 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#176f35",
+            "#b3322b"
+          ],
           "add": "npx kaaru add kpi/loopback"
         },
         {
@@ -7881,6 +8471,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add kpi/multiplex"
         },
         {
@@ -7917,6 +8510,10 @@
           "source": "offhook",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#2f6b3a",
+            "#c2321e"
           ],
           "add": "npx kaaru add kpi/offhook"
         },
@@ -7955,6 +8552,10 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64",
+            "#f2c14e"
+          ],
           "add": "npx kaaru add kpi/partyline"
         },
         {
@@ -7991,6 +8592,9 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#c2332e"
+          ],
           "add": "npx kaaru add kpi/patchbay"
         },
         {
@@ -8030,6 +8634,10 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#ff7a28",
+            "#f6bf17"
+          ],
           "add": "npx kaaru add kpi/pickup"
         },
         {
@@ -8067,6 +8675,11 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#9fd6e4",
+            "#ffd9a0",
+            "#f04452"
+          ],
           "add": "npx kaaru add kpi/ratedeck"
         },
         {
@@ -8102,6 +8715,10 @@
           "source": "ringback",
           "fonts": [
             "Outfit"
+          ],
+          "accents": [
+            "#3f6b00",
+            "#c23a17"
           ],
           "add": "npx kaaru add kpi/ringback"
         },
@@ -8140,6 +8757,9 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00"
+          ],
           "add": "npx kaaru add kpi/sidetone"
         },
         {
@@ -8176,6 +8796,11 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#4fbf8f",
+            "#3ddc68",
+            "#ff7a72"
+          ],
           "add": "npx kaaru add kpi/switchboard"
         },
         {
@@ -8213,6 +8838,10 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#90ff00",
+            "#ffcb2e"
+          ],
           "add": "npx kaaru add kpi/tandem"
         },
         {
@@ -8249,6 +8878,11 @@
           "source": "trunkcall",
           "fonts": [
             "Manrope"
+          ],
+          "accents": [
+            "#2e7f70",
+            "#3b6b1e",
+            "#94420f"
           ],
           "add": "npx kaaru add kpi/trunkcall"
         },
@@ -8288,6 +8922,9 @@
           "fonts": [
             "Inter Tight"
           ],
+          "accents": [
+            "#ff6a00"
+          ],
           "add": "npx kaaru add kpi/wallboard"
         },
         {
@@ -8325,6 +8962,10 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#2f7cf6",
+            "#2b7a4b"
+          ],
           "add": "npx kaaru add kpi/whisper"
         }
       ]
@@ -8370,6 +9011,10 @@
           "source": "client project",
           "fonts": [
             "SF Pro"
+          ],
+          "accents": [
+            "#1a8fdb",
+            "#e3202e"
           ],
           "add": "npx kaaru add stat-row/graphite"
         }
@@ -8419,6 +9064,9 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#3284f6"
+          ],
           "add": "npx kaaru add figure-strip/linen"
         }
       ]
@@ -8466,6 +9114,11 @@
             "Geist Mono"
           ],
           "source": "busylamp",
+          "accents": [
+            "#2cd74b",
+            "#f5a524",
+            "#fa9687"
+          ],
           "add": "npx kaaru add live-now/busylamp"
         },
         {
@@ -8502,6 +9155,9 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [
+            "#ff5401"
+          ],
           "add": "npx kaaru add live-now/crossbar"
         },
         {
@@ -8543,6 +9199,11 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [
+            "#e3cc2c",
+            "#96a9d8",
+            "#c2b3dc"
+          ],
           "add": "npx kaaru add live-now/dialtone"
         },
         {
@@ -8582,6 +9243,11 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#ffc857",
+            "#ff7a3d",
+            "#f0508a"
+          ],
           "add": "npx kaaru add live-now/hookflash"
         },
         {
@@ -8619,6 +9285,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add live-now/multiplex"
         },
         {
@@ -8655,6 +9324,11 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#8a47b3",
+            "#fff35e",
+            "#f24c92"
+          ],
           "add": "npx kaaru add live-now/patchbay"
         },
         {
@@ -8692,6 +9366,10 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#ff6a13",
+            "#f6bf17"
+          ],
           "add": "npx kaaru add live-now/pickup"
         },
         {
@@ -8731,6 +9409,11 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#f04452",
+            "#327341",
+            "#e08414"
+          ],
           "add": "npx kaaru add live-now/ratedeck"
         },
         {
@@ -8768,6 +9451,10 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [
+            "#c3ff00",
+            "#ff6a45"
+          ],
           "add": "npx kaaru add live-now/ringback"
         },
         {
@@ -8804,6 +9491,11 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#f2b45a",
+            "#e65753",
+            "#7cc4cc"
+          ],
           "add": "npx kaaru add live-now/switchboard"
         },
         {
@@ -8840,6 +9532,11 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#90ff00",
+            "#ffcb2e",
+            "#c9a2f2"
           ],
           "add": "npx kaaru add live-now/tandem"
         },
@@ -8879,6 +9576,9 @@
           "fonts": [
             "Inter Tight"
           ],
+          "accents": [
+            "#e85200"
+          ],
           "add": "npx kaaru add live-now/wallboard"
         },
         {
@@ -8916,6 +9616,11 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#5fd08e",
+            "#f2b85a",
+            "#7db6ff"
+          ],
           "add": "npx kaaru add live-now/whisper"
         }
       ]
@@ -8963,6 +9668,11 @@
             "Doto"
           ],
           "source": "airtime",
+          "accents": [
+            "#9fd86c",
+            "#f7d96b",
+            "#ddf247"
+          ],
           "add": "npx kaaru add balance/airtime"
         },
         {
@@ -9002,6 +9712,10 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#e4f24a",
+            "#f5a524"
+          ],
           "add": "npx kaaru add balance/busylamp"
         },
         {
@@ -9039,6 +9753,11 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [
+            "#0135fd",
+            "#35cffa",
+            "#f2e58c"
+          ],
           "add": "npx kaaru add balance/crossbar"
         },
         {
@@ -9077,6 +9796,10 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [
+            "#d8c3a8",
+            "#ead42a"
+          ],
           "add": "npx kaaru add balance/dialtone"
         },
         {
@@ -9118,6 +9841,9 @@
             "Urbanist",
             "Doto"
           ],
+          "accents": [
+            "#ff7a3d"
+          ],
           "add": "npx kaaru add balance/hookflash"
         },
         {
@@ -9155,6 +9881,11 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44",
+            "#e9675a",
+            "#fba94c"
+          ],
           "add": "npx kaaru add balance/keepalive"
         },
         {
@@ -9194,6 +9925,10 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#2a50ff",
+            "#e2ff4d"
+          ],
           "add": "npx kaaru add balance/loopback"
         },
         {
@@ -9233,6 +9968,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#45461a"
+          ],
           "add": "npx kaaru add balance/multiplex"
         },
         {
@@ -9271,6 +10009,10 @@
           "source": "offhook",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#ff6247",
+            "#7fd58f"
           ],
           "add": "npx kaaru add balance/offhook"
         },
@@ -9311,6 +10053,10 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64",
+            "#f2c14e"
+          ],
           "add": "npx kaaru add balance/partyline"
         },
         {
@@ -9348,6 +10094,9 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [
+            "#c3ff00"
+          ],
           "add": "npx kaaru add balance/ringback"
         },
         {
@@ -9384,6 +10133,11 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#e65753",
+            "#4fbf8f",
+            "#f2b45a"
+          ],
           "add": "npx kaaru add balance/switchboard"
         },
         {
@@ -9422,6 +10176,9 @@
           "source": "trunkcall",
           "fonts": [
             "Manrope"
+          ],
+          "accents": [
+            "#dff3a6"
           ],
           "add": "npx kaaru add balance/trunkcall"
         }
@@ -9469,6 +10226,11 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#48d07a",
+            "#f3bd57",
+            "#ff6fb1"
+          ],
           "add": "npx kaaru add table/airtime"
         },
         {
@@ -9506,6 +10268,11 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#13803a",
+            "#8c5410",
+            "#c2255c"
+          ],
           "add": "npx kaaru add table/backhaul"
         },
         {
@@ -9544,6 +10311,11 @@
             "Geist Mono"
           ],
           "source": "busylamp",
+          "accents": [
+            "#e4f24a",
+            "#2cd74b",
+            "#f5a524"
+          ],
           "add": "npx kaaru add table/busylamp"
         },
         {
@@ -9580,6 +10352,9 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [
+            "#ff5401"
+          ],
           "add": "npx kaaru add table/crossbar"
         },
         {
@@ -9617,6 +10392,11 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [
+            "#16772b",
+            "#8a5a00",
+            "#c23a20"
+          ],
           "add": "npx kaaru add table/dialtone"
         },
         {
@@ -9654,6 +10434,7 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [],
           "add": "npx kaaru add table/graphite"
         },
         {
@@ -9692,6 +10473,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#ff7a3d"
+          ],
           "add": "npx kaaru add table/hookflash"
         },
         {
@@ -9729,6 +10513,11 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#edf25c",
+            "#f06a4f",
+            "#f3b562"
+          ],
           "add": "npx kaaru add table/huntgroup"
         },
         {
@@ -9768,6 +10557,9 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#1d518d"
+          ],
           "add": "npx kaaru add table/linen"
         },
         {
@@ -9805,6 +10597,11 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#76fb91",
+            "#d9eb7a",
+            "#f54e46"
+          ],
           "add": "npx kaaru add table/loopback"
         },
         {
@@ -9842,6 +10639,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add table/multiplex"
         },
         {
@@ -9878,6 +10678,10 @@
           "source": "offhook",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#2f6b3a",
+            "#c2321e"
           ],
           "add": "npx kaaru add table/offhook"
         },
@@ -9916,6 +10720,10 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#f2c14e",
+            "#6ecc64"
+          ],
           "add": "npx kaaru add table/partyline"
         },
         {
@@ -9952,6 +10760,10 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#c2332e",
+            "#d42e74"
+          ],
           "add": "npx kaaru add table/patchbay"
         },
         {
@@ -9989,6 +10801,11 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#327341",
+            "#e08414",
+            "#f04452"
+          ],
           "add": "npx kaaru add table/ratedeck"
         },
         {
@@ -10024,6 +10841,10 @@
           "source": "ringback",
           "fonts": [
             "Outfit"
+          ],
+          "accents": [
+            "#f04820",
+            "#c3ff00"
           ],
           "add": "npx kaaru add table/ringback"
         },
@@ -10061,6 +10882,11 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00",
+            "#ffc247",
+            "#ff7a6b"
+          ],
           "add": "npx kaaru add table/sidetone"
         },
         {
@@ -10097,6 +10923,11 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#1d3e2e",
+            "#f2b45a",
+            "#ff7a72"
+          ],
           "add": "npx kaaru add table/switchboard"
         },
         {
@@ -10133,6 +10964,11 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#90ff00",
+            "#ffcb2e",
+            "#7000ff"
           ],
           "add": "npx kaaru add table/tandem"
         },
@@ -10171,6 +11007,10 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [
+            "#94420f",
+            "#dff3a6"
+          ],
           "add": "npx kaaru add table/trunkcall"
         },
         {
@@ -10207,6 +11047,11 @@
           "source": "wallboard",
           "fonts": [
             "Inter Tight"
+          ],
+          "accents": [
+            "#ff6a00",
+            "#3e9c8a",
+            "#8e6bd6"
           ],
           "add": "npx kaaru add table/wallboard"
         },
@@ -10245,6 +11090,11 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#2b7a4b",
+            "#8f5e00",
+            "#1d5fd0"
+          ],
           "add": "npx kaaru add table/whisper"
         }
       ]
@@ -10293,6 +11143,11 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#b0301c",
+            "#f6d98a",
+            "#f2a9cf"
+          ],
           "add": "npx kaaru add list/airtime"
         },
         {
@@ -10332,6 +11187,11 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#1754ea",
+            "#c2255c",
+            "#8c5410"
+          ],
           "add": "npx kaaru add list/backhaul"
         },
         {
@@ -10371,6 +11231,11 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#fa9687",
+            "#f5a524",
+            "#2cd74b"
+          ],
           "add": "npx kaaru add list/busylamp"
         },
         {
@@ -10409,6 +11274,9 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [
+            "#ff5401"
+          ],
           "add": "npx kaaru add list/crossbar"
         },
         {
@@ -10448,6 +11316,11 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [
+            "#e5482c",
+            "#8a5a00",
+            "#16772b"
+          ],
           "add": "npx kaaru add list/dialtone"
         },
         {
@@ -10484,6 +11357,7 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [],
           "add": "npx kaaru add list/graphite"
         },
         {
@@ -10523,6 +11397,10 @@
           "fonts": [
             "Urbanist",
             "Doto"
+          ],
+          "accents": [
+            "#ff7a3d",
+            "#a3213f"
           ],
           "add": "npx kaaru add list/hookflash"
         },
@@ -10564,6 +11442,11 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#edf25c",
+            "#f6c870",
+            "#ea8da8"
+          ],
           "add": "npx kaaru add list/huntgroup"
         },
         {
@@ -10603,6 +11486,11 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#2e8a47",
+            "#b66f0a",
+            "#d3402a"
+          ],
           "add": "npx kaaru add list/huntgroup-status"
         },
         {
@@ -10642,6 +11530,11 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#a4d3f9",
+            "#b42318",
+            "#3e5c0c"
+          ],
           "add": "npx kaaru add list/keepalive"
         },
         {
@@ -10680,6 +11573,11 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44",
+            "#fdd63e",
+            "#e9675a"
+          ],
           "add": "npx kaaru add list/keepalive-changes"
         },
         {
@@ -10719,6 +11617,10 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#d9eb7a",
+            "#76fb91"
+          ],
           "add": "npx kaaru add list/loopback"
         },
         {
@@ -10758,6 +11660,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add list/multiplex"
         },
         {
@@ -10797,6 +11702,10 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#2f6b3a",
+            "#e1382d"
+          ],
           "add": "npx kaaru add list/offhook"
         },
         {
@@ -10835,6 +11744,10 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#f2c14e",
+            "#6ecc64"
+          ],
           "add": "npx kaaru add list/partyline"
         },
         {
@@ -10874,6 +11787,10 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64",
+            "#f2c14e"
+          ],
           "add": "npx kaaru add list/partyline-attention"
         },
         {
@@ -10910,6 +11827,10 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#f24c92",
+            "#fff35e"
+          ],
           "add": "npx kaaru add list/patchbay"
         },
         {
@@ -10946,6 +11867,11 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#f24c92",
+            "#fff35e",
+            "#c2332e"
+          ],
           "add": "npx kaaru add list/patchbay-gateways"
         },
         {
@@ -10985,6 +11911,10 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#cc4808",
+            "#14304f"
+          ],
           "add": "npx kaaru add list/pickup"
         },
         {
@@ -11023,6 +11953,11 @@
           "source": "ratedeck",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#f04452",
+            "#006889",
+            "#b05f00"
           ],
           "add": "npx kaaru add list/ratedeck"
         },
@@ -11063,6 +11998,10 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [
+            "#f04820",
+            "#c3ff00"
+          ],
           "add": "npx kaaru add list/ringback"
         },
         {
@@ -11101,6 +12040,11 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00",
+            "#ff7a6b",
+            "#ffc247"
+          ],
           "add": "npx kaaru add list/sidetone"
         },
         {
@@ -11139,6 +12083,11 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68",
+            "#ff7a72",
+            "#f2b45a"
+          ],
           "add": "npx kaaru add list/switchboard"
         },
         {
@@ -11177,6 +12126,11 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#7000ff",
+            "#90ff00",
+            "#ffcb2e"
           ],
           "add": "npx kaaru add list/tandem"
         },
@@ -11217,6 +12171,10 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [
+            "#fdc985",
+            "#dff3a6"
+          ],
           "add": "npx kaaru add list/trunkcall"
         },
         {
@@ -11256,6 +12214,10 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [
+            "#3b6b1e",
+            "#94420f"
+          ],
           "add": "npx kaaru add list/trunkcall-activity"
         },
         {
@@ -11292,6 +12254,11 @@
           "source": "wallboard",
           "fonts": [
             "Inter Tight"
+          ],
+          "accents": [
+            "#1f4436",
+            "#ff6a00",
+            "#c62d1f"
           ],
           "add": "npx kaaru add list/wallboard"
         },
@@ -11332,6 +12299,11 @@
           "fonts": [
             "Inter Tight"
           ],
+          "accents": [
+            "#ff6a00",
+            "#1f5c41",
+            "#a8261a"
+          ],
           "add": "npx kaaru add list/wallboard-queues"
         },
         {
@@ -11371,6 +12343,10 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#1e63e0",
+            "#2b7a4b"
+          ],
           "add": "npx kaaru add list/whisper"
         }
       ]
@@ -11417,6 +12393,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#1d518d"
           ],
           "add": "npx kaaru add action-queue/linen"
         }
@@ -11466,6 +12445,9 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#1d518d"
+          ],
           "add": "npx kaaru add deadline-strip/linen"
         }
       ]
@@ -11511,6 +12493,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#3284f6"
           ],
           "add": "npx kaaru add step-progress/linen"
         }
@@ -11559,6 +12544,10 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [
+            "#3ccf55",
+            "#f26a4f"
+          ],
           "add": "npx kaaru add chart-line/dialtone"
         },
         {
@@ -11594,6 +12583,10 @@
           "source": "client project",
           "fonts": [
             "SF Pro"
+          ],
+          "accents": [
+            "#7cc3f2",
+            "#e3202e"
           ],
           "add": "npx kaaru add chart-line/graphite"
         },
@@ -11633,6 +12626,9 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#3284f6"
+          ],
           "add": "npx kaaru add chart-line/linen"
         },
         {
@@ -11669,6 +12665,10 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#90ff00",
+            "#c9a2f2"
           ],
           "add": "npx kaaru add chart-line/tandem"
         },
@@ -11707,6 +12707,11 @@
           "source": "wallboard",
           "fonts": [
             "Inter Tight"
+          ],
+          "accents": [
+            "#ff6a00",
+            "#4fb8a1",
+            "#8484f0"
           ],
           "add": "npx kaaru add chart-line/wallboard"
         }
@@ -11754,6 +12759,9 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#ddf247"
+          ],
           "add": "npx kaaru add chart-bar/airtime"
         },
         {
@@ -11791,6 +12799,9 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#1754ea"
+          ],
           "add": "npx kaaru add chart-bar/backhaul"
         },
         {
@@ -11828,6 +12839,9 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#0062b8"
+          ],
           "add": "npx kaaru add chart-bar/busylamp"
         },
         {
@@ -11864,6 +12878,9 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [
+            "#ff5401"
+          ],
           "add": "npx kaaru add chart-bar/crossbar"
         },
         {
@@ -11901,6 +12918,7 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [],
           "add": "npx kaaru add chart-bar/dialtone"
         },
         {
@@ -11937,6 +12955,7 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [],
           "add": "npx kaaru add chart-bar/graphite"
         },
         {
@@ -11974,6 +12993,10 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#e9675a",
+            "#dcff44"
+          ],
           "add": "npx kaaru add chart-bar/keepalive"
         },
         {
@@ -12010,6 +13033,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#3284f6"
           ],
           "add": "npx kaaru add chart-bar/linen"
         },
@@ -12048,6 +13074,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#e1382d"
+          ],
           "add": "npx kaaru add chart-bar/offhook"
         },
         {
@@ -12084,6 +13113,9 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64"
+          ],
           "add": "npx kaaru add chart-bar/partyline"
         },
         {
@@ -12121,6 +13153,9 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#ff6a13"
+          ],
           "add": "npx kaaru add chart-bar/pickup"
         },
         {
@@ -12158,6 +13193,10 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#006889",
+            "#f04452"
+          ],
           "add": "npx kaaru add chart-bar/ratedeck"
         },
         {
@@ -12193,6 +13232,9 @@
           "source": "ringback",
           "fonts": [
             "Outfit"
+          ],
+          "accents": [
+            "#f04820"
           ],
           "add": "npx kaaru add chart-bar/ringback"
         },
@@ -12231,6 +13273,9 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00"
+          ],
           "add": "npx kaaru add chart-bar/sidetone"
         },
         {
@@ -12267,6 +13312,10 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#4fbf8f",
+            "#3ddc68"
+          ],
           "add": "npx kaaru add chart-bar/switchboard"
         },
         {
@@ -12303,6 +13352,9 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#7000ff"
           ],
           "add": "npx kaaru add chart-bar/tandem"
         },
@@ -12341,6 +13393,10 @@
           "fonts": [
             "Inter Tight"
           ],
+          "accents": [
+            "#ff6a00",
+            "#8e6bd6"
+          ],
           "add": "npx kaaru add chart-bar/wallboard"
         },
         {
@@ -12378,6 +13434,9 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#1e63e0"
+          ],
           "add": "npx kaaru add chart-bar/whisper"
         }
       ]
@@ -12424,6 +13483,10 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#d6336c",
+            "#1754ea"
+          ],
           "add": "npx kaaru add chart-stacked/backhaul"
         },
         {
@@ -12460,6 +13523,11 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#0062b8",
+            "#d9603e",
+            "#a8860e"
+          ],
           "add": "npx kaaru add chart-stacked/busylamp"
         },
         {
@@ -12497,6 +13565,9 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [
+            "#ff5401"
+          ],
           "add": "npx kaaru add chart-stacked/crossbar"
         },
         {
@@ -12533,6 +13604,10 @@
           "source": "hookflash",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#5a281e",
+            "#ffb36b"
           ],
           "add": "npx kaaru add chart-stacked/hookflash"
         },
@@ -12572,6 +13647,11 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#edf25c",
+            "#8f6bd6",
+            "#db4a2f"
+          ],
           "add": "npx kaaru add chart-stacked/huntgroup"
         },
         {
@@ -12609,6 +13689,10 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#e9675a",
+            "#dcff44"
+          ],
           "add": "npx kaaru add chart-stacked/keepalive"
         },
         {
@@ -12648,6 +13732,9 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#3284f6"
+          ],
           "add": "npx kaaru add chart-stacked/linen"
         },
         {
@@ -12685,6 +13772,9 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#76fb91"
+          ],
           "add": "npx kaaru add chart-stacked/loopback"
         },
         {
@@ -12722,6 +13812,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add chart-stacked/multiplex"
         },
         {
@@ -12760,6 +13853,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#e1382d"
+          ],
           "add": "npx kaaru add chart-stacked/offhook"
         },
         {
@@ -12797,6 +13893,11 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64",
+            "#b48cf0",
+            "#c99a3a"
+          ],
           "add": "npx kaaru add chart-stacked/partyline"
         },
         {
@@ -12834,6 +13935,9 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#a6cadc"
+          ],
           "add": "npx kaaru add chart-stacked/patchbay"
         },
         {
@@ -12870,6 +13974,11 @@
           "source": "ratedeck",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#327341",
+            "#f04452",
+            "#2f89c8"
           ],
           "add": "npx kaaru add chart-stacked/ratedeck"
         },
@@ -12908,6 +14017,9 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [
+            "#f04820"
+          ],
           "add": "npx kaaru add chart-stacked/ringback"
         },
         {
@@ -12945,6 +14057,9 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00"
+          ],
           "add": "npx kaaru add chart-stacked/sidetone"
         },
         {
@@ -12981,6 +14096,11 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#4fbf8f",
+            "#7cc4cc",
+            "#3ddc68"
+          ],
           "add": "npx kaaru add chart-stacked/switchboard"
         },
         {
@@ -13017,6 +14137,10 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#90ff00",
+            "#c9a2f2"
           ],
           "add": "npx kaaru add chart-stacked/tandem"
         },
@@ -13055,6 +14179,10 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [
+            "#2e7f70",
+            "#ba6519"
+          ],
           "add": "npx kaaru add chart-stacked/trunkcall"
         },
         {
@@ -13092,6 +14220,9 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#2f7cf6"
+          ],
           "add": "npx kaaru add chart-stacked/whisper"
         }
       ]
@@ -13137,6 +14268,10 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [
+            "#e3202e",
+            "#1a8fdb"
+          ],
           "add": "npx kaaru add breakdown/graphite"
         },
         {
@@ -13173,6 +14308,9 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [
+            "#1a8fdb"
+          ],
           "add": "npx kaaru add breakdown/graphite-beds"
         },
         {
@@ -13208,6 +14346,10 @@
           "source": "client project",
           "fonts": [
             "SF Pro"
+          ],
+          "accents": [
+            "#e3202e",
+            "#1a8fdb"
           ],
           "add": "npx kaaru add breakdown/graphite-rows"
         }
@@ -13256,6 +14398,9 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#1d518d"
+          ],
           "add": "npx kaaru add waterfall/linen"
         }
       ]
@@ -13302,6 +14447,9 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#3284f6"
+          ],
           "add": "npx kaaru add variance-bars/linen"
         }
       ]
@@ -13347,6 +14495,10 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [
+            "#1a8fdb",
+            "#e3202e"
+          ],
           "add": "npx kaaru add target-dots/graphite"
         }
       ]
@@ -13391,6 +14543,10 @@
           "source": "client project",
           "fonts": [
             "SF Pro"
+          ],
+          "accents": [
+            "#1a8fdb",
+            "#e3202e"
           ],
           "add": "npx kaaru add dot-strip/graphite"
         }
@@ -13438,6 +14594,11 @@
             "Outfit"
           ],
           "source": "airtime",
+          "accents": [
+            "#f2e07a",
+            "#7dbe6a",
+            "#f6c58a"
+          ],
           "add": "npx kaaru add chart-donut/airtime"
         },
         {
@@ -13474,6 +14635,10 @@
           "source": "hookflash",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#c8312a",
+            "#ffb36b"
           ],
           "add": "npx kaaru add chart-donut/hookflash"
         },
@@ -13513,6 +14678,11 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#8f6bd6",
+            "#ea8da8",
+            "#f3b562"
+          ],
           "add": "npx kaaru add chart-donut/huntgroup"
         },
         {
@@ -13549,6 +14719,11 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#dcff44",
+            "#e9675a",
+            "#fdd63e"
+          ],
           "add": "npx kaaru add chart-donut/keepalive"
         },
         {
@@ -13586,6 +14761,9 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#76fb91"
+          ],
           "add": "npx kaaru add chart-donut/loopback"
         },
         {
@@ -13623,6 +14801,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add chart-donut/multiplex"
         },
         {
@@ -13658,6 +14839,9 @@
           "source": "offhook",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#e1382d"
           ],
           "add": "npx kaaru add chart-donut/offhook"
         },
@@ -13695,6 +14879,9 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#f24c92"
+          ],
           "add": "npx kaaru add chart-donut/patchbay"
         },
         {
@@ -13732,6 +14919,10 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#ff6a13",
+            "#f6bf17"
+          ],
           "add": "npx kaaru add chart-donut/pickup"
         },
         {
@@ -13769,6 +14960,11 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#327341",
+            "#f04452",
+            "#2f89c8"
+          ],
           "add": "npx kaaru add chart-donut/ratedeck"
         },
         {
@@ -13805,6 +15001,11 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#5fd08f",
+            "#7cc4cc",
+            "#e65753"
+          ],
           "add": "npx kaaru add chart-donut/switchboard"
         },
         {
@@ -13841,6 +15042,10 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#c9a2f2",
+            "#90ff00"
           ],
           "add": "npx kaaru add chart-donut/tandem"
         },
@@ -13879,6 +15084,10 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [
+            "#2e7f70",
+            "#ba6519"
+          ],
           "add": "npx kaaru add chart-donut/trunkcall"
         },
         {
@@ -13915,6 +15124,11 @@
           "source": "wallboard",
           "fonts": [
             "Inter Tight"
+          ],
+          "accents": [
+            "#ff7a2e",
+            "#4fb8a1",
+            "#a88bea"
           ],
           "add": "npx kaaru add chart-donut/wallboard"
         },
@@ -13953,6 +15167,11 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#5fd08e",
+            "#7db6ff",
+            "#f2b85a"
+          ],
           "add": "npx kaaru add chart-donut/whisper"
         }
       ]
@@ -13997,6 +15216,10 @@
           "source": "client project",
           "fonts": [
             "SF Pro"
+          ],
+          "accents": [
+            "#1a8fdb",
+            "#e3202e"
           ],
           "add": "npx kaaru add tally/graphite"
         }
@@ -14050,6 +15273,10 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#d71920",
+            "#9a7433"
+          ],
           "add": "npx kaaru add route-map/compass"
         }
       ]
@@ -14095,6 +15322,10 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [
+            "#1a8fdb",
+            "#e3202e"
+          ],
           "add": "npx kaaru add heatmap/graphite"
         },
         {
@@ -14131,6 +15362,9 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#b996ec"
+          ],
           "add": "npx kaaru add heatmap/partyline"
         },
         {
@@ -14166,6 +15400,9 @@
           "source": "ringback",
           "fonts": [
             "Outfit"
+          ],
+          "accents": [
+            "#c3ff00"
           ],
           "add": "npx kaaru add heatmap/ringback"
         },
@@ -14203,6 +15440,10 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68",
+            "#2e6b55"
+          ],
           "add": "npx kaaru add heatmap/switchboard"
         }
       ]
@@ -14248,6 +15489,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#3284f6"
           ],
           "add": "npx kaaru add lane-timeline/linen"
         }
@@ -14297,6 +15541,10 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [
+            "#1a8fdb",
+            "#e3202e"
+          ],
           "add": "npx kaaru add trail-board/graphite"
         }
       ]
@@ -14343,6 +15591,10 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#5cd786",
+            "#c2255c"
+          ],
           "add": "npx kaaru add gauge/backhaul"
         },
         {
@@ -14380,6 +15632,10 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#e4f24a",
+            "#f5a524"
+          ],
           "add": "npx kaaru add gauge/busylamp"
         },
         {
@@ -14419,6 +15675,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#ff7a3d"
+          ],
           "add": "npx kaaru add gauge/hookflash"
         },
         {
@@ -14457,6 +15716,10 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#2e8a47",
+            "#edf25c"
+          ],
           "add": "npx kaaru add gauge/huntgroup"
         },
         {
@@ -14496,6 +15759,11 @@
             "Doto"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#f4ee80",
+            "#b9e2a6",
+            "#6fc39b"
+          ],
           "add": "npx kaaru add gauge/huntgroup-score"
         },
         {
@@ -14533,6 +15801,10 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#76fb91",
+            "#f54e46"
+          ],
           "add": "npx kaaru add gauge/loopback"
         },
         {
@@ -14569,6 +15841,9 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#f24c92"
+          ],
           "add": "npx kaaru add gauge/patchbay"
         },
         {
@@ -14606,6 +15881,9 @@
             "Outfit"
           ],
           "source": "pickup",
+          "accents": [
+            "#ff6a13"
+          ],
           "add": "npx kaaru add gauge/pickup"
         },
         {
@@ -14643,6 +15921,10 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00",
+            "#ffc247"
+          ],
           "add": "npx kaaru add gauge/sidetone"
         },
         {
@@ -14679,6 +15961,10 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#3ddc68",
+            "#e65753"
+          ],
           "add": "npx kaaru add gauge/switchboard"
         },
         {
@@ -14715,6 +16001,10 @@
           "source": "wallboard",
           "fonts": [
             "Inter Tight"
+          ],
+          "accents": [
+            "#ff6a00",
+            "#276b4d"
           ],
           "add": "npx kaaru add gauge/wallboard"
         }
@@ -14762,6 +16052,9 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#5a87f0"
+          ],
           "add": "npx kaaru add meter/backhaul"
         },
         {
@@ -14798,6 +16091,9 @@
             "Urbanist"
           ],
           "source": "busylamp",
+          "accents": [
+            "#f5a524"
+          ],
           "add": "npx kaaru add meter/busylamp"
         },
         {
@@ -14834,6 +16130,7 @@
             "Outfit"
           ],
           "source": "crossbar",
+          "accents": [],
           "add": "npx kaaru add meter/crossbar"
         },
         {
@@ -14870,6 +16167,9 @@
             "Urbanist"
           ],
           "source": "dialtone",
+          "accents": [
+            "#f26a4f"
+          ],
           "add": "npx kaaru add meter/dialtone"
         },
         {
@@ -14906,6 +16206,7 @@
           "fonts": [
             "SF Pro"
           ],
+          "accents": [],
           "add": "npx kaaru add meter/graphite"
         },
         {
@@ -14941,6 +16242,9 @@
           "source": "hookflash",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#5a281e"
           ],
           "add": "npx kaaru add meter/hookflash"
         },
@@ -14979,6 +16283,11 @@
             "Urbanist"
           ],
           "source": "huntgroup",
+          "accents": [
+            "#db4a2f",
+            "#edf25c",
+            "#b66f0a"
+          ],
           "add": "npx kaaru add meter/huntgroup"
         },
         {
@@ -15015,6 +16324,10 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#fba94c",
+            "#e9675a"
+          ],
           "add": "npx kaaru add meter/keepalive"
         },
         {
@@ -15051,6 +16364,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#3284f6"
           ],
           "add": "npx kaaru add meter/linen"
         },
@@ -15089,6 +16405,9 @@
             "Outfit"
           ],
           "source": "loopback",
+          "accents": [
+            "#76fb91"
+          ],
           "add": "npx kaaru add meter/loopback"
         },
         {
@@ -15126,6 +16445,7 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [],
           "add": "npx kaaru add meter/multiplex"
         },
         {
@@ -15161,6 +16481,9 @@
           "source": "offhook",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#e1382d"
           ],
           "add": "npx kaaru add meter/offhook"
         },
@@ -15199,6 +16522,10 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64",
+            "#f2c14e"
+          ],
           "add": "npx kaaru add meter/partyline"
         },
         {
@@ -15235,6 +16562,9 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#fc524c"
+          ],
           "add": "npx kaaru add meter/patchbay"
         },
         {
@@ -15272,6 +16602,9 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#f04452"
+          ],
           "add": "npx kaaru add meter/ratedeck"
         },
         {
@@ -15308,6 +16641,7 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [],
           "add": "npx kaaru add meter/ringback"
         },
         {
@@ -15345,6 +16679,10 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00",
+            "#ffc247"
+          ],
           "add": "npx kaaru add meter/sidetone"
         },
         {
@@ -15381,6 +16719,10 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#4fbf8f",
+            "#f2b45a"
+          ],
           "add": "npx kaaru add meter/switchboard"
         },
         {
@@ -15417,6 +16759,9 @@
           "source": "tandem",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#7000ff"
           ],
           "add": "npx kaaru add meter/tandem"
         },
@@ -15455,6 +16800,7 @@
           "fonts": [
             "Manrope"
           ],
+          "accents": [],
           "add": "npx kaaru add meter/trunkcall"
         },
         {
@@ -15493,6 +16839,9 @@
           "fonts": [
             "Inter Tight"
           ],
+          "accents": [
+            "#e85200"
+          ],
           "add": "npx kaaru add meter/wallboard"
         },
         {
@@ -15530,6 +16879,10 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#2f7cf6",
+            "#33a065"
+          ],
           "add": "npx kaaru add meter/whisper"
         }
       ]
@@ -15576,6 +16929,10 @@
             "Geist"
           ],
           "source": "backhaul",
+          "accents": [
+            "#1754ea",
+            "#d6336c"
+          ],
           "add": "npx kaaru add sparkline/backhaul"
         },
         {
@@ -15611,6 +16968,9 @@
           "source": "hookflash",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#ff7a3d"
           ],
           "add": "npx kaaru add sparkline/hookflash"
         },
@@ -15648,6 +17008,9 @@
             "Urbanist"
           ],
           "source": "keepalive",
+          "accents": [
+            "#b42318"
+          ],
           "add": "npx kaaru add sparkline/keepalive"
         },
         {
@@ -15685,6 +17048,9 @@
             "Outfit"
           ],
           "source": "multiplex",
+          "accents": [
+            "#f1f42b"
+          ],
           "add": "npx kaaru add sparkline/multiplex"
         },
         {
@@ -15721,6 +17087,10 @@
             "Urbanist"
           ],
           "source": "partyline",
+          "accents": [
+            "#6ecc64",
+            "#f2c14e"
+          ],
           "add": "npx kaaru add sparkline/partyline"
         },
         {
@@ -15757,6 +17127,9 @@
             "Urbanist"
           ],
           "source": "patchbay",
+          "accents": [
+            "#fc524c"
+          ],
           "add": "npx kaaru add sparkline/patchbay"
         },
         {
@@ -15792,6 +17165,10 @@
           "source": "ratedeck",
           "fonts": [
             "Urbanist"
+          ],
+          "accents": [
+            "#327341",
+            "#f04452"
           ],
           "add": "npx kaaru add sparkline/ratedeck"
         },
@@ -15829,6 +17206,10 @@
           "fonts": [
             "Outfit"
           ],
+          "accents": [
+            "#c3ff00",
+            "#f04820"
+          ],
           "add": "npx kaaru add sparkline/ringback"
         },
         {
@@ -15864,6 +17245,10 @@
             "Lexend"
           ],
           "source": "switchboard",
+          "accents": [
+            "#4fbf8f",
+            "#e65753"
+          ],
           "add": "npx kaaru add sparkline/switchboard"
         },
         {
@@ -15901,6 +17286,10 @@
           "fonts": [
             "Urbanist"
           ],
+          "accents": [
+            "#90ff00",
+            "#ffcb2e"
+          ],
           "add": "npx kaaru add sparkline/tandem"
         },
         {
@@ -15936,6 +17325,10 @@
           "source": "trunkcall",
           "fonts": [
             "Manrope"
+          ],
+          "accents": [
+            "#2e7f70",
+            "#ba6519"
           ],
           "add": "npx kaaru add sparkline/trunkcall"
         },
@@ -15973,6 +17366,10 @@
           "fonts": [
             "Inter Tight"
           ],
+          "accents": [
+            "#276b4d",
+            "#c2410c"
+          ],
           "add": "npx kaaru add sparkline/wallboard"
         },
         {
@@ -16009,6 +17406,10 @@
             "Figtree"
           ],
           "source": "whisper",
+          "accents": [
+            "#2b7a4b",
+            "#1d5fd0"
+          ],
           "add": "npx kaaru add sparkline/whisper"
         }
       ]
@@ -16054,6 +17455,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#1d518d"
           ],
           "add": "npx kaaru add verdict/linen"
         }
@@ -16103,6 +17507,9 @@
           "fonts": [
             "Geist"
           ],
+          "accents": [
+            "#1d518d"
+          ],
           "add": "npx kaaru add empty-state/linen"
         },
         {
@@ -16141,6 +17548,9 @@
             "Urbanist"
           ],
           "source": "sidetone",
+          "accents": [
+            "#d7ff00"
+          ],
           "add": "npx kaaru add empty-state/sidetone"
         }
       ]
@@ -16188,6 +17598,9 @@
           "source": "client project",
           "fonts": [
             "Geist"
+          ],
+          "accents": [
+            "#3284f6"
           ],
           "add": "npx kaaru add notifications/linen"
         }
