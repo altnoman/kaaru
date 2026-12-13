@@ -15,11 +15,18 @@ import { ThemeToggle } from "./theme-toggle"
 const PHONE = "@media (max-width: 639px)"
 // Matches the width where the search pill becomes an icon (components/search.tsx).
 const COMPACT = "@media (max-width: 1039px)"
+const FILES_HIDE = "@media (max-width: 1279px)"
 
 const NAV = [
   { href: "/", label: "Components" },
   { href: "/looks", label: "Looks" },
-  { href: "/connect", label: "MCP" },
+]
+
+// Agent links sit on the right of the bar, where people look for them (they were lost at the
+// bottom of the rail). The two files drop off first as the bar narrows; phones get them in the menu.
+const AGENT_FILES = [
+  { href: "/llms.txt", label: "llms.txt" },
+  { href: "/registry.json", label: "registry.json" },
 ]
 
 /** Which top-level section a path belongs to; category and variant pages are Components. */
@@ -61,6 +68,20 @@ export function TopBar() {
       </div>
 
       <div {...stylex.props(styles.right)}>
+        <nav aria-label="For agents" {...stylex.props(styles.agents)}>
+          <Link
+            href="/connect"
+            aria-current={current === "/connect" ? "page" : undefined}
+            {...stylex.props(styles.navLink, current === "/connect" && styles.navLinkOn)}
+          >
+            MCP server
+          </Link>
+          {AGENT_FILES.map((f) => (
+            <a key={f.href} href={f.href} {...stylex.props(styles.navLink, styles.fileLink)}>
+              {f.label}
+            </a>
+          ))}
+        </nav>
         <ThemeToggle />
         <button
           type="button"
@@ -87,12 +108,19 @@ export function TopBar() {
             </Link>
           ))}
           <p {...stylex.props(styles.sheetLabel)}>For agents</p>
-          <a href="/llms.txt" {...stylex.props(styles.sheetLink, styles.mono)}>
-            llms.txt
-          </a>
-          <a href="/registry.json" {...stylex.props(styles.sheetLink, styles.mono)}>
-            registry.json
-          </a>
+          <Link
+            href="/connect"
+            onClick={() => setMenu(false)}
+            aria-current={current === "/connect" ? "page" : undefined}
+            {...stylex.props(styles.sheetLink, current === "/connect" && styles.navLinkOn)}
+          >
+            MCP server
+          </Link>
+          {AGENT_FILES.map((f) => (
+            <a key={f.href} href={f.href} {...stylex.props(styles.sheetLink, styles.mono)}>
+              {f.label}
+            </a>
+          ))}
         </nav>
       </Sheet>
     </header>
@@ -141,7 +169,16 @@ const styles = stylex.create({
   },
   navLinkOn: { backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" } },
   center: { display: "flex", justifyContent: "center" },
-  right: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 4 },
+  right: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 4, minWidth: 0 },
+  agents: { display: { default: "flex", [PHONE]: "none" }, alignItems: "center", gap: 2, marginRight: 4 },
+  fileLink: {
+    display: { default: "inline-flex", [FILES_HIDE]: "none" },
+    paddingInline: 10,
+    color: { default: "var(--k-muted)", ":hover": "var(--k-text)" },
+    fontFamily: "var(--font-mono), ui-monospace, monospace",
+    fontSize: 13,
+    fontWeight: 400,
+  },
   menuButton: {
     display: { default: "none", [PHONE]: "inline-grid" },
     placeItems: "center",

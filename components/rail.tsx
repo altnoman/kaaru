@@ -10,7 +10,7 @@ export type RailFamily = { id: string; title: string; count: number }
 
 type Props = { categories: RailCategory[]; families: RailFamily[]; total: number }
 
-/** The left rail: the agent links first (people hunted for them at the bottom), then every category by group and every look, each with its count. */
+/** The left rail: every category by group and every look, each with its count. Agent links live in the top bar. */
 export function Rail({ categories, families, total }: Props) {
   const pathname = usePathname()
   // The rail renders twice (beside the grid and in the phone sheet), so ids need a prefix.
@@ -43,29 +43,6 @@ export function Rail({ categories, families, total }: Props) {
           </Link>
         </li>
       </ul>
-
-      <section aria-labelledby={`${uid}-agents`} {...stylex.props(styles.group)}>
-        <h2 id={`${uid}-agents`} {...stylex.props(styles.heading)}>
-          For agents
-        </h2>
-        <ul {...stylex.props(styles.list)}>
-          <li>
-            <Link href="/connect" {...stylex.props(styles.link, pathname === "/connect" && styles.linkOn)}>
-              <span {...stylex.props(styles.label)}>MCP server</span>
-            </Link>
-          </li>
-          <li>
-            <a href="/llms.txt" {...stylex.props(styles.link, styles.mono)}>
-              llms.txt
-            </a>
-          </li>
-          <li>
-            <a href="/registry.json" {...stylex.props(styles.link, styles.mono)}>
-              registry.json
-            </a>
-          </li>
-        </ul>
-      </section>
 
       {groups.map((g) => (
         <section key={g} aria-labelledby={`${uid}-${g}`} {...stylex.props(styles.group)}>
@@ -127,5 +104,4 @@ const styles = stylex.create({
   },
   label: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   count: { flexShrink: 0, fontSize: 12, lineHeight: "16px", fontWeight: 400, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
-  mono: { fontFamily: "var(--font-mono), ui-monospace, monospace", fontSize: 13 },
 })
