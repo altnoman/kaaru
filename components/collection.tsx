@@ -10,6 +10,7 @@ import { Bookmark01Icon, Cancel01Icon, Copy01Icon, Tick02Icon } from "@hugeicons
 import { collectionCommand, useCollection } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
 import { Sheet } from "./sheet"
+import { toast } from "./toast"
 
 const PHONE = "@media (max-width: 639px)"
 
@@ -19,22 +20,35 @@ const THUMB_W = 104
 const THUMB_H = 65
 const PAD = 24
 const PREVIEWS_KEY = "kaaru-collection-previews"
+const WRAP_KEY = "kaaru-collection-wrap"
 
-/** Whether saved items show a thumbnail. On unless the visitor turned it off. */
-function usePreviews() {
+/** An on/off choice kept in this browser. On unless the visitor turned it off. */
+function usePref(key: string) {
   const [on, setOn] = useState(true)
   useEffect(() => {
     try {
-      if (localStorage.getItem(PREVIEWS_KEY) === "off") setOn(false)
+      if (localStorage.getItem(key) === "off") setOn(false)
     } catch {}
-  }, [])
+  }, [key])
   const set = (next: boolean) => {
     setOn(next)
     try {
-      localStorage.setItem(PREVIEWS_KEY, next ? "on" : "off")
+      localStorage.setItem(key, next ? "on" : "off")
     } catch {}
   }
   return [on, set] as const
+}
+
+/** A small labeled switch. */
+function Switch({ label, on, onChange }: { label: string; on: boolean; onChange: (next: boolean) => void }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} {...stylex.props(styles.switchRow)}>
+      {label}
+      <span aria-hidden {...stylex.props(styles.track, on && styles.trackOn)}>
+        <span {...stylex.props(styles.knob, on && styles.knobOn)} />
+      </span>
+    </button>
+  )
 }
 
 /** Copies one item's add command; the icon turns into a tick for a moment. */
@@ -44,8 +58,11 @@ function CopyOne({ id }: { id: string }) {
     try {
       await navigator.clipboard.writeText(collectionCommand([id]))
       setDone(true)
+      toast(`Copied the command for ${id}`)
       setTimeout(() => setDone(false), 1600)
-    } catch {}
+    } catch {
+      toast("Couldn't copy. Select the text instead.", "error")
+    }
   }
   return (
     <button type="button" onClick={copy} aria-label={done ? `Copied the command for ${id}` : `Copy the add command for ${id}`} title="Copy add command" {...stylex.props(styles.iconButton, done && styles.iconDone)}>
@@ -111,7 +128,8 @@ function Thumb({ id, size }: { id: string; size?: { width: number; height: numbe
 export function Collection() {
   const { ids, remove, clear } = useCollection()
   const [open, setOpen] = useState(false)
-  const [previews, setPreviews] = usePreviews()
+  const [previews, setPreviews] = usePref(PREVIEWS_KEY)
+  const [wrap, setWrap] = usePref(WRAP_KEY)
   const sizes = useSizes(open && previews && ids.length > 0)
   const pathname = usePathname()
   useEffect(() => setOpen(false), [pathname])
@@ -132,7 +150,7 @@ export function Collection() {
         {ids.length ? <span {...stylex.props(styles.count)}>{ids.length}</span> : null}
       </button>
 
-      <Sheet open={open} onClose={() => setOpen(false)} title="Your collection">
+      <Sheet open={open} onClose={() => setOpen(false)} title="Your collection" contentScrolls={ids.length > 0}>
         {ids.length === 0 ? (
           <div {...stylex.props(styles.empty)}>
             <p {...stylex.props(styles.emptyTitle)}>Nothing saved yet</p>
@@ -143,12 +161,28 @@ export function Collection() {
         ) : (
           <div {...stylex.props(styles.body)}>
             <div {...stylex.props(styles.commandBox)}>
-              <p {...stylex.props(styles.label)}>
-                Add all {ids.length} to your project
-              </p>
-              <code {...stylex.props(styles.code)}>{command}</code>
+              <div {...stylex.props(styles.boxHead)}>
+                <p {...stylex.props(styles.label)}>Add all {ids.length} to your project</p>
+                <Switch label="Wrap" on={wrap} onChange={setWrap} />
+              </div>
+              {/* Each id is kept whole, so a wrapped command breaks only between ids, never at the
+                  hyphen in "mobile-header". Unwrapped, it is one line that scrolls sideways. */}
+              <code {...stylex.props(styles.code, wrap ? styles.codeWrap : styles.codeLine)}>
+                <span {...stylex.props(styles.token)}>npx kaaru add</span>
+                {ids.map((id) => (
+                  <span key={id}>
+                    {" "}
+                    <span {...stylex.props(styles.token)}>{id}</span>
+                  </span>
+                ))}
+              </code>
               <div {...stylex.props(styles.actions)}>
-                <CopyButton text={command} label="Copy command" variant="solid" />
+                <CopyButton
+                  text={command}
+                  label="Copy command"
+                  variant="solid"
+                  toastMessage={`Copied the command for all ${ids.length}`}
+                />
                 <button type="button" onClick={clear} {...stylex.props(styles.clear)}>
                   Clear all
                 </button>
@@ -158,18 +192,7 @@ export function Collection() {
               <p {...stylex.props(styles.label)}>
                 {ids.length} saved
               </p>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={previews}
-                onClick={() => setPreviews(!previews)}
-                {...stylex.props(styles.switchRow)}
-              >
-                Previews
-                <span aria-hidden {...stylex.props(styles.track, previews && styles.trackOn)}>
-                  <span {...stylex.props(styles.knob, previews && styles.knobOn)} />
-                </span>
-              </button>
+              <Switch label="Previews" on={previews} onChange={setPreviews} />
             </div>
             <ul {...stylex.props(styles.list)}>
               {ids.map((id) => (
@@ -229,10 +252,26 @@ const styles = stylex.create({
   empty: { display: "flex", flexDirection: "column", gap: 6, paddingInline: 8, paddingBlock: 16 },
   emptyTitle: { margin: 0, fontSize: 15, fontWeight: 500 },
   emptyText: { margin: 0, fontSize: 14, lineHeight: "20px", color: "var(--k-muted)", textWrap: "pretty" },
-  body: { display: "flex", flexDirection: "column", gap: 16, paddingInline: 8, paddingTop: 4 },
-  commandBox: { display: "flex", flexDirection: "column", gap: 10, padding: 16, borderRadius: 16, backgroundColor: "var(--k-fill)" },
+  // Fills the sheet: the command and the list head stay put, only the list scrolls.
+  body: { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column", gap: 16, paddingInline: 8, paddingTop: 4 },
+  commandBox: {
+    flexShrink: 0,
+    display: "flex",
+    flexDirection: "column",
+    gap: 10,
+    padding: 16,
+    paddingTop: 10,
+    borderRadius: 16,
+    backgroundColor: "var(--k-fill)",
+  },
+  boxHead: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginRight: -10 },
   label: { margin: 0, fontSize: 13, color: "var(--k-muted)" },
-  code: { fontFamily: mono, fontSize: 12.5, lineHeight: 1.6, overflowWrap: "anywhere" },
+  code: { display: "block", fontFamily: mono, fontSize: 12.5, lineHeight: 1.6 },
+  // Wrapped, a long command stops at about a third of the screen (a fifth on phones) and scrolls
+  // inside the box, so the list keeps its room.
+  codeWrap: { whiteSpace: "normal", maxHeight: { default: "30dvh", [PHONE]: "20dvh" }, overflowY: "auto", scrollbarWidth: "thin" },
+  codeLine: { whiteSpace: "nowrap", overflowX: "auto", paddingBottom: 4, marginBottom: -4, scrollbarWidth: "thin" },
+  token: { whiteSpace: "nowrap" },
   actions: { display: "flex", alignItems: "center", gap: 8 },
   clear: {
     height: 36,
@@ -245,8 +284,18 @@ const styles = stylex.create({
     fontSize: 13,
     cursor: "pointer",
   },
-  list: { listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column" },
-  listHead: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: -8 },
+  list: {
+    listStyle: "none",
+    margin: 0,
+    padding: 0,
+    display: "flex",
+    flexDirection: "column",
+    minHeight: 0,
+    overflowY: "auto",
+    overscrollBehavior: "contain",
+    scrollbarWidth: "thin",
+  },
+  listHead: { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: -8 },
   switchRow: {
     display: "inline-flex",
     alignItems: "center",
@@ -285,6 +334,8 @@ const styles = stylex.create({
   },
   knobOn: { transform: "translateX(12px)" },
   row: {
+    // Rows keep their height; the list scrolls instead of squeezing them.
+    flexShrink: 0,
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr) auto",
     alignItems: "center",

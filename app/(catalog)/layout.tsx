@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex"
 
+import { Toaster } from "@/components/toast"
 import { TopBar } from "@/components/top-bar"
 
 const PHONE = "@media (max-width: 639px)"
@@ -9,6 +10,7 @@ export default function CatalogLayout({ children }: { children: React.ReactNode 
     <div {...stylex.props(styles.shell)}>
       <TopBar />
       <main {...stylex.props(styles.main)}>{children}</main>
+      <Toaster />
     </div>
   )
 }

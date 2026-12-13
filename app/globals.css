@@ -110,6 +110,17 @@ input[role="combobox"]:focus-visible {
   outline: none;
 }
 
+/* The home search fields (hero and docked) show focus on the whole pill: it turns canvas with a
+   stronger line, and the caret blinks inside. A ring on the bare input would cut through it. */
+[role="search"] input:focus-visible {
+  outline: none;
+}
+
+/* The For agents menu links sit flush in a rounded panel, so their ring sits inside them. */
+[data-agent-link]:focus-visible {
+  outline-offset: -2px;
+}
+
 /* Filter pills wrap a native select; the whole pill shows keyboard focus. */
 label:has(> select:focus-visible) {
   outline: 2px solid var(--k-focus);

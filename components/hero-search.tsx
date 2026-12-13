@@ -1,20 +1,22 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from "react"
+import { createPortal } from "react-dom"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
 import { SWATCHES } from "@/lib/colors"
+import { setDocked, useDockSlot } from "@/lib/hero-dock"
 
 const PHONE = "@media (max-width: 639px)"
+const COMPACT = "@media (max-width: 1039px)"
+const REDUCED = "@media (prefers-reduced-motion: reduce)"
 
 // Placeholder examples, one every few seconds; they show the kinds of words search knows.
 const EXAMPLES = ["dark gauges", "compact tables", "Graphite sidebars", "line charts", "light KPI tiles", "Linen top bars", "tab bars", "roomy cards"]
 
-type Props = {
-  title: string
-  subtitle: string
+type Shared = {
   query: string
   onQuery: (q: string) => void
   color: string
@@ -23,18 +25,158 @@ type Props = {
   colorCounts: Record<string, number>
 }
 
-/** The home page's lead: one large search field that filters the grid below, plus search by color. */
-export function HeroSearch({ title, subtitle, query, onQuery, color, onColor, colorCounts }: Props) {
+type Props = Shared & { title: string; subtitle: string }
+
+const rise = stylex.keyframes({
+  from: { opacity: 0, transform: "translateY(16px)" },
+  to: { opacity: 1, transform: "none" },
+})
+
+/**
+ * The home page's lead and its only search: one large field that filters the grid below, plus
+ * search by color. Once the field scrolls under the top bar, a compact copy docks into the bar,
+ * so search stays one tap away without a second search box on the page.
+ */
+export function HeroSearch({ title, subtitle, ...shared }: Props) {
   const [example, setExample] = useState(0)
-  const [open, setOpen] = useState(false)
-  const wrap = useRef<HTMLDivElement>(null)
-  const chosen = SWATCHES.find((s) => s.id === color)
+  const [docked, setDockedState] = useState(false)
+  const row = useRef<HTMLDivElement>(null)
+  const heroInput = useRef<HTMLInputElement>(null)
+  const dockInput = useRef<HTMLInputElement>(null)
+  const dockFocused = useRef(false)
+  const dockedNow = useRef(false)
+  // When the field moves while someone is typing in it, which copy gets the focus and the caret.
+  const handoff = useRef<{ to: "hero" | "dock"; caret: number } | null>(null)
+  const slot = useDockSlot()
+  const { query } = shared
 
   useEffect(() => {
     if (query || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const t = setInterval(() => setExample((i) => (i + 1) % EXAMPLES.length), 2600)
     return () => clearInterval(t)
   }, [query])
+
+  // Docked once the hero field has gone under the bar. While someone types in the docked field it
+  // stays put if fewer results make the page too short to keep the hero under the bar; scrolled
+  // back up to the hero, it goes back down.
+  useEffect(() => {
+    const check = () => {
+      const el = row.current
+      if (!el) return
+      const bar = document.querySelector("header")?.getBoundingClientRect().height ?? 72
+      const bottom = el.getBoundingClientRect().bottom
+      const short = document.documentElement.scrollHeight - window.innerHeight < bottom + window.scrollY - bar
+      const next = bottom <= bar || (dockFocused.current && short)
+      if (next !== dockedNow.current) {
+        dockedNow.current = next
+        // The input being typed in moves; the other copy takes over the focus and the caret.
+        const from = next ? heroInput.current : dockInput.current
+        handoff.current =
+          from && document.activeElement === from ? { to: next ? "dock" : "hero", caret: from.selectionStart ?? from.value.length } : null
+        if (!next) dockFocused.current = false
+      }
+      setDockedState(next)
+      setDocked(next)
+    }
+    check()
+    window.addEventListener("scroll", check, { passive: true })
+    window.addEventListener("resize", check)
+    return () => {
+      window.removeEventListener("scroll", check)
+      window.removeEventListener("resize", check)
+      setDocked(false)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    const h = handoff.current
+    if (!h) return
+    handoff.current = null
+    const el = (h.to === "dock" ? dockInput : heroInput).current
+    if (!el) return
+    el.focus({ preventScroll: true })
+    el.setSelectionRange(h.caret, h.caret)
+  }, [docked, slot])
+
+  // ⌘K, Ctrl+K and "/" go to whichever field is on screen.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))
+      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
+        e.preventDefault()
+        ;(docked && slot ? dockInput : heroInput).current?.focus({ preventScroll: true })
+      }
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [docked, slot])
+
+  // Typing in the docked field: bring the top of the results up under the bar, so the first
+  // matches are what people see, without scrolling the hero back into view.
+  const onDockQuery = (q: string) => {
+    shared.onQuery(q)
+    const el = row.current
+    if (!el) return
+    const bar = document.querySelector("header")?.getBoundingClientRect().height ?? 72
+    const anchor = Math.ceil(el.getBoundingClientRect().bottom + window.scrollY - bar + 1)
+    if (window.scrollY > anchor) window.scrollTo({ top: anchor })
+  }
+
+  const placeholder = `Search ${EXAMPLES[example]}`
+
+  return (
+    <section aria-labelledby="hero-title" {...stylex.props(styles.hero)}>
+      <h1 id="hero-title" {...stylex.props(styles.title)}>
+        {title}
+      </h1>
+      <p {...stylex.props(styles.subtitle)}>{subtitle}</p>
+
+      {/* While docked, the hero copy fades out, so it doesn't show through the frosted bar as a
+          second field: the search reads as having moved up into the bar. */}
+      <div ref={row} {...stylex.props(styles.heroRow, docked && slot && styles.heroRowDocked)}>
+        <Controls {...shared} size="hero" placeholder={placeholder} inputRef={heroInput} hidden={docked && !!slot} />
+      </div>
+
+      {docked && slot
+        ? createPortal(
+            <div {...stylex.props(styles.dockRow)}>
+              <Controls
+                {...shared}
+                onQuery={onDockQuery}
+                size="dock"
+                // The dock can be under 200px wide on phones; the cycling examples stay in the hero.
+                placeholder="Search"
+                inputRef={dockInput}
+                onFocusChange={(f) => {
+                  dockFocused.current = f
+                  if (!f) window.dispatchEvent(new Event("scroll"))
+                }}
+              />
+            </div>,
+            slot,
+          )
+        : null}
+    </section>
+  )
+}
+
+type ControlsProps = Shared & {
+  size: "hero" | "dock"
+  placeholder: string
+  inputRef: RefObject<HTMLInputElement | null>
+  /** The hero copy, while the docked one stands in for it: out of the tab order. */
+  hidden?: boolean
+  onFocusChange?: (focused: boolean) => void
+}
+
+/** The field, the color button and its swatches, at hero size or at top-bar size. */
+function Controls({ size, placeholder, inputRef, hidden, onFocusChange, query, onQuery, color, onColor, colorCounts }: ControlsProps) {
+  const [open, setOpen] = useState(false)
+  const wrap = useRef<HTMLDivElement>(null)
+  const popId = useId()
+  const inputId = useId()
+  const chosen = SWATCHES.find((s) => s.id === color)
+  const dock = size === "dock"
 
   useEffect(() => {
     if (!open) return
@@ -50,88 +192,99 @@ export function HeroSearch({ title, subtitle, query, onQuery, color, onColor, co
     }
   }, [open])
 
+  useEffect(() => {
+    if (hidden) setOpen(false)
+  }, [hidden])
+
   return (
-    <section aria-labelledby="hero-title" {...stylex.props(styles.hero)}>
-      <h1 id="hero-title" {...stylex.props(styles.title)}>
-        {title}
-      </h1>
-      <p {...stylex.props(styles.subtitle)}>{subtitle}</p>
-
-      <div ref={wrap} role="search" {...stylex.props(styles.searchRow)}>
-        <label {...stylex.props(styles.field)}>
-          <HugeiconsIcon icon={Search01Icon} size={20} strokeWidth={1.6} {...stylex.props(styles.icon)} />
-          {chosen ? (
-            <span {...stylex.props(styles.chip)}>
-              <span {...stylex.props(styles.chipDot)} style={{ backgroundColor: chosen.hex }} />
-              {chosen.label}
-              <button type="button" onClick={() => onColor("all")} aria-label={`Remove ${chosen.label}`} {...stylex.props(styles.chipX)}>
-                <HugeiconsIcon icon={Cancel01Icon} size={13} strokeWidth={1.8} />
-              </button>
-            </span>
-          ) : null}
-          <span {...stylex.props(styles.srOnly)}>Search components</span>
-          <input
-            type="text"
-            inputMode="search"
-            enterKeyHint="search"
-            value={query}
-            onChange={(e) => onQuery(e.target.value)}
-            placeholder={`Search ${EXAMPLES[example]}`}
-            autoComplete="off"
-            spellCheck={false}
-            {...stylex.props(styles.input)}
-          />
-          {query ? (
-            <button type="button" onClick={() => onQuery("")} aria-label="Clear search" {...stylex.props(styles.clear)}>
-              <HugeiconsIcon icon={Cancel01Icon} size={16} strokeWidth={1.7} />
+    <div
+      ref={wrap}
+      role="search"
+      inert={hidden || undefined}
+      onFocus={() => onFocusChange?.(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) onFocusChange?.(false)
+      }}
+      {...stylex.props(styles.searchRow, dock && styles.searchRowDock)}
+    >
+      {/* The label points at the input by id: otherwise, with a color chosen, the chip's remove
+          button would be the label's control and a click on the pill would clear the color. */}
+      <label htmlFor={inputId} {...stylex.props(styles.field, dock && styles.fieldDock)}>
+        <HugeiconsIcon icon={Search01Icon} size={dock ? 17 : 20} strokeWidth={1.6} {...stylex.props(styles.icon)} />
+        {chosen ? (
+          <span {...stylex.props(styles.chip, dock && styles.chipDock)}>
+            <span {...stylex.props(styles.chipDot)} style={{ backgroundColor: chosen.hex }} />
+            <span {...stylex.props(dock && styles.chipLabelDock)}>{chosen.label}</span>
+            <button type="button" onClick={() => onColor("all")} aria-label={`Remove ${chosen.label}`} {...stylex.props(styles.chipX)}>
+              <HugeiconsIcon icon={Cancel01Icon} size={13} strokeWidth={1.8} />
             </button>
-          ) : null}
-        </label>
-
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls="color-search"
-          aria-label="Search by color"
-          {...stylex.props(styles.colorButton)}
-        >
-          <span {...stylex.props(styles.wheel)} />
-        </button>
-
-        {open ? (
-          <div id="color-search" role="group" aria-label="Search by color" {...stylex.props(styles.popover)}>
-            <p {...stylex.props(styles.popTitle)}>Search by color</p>
-            <div {...stylex.props(styles.swatches)}>
-              {SWATCHES.map((s) => {
-                const n = colorCounts[s.id] ?? 0
-                const on = s.id === color
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    disabled={!n && !on}
-                    aria-pressed={on}
-                    aria-label={`${s.label}, ${n} ${n === 1 ? "component" : "components"}`}
-                    onClick={() => {
-                      onColor(on ? "all" : s.id)
-                      setOpen(false)
-                    }}
-                    {...stylex.props(styles.swatch)}
-                  >
-                    <span {...stylex.props(styles.disc, s.id === "neutral" && styles.discNeutral)} style={{ backgroundColor: s.hex }}>
-                      {on ? <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2} color="#fff" /> : null}
-                    </span>
-                    <span {...stylex.props(styles.swatchLabel)}>{s.label}</span>
-                    <span {...stylex.props(styles.swatchCount)}>{n}</span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
+          </span>
         ) : null}
-      </div>
-    </section>
+        <input
+          id={inputId}
+          ref={inputRef}
+          aria-label="Search components"
+          type="text"
+          inputMode="search"
+          enterKeyHint="search"
+          value={query}
+          onChange={(e) => onQuery(e.target.value)}
+          placeholder={placeholder}
+          aria-keyshortcuts="Meta+K Control+K /"
+          autoComplete="off"
+          spellCheck={false}
+          {...stylex.props(styles.input, dock && styles.inputDock)}
+        />
+        {query ? (
+          <button type="button" onClick={() => onQuery("")} aria-label="Clear search" {...stylex.props(styles.clear, dock && styles.clearDock)}>
+            <HugeiconsIcon icon={Cancel01Icon} size={dock ? 15 : 16} strokeWidth={1.7} />
+          </button>
+        ) : null}
+      </label>
+
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={popId}
+        aria-label="Search by color"
+        {...stylex.props(styles.colorButton, dock && styles.colorButtonDock)}
+      >
+        <span {...stylex.props(styles.wheel, dock && styles.wheelDock)} />
+      </button>
+
+      {open ? (
+        <div id={popId} role="group" aria-label="Search by color" {...stylex.props(styles.popover, dock && styles.popoverDock)}>
+          <p {...stylex.props(styles.popTitle)}>Search by color</p>
+          <div {...stylex.props(styles.swatches)}>
+            {SWATCHES.map((s) => {
+              const n = colorCounts[s.id] ?? 0
+              const on = s.id === color
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  disabled={!n && !on}
+                  aria-pressed={on}
+                  aria-label={`${s.label}, ${n} ${n === 1 ? "component" : "components"}`}
+                  onClick={() => {
+                    onColor(on ? "all" : s.id)
+                    setOpen(false)
+                  }}
+                  {...stylex.props(styles.swatch)}
+                >
+                  <span {...stylex.props(styles.disc, s.id === "neutral" && styles.discNeutral)} style={{ backgroundColor: s.hex }}>
+                    {on ? <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2} color="#fff" /> : null}
+                  </span>
+                  <span {...stylex.props(styles.swatchLabel)}>{s.label}</span>
+                  <span {...stylex.props(styles.swatchCount)}>{n}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ) : null}
+    </div>
   )
 }
 
@@ -161,13 +314,27 @@ const styles = stylex.create({
     color: "var(--k-muted)",
     textWrap: "pretty",
   },
+  heroRow: {
+    width: "min(680px, 100%)",
+    marginTop: { default: 32, [PHONE]: 24 },
+    transitionProperty: "opacity",
+    transitionDuration: "200ms",
+  },
+  heroRowDocked: { opacity: 0 },
   searchRow: {
     position: "relative",
     display: "flex",
     alignItems: "center",
     gap: 8,
-    width: "min(680px, 100%)",
-    marginTop: { default: 32, [PHONE]: 24 },
+    width: "100%",
+  },
+  searchRowDock: { gap: 6 },
+  // The docked copy rises into the bar from below, where the hero field went.
+  dockRow: {
+    width: "100%",
+    animationName: { default: rise, [REDUCED]: "none" },
+    animationDuration: "280ms",
+    animationTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)",
   },
   field: {
     flex: 1,
@@ -186,6 +353,14 @@ const styles = stylex.create({
     cursor: "text",
     ":focus-within": { borderColor: "var(--k-line-strong)", backgroundColor: "var(--k-canvas)" },
   },
+  fieldDock: {
+    gap: 8,
+    height: { default: 40, [PHONE]: 36 },
+    paddingLeft: 14,
+    paddingRight: 4,
+    borderColor: "transparent",
+    ":focus-within": { borderColor: "var(--k-line-strong)", backgroundColor: "var(--k-canvas)" },
+  },
   icon: { flexShrink: 0, color: "var(--k-muted)" },
   input: {
     flex: 1,
@@ -200,6 +375,8 @@ const styles = stylex.create({
     outline: "none",
     "::placeholder": { color: "var(--k-faint)" },
   },
+  // 16px on phones so iOS doesn't zoom into the field.
+  inputDock: { fontSize: { default: 14, [PHONE]: 16 } },
   clear: {
     flexShrink: 0,
     display: "inline-grid",
@@ -213,6 +390,7 @@ const styles = stylex.create({
     color: "var(--k-muted)",
     cursor: "pointer",
   },
+  clearDock: { width: 30, height: 30 },
   chip: {
     flexShrink: 0,
     display: "inline-flex",
@@ -226,6 +404,9 @@ const styles = stylex.create({
     fontSize: 13,
     fontWeight: 500,
   },
+  chipDock: { height: 26, fontSize: 12 },
+  // In the bar the color's dot says enough; the name returns on wider screens.
+  chipLabelDock: { display: { default: "inline", [COMPACT]: "none" } },
   chipDot: { width: 12, height: 12, borderRadius: 999 },
   chipX: {
     display: "inline-grid",
@@ -253,18 +434,24 @@ const styles = stylex.create({
     backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" },
     cursor: "pointer",
   },
+  colorButtonDock: {
+    width: { default: 40, [PHONE]: 36 },
+    height: { default: 40, [PHONE]: 36 },
+    borderColor: "transparent",
+  },
   wheel: {
     width: 22,
     height: 22,
     borderRadius: 999,
     backgroundImage: "conic-gradient(#e5484d, #ffb224, #f5d90a, #30a46c, #05a2c2, #3e63dd, #ab4aba, #e5484d)",
   },
+  wheelDock: { width: 18, height: 18 },
   popover: {
     position: "absolute",
     top: "calc(100% + 8px)",
     right: 0,
     zIndex: 15,
-    width: "min(400px, 100%)",
+    width: "min(400px, calc(100vw - 24px))",
     padding: 16,
     borderWidth: 1,
     borderStyle: "solid",
@@ -272,6 +459,15 @@ const styles = stylex.create({
     borderRadius: 20,
     backgroundColor: "var(--k-canvas)",
     textAlign: "left",
+  },
+  // In the bar the field sits left of center on tablets and fills the bar on phones, so the
+  // panel opens from the field's left edge, and on phones spans the screen under the bar.
+  popoverDock: {
+    position: { default: "absolute", [PHONE]: "fixed" },
+    top: { default: "calc(100% + 8px)", [PHONE]: 64 },
+    left: { default: "auto", [COMPACT]: 0, [PHONE]: 12 },
+    right: { default: 0, [COMPACT]: "auto", [PHONE]: 12 },
+    width: { default: "min(400px, calc(100vw - 24px))", [PHONE]: "auto" },
   },
   popTitle: { margin: 0, marginBottom: 12, fontSize: 13, color: "var(--k-muted)" },
   swatches: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(84px, 1fr))", gap: 4 },
@@ -293,12 +489,4 @@ const styles = stylex.create({
   discNeutral: { backgroundImage: "linear-gradient(135deg, #f1f1f0 0%, #f1f1f0 50%, #2a2a2a 50%, #2a2a2a 100%)" },
   swatchLabel: { fontSize: 12, lineHeight: "16px" },
   swatchCount: { fontSize: 11, lineHeight: "14px", color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
-  srOnly: {
-    position: "absolute",
-    width: 1,
-    height: 1,
-    overflow: "hidden",
-    clipPath: "inset(50%)",
-    whiteSpace: "nowrap",
-  },
 })

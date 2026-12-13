@@ -5,17 +5,28 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
-type Props = { text: string; label: string; done?: string; variant?: "quiet" | "solid" }
+import { toast } from "./toast"
 
-export function CopyButton({ text, label, done = "Copied", variant = "quiet" }: Props) {
+type Props = {
+  text: string
+  label: string
+  done?: string
+  variant?: "quiet" | "solid"
+  /** What the toast says once it's copied. */
+  toastMessage?: string
+}
+
+export function CopyButton({ text, label, done = "Copied", variant = "quiet", toastMessage = "Copied to clipboard" }: Props) {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
+      toast(toastMessage)
       setTimeout(() => setCopied(false), 1600)
     } catch {
       setCopied(false)
+      toast("Couldn't copy. Select the text instead.", "error")
     }
   }
   return (

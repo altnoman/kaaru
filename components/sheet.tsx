@@ -5,7 +5,14 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
-type Props = { open: boolean; onClose: () => void; title: string; children: ReactNode }
+type Props = {
+  open: boolean
+  onClose: () => void
+  title: string
+  children: ReactNode
+  /** The content handles its own scrolling (say, only a list scrolls), so the body doesn't. */
+  contentScrolls?: boolean
+}
 
 // How long the sheet takes to rise or sink. The curve starts fast and settles softly, like a
 // native bottom sheet.
@@ -17,7 +24,7 @@ const REDUCED = "@media (prefers-reduced-motion: reduce)"
  * A bottom sheet on a native <dialog>: Esc, the scrim and the close button all dismiss it. It
  * rises from the bottom edge as it opens and sinks back before the dialog actually closes.
  */
-export function Sheet({ open, onClose, title, children }: Props) {
+export function Sheet({ open, onClose, title, children, contentScrolls = false }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const [shown, setShown] = useState(false)
 
@@ -62,7 +69,7 @@ export function Sheet({ open, onClose, title, children }: Props) {
             <HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={1.6} />
           </button>
         </div>
-        <div {...stylex.props(styles.body)}>{children}</div>
+        <div {...stylex.props(styles.body, contentScrolls && styles.bodyContentScrolls)}>{children}</div>
       </div>
     </dialog>
   )
@@ -130,4 +137,6 @@ const styles = stylex.create({
     cursor: "pointer",
   },
   body: { overflowY: "auto", minHeight: 0, paddingInline: 12, paddingBottom: "max(20px, env(safe-area-inset-bottom))" },
+  // The body only sizes the content to the sheet; a part of the content scrolls on its own.
+  bodyContentScrolls: { overflowY: "hidden", display: "flex", flexDirection: "column" },
 })

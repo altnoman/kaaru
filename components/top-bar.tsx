@@ -7,27 +7,28 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Menu01Icon } from "@hugeicons/core-free-icons"
 
+import { setDockSlot, useDocked } from "@/lib/hero-dock"
+
+import { AGENT_FILES, AgentsMenu } from "./agents-menu"
 import { Collection } from "./collection"
-import { KaaruLogo } from "./logo"
+import { KaaruLogo, KaaruMark } from "./logo"
 import { Search } from "./search"
 import { Sheet } from "./sheet"
 import { ThemeToggle } from "./theme-toggle"
 
 const PHONE = "@media (max-width: 639px)"
+// Below 768px the three section links and "For agents" don't fit beside search, Saved and the
+// theme switch, so they move into the menu sheet, as on phones.
+const SHEET_NAV = "@media (max-width: 767px)"
 // Matches the width where the search pill becomes an icon (components/search.tsx).
 const COMPACT = "@media (max-width: 1039px)"
-const FILES_HIDE = "@media (max-width: 1279px)"
 
+// MCP server sits with the sections, where people look first; the files agents read are in the
+// "For agents" menu on the right.
 const NAV = [
   { href: "/", label: "Components" },
   { href: "/looks", label: "Looks" },
-]
-
-// Agent links sit on the right of the bar, where people look for them (they were lost at the
-// bottom of the rail). The two files drop off first as the bar narrows; phones get them in the menu.
-const AGENT_FILES = [
-  { href: "/llms.txt", label: "llms.txt" },
-  { href: "/registry.json", label: "registry.json" },
+  { href: "/connect", label: "MCP server" },
 ]
 
 /** Which top-level section a path belongs to; category and variant pages are Components. */
@@ -41,11 +42,15 @@ export function TopBar() {
   const pathname = usePathname()
   const current = section(pathname)
   const [menu, setMenu] = useState(false)
+  // Home leads with its own large search, so the bar holds no second one: it keeps a slot that
+  // the hero's search docks into once it scrolls under the bar.
+  const home = pathname === "/"
+  const docked = useDocked() && home
 
   useEffect(() => setMenu(false), [pathname])
 
   return (
-    <header {...stylex.props(styles.bar)}>
+    <header {...stylex.props(styles.bar, home && styles.barHome)}>
       {/* Progressive blur: stacked layers, each blurring more and masked to a lower band, so the
           page fades into the bar instead of meeting a hard edge. */}
       <div aria-hidden {...stylex.props(styles.blur)}>
@@ -56,9 +61,17 @@ export function TopBar() {
       </div>
       <div {...stylex.props(styles.left)}>
         <Link href="/" aria-label="Kaaru home" {...stylex.props(styles.home)}>
-          <KaaruLogo size={22} />
+          {/* With search docked, phones keep only the mark to give the field room. */}
+          <span {...stylex.props(docked && styles.phoneHide)}>
+            <KaaruLogo size={22} />
+          </span>
+          {docked ? (
+            <span {...stylex.props(styles.phoneOnly)}>
+              <KaaruMark size={22} />
+            </span>
+          ) : null}
         </Link>
-        <nav aria-label="Sections" {...stylex.props(styles.nav)}>
+        <nav aria-label="Sections" {...stylex.props(styles.nav, docked && styles.navDocked)}>
           {NAV.map((n) => (
             <Link
               key={n.href}
@@ -72,25 +85,19 @@ export function TopBar() {
         </nav>
       </div>
 
-      <div {...stylex.props(styles.center)}>
-        <Search />
-      </div>
+      {home ? (
+        <div ref={setDockSlot} {...stylex.props(styles.dockSlot)} />
+      ) : (
+        <div {...stylex.props(styles.center)}>
+          <Search />
+        </div>
+      )}
 
       <div {...stylex.props(styles.right)}>
-        <nav aria-label="For agents" {...stylex.props(styles.agents)}>
-          <Link
-            href="/connect"
-            aria-current={current === "/connect" ? "page" : undefined}
-            {...stylex.props(styles.navLink, current === "/connect" && styles.navLinkOn)}
-          >
-            MCP server
-          </Link>
-          {AGENT_FILES.map((f) => (
-            <a key={f.href} href={f.href} {...stylex.props(styles.navLink, styles.fileLink)}>
-              {f.label}
-            </a>
-          ))}
-        </nav>
+        {/* llms.txt and registry.json, folded into one menu. */}
+        <div {...stylex.props(styles.agents, docked && styles.agentsDocked)}>
+          <AgentsMenu />
+        </div>
         <Collection />
         <ThemeToggle />
         <button
@@ -98,7 +105,7 @@ export function TopBar() {
           onClick={() => setMenu(true)}
           aria-label="Open menu"
           aria-haspopup="dialog"
-          {...stylex.props(styles.menuButton)}
+          {...stylex.props(styles.menuButton, docked && styles.menuButtonDocked)}
         >
           <HugeiconsIcon icon={Menu01Icon} size={18} strokeWidth={1.6} />
         </button>
@@ -118,14 +125,6 @@ export function TopBar() {
             </Link>
           ))}
           <p {...stylex.props(styles.sheetLabel)}>For agents</p>
-          <Link
-            href="/connect"
-            onClick={() => setMenu(false)}
-            aria-current={current === "/connect" ? "page" : undefined}
-            {...stylex.props(styles.sheetLink, current === "/connect" && styles.navLinkOn)}
-          >
-            MCP server
-          </Link>
           {AGENT_FILES.map((f) => (
             <a key={f.href} href={f.href} {...stylex.props(styles.sheetLink, styles.mono)}>
               {f.label}
@@ -145,11 +144,20 @@ const styles = stylex.create({
     zIndex: 20,
     display: "grid",
     // Search is centered while it is a pill; once it shrinks to an icon it joins the right side.
-    gridTemplateColumns: { default: "minmax(0, 1fr) auto minmax(0, 1fr)", [COMPACT]: "minmax(0, 1fr) auto auto" },
+    // The sides never get narrower than what they hold, so the middle stays centered when there is
+    // room and gives way when there isn't, instead of the sides running into it.
+    gridTemplateColumns: { default: "minmax(max-content, 1fr) auto minmax(max-content, 1fr)", [COMPACT]: "minmax(0, 1fr) auto auto" },
     alignItems: "center",
     columnGap: { default: 12, [COMPACT]: 4 },
     height: { default: 72, [PHONE]: 56 },
     paddingInline: { default: 20, [PHONE]: 12 },
+  },
+  // On home the middle column is the docked search, which takes what room the sides leave.
+  barHome: {
+    gridTemplateColumns: {
+      default: "minmax(max-content, 1fr) minmax(0, 440px) minmax(max-content, 1fr)",
+      [COMPACT]: "auto minmax(0, 1fr) auto",
+    },
   },
   blur: { position: "absolute", insetInline: 0, top: 0, height: "calc(100% + 24px)", zIndex: -1, pointerEvents: "none" },
   blurLayer: { position: "absolute", inset: 0 },
@@ -174,7 +182,7 @@ const styles = stylex.create({
     textDecoration: "none",
     flexShrink: 0,
   },
-  nav: { display: { default: "flex", [PHONE]: "none" }, alignItems: "center", gap: 4 },
+  nav: { display: { default: "flex", [SHEET_NAV]: "none" }, alignItems: "center", gap: 4 },
   navLink: {
     display: "inline-flex",
     alignItems: "center",
@@ -192,18 +200,25 @@ const styles = stylex.create({
   },
   navLinkOn: { backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" } },
   center: { display: "flex", justifyContent: "center" },
-  right: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 4, minWidth: 0 },
-  agents: { display: { default: "flex", [PHONE]: "none" }, alignItems: "center", gap: 2, marginRight: 4 },
-  fileLink: {
-    display: { default: "inline-flex", [FILES_HIDE]: "none" },
-    paddingInline: 10,
-    color: { default: "var(--k-muted)", ":hover": "var(--k-text)" },
-    fontFamily: "var(--font-mono), ui-monospace, monospace",
-    fontSize: 13,
-    fontWeight: 400,
+  dockSlot: {
+    display: "flex",
+    justifyContent: "center",
+    minWidth: 0,
+    width: "100%",
+    maxWidth: 440,
+    justifySelf: "center",
   },
+  // Docked between 768 and 1039px, the section links and For agents step aside for the field and
+  // the menu button stands in for them, as on phones. They come back when the hero is in view.
+  navDocked: { display: { default: "flex", [COMPACT]: "none" } },
+  agentsDocked: { display: { default: "flex", [COMPACT]: "none" } },
+  menuButtonDocked: { display: { default: "none", [COMPACT]: "inline-grid" } },
+  phoneHide: { display: { default: "inline", [PHONE]: "none" } },
+  phoneOnly: { display: { default: "none", [PHONE]: "inline" } },
+  right: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 4, minWidth: 0 },
+  agents: { display: { default: "flex", [SHEET_NAV]: "none" }, alignItems: "center" },
   menuButton: {
-    display: { default: "none", [PHONE]: "inline-grid" },
+    display: { default: "none", [SHEET_NAV]: "inline-grid" },
     placeItems: "center",
     width: 36,
     height: 36,

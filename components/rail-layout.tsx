@@ -67,7 +67,7 @@ export function RailLayout({ rail, toolbar, toolbarEnd, children }: Props) {
       </aside>
       <div {...stylex.props(styles.content)}>
         <div ref={marker} aria-hidden {...stylex.props(styles.marker)} />
-        <div ref={bar} {...stylex.props(styles.toolbar, !toolbar && styles.toolbarNarrowOnly, stuck && styles.toolbarStuck)}>
+        <div ref={bar} {...stylex.props(styles.toolbar, !toolbar && styles.toolbarNarrowOnly)}>
           {/* Pinned, the row is frosted like the top bar, and the frost runs up behind the bar so the
               two read as one band instead of bar, cards, white strip. It lives on this outer layer
               because the inner row scrolls sideways on narrow screens, which would clip it. */}
@@ -118,11 +118,6 @@ const styles = stylex.create({
     zIndex: 5,
     display: "block",
     minWidth: 0,
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: "transparent",
-    transitionProperty: "border-color",
-    transitionDuration: "120ms",
     // Bleed to the screen edges below 860px: the main column pads 20px, 16px on phones.
     marginInline: { default: 0, [SMALL_TABLET]: -20, [PHONE]: -16 },
     // Room above and below so pinned pills don't touch the screen edge or the cards.
@@ -143,16 +138,17 @@ const styles = stylex.create({
     paddingBlock: { default: 0, [NARROW]: 4 },
     marginBlock: { default: 0, [NARROW]: -4 },
   },
-  toolbarStuck: { borderBottomColor: "var(--k-line)" },
   frost: {
     position: "absolute",
     zIndex: -1,
     insetInline: 0,
-    bottom: 0,
-    // Up to the top of the screen: the row's own sticky offset.
+    // Up to the top of the screen (the row's own sticky offset), and a little past the row's
+    // bottom, where it fades out: the cards slide under a soft edge, not a line.
     top: { default: -72, [PHONE]: -56 },
+    bottom: -16,
     backgroundColor: "var(--k-bar)",
     backdropFilter: "blur(16px)",
+    maskImage: "linear-gradient(to bottom, #000 calc(100% - 32px), transparent 100%)",
     pointerEvents: "none",
   },
   toolbarEnd: { display: "flex", alignItems: "center", gap: 16, flexShrink: 0, marginLeft: "auto", paddingLeft: 8 },
