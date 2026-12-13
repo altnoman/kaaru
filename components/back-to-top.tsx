@@ -47,7 +47,7 @@ export function BackToTop() {
 const styles = stylex.create({
   button: {
     position: "fixed",
-    right: { default: 24, [PHONE]: 16 },
+    right: { default: "max(24px, env(safe-area-inset-right))", [PHONE]: "max(16px, env(safe-area-inset-right))" },
     bottom: { default: 24, [PHONE]: 16 },
     zIndex: 15,
     display: "inline-flex",

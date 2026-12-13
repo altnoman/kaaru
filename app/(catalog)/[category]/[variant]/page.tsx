@@ -31,6 +31,10 @@ const NARROW = "@media (max-width: 1099px)"
 const PHONE = "@media (max-width: 639px)"
 const TABLET = "@media (min-width: 640px) and (max-width: 1099px)"
 
+// Only the ids listed below exist; any other 404s at the router, with the static 404 page,
+// instead of rendering the page shell and calling notFound() inside it.
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return variants.map((v) => ({ category: v.category, variant: v.slug }))
 }
@@ -219,6 +223,10 @@ const styles = stylex.create({
     gap: 4,
     color: { default: "var(--k-muted)", ":hover": "var(--k-text)" },
     textDecoration: "none",
+    // Room and round corners for the focus ring.
+    borderRadius: 6,
+    paddingInline: 4,
+    marginInline: -4,
   },
   crumbSep: { color: "var(--k-faint)" },
   layout: {
@@ -265,7 +273,13 @@ const styles = stylex.create({
   details: { margin: 0, display: "grid", gridTemplateColumns: "76px minmax(0, 1fr)", rowGap: 8, columnGap: 12, fontSize: 14, lineHeight: "20px" },
   dt: { color: "var(--k-faint)" },
   dd: { margin: 0, color: "var(--k-text)", overflowWrap: "anywhere" },
-  inlineLink: { color: "var(--k-text)", textDecorationColor: "var(--k-line-strong)", textUnderlineOffset: 4 },
+  inlineLink: {
+    color: "var(--k-text)",
+    textDecorationColor: "var(--k-line-strong)",
+    textUnderlineOffset: 4,
+    // Round corners for the focus ring.
+    borderRadius: 4,
+  },
   mono: { fontFamily: "var(--font-mono), ui-monospace, monospace", fontSize: 12.5 },
   shelf: { display: "flex", flexDirection: "column", gap: 20, marginTop: { default: 72, [PHONE]: 56 } },
   shelfHead: { display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12 },
@@ -276,6 +290,10 @@ const styles = stylex.create({
     textDecoration: "underline",
     textDecorationColor: "var(--k-line-strong)",
     textUnderlineOffset: 4,
+    // Room and round corners for the focus ring.
+    borderRadius: 6,
+    paddingInline: 4,
+    marginInline: -4,
   },
   grid: {
     listStyle: "none",

@@ -65,7 +65,7 @@ function CopyOne({ id }: { id: string }) {
     }
   }
   return (
-    <button type="button" onClick={copy} aria-label={done ? `Copied the command for ${id}` : `Copy the add command for ${id}`} title="Copy add command" {...stylex.props(styles.iconButton, done && styles.iconDone)}>
+    <button type="button" onClick={copy} aria-label={done ? `Copied the command for ${id}` : `Copy the add command for ${id}`} {...stylex.props(styles.iconButton, done && styles.iconDone)}>
       <HugeiconsIcon icon={done ? Tick02Icon : Copy01Icon} size={15} strokeWidth={1.6} />
     </button>
   )
@@ -143,6 +143,7 @@ export function Collection() {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-label={`Your collection, ${ids.length} saved`}
+        data-hover-item=""
         {...stylex.props(styles.button)}
       >
         <HugeiconsIcon icon={Bookmark01Icon} size={17} strokeWidth={1.6} />
@@ -203,7 +204,7 @@ export function Collection() {
                   </Link>
                   <span {...stylex.props(styles.rowActions)}>
                     <CopyOne id={id} />
-                    <button type="button" onClick={() => remove(id)} aria-label={`Remove ${id}`} title="Remove" {...stylex.props(styles.iconButton)}>
+                    <button type="button" onClick={() => remove(id)} aria-label={`Remove ${id}`} {...stylex.props(styles.iconButton)}>
                       <HugeiconsIcon icon={Cancel01Icon} size={15} strokeWidth={1.6} />
                     </button>
                   </span>
@@ -228,7 +229,8 @@ const styles = stylex.create({
     paddingInline: { default: 12, [PHONE]: 9 },
     borderWidth: 0,
     borderRadius: 999,
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    // No hover fill of its own: the flying highlight (components/flying-hover.tsx) is the hover.
+    backgroundColor: "transparent",
     color: "var(--k-text)",
     font: "inherit",
     fontSize: 14,
@@ -266,11 +268,20 @@ const styles = stylex.create({
   },
   boxHead: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginRight: -10 },
   label: { margin: 0, fontSize: 13, color: "var(--k-muted)" },
-  code: { display: "block", fontFamily: mono, fontSize: 12.5, lineHeight: 1.6 },
+  // The command scrolls (sideways unwrapped, down when long), so it's a tab stop: its ring
+  // rounds off around the text, inside the box.
+  code: { display: "block", fontFamily: mono, fontSize: 12.5, lineHeight: 1.6, borderRadius: 8 },
   // Wrapped, a long command stops at about a third of the screen (a fifth on phones) and scrolls
   // inside the box, so the list keeps its room.
   codeWrap: { whiteSpace: "normal", maxHeight: { default: "30dvh", [PHONE]: "20dvh" }, overflowY: "auto", scrollbarWidth: "thin" },
-  codeLine: { whiteSpace: "nowrap", overflowX: "auto", paddingBottom: 4, marginBottom: -4, scrollbarWidth: "thin" },
+  codeLine: {
+    whiteSpace: "nowrap",
+    overflowX: "auto",
+    overscrollBehaviorX: "contain",
+    paddingBottom: 4,
+    marginBottom: -4,
+    scrollbarWidth: "thin",
+  },
   token: { whiteSpace: "nowrap" },
   actions: { display: "flex", alignItems: "center", gap: 8 },
   clear: {
@@ -287,7 +298,10 @@ const styles = stylex.create({
   list: {
     listStyle: "none",
     margin: 0,
-    padding: 0,
+    // Room inside the scroller for the rings of the buttons and links at its edges.
+    padding: 4,
+    marginInline: -4,
+    marginBlock: -4,
     display: "flex",
     flexDirection: "column",
     minHeight: 0,
@@ -373,6 +387,8 @@ const styles = stylex.create({
     color: { default: "var(--k-text)", ":hover": "var(--k-muted)" },
     textDecoration: "none",
     overflowWrap: "anywhere",
+    // Round corners for the focus ring.
+    borderRadius: 6,
   },
   rowActions: { display: "flex", alignItems: "center", gap: 2 },
   iconButton: {

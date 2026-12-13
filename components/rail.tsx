@@ -21,7 +21,7 @@ export function Rail({ categories, families, total }: Props) {
 
   const item = (href: string, label: string, count: number) => (
     <li key={href}>
-      <Link href={href} aria-current={isOn(href) ? "page" : undefined} {...stylex.props(styles.link, isOn(href) && styles.linkOn)}>
+      <Link href={href} data-hover-item="" aria-current={isOn(href) ? "page" : undefined} {...stylex.props(styles.link, isOn(href) && styles.linkOn)}>
         <span {...stylex.props(styles.label)}>{label}</span>
         <span {...stylex.props(styles.count)}>{count}</span>
       </Link>
@@ -29,12 +29,14 @@ export function Rail({ categories, families, total }: Props) {
   )
 
   return (
-    <nav aria-label="Browse" {...stylex.props(styles.root)}>
+    // One flying highlight for the whole rail, so it glides across the group headings too.
+    <nav aria-label="Browse" data-hover-group="" {...stylex.props(styles.root)}>
       <ul {...stylex.props(styles.list)}>
         {item("/", "All components", total)}
         <li>
           <Link
             href="/looks"
+            data-hover-item=""
             aria-current={pathname === "/looks" ? "page" : undefined}
             {...stylex.props(styles.link, pathname === "/looks" && styles.linkOn)}
           >
@@ -89,8 +91,12 @@ const styles = stylex.create({
     paddingBlock: 6,
     paddingInline: 12,
     borderRadius: 14,
-    color: { default: "var(--k-muted)", ":hover": "var(--k-text)" },
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    // No hover fill or color of its own: the flying highlight (components/flying-hover.tsx) is the
+    // hover, and it may wait on a link while the pointer crosses a heading, where :hover is gone.
+    color: "var(--k-muted)",
+    backgroundColor: "transparent",
+    // Inset: the rail scrolls, so a ring outside the row would be cut off at its sides.
+    outlineOffset: { default: null, ":focus-visible": -2 },
     fontSize: 14,
     lineHeight: "20px",
     textDecoration: "none",
@@ -98,8 +104,9 @@ const styles = stylex.create({
     transitionDuration: "120ms",
   },
   linkOn: {
-    color: { default: "var(--k-text)", ":hover": "var(--k-text)" },
-    backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill)" },
+    color: "var(--k-text)",
+    // The soft tint, clearly stronger than the flying hover, so a hover never reads as the selection.
+    backgroundColor: "var(--k-tint)",
     fontWeight: 500,
   },
   label: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },

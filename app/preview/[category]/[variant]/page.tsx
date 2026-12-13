@@ -8,6 +8,10 @@ type Params = { params: Promise<{ category: string; variant: string }> }
 
 export const metadata: Metadata = { title: "Preview", robots: { index: false } }
 
+// Only the ids built below exist; anything else 404s at the router with the site's own page,
+// instead of rendering an empty shell (and caching one per made-up address).
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return variants.map((v) => ({ category: v.category, variant: v.slug }))
 }

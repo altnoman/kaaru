@@ -49,6 +49,9 @@ export function RailLayout({ rail, toolbar, toolbarEnd, children }: Props) {
     const check = () => {
       const offset = parseFloat(getComputedStyle(tb).top) || 0
       setStuck(el.getBoundingClientRect().top + gap < offset - 0.5)
+      // Where the pinned row ends, plus 8px of air, so a card that takes keyboard focus scrolls
+      // clear of the row (globals.css turns it into scroll-margin under [data-rail-content]).
+      document.documentElement.style.setProperty("--k-sticky", `${Math.round(offset + tb.offsetHeight + 8)}px`)
     }
     // Scroll events already arrive at most once a frame; the check is two rect reads.
     check()
@@ -57,22 +60,23 @@ export function RailLayout({ rail, toolbar, toolbarEnd, children }: Props) {
     return () => {
       window.removeEventListener("scroll", check)
       window.removeEventListener("resize", check)
+      document.documentElement.style.removeProperty("--k-sticky")
     }
   }, [])
 
   return (
     <div {...stylex.props(styles.body)}>
-      <aside {...stylex.props(styles.rail)}>
+      <aside data-pinned="rail" {...stylex.props(styles.rail)}>
         <RailScroller>{rail}</RailScroller>
       </aside>
-      <div {...stylex.props(styles.content)}>
+      <div data-rail-content="" {...stylex.props(styles.content)}>
         <div ref={marker} aria-hidden {...stylex.props(styles.marker)} />
-        <div ref={bar} {...stylex.props(styles.toolbar, !toolbar && styles.toolbarNarrowOnly)}>
+        <div ref={bar} data-pinned="row" {...stylex.props(styles.toolbar, !toolbar && styles.toolbarNarrowOnly)}>
           {/* Pinned, the row is frosted like the top bar, and the frost runs up behind the bar so the
               two read as one band instead of bar, cards, white strip. It lives on this outer layer
               because the inner row scrolls sideways on narrow screens, which would clip it. */}
           {stuck ? <span aria-hidden {...stylex.props(styles.frost)} /> : null}
-          <div {...stylex.props(styles.toolbarRow)}>
+          <div data-no-scrollbar="" {...stylex.props(styles.toolbarRow)}>
             <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" {...stylex.props(styles.browse)}>
               <HugeiconsIcon icon={Menu01Icon} size={16} strokeWidth={1.6} />
               Browse
@@ -133,6 +137,8 @@ const styles = stylex.create({
     minWidth: 0,
     overflowX: { default: "visible", [NARROW]: "auto" },
     scrollbarWidth: "none",
+    // A sideways swipe at either end stays in the row, instead of the browser's back gesture.
+    overscrollBehaviorX: "contain",
     paddingInline: { default: 0, [SMALL_TABLET]: 20, [PHONE]: 16 },
     // Focus rings need a little room inside the scrolling row.
     paddingBlock: { default: 0, [NARROW]: 4 },

@@ -119,6 +119,7 @@ export function AgentsMenu() {
           if (open && Date.now() - openedByHoverAt.current < 500) return
           setOpen((o) => !o)
         }}
+        data-hover-item=""
         {...stylex.props(styles.trigger, open && styles.triggerOn)}
       >
         For agents
@@ -155,7 +156,8 @@ const styles = stylex.create({
     paddingRight: 11,
     borderWidth: 0,
     borderRadius: 999,
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    // No hover fill of its own: the flying highlight (components/flying-hover.tsx) is the hover.
+    backgroundColor: "transparent",
     color: "var(--k-text)",
     font: "inherit",
     fontSize: 14,
@@ -165,7 +167,8 @@ const styles = stylex.create({
     transitionProperty: "background-color",
     transitionDuration: "120ms",
   },
-  triggerOn: { backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" } },
+  // One step stronger than the flying hover, as in the top bar's section links.
+  triggerOn: { backgroundColor: "var(--k-tint)" },
   chevron: {
     color: "var(--k-muted)",
     transitionProperty: "transform",

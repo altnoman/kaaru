@@ -4,14 +4,16 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
+import { Listbox, type ListGroup, type ListOption } from "./listbox"
+
 export type Option = { value: string; label: string; count: number }
 export type OptionGroup = { label: string; options: Option[] }
 
 const ALL = "all"
 
 /**
- * A pill around a native <select>: arrow keys, type-to-find and the phone's own picker all
- * work. A chosen value tints the pill.
+ * A pill that opens Kaaru's own list, not the browser's or the phone's: arrow keys, type-to-find,
+ * Enter and Esc all work. A chosen value tints the pill.
  */
 export function FilterSelect({
   label,
@@ -31,27 +33,24 @@ export function FilterSelect({
   groups?: OptionGroup[]
 }) {
   const on = value !== ALL
-  const opt = (o: Option) => (
-    <option key={o.value} value={o.value} disabled={!o.count && o.value !== value}>
-      {o.label} ({o.count})
-    </option>
-  )
+  const toList = (o: Option): ListOption => ({ ...o, disabled: !o.count && o.value !== value })
+  const list: ListGroup[] = [
+    { options: [{ value: ALL, label: allLabel, count: total }, ...(options ?? []).map(toList)] },
+    ...(groups ?? []).map((g) => ({ label: g.label, options: g.options.map(toList) })),
+  ]
   return (
-    <label {...stylex.props(styles.pill, styles.selectPill, on && styles.pillOn)}>
-      <span {...stylex.props(styles.selectLabel, on && styles.selectLabelOn)}>{label}</span>
-      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} {...stylex.props(styles.select)}>
-        <option value={ALL}>
-          {allLabel} ({total})
-        </option>
-        {options?.map(opt)}
-        {groups?.map((g) => (
-          <optgroup key={g.label} label={g.label}>
-            {g.options.map(opt)}
-          </optgroup>
-        ))}
-      </select>
-      <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={1.8} {...stylex.props(styles.chevron)} />
-    </label>
+    <Listbox label={label} value={value} onChange={onChange} groups={list} triggerStyle={[styles.pill, styles.selectPill, on && styles.pillOn]}>
+      {({ open, selected }) => (
+        <>
+          <span aria-hidden {...stylex.props(styles.selectLabel, on && styles.selectLabelOn)}>
+            {label}
+          </span>
+          <span {...stylex.props(styles.selectValue)}>{selected?.label ?? allLabel}</span>
+          <span {...stylex.props(styles.count)}>{selected?.count ?? total}</span>
+          <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={1.8} {...stylex.props(styles.chevron, open && styles.chevronOpen)} />
+        </>
+      )}
+    </Listbox>
   )
 }
 
@@ -100,7 +99,6 @@ export function ColumnToggle({ value, onChange }: { value: number; onChange: (n:
           type="button"
           aria-pressed={value === n}
           aria-label={`${n} per row`}
-          title={`${n} per row`}
           onClick={() => onChange(n)}
           {...stylex.props(styles.segmentButton, value === n && styles.segmentOn)}
         >
@@ -131,28 +129,17 @@ const styles = stylex.create({
     transitionDuration: "120ms",
   },
   pillOn: { backgroundColor: { default: "var(--k-tint)", ":hover": "var(--k-tint)" }, color: "var(--k-text)" },
-  selectPill: { paddingLeft: 14, cursor: "pointer", maxWidth: "100%", minWidth: 0 },
+  selectPill: { paddingLeft: 14, paddingRight: 10, cursor: "pointer", maxWidth: "100%", minWidth: 0 },
   selectLabel: { color: "var(--k-faint)", flexShrink: 0 },
   selectLabelOn: { color: "var(--k-muted)" },
-  select: {
-    appearance: "none",
-    minWidth: 0,
-    maxWidth: 220,
-    height: "100%",
-    paddingLeft: 0,
-    paddingRight: 32,
-    borderWidth: 0,
-    backgroundColor: "transparent",
-    color: "inherit",
-    font: "inherit",
-    fieldSizing: "content",
-    textOverflow: "ellipsis",
-    cursor: "pointer",
-    outline: "none",
-    // The whole pill shows focus.
-    ":focus-visible": { outline: "none" },
+  selectValue: { minWidth: 0, maxWidth: 200, overflow: "hidden", textOverflow: "ellipsis" },
+  chevron: {
+    flexShrink: 0,
+    color: "var(--k-muted)",
+    transitionProperty: "transform",
+    transitionDuration: "150ms",
   },
-  chevron: { position: "absolute", right: 12, pointerEvents: "none", color: "var(--k-muted)" },
+  chevronOpen: { transform: "rotate(180deg)" },
   group: { display: "inline-flex", alignItems: "center", gap: 4, flexShrink: 0 },
   toggle: { paddingInline: 12, cursor: "pointer", ":disabled": { cursor: "default", opacity: 0.45 } },
   count: { fontWeight: 400, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
@@ -179,6 +166,8 @@ const styles = stylex.create({
     fontWeight: 500,
     fontVariantNumeric: "tabular-nums",
     cursor: "pointer",
+    // Inside the track, which pads only 3px.
+    outlineOffset: { default: null, ":focus-visible": -2 },
   },
   segmentOn: { backgroundColor: "var(--k-raised)", borderColor: "var(--k-line)", color: "var(--k-text)" },
 })

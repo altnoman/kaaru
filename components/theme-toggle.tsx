@@ -11,12 +11,14 @@ export function ThemeToggle() {
       root.dataset.theme ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
     const next = current === "dark" ? "light" : "dark"
     root.dataset.theme = next
+    // The browser's own bar follows too, not the system setting.
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", next === "dark" ? "#000000" : "#ffffff"))
     try {
       localStorage.setItem("kaaru-theme", next)
     } catch {}
   }
   return (
-    <button type="button" onClick={toggle} aria-label="Switch light or dark" {...stylex.props(styles.button)}>
+    <button type="button" onClick={toggle} data-hover-item="" aria-label="Switch light or dark" {...stylex.props(styles.button)}>
       <span {...stylex.props(styles.sun)}>
         <HugeiconsIcon icon={Moon02Icon} size={18} strokeWidth={1.6} />
       </span>
@@ -37,7 +39,8 @@ const styles = stylex.create({
     padding: 0,
     borderWidth: 0,
     borderRadius: 999,
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    // No hover fill of its own: the flying highlight (components/flying-hover.tsx) is the hover.
+    backgroundColor: "transparent",
     color: "var(--k-text)",
     cursor: "pointer",
     transitionProperty: "background-color",

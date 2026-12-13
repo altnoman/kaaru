@@ -39,6 +39,9 @@ export function ScaledPreview({ width, height, boxHeight, aspect, padding = 0, c
   return (
     <div
       ref={ref}
+      // globals.css resets scroll margins inside previews, so a component's own scrollIntoView
+      // behaves as it does on its own, not with the page's sticky-bar clearance.
+      data-preview=""
       {...stylex.props(styles.outer)}
       style={aspect && !boxHeight ? { aspectRatio: `1 / ${aspect}` } : { height: outerH }}
     >

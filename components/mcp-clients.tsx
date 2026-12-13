@@ -6,13 +6,14 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, LinkSquare02Icon } from "@hugeicons/core-free-icons"
 
 import { CopyButton } from "@/components/copy-button"
+import { Listbox } from "@/components/listbox"
 import { CLIENT_GROUPS, type McpClient, type McpSetup } from "@/lib/mcp-clients"
 
 const PHONE = "@media (max-width: 639px)"
 const NARROW = "@media (max-width: 959px)"
 
 /**
- * One tool at a time: pick it on the left (a native select on narrow screens), then copy its
+ * One tool at a time: pick it on the left (a dropdown on narrow screens), then copy its
  * remote or local setup. The pick is kept in the URL hash so a link can open on, say, #cursor.
  */
 export function McpClients({ clients }: { clients: McpClient[] }) {
@@ -58,23 +59,28 @@ export function McpClients({ clients }: { clients: McpClient[] }) {
         ))}
       </nav>
 
-      <label {...stylex.props(styles.selectPill)}>
-        <span {...stylex.props(styles.selectLabel)}>Tool</span>
-        <select value={client.id} onChange={(e) => pick(e.target.value)} {...stylex.props(styles.select)}>
-          {CLIENT_GROUPS.map((group) => (
-            <optgroup key={group} label={group}>
-              {clients
-                .filter((c) => c.group === group)
-                .map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-            </optgroup>
-          ))}
-        </select>
-        <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.6} {...stylex.props(styles.chevron)} />
-      </label>
+      <div {...stylex.props(styles.picker)}>
+        <Listbox
+          label="Tool"
+          value={client.id}
+          onChange={pick}
+          groups={CLIENT_GROUPS.map((group) => ({
+            label: group,
+            options: clients.filter((c) => c.group === group).map((c) => ({ value: c.id, label: c.name })),
+          }))}
+          triggerStyle={styles.selectPill}
+        >
+          {({ open }) => (
+            <>
+              <span aria-hidden {...stylex.props(styles.selectLabel)}>
+                Tool
+              </span>
+              <span {...stylex.props(styles.selectValue)}>{client.name}</span>
+              <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.6} {...stylex.props(styles.chevron, open && styles.chevronOpen)} />
+            </>
+          )}
+        </Listbox>
+      </div>
 
       <div {...stylex.props(styles.panel)}>
         <div {...stylex.props(styles.panelHead)}>
@@ -127,13 +133,15 @@ function Snippet({ label, text, block = false }: { label: string; text: string; 
   return (
     <div {...stylex.props(styles.snippet)}>
       <p {...stylex.props(styles.snippetLabel)}>{label}</p>
-      <div {...stylex.props(styles.row, block && styles.rowBlock)}>
+      <div data-scroll-row="" {...stylex.props(styles.row, block && styles.rowBlock)}>
         {block ? (
-          <pre tabIndex={0} aria-label={label} {...stylex.props(styles.pre)}>
+          <pre {...stylex.props(styles.pre)}>
             <code>{text}</code>
           </pre>
         ) : (
-          <code {...stylex.props(styles.code)}>{text}</code>
+          <code data-no-scrollbar="" {...stylex.props(styles.code)}>
+            {text}
+          </code>
         )}
         <CopyButton text={text} label="Copy" />
       </div>
@@ -190,35 +198,28 @@ const styles = stylex.create({
     color: { default: "var(--k-text)", ":hover": "var(--k-text)" },
   },
   itemNote: { fontSize: 12, color: "var(--k-faint)" },
+  picker: { display: { default: "none", [NARROW]: "flex" }, justifySelf: "start", maxWidth: "100%", minWidth: 0 },
   selectPill: {
-    display: { default: "none", [NARROW]: "inline-flex" },
+    display: "inline-flex",
     alignItems: "center",
     gap: 6,
-    position: "relative",
-    justifySelf: "start",
     maxWidth: "100%",
+    minWidth: 0,
     height: 36,
     paddingLeft: 14,
+    paddingRight: 12,
+    borderWidth: 0,
     borderRadius: 999,
     backgroundColor: "var(--k-tint)",
-    fontSize: 14,
-    ":focus-within": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
-  },
-  selectLabel: { color: "var(--k-muted)", flexShrink: 0 },
-  select: {
-    appearance: "none",
-    minWidth: 0,
-    height: "100%",
-    paddingRight: 36,
-    borderWidth: 0,
-    backgroundColor: "transparent",
     color: "var(--k-text)",
     font: "inherit",
-    fontWeight: 500,
+    fontSize: 14,
     cursor: "pointer",
-    outline: "none",
   },
-  chevron: { position: "absolute", right: 12, pointerEvents: "none", color: "var(--k-muted)" },
+  selectLabel: { color: "var(--k-muted)", flexShrink: 0 },
+  selectValue: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: 500 },
+  chevron: { flexShrink: 0, color: "var(--k-muted)", transitionProperty: "transform", transitionDuration: "150ms" },
+  chevronOpen: { transform: "rotate(180deg)" },
   panel: { display: "flex", flexDirection: "column", gap: 20, minWidth: 0 },
   panelHead: { display: "flex", flexDirection: "column" },
   h2: { margin: 0, fontSize: 24, lineHeight: "32px", fontWeight: 500, letterSpacing: "-0.02em" },
@@ -283,6 +284,7 @@ const styles = stylex.create({
     whiteSpace: { default: "nowrap", [PHONE]: "normal" },
     overflowWrap: "anywhere",
     scrollbarWidth: "none",
+    overscrollBehaviorX: "contain",
   },
   pre: {
     margin: 0,
@@ -316,5 +318,9 @@ const styles = stylex.create({
     textDecoration: "underline",
     textUnderlineOffset: 3,
     textDecorationColor: "var(--k-line-strong)",
+    // Room and round corners for the focus ring.
+    borderRadius: 6,
+    paddingInline: 4,
+    marginInline: -4,
   },
 })

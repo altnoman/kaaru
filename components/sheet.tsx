@@ -136,7 +136,15 @@ const styles = stylex.create({
     color: "var(--k-text)",
     cursor: "pointer",
   },
-  body: { overflowY: "auto", minHeight: 0, paddingInline: 12, paddingBottom: "max(20px, env(safe-area-inset-bottom))" },
+  body: {
+    overflowY: "auto",
+    overscrollBehavior: "contain",
+    minHeight: 0,
+    paddingInline: 12,
+    // Room for the first item's focus ring, which the scroller would otherwise cut flat.
+    paddingTop: 4,
+    paddingBottom: "max(20px, env(safe-area-inset-bottom))",
+  },
   // The body only sizes the content to the sheet; a part of the content scrolls on its own.
   bodyContentScrolls: { overflowY: "hidden", display: "flex", flexDirection: "column" },
 })

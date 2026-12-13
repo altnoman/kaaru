@@ -120,6 +120,8 @@ const styles = stylex.create({
     fontWeight: 500,
     fontVariantNumeric: "tabular-nums",
     cursor: "pointer",
+    // Inside the segment track, so the ring doesn't spill past its edge.
+    outlineOffset: { default: null, ":focus-visible": -2 },
   },
   optionOn: { backgroundColor: "var(--k-raised)", borderColor: "var(--k-line)", color: "var(--k-text)" },
   size: { marginLeft: "auto", fontSize: 12, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },

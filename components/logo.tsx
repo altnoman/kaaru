@@ -2,7 +2,8 @@ import * as stylex from "@stylexjs/stylex"
 
 import grids from "./logo-grids.json"
 
-const RED = "#e0603f"
+/** The swapped-in piece. Also the moving part of the error pages' drawing (error-art.tsx). */
+export const RED = "#e0603f"
 
 /**
  * Kaaru's mark: a K set from small tiles, the way the library builds pages

@@ -1,7 +1,7 @@
-import Link from "next/link"
 import * as stylex from "@stylexjs/stylex"
 
 import { examples, getCategory, lower, type Variant } from "@/lib/catalog"
+import { CardLink } from "./card-link"
 import { SaveButton } from "./save-button"
 import { ScaledPreview } from "./scaled-preview"
 
@@ -39,9 +39,9 @@ export function VariantTile({ variant, context = "all", aspect = 0.68 }: Props) 
       <SaveButton id={variant.id} name={name} />
       <div {...stylex.props(styles.caption)}>
         <h3 {...stylex.props(styles.name)}>
-          <Link href={`/${variant.id}`} {...stylex.props(styles.link)}>
+          <CardLink href={`/${variant.id}`} draggable={false} {...stylex.props(styles.link)}>
             {name}
-          </Link>
+          </CardLink>
         </h3>
         <p {...stylex.props(styles.meta)}>{meta}</p>
       </div>

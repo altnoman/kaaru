@@ -10,6 +10,10 @@ import { categories, getCategory, lower, variantsOf } from "@/lib/catalog"
 
 type Params = { params: Promise<{ category: string }> }
 
+// Every category is built ahead; an unknown one is a 404 at the routing level, which serves the
+// static app/global-not-found page with full HTML instead of an empty error shell.
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return categories.map((c) => ({ category: c.id }))
 }

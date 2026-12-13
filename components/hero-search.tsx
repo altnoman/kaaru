@@ -426,8 +426,9 @@ const styles = stylex.create({
     outline: "none",
     "::placeholder": { color: "var(--k-faint)" },
   },
-  // 16px on phones so iOS doesn't zoom into the field.
-  inputDock: { fontSize: { default: 14, [PHONE]: 16 } },
+  // 16px on phones and other touch screens (an iPhone on its side is wider than PHONE), so iOS
+  // doesn't zoom into the field.
+  inputDock: { fontSize: { default: 14, [PHONE]: 16, "@media (pointer: coarse)": 16 } },
   clear: {
     flexShrink: 0,
     display: "inline-grid",
@@ -440,6 +441,8 @@ const styles = stylex.create({
     backgroundColor: { default: "transparent", ":hover": "var(--k-fill-hover)" },
     color: "var(--k-muted)",
     cursor: "pointer",
+    // Inside the pill, which already shows that the field has focus.
+    outlineOffset: { default: null, ":focus-visible": -2 },
   },
   clearDock: { width: 30, height: 30 },
   kbd: {
@@ -480,6 +483,7 @@ const styles = stylex.create({
     backgroundColor: { default: "transparent", ":hover": "var(--k-fill-hover)" },
     color: "var(--k-muted)",
     cursor: "pointer",
+    outlineOffset: { default: null, ":focus-visible": -2 },
   },
   colorButton: {
     flexShrink: 0,

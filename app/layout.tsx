@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 import Script from "next/script"
+import { THEME_SCRIPT } from "@/lib/theme-script"
 
 import "./globals.css"
 import "./stylex.css"
@@ -25,6 +26,8 @@ export const metadata: Metadata = {
   authors: [{ name: "Rakibul Islam", url: "https://rakibulism.space" }],
   creator: "Rakibul Islam",
   publisher: "Rakibul Islam",
+  // Sample phone numbers in previews stay drawn text, not iOS call links.
+  formatDetection: { telephone: false, email: false, address: false },
 }
 
 export const viewport: Viewport = {
@@ -37,15 +40,12 @@ export const viewport: Viewport = {
   ],
 }
 
-// Applies a saved light/dark choice before first paint.
-const themeScript = `try{var t=localStorage.getItem("kaaru-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
       <body style={{ fontFamily: "var(--font-sans), ui-sans-serif, system-ui, sans-serif" }}>
         <Script id="kaaru-theme" strategy="beforeInteractive">
-          {themeScript}
+          {THEME_SCRIPT}
         </Script>
         {children}
       </body>

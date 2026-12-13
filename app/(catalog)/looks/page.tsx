@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import * as stylex from "@stylexjs/stylex"
 
+import { CardLink } from "@/components/card-link"
 import { CatalogRail } from "@/components/catalog-rail"
 import { PageHead } from "@/components/page-head"
 import { RailLayout } from "@/components/rail-layout"
@@ -54,9 +54,9 @@ export default function LooksPage() {
                   </div>
                   <div {...stylex.props(styles.caption)}>
                     <h2 {...stylex.props(styles.name)}>
-                      <Link href={`/looks/${f.id}`} {...stylex.props(styles.link)}>
+                      <CardLink href={`/looks/${f.id}`} draggable={false} {...stylex.props(styles.link)}>
                         {f.title}
-                      </Link>
+                      </CardLink>
                     </h2>
                     <p {...stylex.props(styles.meta)}>
                       {f.count} {f.count === 1 ? "component" : "components"} · {f.themes.join(" and ")} · {f.densities.join(", ")}

@@ -1,4 +1,11 @@
 /*
+ * Kaaru's base states live in the lowest layer. StyleX writes every component rule into layers
+ * declared after this one, so a component's own focus ring or outline always wins over the
+ * defaults here (in the catalog shell and inside the previews alike).
+ */
+@layer kaaru-base;
+
+/*
  * Catalog tokens. Neutral canvas, one soft fill for pills, cards and selected
  * states, hairlines instead of shadows. Kaaru's red lives only in the mark.
  */
@@ -15,7 +22,8 @@
   --k-text: #17181a;
   --k-muted: #6a6964;
   --k-faint: #85847e;
-  --k-focus: #17181a;
+  /* Keyboard focus: a soft gray ring, at least 3:1 against the canvas and the fills. */
+  --k-focus: #8c8b86;
   --k-scrim: rgba(23, 24, 26, 0.28);
   --k-bar: rgba(255, 255, 255, 0.82);
   --k-show-light: inline-flex;
@@ -37,7 +45,7 @@
     --k-text: #fafafa;
     --k-muted: #949494;
     --k-faint: #6b6b6b;
-    --k-focus: #fafafa;
+    --k-focus: #707070;
     --k-scrim: rgba(0, 0, 0, 0.6);
     --k-bar: rgba(0, 0, 0, 0.74);
     --k-show-light: none;
@@ -59,7 +67,7 @@
   --k-text: #fafafa;
   --k-muted: #949494;
   --k-faint: #6b6b6b;
-  --k-focus: #fafafa;
+  --k-focus: #707070;
   --k-scrim: rgba(0, 0, 0, 0.6);
   --k-bar: rgba(0, 0, 0, 0.74);
   --k-show-light: none;
@@ -82,8 +90,12 @@ body {
 }
 
 html {
-  /* Anchored sections land below the sticky top bar. */
-  scroll-padding-top: 88px;
+  /* No gray flash on tap and no font bump on rotate: phones show Kaaru's own states only. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Scrollbars in the theme's own grays, light and dark, instead of the system's. */
+  scrollbar-color: var(--k-line-strong) transparent;
 }
 
 body {
@@ -91,9 +103,133 @@ body {
   color: var(--k-text);
 }
 
-:focus-visible {
-  outline: 2px solid var(--k-focus);
-  outline-offset: 2px;
+@layer kaaru-base {
+  /* One focus style everywhere, drawn by Kaaru, not the browser: a soft ring that follows each
+     control's own rounded shape, shown for the keyboard only. A component that draws its own
+     (an inset ring, a ring on the whole card) overrides it from its StyleX layer. */
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--k-focus);
+    outline-offset: 2px;
+  }
+
+  /* A click on blank space in a sheet, or in an open list, can put focus on the frame itself;
+     it never gets a ring. */
+  dialog:focus-visible,
+  [role="listbox"]:focus-visible {
+    outline: none;
+  }
+
+  /* A one-line command that scrolls sideways is a tab stop; its whole pill shows the ring. */
+  [data-scroll-row] > code:focus-visible {
+    outline: none;
+  }
+
+  [data-scroll-row]:has(> code:focus-visible) {
+    outline: 2px solid var(--k-focus);
+    outline-offset: 2px;
+  }
+
+  /* No link drag ghost and no long-press link preview: a card's own pressed state is what shows. */
+  a {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Selection and placeholder in the theme's own colors, not the system's. The caret keeps the
+     default, which follows each field's own text color, previews' fixed palettes included. */
+  ::selection {
+    background-color: var(--k-tint);
+    color: var(--k-text);
+  }
+
+  ::placeholder {
+    color: var(--k-faint);
+    opacity: 1;
+  }
+
+  /* The browser sets its own monospace on code; inside a styled pre it takes the pre's font. */
+  pre code {
+    font: inherit;
+  }
+
+  /* Keyboard focus and #anchors scroll a thing into view only when it is hidden. In the page it
+     lands below the sticky top bar (72px, 56px on phones, plus 8px of air: Chrome centers a
+     focused thing it counts as hidden, so the band of air stays thin) and above Back to top. This is
+     scroll-margin on main's contents, not scroll-padding on <html>: Chrome counts anything inside
+     the page's padding as hidden, sticky bars and the docked search field included, and focusing
+     one would jump the page under it. */
+  main * {
+    scroll-margin-top: 80px;
+    scroll-margin-bottom: 80px;
+  }
+
+  @media (max-width: 639px) {
+    main * {
+      scroll-margin-top: 64px;
+    }
+  }
+
+  /* Under the pinned filter row it lands below the row (RailLayout writes --k-sticky there). */
+  [data-rail-content] * {
+    scroll-margin-top: var(--k-sticky, 80px);
+  }
+
+  /* Sticky things never count as hidden, since they can't scroll away: the top bar, the rail and
+     the pinned row. Dialogs scroll their own lists from their own edges, and a component previewed
+     in the page scrolls itself exactly as it does once installed. */
+  [data-pinned] *,
+  [data-preview] *,
+  main dialog *,
+  [data-rail-content] dialog * {
+    scroll-margin-top: 0;
+    scroll-margin-bottom: 0;
+  }
+}
+
+/* An open sheet or the search palette holds the page still behind it. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
+/* And the page keeps its width while its scrollbar is gone, so nothing behind a modal shifts
+   sideways. Only when it had a scrollbar (data-scrolls, kept current by the boot script in
+   lib/theme-script.ts): a short page, or a preview iframe, would otherwise get narrower. */
+html[data-scrolls]:has(dialog:modal) {
+  scrollbar-gutter: stable;
+}
+
+/* Safari 18.2 to 26.1 has scrollbar-width but no scrollbar-color: draw thin bars in the theme's
+   grays there too. Only there, since those versions also honor scrollbar-width: none, so rows that
+   hide their bar stay hidden; older Safari keeps its own overlay bars. In the base layer, so a
+   scroller that styles its own bars keeps them. */
+@layer kaaru-base {
+  @supports (scrollbar-width: thin) and (not (scrollbar-color: auto)) {
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background-color: var(--k-line-strong);
+      background-clip: padding-box;
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  }
+}
+
+/* Rows that scroll sideways without a visible bar (the pill shelf, one-line commands). */
+[data-no-scrollbar]::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -121,8 +257,3 @@ input[role="combobox"]:focus-visible {
   outline-offset: -2px;
 }
 
-/* Filter pills wrap a native select; the whole pill shows keyboard focus. */
-label:has(> select:focus-visible) {
-  outline: 2px solid var(--k-focus);
-  outline-offset: 2px;
-}

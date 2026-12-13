@@ -32,15 +32,20 @@ const NAV = [
 ]
 
 /** Which top-level section a path belongs to; category and variant pages are Components. */
-function section(pathname: string) {
+function sectionOf(pathname: string) {
   if (pathname === "/looks" || pathname.startsWith("/looks/")) return "/looks"
   if (pathname === "/connect") return "/connect"
   return "/"
 }
 
-export function TopBar() {
+type Props = {
+  /** Overrides the section read from the path; null marks none, as on a 404. */
+  section?: string | null
+}
+
+export function TopBar({ section }: Props = {}) {
   const pathname = usePathname()
-  const current = section(pathname)
+  const current = section === undefined ? sectionOf(pathname) : section
   const [menu, setMenu] = useState(false)
   // Home leads with its own large search, so the bar holds no second one: it keeps a slot that
   // the hero's search docks into once it scrolls under the bar.
@@ -50,7 +55,9 @@ export function TopBar() {
   useEffect(() => setMenu(false), [pathname])
 
   return (
-    <header {...stylex.props(styles.bar, home && styles.barHome)}>
+    // data-pinned: globals.css gives everything inside a negative scroll-margin, so focusing a
+    // control in this sticky bar doesn't scroll the page to clear the scroll-padding.
+    <header data-pinned="bar" {...stylex.props(styles.bar, home && styles.barHome)}>
       {/* Progressive blur: stacked layers, each blurring more and masked to a lower band, so the
           page fades into the bar instead of meeting a hard edge. */}
       <div aria-hidden {...stylex.props(styles.blur)}>
@@ -71,11 +78,12 @@ export function TopBar() {
             </span>
           ) : null}
         </Link>
-        <nav aria-label="Sections" {...stylex.props(styles.nav, docked && styles.navDocked)}>
+        <nav aria-label="Sections" data-hover-group="" {...stylex.props(styles.nav, docked && styles.navDocked)}>
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
+              data-hover-item=""
               aria-current={current === n.href ? "page" : undefined}
               {...stylex.props(styles.navLink, current === n.href && styles.navLinkOn)}
             >
@@ -93,7 +101,7 @@ export function TopBar() {
         </div>
       )}
 
-      <div {...stylex.props(styles.right)}>
+      <div data-hover-group="" {...stylex.props(styles.right)}>
         {/* llms.txt and registry.json, folded into one menu. */}
         <div {...stylex.props(styles.agents, docked && styles.agentsDocked)}>
           <AgentsMenu />
@@ -103,6 +111,7 @@ export function TopBar() {
         <button
           type="button"
           onClick={() => setMenu(true)}
+          data-hover-item=""
           aria-label="Open menu"
           aria-haspopup="dialog"
           {...stylex.props(styles.menuButton, docked && styles.menuButtonDocked)}
@@ -112,12 +121,13 @@ export function TopBar() {
       </div>
 
       <Sheet open={menu} onClose={() => setMenu(false)} title="Menu">
-        <nav aria-label="Sections" {...stylex.props(styles.sheetNav)}>
+        <nav aria-label="Sections" data-hover-group="" {...stylex.props(styles.sheetNav)}>
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
               onClick={() => setMenu(false)}
+              data-hover-item=""
               aria-current={current === n.href ? "page" : undefined}
               {...stylex.props(styles.sheetLink, current === n.href && styles.navLinkOn)}
             >
@@ -126,7 +136,7 @@ export function TopBar() {
           ))}
           <p {...stylex.props(styles.sheetLabel)}>For agents</p>
           {AGENT_FILES.map((f) => (
-            <a key={f.href} href={f.href} {...stylex.props(styles.sheetLink, styles.mono)}>
+            <a key={f.href} href={f.href} data-hover-item="" {...stylex.props(styles.sheetLink, styles.mono)}>
               {f.label}
             </a>
           ))}
@@ -150,7 +160,9 @@ const styles = stylex.create({
     alignItems: "center",
     columnGap: { default: 12, [COMPACT]: 4 },
     height: { default: 72, [PHONE]: 56 },
-    paddingInline: { default: 20, [PHONE]: 12 },
+    // Clear of the notch when a phone is on its side.
+    paddingLeft: { default: "max(20px, env(safe-area-inset-left))", [PHONE]: "max(12px, env(safe-area-inset-left))" },
+    paddingRight: { default: "max(20px, env(safe-area-inset-right))", [PHONE]: "max(12px, env(safe-area-inset-right))" },
   },
   // On home the middle column is the docked search, which takes what room the sides leave.
   barHome: {
@@ -190,7 +202,8 @@ const styles = stylex.create({
     paddingInline: 13,
     borderRadius: 999,
     color: "var(--k-text)",
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    // No hover fill of its own: the flying highlight (components/flying-hover.tsx) is the hover.
+    backgroundColor: "transparent",
     fontSize: 14,
     fontWeight: 500,
     textDecoration: "none",
@@ -198,7 +211,8 @@ const styles = stylex.create({
     transitionProperty: "background-color",
     transitionDuration: "120ms",
   },
-  navLinkOn: { backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" } },
+  // The soft tint, clearly stronger than the flying hover (--k-fill), so a hover never reads as the selection.
+  navLinkOn: { backgroundColor: "var(--k-tint)" },
   center: { display: "flex", justifyContent: "center" },
   dockSlot: {
     display: "flex",
@@ -215,7 +229,8 @@ const styles = stylex.create({
   menuButtonDocked: { display: { default: "none", [COMPACT]: "inline-grid" } },
   phoneHide: { display: { default: "inline", [PHONE]: "none" } },
   phoneOnly: { display: { default: "none", [PHONE]: "inline" } },
-  right: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 4, minWidth: 0 },
+  // Hugs its controls (justifySelf), so its box doesn't stretch across the empty bar.
+  right: { display: "flex", alignItems: "center", justifyContent: "flex-end", justifySelf: "end", gap: 4, minWidth: 0 },
   agents: { display: { default: "flex", [SHEET_NAV]: "none" }, alignItems: "center" },
   menuButton: {
     display: { default: "none", [SHEET_NAV]: "inline-grid" },
@@ -227,7 +242,7 @@ const styles = stylex.create({
     borderStyle: "solid",
     borderColor: "var(--k-line-strong)",
     borderRadius: 999,
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    backgroundColor: "transparent",
     color: "var(--k-text)",
     cursor: "pointer",
   },
@@ -239,7 +254,7 @@ const styles = stylex.create({
     paddingInline: 12,
     borderRadius: 14,
     color: "var(--k-text)",
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    backgroundColor: "transparent",
     fontSize: 16,
     textDecoration: "none",
   },

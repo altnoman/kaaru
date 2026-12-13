@@ -30,13 +30,15 @@ function Command({ label, text, block = false }: { label: string; text: string; 
   return (
     <div {...stylex.props(styles.commandWrap)}>
       <p {...stylex.props(styles.commandLabel)}>{label}</p>
-      <div {...stylex.props(block ? styles.blockRow : styles.commandRow)}>
+      <div data-scroll-row="" {...stylex.props(block ? styles.blockRow : styles.commandRow)}>
         {block ? (
-          <pre tabIndex={0} aria-label={label} {...stylex.props(styles.pre)}>
+          <pre {...stylex.props(styles.pre)}>
             <code>{text}</code>
           </pre>
         ) : (
-          <code {...stylex.props(styles.code)}>{text}</code>
+          <code data-no-scrollbar="" {...stylex.props(styles.code)}>
+            {text}
+          </code>
         )}
         <CopyButton text={text} label="Copy" />
       </div>
@@ -175,6 +177,7 @@ const styles = stylex.create({
     whiteSpace: { default: "nowrap", [PHONE]: "normal" },
     overflowWrap: "anywhere",
     scrollbarWidth: "none",
+    overscrollBehaviorX: "contain",
   },
   pre: {
     margin: 0,

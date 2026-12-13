@@ -3,126 +3,17 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { useRouter } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
+
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Search01Icon } from "@hugeicons/core-free-icons"
+
+import { loadEntries, OPEN_SEARCH, rank, type Entry } from "@/lib/search-index"
 
 // Below this the top bar has no room for the pill, so search becomes an icon button.
 const NARROW = "@media (max-width: 1039px)"
 const PHONE = "@media (max-width: 639px)"
 const LIMIT = 60
 
-type ManifestVariant = {
-  id: string
-  title: string
-  description: string
-  useWhen?: string[]
-  tags: { theme: string; density: string; style?: string[] }
-  fonts?: string[]
-}
-type ManifestCategory = { id: string; title: string; group: string; description: string; variants: ManifestVariant[] }
-type ManifestFamily = { id: string; title: string; count: number; themes: string[] }
-type Manifest = { categories: ManifestCategory[]; families?: ManifestFamily[] }
-
-type Entry = {
-  kind: "look" | "category" | "variant"
-  href: string
-  title: string
-  context: string
-  detail: string
-  meta: string
-  /** Lowercased fields, highest weight first. */
-  fields: [string, number][]
-}
-
-// The manifest is the same file agents read; fetch it once, on first open.
-let cache: Promise<Entry[]> | null = null
-function loadEntries(): Promise<Entry[]> {
-  cache ??= fetch("/registry.json")
-    .then((r) => r.json() as Promise<Manifest>)
-    .then((m) => [
-      // Looks first: "graphite" or "hookflash" should land on the whole family.
-      ...(m.families ?? []).map((f) => ({
-        kind: "look" as const,
-        href: `/looks/${f.id}`,
-        title: f.title,
-        context: "Look",
-        detail: `Every part drawn in the ${f.title} look, ${f.themes.join(" and ")}.`,
-        meta: `${f.count} ${f.count === 1 ? "component" : "components"}`,
-        fields: [
-          [f.title.toLowerCase(), 7],
-          [f.id, 6],
-          [["look", "family", ...f.themes].join(" "), 2],
-        ] as [string, number][],
-      })),
-      ...m.categories.flatMap((c) => [
-        {
-          kind: "category" as const,
-          href: `/${c.id}`,
-          title: c.title,
-          context: c.group,
-          detail: c.description,
-          meta: `${c.variants.length} ${c.variants.length === 1 ? "variant" : "variants"}`,
-          fields: [
-            [c.title.toLowerCase(), 6],
-            [c.id, 5],
-            [c.group.toLowerCase(), 2],
-            [c.description.toLowerCase(), 1],
-          ] as [string, number][],
-        },
-        ...c.variants.map((v) => ({
-          kind: "variant" as const,
-          href: `/${v.id}`,
-          title: v.title,
-          context: c.title,
-          detail: v.description,
-          meta: [v.tags.theme, v.tags.density].join(" · "),
-          fields: [
-            [v.title.toLowerCase(), 6],
-            [c.title.toLowerCase(), 5],
-            [v.id, 4],
-            [[v.tags.theme, v.tags.density, ...(v.tags.style ?? []), ...(v.fonts ?? [])].join(" ").toLowerCase(), 3],
-            [v.description.toLowerCase(), 1],
-            [(v.useWhen ?? []).join(" ").toLowerCase(), 1],
-          ] as [string, number][],
-        })),
-      ]),
-    ])
-    .catch((e) => {
-      cache = null
-      throw e
-    })
-  return cache
-}
-
-/**
- * Every word must match somewhere; matches in titles and at word starts count most. When nothing
- * matches every word, the closest results (most words matched) come back instead, marked loose.
- */
-function rank(entries: Entry[], query: string): { results: Entry[]; loose: boolean } {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  if (!words.length) return { results: entries.filter((e) => e.kind !== "variant"), loose: false }
-  const scored: { e: Entry; score: number; hits: number }[] = []
-  for (const e of entries) {
-    let score = 0
-    let hits = 0
-    for (const w of words) {
-      let best = 0
-      for (const [text, weight] of e.fields) {
-        const at = text.indexOf(w)
-        if (at < 0) continue
-        const startsWord = at === 0 || /[\s/·,-]/.test(text[at - 1])
-        best = Math.max(best, weight * (startsWord ? 2 : 1))
-      }
-      if (best) hits++
-      score += best
-    }
-    if (hits) scored.push({ e, score: score + (e.kind === "look" ? 4 : e.kind === "category" ? 3 : 0), hits })
-  }
-  const exact = scored.filter((x) => x.hits === words.length)
-  const pool = exact.length ? exact : scored
-  const results = pool.sort((a, b) => b.hits - a.hits || b.score - a.score || a.e.title.localeCompare(b.e.title)).map((x) => x.e)
-  return { results, loose: !exact.length && results.length > 0 }
-}
 
 export function Search() {
   const router = useRouter()
@@ -163,8 +54,18 @@ export function Search() {
         show()
       }
     }
+    // openSearch() from elsewhere on the page, with any words it brings already typed.
+    const onOpen = (e: Event) => {
+      const words = e instanceof CustomEvent && typeof e.detail?.query === "string" ? e.detail.query : ""
+      if (words) setQuery(words)
+      show()
+    }
     window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
+    window.addEventListener(OPEN_SEARCH, onOpen)
+    return () => {
+      window.removeEventListener("keydown", onKey)
+      window.removeEventListener(OPEN_SEARCH, onOpen)
+    }
   }, [show])
 
   useEffect(() => {
@@ -219,7 +120,14 @@ export function Search() {
         }}
         {...stylex.props(styles.dialog)}
       >
-        <div {...stylex.props(styles.panel)}>
+        <div
+          // A press on blank space or a result would move focus out of the field and take the caret
+          // with it; only real controls take focus here. Results still open on click.
+          onMouseDown={(e) => {
+            if (!(e.target instanceof Element) || !e.target.closest("input, button, a")) e.preventDefault()
+          }}
+          {...stylex.props(styles.panel)}
+        >
           <div {...stylex.props(styles.field)}>
             <HugeiconsIcon icon={Search01Icon} size={17} strokeWidth={1.7} {...stylex.props(styles.fieldIcon)} />
             <input
@@ -254,7 +162,8 @@ export function Search() {
                   : "Looks and categories · type to search every component"}
           </p>
 
-          <ul ref={listRef} id={listId} role="listbox" aria-label="Results" {...stylex.props(styles.list)}>
+          {/* tabIndex -1: an overflowing list is otherwise a tab stop, and arrows would scroll it instead of moving the highlight. */}
+          <ul ref={listRef} id={listId} role="listbox" aria-label="Results" tabIndex={-1} {...stylex.props(styles.list)}>
             {results.map((r, i) => (
               <li
                 key={r.href}
@@ -367,7 +276,7 @@ const styles = stylex.create({
     "::-webkit-search-cancel-button": { display: "none" },
   },
   status: { margin: 0, paddingBlock: 10, paddingInline: 18, fontSize: 12, color: "var(--k-faint)", flexShrink: 0 },
-  list: { listStyle: "none", margin: 0, padding: 8, paddingTop: 0, overflowY: "auto", minHeight: 0 },
+  list: { listStyle: "none", margin: 0, padding: 8, paddingTop: 0, overflowY: "auto", overscrollBehavior: "contain", minHeight: 0 },
   option: {
     display: "flex",
     flexDirection: "column",

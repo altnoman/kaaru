@@ -13,6 +13,10 @@ import { families, getFamily, variantsOfFamily } from "@/lib/catalog"
 
 type Params = { params: Promise<{ family: string }> }
 
+// Only the ids listed below exist; any other 404s at the router, with the static 404 page,
+// instead of rendering the page shell and calling notFound() inside it.
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return families.map((f) => ({ family: f.id }))
 }
@@ -55,5 +59,9 @@ const styles = stylex.create({
     gap: 4,
     color: { default: "var(--k-muted)", ":hover": "var(--k-text)" },
     textDecoration: "none",
+    // Room and round corners for the focus ring.
+    borderRadius: 6,
+    paddingInline: 4,
+    marginInline: -4,
   },
 })

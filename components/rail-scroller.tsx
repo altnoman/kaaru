@@ -140,7 +140,13 @@ const styles = stylex.create({
     // off. The hint below shows there is more instead.
     scrollbarWidth: "none",
     "::-webkit-scrollbar": { display: "none" },
+    // Never sideways: with overflowY auto, overflowX would compute to auto too, and anything
+    // wider than the rail would make it scroll left and right.
+    overflowX: "hidden",
     paddingBottom: 56,
+    // Tabbing down the rail stops with the focused link above the fade and the hint.
+    scrollPaddingTop: 4,
+    scrollPaddingBottom: 104,
   },
   // The list fades out under the hint instead of being cut by its edge.
   fade: {
