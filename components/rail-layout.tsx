@@ -6,6 +6,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Menu01Icon } from "@hugeicons/core-free-icons"
 
+import { RailScroller } from "./rail-scroller"
 import { Sheet } from "./sheet"
 
 const WIDE = "@media (min-width: 860px)"
@@ -26,7 +27,9 @@ export function RailLayout({ rail, toolbar, children }: Props) {
 
   return (
     <div {...stylex.props(styles.body)}>
-      <aside {...stylex.props(styles.rail)}>{rail}</aside>
+      <aside {...stylex.props(styles.rail)}>
+        <RailScroller>{rail}</RailScroller>
+      </aside>
       <div {...stylex.props(styles.content)}>
         <div {...stylex.props(styles.toolbar, !toolbar && styles.toolbarNarrowOnly)}>
           <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" {...stylex.props(styles.browse)}>
@@ -51,18 +54,13 @@ const styles = stylex.create({
     columnGap: 48,
     alignItems: "start",
   },
+  // Sticky beside the grid; RailScroller does the scrolling inside this height.
   rail: {
-    display: { default: "block", [NARROW]: "none" },
+    display: { default: "flex", [NARROW]: "none" },
+    flexDirection: "column",
     position: "sticky",
     top: 20,
     maxHeight: "calc(100dvh - 40px)",
-    overflowY: "auto",
-    overscrollBehavior: "contain",
-    // No visible bar: with "always show scroll bars" on, it sat on top of the counts and cut them
-    // off. The rail still scrolls with the wheel, trackpad and keyboard.
-    scrollbarWidth: "none",
-    "::-webkit-scrollbar": { display: "none" },
-    paddingBottom: 20,
   },
   content: { minWidth: 0, display: "flex", flexDirection: "column", gap: 24 },
   // Below 860px the controls sit in one row that scrolls sideways, edge to edge, like a pill shelf.
