@@ -60,6 +60,20 @@ Or run the server locally on stdio, which can also write components into your pr
 claude mcp add kaaru -- npx -y kaaru mcp
 ```
 
+### Other tools
+
+Most clients take this in their MCP config (`mcp.json`, `mcp_config.json`, settings):
+
+```json
+{ "mcpServers": { "kaaru": { "url": "https://kaaru-components-lib.vercel.app/mcp" } } }
+```
+
+```json
+{ "mcpServers": { "kaaru": { "command": "npx", "args": ["-y", "kaaru", "mcp"] } } }
+```
+
+Keys differ in a few tools: Gemini CLI uses `httpUrl`, Cline wants `"type": "streamableHttp"`, Roo Code `"type": "streamable-http"`, Zed `context_servers`, opencode `mcp.servers` and Codex TOML. The exact setup for 21 tools, including Grok Build (Cursor), VS Code, Devin Desktop (Windsurf), Zed, JetBrains, Codex, Gemini CLI, Copilot CLI, Cline, Claude Desktop, ChatGPT and LM Studio, with one-click installs where the tool has them, is at https://kaaru-components-lib.vercel.app/connect.
+
 `kaaru mcp` takes `--registry` (or `KAARU_REGISTRY`) like the other commands, and `--dir` to change the default folder for `add_components`.
 
 | Tool | What it does |

@@ -20,6 +20,20 @@ npx kaaru add sidebar/hookflash kpi/hookflash chart-stacked/hookflash
 
 That copies each component and its category's props into `components/kaaru/<category>/` and prints the dependencies to install. Variants are React + StyleX, with icons from Hugeicons and charts drawn in SVG.
 
+### Or over MCP
+
+Kaaru is also an MCP server, so an agent can search, read and add components as tools:
+
+```bash
+claude mcp add --transport http kaaru https://kaaru-components-lib.vercel.app/mcp
+```
+
+```bash
+claude mcp add kaaru -- npx -y kaaru mcp
+```
+
+The first is remote and read-only; the second runs locally and can write files. Setup for 21 agents, editors and apps (Grok Build/Cursor, VS Code, Devin Desktop/Windsurf, Zed, JetBrains, Codex, Gemini CLI, Cline, Claude Desktop, ChatGPT and more), with one-click installs, is at **https://kaaru-components-lib.vercel.app/connect**.
+
 ## What's in the library
 
 414 variants across 42 categories, ported from 22 finished dashboard projects and three client projects (Airtime, Backhaul, Busylamp, Crossbar, Dialtone, Hookflash, Huntgroup, Keepalive, Loopback, Multiplex, Offhook, Partyline, Patchbay, Pickup, Ratedeck, Ringback, Sidetone, Switchboard, Tandem, Trunkcall, Wallboard, Whisper). Each variant is named after the project it came from (client work is named by its look instead, like `route-map/compass`), keeps that project's look, and takes its category's shared props. Every variant records its source project and its typeface in `meta.json`.

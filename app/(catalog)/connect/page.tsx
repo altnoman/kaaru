@@ -2,8 +2,10 @@ import type { Metadata } from "next"
 import * as stylex from "@stylexjs/stylex"
 
 import { CopyButton } from "@/components/copy-button"
+import { McpClients } from "@/components/mcp-clients"
 import { PageHead } from "@/components/page-head"
 import { MCP_URL } from "@/lib/catalog"
+import { GENERIC, MCP_CLIENTS } from "@/lib/mcp-clients"
 
 export const metadata: Metadata = {
   title: "MCP",
@@ -13,11 +15,7 @@ export const metadata: Metadata = {
 const PHONE = "@media (max-width: 639px)"
 const NARROW = "@media (max-width: 959px)"
 
-const REMOTE_CLAUDE = `claude mcp add --transport http kaaru ${MCP_URL}`
 const LOCAL = "npx -y kaaru mcp"
-const LOCAL_CLAUDE = `claude mcp add kaaru -- ${LOCAL}`
-const LOCAL_JSON = JSON.stringify({ mcpServers: { kaaru: { command: "npx", args: ["-y", "kaaru", "mcp"] } } }, null, 2)
-const REMOTE_JSON = JSON.stringify({ mcpServers: { kaaru: { type: "http", url: MCP_URL } } }, null, 2)
 
 const TOOLS: { name: string; does: string; where: "Remote and local" | "Local only" }[] = [
   { name: "list_categories", does: "Every category, its group and how many looks it comes in.", where: "Remote and local" },
@@ -63,10 +61,7 @@ export default function McpPage() {
             <p {...stylex.props(styles.sub)}>Nothing to install. Your agent reads from Kaaru over HTTP and writes the files itself.</p>
           </div>
           <Command label="Server URL" text={MCP_URL} />
-          <Command label="Claude Code" text={REMOTE_CLAUDE} />
-          <Command label="Other clients (mcp.json)" text={REMOTE_JSON} block />
         </section>
-
         <section aria-labelledby="local" {...stylex.props(styles.card)}>
           <div>
             <h2 id="local" {...stylex.props(styles.h2)}>
@@ -74,11 +69,38 @@ export default function McpPage() {
             </h2>
             <p {...stylex.props(styles.sub)}>Runs in your project over stdio, so it can also add components for you.</p>
           </div>
-          <Command label="Run it" text={LOCAL} />
-          <Command label="Claude Code" text={LOCAL_CLAUDE} />
-          <Command label="Other clients (mcp.json)" text={LOCAL_JSON} block />
+          <Command label="Command" text={LOCAL} />
         </section>
       </div>
+
+      <section aria-labelledby="setup" {...stylex.props(styles.setup)}>
+        <div>
+          <h2 id="setup" {...stylex.props(styles.h2)}>
+            Set it up in your tool
+          </h2>
+          <p {...stylex.props(styles.sub)}>
+            {MCP_CLIENTS.length} agents, editors and apps. Each one names its keys a little differently, so copy the version for yours.
+          </p>
+        </div>
+        <McpClients clients={MCP_CLIENTS} />
+      </section>
+
+      <section aria-labelledby="other" {...stylex.props(styles.setup)}>
+        <div>
+          <h2 id="other" {...stylex.props(styles.h2)}>
+            Any other tool
+          </h2>
+          <p {...stylex.props(styles.sub)}>Most MCP clients read this shape. If yours wants a transport for the URL, choose Streamable HTTP.</p>
+        </div>
+        <div {...stylex.props(styles.ways)}>
+          <div {...stylex.props(styles.card)}>
+            <Command label="Remote" text={GENERIC.remote} block />
+          </div>
+          <div {...stylex.props(styles.card)}>
+            <Command label="Local" text={GENERIC.local} block />
+          </div>
+        </div>
+      </section>
 
       <section aria-labelledby="tools" {...stylex.props(styles.tools)}>
         <div>
@@ -164,6 +186,7 @@ const styles = stylex.create({
     fontSize: 12.5,
     lineHeight: 1.6,
   },
+  setup: { display: "flex", flexDirection: "column", gap: 24, marginTop: 72 },
   tools: { display: "flex", flexDirection: "column", gap: 16, marginTop: 72, maxWidth: 1080 },
   toolList: { listStyle: "none", margin: 0, padding: 0 },
   tool: {

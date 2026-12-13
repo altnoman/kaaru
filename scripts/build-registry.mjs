@@ -149,7 +149,7 @@ const llms = [
   "",
   "Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.",
   "",
-  "MCP: connect `https://kaaru-components-lib.vercel.app/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio).",
+  "MCP: connect `https://kaaru-components-lib.vercel.app/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru-components-lib.vercel.app/connect",
   "",
   `Library version ${LIBRARY_VERSION}: ${variants.length} variants in ${categories.length} categories. The version is the build date; check it to see if the catalog changed.`,
   "",
