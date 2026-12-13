@@ -40,6 +40,10 @@ const rise = stylex.keyframes({
 export function HeroSearch({ title, subtitle, ...shared }: Props) {
   const [example, setExample] = useState(0)
   const [docked, setDockedState] = useState(false)
+  // A search started in the bar stays in the bar: the hero folds away and the results start right
+  // under it, however few there are. It comes back once the search is cleared and left.
+  const [held, setHeld] = useState(false)
+  const heldNow = useRef(false)
   const row = useRef<HTMLDivElement>(null)
   const heroInput = useRef<HTMLInputElement>(null)
   const dockInput = useRef<HTMLInputElement>(null)
@@ -48,7 +52,9 @@ export function HeroSearch({ title, subtitle, ...shared }: Props) {
   // When the field moves while someone is typing in it, which copy gets the focus and the caret.
   const handoff = useRef<{ to: "hero" | "dock"; caret: number } | null>(null)
   const slot = useDockSlot()
-  const { query } = shared
+  const { query, color } = shared
+  const searching = useRef(false)
+  searching.current = !!query || (!!color && color !== "all")
 
   useEffect(() => {
     if (query || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -66,7 +72,7 @@ export function HeroSearch({ title, subtitle, ...shared }: Props) {
       const bar = document.querySelector("header")?.getBoundingClientRect().height ?? 72
       const bottom = el.getBoundingClientRect().bottom
       const short = document.documentElement.scrollHeight - window.innerHeight < bottom + window.scrollY - bar
-      const next = bottom <= bar || (dockFocused.current && short)
+      const next = heldNow.current || bottom <= bar || (dockFocused.current && short)
       if (next !== dockedNow.current) {
         dockedNow.current = next
         // The input being typed in moves; the other copy takes over the focus and the caret.
@@ -111,21 +117,44 @@ export function HeroSearch({ title, subtitle, ...shared }: Props) {
     return () => window.removeEventListener("keydown", onKey)
   }, [docked, slot])
 
-  // Typing in the docked field: bring the top of the results up under the bar, so the first
-  // matches are what people see, without scrolling the hero back into view.
+  // Searching from the bar holds it there; the hero folds away (see `held`) and the page goes back
+  // to the top, so the first matches sit right under the bar and the filter row.
+  const hold = () => {
+    if (heldNow.current) return
+    heldNow.current = true
+    setHeld(true)
+  }
+  const release = () => {
+    if (!heldNow.current || dockFocused.current || searching.current) return
+    heldNow.current = false
+    setHeld(false)
+  }
   const onDockQuery = (q: string) => {
     shared.onQuery(q)
-    const el = row.current
-    if (!el) return
-    const bar = document.querySelector("header")?.getBoundingClientRect().height ?? 72
-    const anchor = Math.ceil(el.getBoundingClientRect().bottom + window.scrollY - bar + 1)
-    if (window.scrollY > anchor) window.scrollTo({ top: anchor })
+    if (q.trim()) hold()
+    if (heldNow.current && window.scrollY > 0) window.scrollTo({ top: 0 })
   }
+  const onDockColor = (c: string) => {
+    shared.onColor(c)
+    if (c && c !== "all") hold()
+    if (heldNow.current && window.scrollY > 0) window.scrollTo({ top: 0 })
+  }
+
+  // Folding the hero away moves the results up by its height: start them at the top of the page.
+  useLayoutEffect(() => {
+    if (held) window.scrollTo({ top: 0 })
+    window.dispatchEvent(new Event("scroll"))
+  }, [held])
+
+  // Cleared from outside the field (Browse's "Clear filters", the chip's remove button), the hold ends.
+  useEffect(() => {
+    if (!query && (!color || color === "all")) release()
+  }, [query, color])
 
   const placeholder = `Search ${EXAMPLES[example]}`
 
   return (
-    <section aria-labelledby="hero-title" {...stylex.props(styles.hero)}>
+    <section aria-labelledby="hero-title" {...stylex.props(styles.hero, held && styles.heroHeld)}>
       <h1 id="hero-title" {...stylex.props(styles.title)}>
         {title}
       </h1>
@@ -143,13 +172,16 @@ export function HeroSearch({ title, subtitle, ...shared }: Props) {
               <Controls
                 {...shared}
                 onQuery={onDockQuery}
+                onColor={onDockColor}
                 size="dock"
                 // The dock can be under 200px wide on phones; the cycling examples stay in the hero.
                 placeholder="Search"
                 inputRef={dockInput}
                 onFocusChange={(f) => {
                   dockFocused.current = f
-                  if (!f) window.dispatchEvent(new Event("scroll"))
+                  if (f) return
+                  release()
+                  window.dispatchEvent(new Event("scroll"))
                 }}
               />
             </div>,
@@ -321,6 +353,7 @@ const styles = stylex.create({
     transitionDuration: "200ms",
   },
   heroRowDocked: { opacity: 0 },
+  heroHeld: { display: "none" },
   searchRow: {
     position: "relative",
     display: "flex",
