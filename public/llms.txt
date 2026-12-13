@@ -12,7 +12,7 @@
 
 Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.
 
-Library version 2026.12.13: 423 variants in 35 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.13: 424 variants in 36 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -2372,6 +2372,48 @@ White 26px-rounded tile with a light 44px figure over a row of tiny ink stems wh
 - Use when: Rows of three or four headline numbers on a light dashboard; When the shape of the period matters more than exact points
 - Avoid when: Dark interfaces; Trends that need axes or exact values
 - Add: `npx kaaru add kpi/whisper`
+
+## Stat rows (`stat-row`)
+
+A few headline figures in one frame, each with a small picture of what it means: a target, a share, a change or a comparison.
+
+```ts
+export type StatVisual =
+  /** Value against a target, as shares from 0 to 1. A shortfall shows up to the target mark. */
+  | { kind: "target"; value: number; target: number }
+  /** A share of a whole (0 to 1), drawn as slots, e.g. seats or channels in use. */
+  | { kind: "share"; value: number; slots?: number }
+  /** A change between two points in time, e.g. last year to this year. */
+  | { kind: "change"; from: number; to: number; fromLabel: string; toLabel: string; min: number; max: number }
+  /** Two or three periods as stacked bars. `value` is a share of the longest bar (0 to 1). */
+  | { kind: "compare"; rows: { label: string; value: number; current?: boolean }[] }
+
+export type Stat = {
+  id: string
+  label: string
+  /** The figure, formatted, e.g. "92.4%". */
+  value: string
+  /** Context at the top right, e.g. "Target 95%" or "2025, down from 20.7%". */
+  note?: string
+  visual?: StatVisual
+}
+
+export type StatRowProps = {
+  stats: Stat[]
+  /** Accessible name for the row. */
+  label?: string
+}
+```
+
+### stat-row/graphite — Graphite
+
+Four headline figures as one ledger with hairline columns, each over its own picture: a blue bar with an ink target notch and red-hatched shortfall, a row of thin slots, a slope from a hollow then-dot to a red now-dot, or two stacked period bars.
+
+- Tags: light, compact, flat, hairline, ledger, data-blue
+- Typeface: SF Pro (load it in your app; the component inherits the font)
+- Use when: The top of an overview, where four figures each need their own kind of context; Figures measured against a target, a whole, last period or several periods
+- Avoid when: More than four figures in one row; Dark interfaces
+- Add: `npx kaaru add stat-row/graphite`
 
 ## Live strips (`live-now`)
 

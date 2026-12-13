@@ -72,6 +72,12 @@
     "description": "One headline number with its change and a hint of history."
   },
   {
+    "id": "stat-row",
+    "title": "Stat rows",
+    "group": "Data",
+    "description": "A few headline figures in one frame, each with a small picture of what it means: a target, a share, a change or a comparison."
+  },
+  {
     "id": "live-now",
     "title": "Live strips",
     "group": "Data",

@@ -1,8 +1,8 @@
 {
   "name": "kaaru",
   "version": "2026.12.13",
-  "variantCount": 423,
-  "categoryCount": 35,
+  "variantCount": 424,
+  "categoryCount": 36,
   "license": "Apache-2.0",
   "homepage": "https://kaaru-components-lib.vercel.app",
   "description": "Components for AI agents: many styled variants per component, one set of props per category.",
@@ -7755,6 +7755,50 @@
           ],
           "source": "whisper",
           "add": "npx kaaru add kpi/whisper"
+        }
+      ]
+    },
+    {
+      "id": "stat-row",
+      "title": "Stat rows",
+      "group": "Data",
+      "description": "A few headline figures in one frame, each with a small picture of what it means: a target, a share, a change or a comparison.",
+      "props": "export type StatVisual =\n  /** Value against a target, as shares from 0 to 1. A shortfall shows up to the target mark. */\n  | { kind: \"target\"; value: number; target: number }\n  /** A share of a whole (0 to 1), drawn as slots, e.g. seats or channels in use. */\n  | { kind: \"share\"; value: number; slots?: number }\n  /** A change between two points in time, e.g. last year to this year. */\n  | { kind: \"change\"; from: number; to: number; fromLabel: string; toLabel: string; min: number; max: number }\n  /** Two or three periods as stacked bars. `value` is a share of the longest bar (0 to 1). */\n  | { kind: \"compare\"; rows: { label: string; value: number; current?: boolean }[] }\n\nexport type Stat = {\n  id: string\n  label: string\n  /** The figure, formatted, e.g. \"92.4%\". */\n  value: string\n  /** Context at the top right, e.g. \"Target 95%\" or \"2025, down from 20.7%\". */\n  note?: string\n  visual?: StatVisual\n}\n\nexport type StatRowProps = {\n  stats: Stat[]\n  /** Accessible name for the row. */\n  label?: string\n}",
+      "variants": [
+        {
+          "id": "stat-row/graphite",
+          "title": "Graphite",
+          "description": "Four headline figures as one ledger with hairline columns, each over its own picture: a blue bar with an ink target notch and red-hatched shortfall, a row of thin slots, a slope from a hollow then-dot to a red now-dot, or two stacked period bars.",
+          "useWhen": [
+            "The top of an overview, where four figures each need their own kind of context",
+            "Figures measured against a target, a whole, last period or several periods"
+          ],
+          "avoidWhen": [
+            "More than four figures in one row",
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "ledger",
+              "data-blue"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 1200,
+            "height": 104
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add stat-row/graphite"
         }
       ]
     },

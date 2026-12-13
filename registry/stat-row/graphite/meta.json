@@ -1,0 +1,17 @@
+{
+  "title": "Graphite",
+  "description": "Four headline figures as one ledger with hairline columns, each over its own picture: a blue bar with an ink target notch and red-hatched shortfall, a row of thin slots, a slope from a hollow then-dot to a red now-dot, or two stacked period bars.",
+  "useWhen": [
+    "The top of an overview, where four figures each need their own kind of context",
+    "Figures measured against a target, a whole, last period or several periods"
+  ],
+  "avoidWhen": [
+    "More than four figures in one row",
+    "Dark interfaces"
+  ],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "ledger", "data-blue"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 1200, "height": 104 },
+  "source": "client project",
+  "fonts": ["SF Pro"]
+}

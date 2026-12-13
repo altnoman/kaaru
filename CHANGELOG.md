@@ -28,6 +28,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-13
 
+- New category: stat rows, a few headline figures in one frame, each with a target bar, slots, a change slope or stacked period bars. **Graphite** is its first variant, ported faithfully from the client project's ledger (the earlier live-strip port had flattened all four cells into one slot row).
 - **Graphite**, 27 variants from a client project, named by their look: graphite grays, sky-blue data, one red action, and colored workspace tiles in the sidebar. Frame pieces (sidebar, top bar, page header, mobile header, tab bar, tabs, card, table, meter, drawer, quick actions, command palette, verdict) and data pieces (KPI, live strip, list, line, bar, two stacked and a squares chart, heatmap, gauge, sparkline, variance bars, deadline strip, and a lane timeline in the source's ring-and-trail board style).
 
 ### 2026-12-10

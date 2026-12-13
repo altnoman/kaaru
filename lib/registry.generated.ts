@@ -213,6 +213,7 @@ import Ex_kpi_tandem from "@/registry/kpi/tandem/example"
 import Ex_kpi_trunkcall from "@/registry/kpi/trunkcall/example"
 import Ex_kpi_wallboard from "@/registry/kpi/wallboard/example"
 import Ex_kpi_whisper from "@/registry/kpi/whisper/example"
+import Ex_stat_row_graphite from "@/registry/stat-row/graphite/example"
 import Ex_live_now_busylamp from "@/registry/live-now/busylamp/example"
 import Ex_live_now_crossbar from "@/registry/live-now/crossbar/example"
 import Ex_live_now_dialtone from "@/registry/live-now/dialtone/example"
@@ -770,6 +771,16 @@ export const categories: Category[] = [
       "kpi/trunkcall",
       "kpi/wallboard",
       "kpi/whisper"
+    ]
+  },
+  {
+    "id": "stat-row",
+    "title": "Stat rows",
+    "group": "Data",
+    "description": "A few headline figures in one frame, each with a small picture of what it means: a target, a share, a change or a comparison.",
+    "props": "export type StatVisual =\n  /** Value against a target, as shares from 0 to 1. A shortfall shows up to the target mark. */\n  | { kind: \"target\"; value: number; target: number }\n  /** A share of a whole (0 to 1), drawn as slots, e.g. seats or channels in use. */\n  | { kind: \"share\"; value: number; slots?: number }\n  /** A change between two points in time, e.g. last year to this year. */\n  | { kind: \"change\"; from: number; to: number; fromLabel: string; toLabel: string; min: number; max: number }\n  /** Two or three periods as stacked bars. `value` is a share of the longest bar (0 to 1). */\n  | { kind: \"compare\"; rows: { label: string; value: number; current?: boolean }[] }\n\nexport type Stat = {\n  id: string\n  label: string\n  /** The figure, formatted, e.g. \"92.4%\". */\n  value: string\n  /** Context at the top right, e.g. \"Target 95%\" or \"2025, down from 20.7%\". */\n  note?: string\n  visual?: StatVisual\n}\n\nexport type StatRowProps = {\n  stats: Stat[]\n  /** Accessible name for the row. */\n  label?: string\n}",
+    "variants": [
+      "stat-row/graphite"
     ]
   },
   {
@@ -9048,6 +9059,42 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "stat-row/graphite",
+    "category": "stat-row",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "Four headline figures as one ledger with hairline columns, each over its own picture: a blue bar with an ink target notch and red-hatched shortfall, a row of thin slots, a slope from a hollow then-dot to a red now-dot, or two stacked period bars.",
+    "useWhen": [
+      "The top of an overview, where four figures each need their own kind of context",
+      "Figures measured against a target, a whole, last period or several periods"
+    ],
+    "avoidWhen": [
+      "More than four figures in one row",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "ledger",
+        "data-blue"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 1200,
+      "height": 104
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "live-now/busylamp",
     "category": "live-now",
     "slug": "busylamp",
@@ -16911,6 +16958,7 @@ export const examples: Record<string, ComponentType> = {
   "kpi/trunkcall": Ex_kpi_trunkcall,
   "kpi/wallboard": Ex_kpi_wallboard,
   "kpi/whisper": Ex_kpi_whisper,
+  "stat-row/graphite": Ex_stat_row_graphite,
   "live-now/busylamp": Ex_live_now_busylamp,
   "live-now/crossbar": Ex_live_now_crossbar,
   "live-now/dialtone": Ex_live_now_dialtone,
