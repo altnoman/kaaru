@@ -10,7 +10,7 @@ export type RailFamily = { id: string; title: string; count: number }
 
 type Props = { categories: RailCategory[]; families: RailFamily[]; total: number }
 
-/** The left rail: every category by group and every look, each with its count. */
+/** The left rail: the agent links first (people hunted for them at the bottom), then every category by group and every look, each with its count. */
 export function Rail({ categories, families, total }: Props) {
   const pathname = usePathname()
   // The rail renders twice (beside the grid and in the phone sheet), so ids need a prefix.
@@ -44,24 +44,6 @@ export function Rail({ categories, families, total }: Props) {
         </li>
       </ul>
 
-      {groups.map((g) => (
-        <section key={g} aria-labelledby={`${uid}-${g}`} {...stylex.props(styles.group)}>
-          <h2 id={`${uid}-${g}`} {...stylex.props(styles.heading)}>
-            {g}
-          </h2>
-          <ul {...stylex.props(styles.list)}>
-            {categories.filter((c) => c.group === g).map((c) => item(`/${c.id}`, c.title, c.count))}
-          </ul>
-        </section>
-      ))}
-
-      <section aria-labelledby={`${uid}-looks`} {...stylex.props(styles.group)}>
-        <h2 id={`${uid}-looks`} {...stylex.props(styles.heading)}>
-          Looks
-        </h2>
-        <ul {...stylex.props(styles.list)}>{families.map((f) => item(`/looks/${f.id}`, f.title, f.count))}</ul>
-      </section>
-
       <section aria-labelledby={`${uid}-agents`} {...stylex.props(styles.group)}>
         <h2 id={`${uid}-agents`} {...stylex.props(styles.heading)}>
           For agents
@@ -84,6 +66,25 @@ export function Rail({ categories, families, total }: Props) {
           </li>
         </ul>
       </section>
+
+      {groups.map((g) => (
+        <section key={g} aria-labelledby={`${uid}-${g}`} {...stylex.props(styles.group)}>
+          <h2 id={`${uid}-${g}`} {...stylex.props(styles.heading)}>
+            {g}
+          </h2>
+          <ul {...stylex.props(styles.list)}>
+            {categories.filter((c) => c.group === g).map((c) => item(`/${c.id}`, c.title, c.count))}
+          </ul>
+        </section>
+      ))}
+
+      <section aria-labelledby={`${uid}-looks`} {...stylex.props(styles.group)}>
+        <h2 id={`${uid}-looks`} {...stylex.props(styles.heading)}>
+          Looks
+        </h2>
+        <ul {...stylex.props(styles.list)}>{families.map((f) => item(`/looks/${f.id}`, f.title, f.count))}</ul>
+      </section>
+
     </nav>
   )
 }
