@@ -58,7 +58,10 @@ const styles = stylex.create({
     maxHeight: "calc(100dvh - 40px)",
     overflowY: "auto",
     overscrollBehavior: "contain",
-    scrollbarWidth: "thin",
+    // No visible bar: with "always show scroll bars" on, it sat on top of the counts and cut them
+    // off. The rail still scrolls with the wheel, trackpad and keyboard.
+    scrollbarWidth: "none",
+    "::-webkit-scrollbar": { display: "none" },
     paddingBottom: 20,
   },
   content: { minWidth: 0, display: "flex", flexDirection: "column", gap: 24 },
