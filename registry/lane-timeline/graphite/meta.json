@@ -1,0 +1,35 @@
+{
+  "title": "Graphite",
+  "description": "Lanes on one shared time axis, each with a small blue ring on the left that fills with time present and shows the minutes. The time present is a comet tail fading in from the join, with breadcrumbs at every tick it stayed through and a ringed head where it is now or where it left. An ink notch marks when the lane was due, a dashed bracket its grace period, and red hatching the lateness owed. Late and missing lanes stand in full ink and strong blue; the rest stay quiet.",
+  "useWhen": [
+    "Who joined a call, shift or session and when, against when they were expected",
+    "A handful of lanes where the ones that need a look should stand out by weight, not color"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Many lanes or long ranges, where a full Gantt chart fits better"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "timeline",
+      "comet"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 268
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

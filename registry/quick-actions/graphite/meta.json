@@ -1,0 +1,34 @@
+{
+  "title": "Graphite",
+  "description": "A white card with 14px corners holding shortcuts as rows: a 32px colored tile with a white glyph, a 15px semibold name and a muted line under it, warming to a faint gray on hover.",
+  "useWhen": [
+    "A short list of shortcuts that should stand out by a little color",
+    "Light dashboards with an otherwise gray palette"
+  ],
+  "avoidWhen": [
+    "More than five shortcuts (tile colors repeat)",
+    "Interfaces that keep all color for data"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "colored-tiles"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 380,
+    "height": 292
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

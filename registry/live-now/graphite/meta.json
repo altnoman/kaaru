@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "The live figures as one ledger instead of separate tiles: a single hairline frame, hairline columns, and under every figure a full-width picture of it. A figure with a limit gets forty thin slots filled to its share; one with recent readings gets a single line from a hollow start dot to a solid dot for now. Critical figures fill their marks in red. Folds to two columns below 1100px.",
+  "useWhen": [
+    "A strip of three or four numbers changing right now on a light page",
+    "When each figure deserves a small picture of what it means"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than eight figures"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "ledger"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 1120,
+    "height": 170
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

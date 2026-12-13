@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "A frosted white navigation bar with a gray pill button and the person's photo, over a bold 30px large title and one muted line, with no hairline under the bar.",
+  "useWhen": [
+    "Phone screens of light operations apps",
+    "Screens with one quick action and the signed-in person up top"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Screens that need a back button or several actions"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "frosted",
+      "ios"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 130
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

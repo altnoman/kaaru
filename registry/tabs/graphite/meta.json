@@ -1,0 +1,33 @@
+{
+  "title": "Graphite",
+  "description": "A segmented control on a near-white gray tray with a 2px inset: the chosen tab sits on white with one hairline and turns ink, the rest stay muted, and counts follow each label.",
+  "useWhen": [
+    "Switching between a few views of one table or list",
+    "Light dashboards that keep color for data"
+  ],
+  "avoidWhen": [
+    "More than five or six options at phone width",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "segmented",
+      "neutral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 471,
+    "height": 40
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

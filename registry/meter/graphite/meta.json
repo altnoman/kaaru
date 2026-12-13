@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "A white tile on one hairline with 14px corners: a muted label, a thin 6px gray track with a charcoal bar and short ink ticks for marks that stand just proud of it, the reading in tabular figures at the end, and a caption below.",
+  "useWhen": [
+    "One usage figure against a limit or plan on a dashboard grid",
+    "Light dashboards that keep color for charts"
+  ],
+  "avoidWhen": [
+    "Readings that must change color as they cross a threshold",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "neutral",
+      "thin"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 90
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

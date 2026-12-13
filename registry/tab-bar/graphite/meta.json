@@ -1,0 +1,35 @@
+{
+  "title": "Graphite",
+  "description": "A frosted white tab bar on one top hairline: gray icons over 10px labels, the current tab in ink with a thicker glyph, and counts in tiny charcoal pills on the icon.",
+  "useWhen": [
+    "Phone versions of light operations apps",
+    "Four or five top-level destinations"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Tabs whose state needs color to read"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "frosted",
+      "ios"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 58
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

@@ -22,7 +22,7 @@ That copies each component and its category's props into `components/kaaru/<cate
 
 ## What's in the library
 
-396 variants across 35 categories, ported from 22 finished dashboard projects and two client projects (Airtime, Backhaul, Busylamp, Crossbar, Dialtone, Hookflash, Huntgroup, Keepalive, Loopback, Multiplex, Offhook, Partyline, Patchbay, Pickup, Ratedeck, Ringback, Sidetone, Switchboard, Tandem, Trunkcall, Wallboard, Whisper). Each variant is named after the project it came from (client work is named by its look instead, like `route-map/compass`), keeps that project's look, and takes its category's shared props. Every variant records its source project and its typeface in `meta.json`.
+423 variants across 35 categories, ported from 22 finished dashboard projects and three client projects (Airtime, Backhaul, Busylamp, Crossbar, Dialtone, Hookflash, Huntgroup, Keepalive, Loopback, Multiplex, Offhook, Partyline, Patchbay, Pickup, Ratedeck, Ringback, Sidetone, Switchboard, Tandem, Trunkcall, Wallboard, Whisper). Each variant is named after the project it came from (client work is named by its look instead, like `route-map/compass`), keeps that project's look, and takes its category's shared props. Every variant records its source project and its typeface in `meta.json`.
 
 | Group | Categories (variants) |
 |---|---|

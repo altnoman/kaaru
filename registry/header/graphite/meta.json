@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "A frameless two-line page header: a small muted trail, a 26px semibold title with the one recommended action as a red button at its end, then one muted line. On phones the title grows to a bold 30px and the action drops below.",
+  "useWhen": [
+    "Pages with one recommended action and a one-line verdict or subtitle",
+    "Calm light dashboards where the header should carry no frame"
+  ],
+  "avoidWhen": [
+    "Pages that need several header actions (only the primary one is shown)",
+    "Headers that must hold search or the signed-in person"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "neutral",
+      "two-line"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 124
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

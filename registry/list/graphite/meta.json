@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "A plain feed on hairline rows: small gray context first with the figure in a pill at the end, then the item in full ink with its action as a small gray button, red when the row is critical. The pill carries state by fill weight alone: solid ink, outline or soft gray.",
+  "useWhen": [
+    "A short list of items that need a look, each with one figure",
+    "Light, gray interfaces that avoid green, amber and red badges"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long tables with many columns"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 442
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

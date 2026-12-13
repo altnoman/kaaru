@@ -26,6 +26,10 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ## Library
 
+### 2026-12-13
+
+- **Graphite**, 27 variants from a client project, named by their look: graphite grays, sky-blue data, one red action, and colored workspace tiles in the sidebar. Frame pieces (sidebar, top bar, page header, mobile header, tab bar, tabs, card, table, meter, drawer, quick actions, command palette, verdict) and data pieces (KPI, live strip, list, line, bar, two stacked and a squares chart, heatmap, gauge, sparkline, variance bars, deadline strip, and a lane timeline in the source's ring-and-trail board style).
+
 ### 2026-12-10
 
 - 8 new categories, each with a first **Linen** variant: command palettes (⌘K over pages, records and actions), notifications (grouped by day, with unread markers), verdicts (the one-sentence answer at the top of a page, with one action), deadline strips (items by time left, from overdue to later), waterfalls (plan, steps up and down, actual), variance bars (ahead or behind plan from a center line), lane timelines (lanes on one time axis with joins and grace periods) and step progress (named stages with a held state).

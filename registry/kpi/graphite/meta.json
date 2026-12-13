@@ -1,0 +1,33 @@
+{
+  "title": "Graphite",
+  "description": "A white tile on one hairline with 14px corners: a gray label and what it is measured against on one line, a firm 28px figure, and under it the trend as one light blue line from a hollow gray start dot to a solid dot for now, blue when the change is good and red when it is not.",
+  "useWhen": [
+    "Light dashboards with a row of headline figures",
+    "Metrics whose change should read from one small mark, not a colored badge"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Tiles that need a full chart of history"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral",
+      "tile"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 300,
+    "height": 105
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Graphite",
+  "description": "A gray label over the latest figure in ink, then one light blue line from a hollow gray start dot to a solid dot for now, blue when the trend is good and red when it is not.",
+  "useWhen": [
+    "A trend next to a figure in a table cell, a tile or a list row"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "When the exact shape of the history matters"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "minimal"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 240,
+    "height": 57
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

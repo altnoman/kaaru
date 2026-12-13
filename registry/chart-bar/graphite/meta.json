@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "A stack of horizontal charcoal bars on light gray tracks with 6px corners, the name and figure on a line above each. When one bar is called out, the rest step back to a lighter charcoal.",
+  "useWhen": [
+    "Comparing a handful of categories or the steps of a funnel",
+    "Calm gray interfaces where data color is kept for other charts"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than about ten categories"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "neutral",
+      "horizontal"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 389
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

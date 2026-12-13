@@ -1,0 +1,35 @@
+{
+  "title": "Graphite",
+  "description": "A 276px pale gray sidebar on one hairline: the brand with a search button, quiet collapsible sections of 38px rows with the current page on a darker gray, small colored tiles with white glyphs on the secondary links, and the person on a hairline at the foot. Search opens a white field over a dim scrim that jumps to any link.",
+  "useWhen": [
+    "Light operations apps with a handful of pages and a few secondary destinations",
+    "Navigation that should stay calm and gray, with color kept to small tiles"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Narrow layouts that need a collapsible icon rail"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral",
+      "collapsible"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 276,
+    "height": 640
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

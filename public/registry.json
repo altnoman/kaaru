@@ -1,7 +1,7 @@
 {
   "name": "kaaru",
-  "version": "2026.12.10",
-  "variantCount": 396,
+  "version": "2026.12.13",
+  "variantCount": 423,
   "categoryCount": 35,
   "license": "Apache-2.0",
   "homepage": "https://kaaru-components-lib.vercel.app",
@@ -162,6 +162,43 @@
           ],
           "source": "dialtone",
           "add": "npx kaaru add sidebar/dialtone"
+        },
+        {
+          "id": "sidebar/graphite",
+          "title": "Graphite",
+          "description": "A 276px pale gray sidebar on one hairline: the brand with a search button, quiet collapsible sections of 38px rows with the current page on a darker gray, small colored tiles with white glyphs on the secondary links, and the person on a hairline at the foot. Search opens a white field over a dim scrim that jumps to any link.",
+          "useWhen": [
+            "Light operations apps with a handful of pages and a few secondary destinations",
+            "Navigation that should stay calm and gray, with color kept to small tiles"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Narrow layouts that need a collapsible icon rail"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral",
+              "collapsible"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 276,
+            "height": 640
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add sidebar/graphite"
         },
         {
           "id": "sidebar/hookflash",
@@ -688,6 +725,42 @@
           ],
           "source": "dialtone",
           "add": "npx kaaru add top-bar/dialtone"
+        },
+        {
+          "id": "top-bar/graphite",
+          "title": "Graphite",
+          "description": "A white 64px bar on one hairline: the workspace name after a small blue tile with a white glyph, plain 36px icon buttons that warm to a faint gray, counts in tiny charcoal pills, and the person's photo at the end.",
+          "useWhen": [
+            "Light operations apps whose main nav lives in a sidebar, with the workspace named in the bar",
+            "Bars that need only search, a couple of tools and the signed-in person"
+          ],
+          "avoidWhen": [
+            "Products whose main nav lives in the top bar (section links are not shown)",
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 1100,
+            "height": 64
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add top-bar/graphite"
         },
         {
           "id": "top-bar/hookflash",
@@ -1542,6 +1615,40 @@
           "add": "npx kaaru add header/dialtone"
         },
         {
+          "id": "header/graphite",
+          "title": "Graphite",
+          "description": "A frameless two-line page header: a small muted trail, a 26px semibold title with the one recommended action as a red button at its end, then one muted line. On phones the title grows to a bold 30px and the action drops below.",
+          "useWhen": [
+            "Pages with one recommended action and a one-line verdict or subtitle",
+            "Calm light dashboards where the header should carry no frame"
+          ],
+          "avoidWhen": [
+            "Pages that need several header actions (only the primary one is shown)",
+            "Headers that must hold search or the signed-in person"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "neutral",
+              "two-line"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 1100,
+            "height": 124
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add header/graphite"
+        },
+        {
           "id": "header/hookflash",
           "title": "Hookflash",
           "description": "Hero-sized thin title (up to 84px) with the workspace as a white pill and flame chevron, tinted coral chips for secondary actions and a burnt-black primary pill with its icon in a round white chip.",
@@ -2370,6 +2477,40 @@
           "add": "npx kaaru add card/dialtone"
         },
         {
+          "id": "card/graphite",
+          "title": "Graphite",
+          "description": "A white card on one gray hairline with 14px corners: a 15px semibold title over a muted 13px subtitle, and the corner action as a small gray filled button.",
+          "useWhen": [
+            "Light dashboards built on a grid of quiet white cards",
+            "Cards holding a figure, a table or a list"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Brands that want tinted card surfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 420,
+            "height": 138
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add card/graphite"
+        },
+        {
           "id": "card/hookflash",
           "title": "Hookflash",
           "description": "Plain white card with big 28px corners and no edge, a 19px title over a muted subtitle, and the corner action as a small tinted pill; made for a warm blush canvas.",
@@ -3156,6 +3297,43 @@
           ],
           "source": "crossbar",
           "add": "npx kaaru add drawer/crossbar"
+        },
+        {
+          "id": "drawer/graphite",
+          "title": "Graphite",
+          "description": "A white bottom sheet with 16px top corners and a gray grabber over a dim scrim; on wide screens the same panel stands at the window edge on one hairline. A bold 20px title, facts on gray hairlines with state shown by pill fill weight, a red primary button and a gray one beside it.",
+          "useWhen": [
+            "Phone-first apps where details open as a bottom sheet",
+            "Detail panels with a few facts and one red primary action"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Long forms or many sections of detail"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "sheet",
+              "neutral"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 520,
+            "height": 464
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add drawer/graphite"
         },
         {
           "id": "drawer/hookflash",
@@ -3979,6 +4157,40 @@
           "add": "npx kaaru add mobile-header/dialtone"
         },
         {
+          "id": "mobile-header/graphite",
+          "title": "Graphite",
+          "description": "A frosted white navigation bar with a gray pill button and the person's photo, over a bold 30px large title and one muted line, with no hairline under the bar.",
+          "useWhen": [
+            "Phone screens of light operations apps",
+            "Screens with one quick action and the signed-in person up top"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Screens that need a back button or several actions"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "frosted",
+              "ios"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 390,
+            "height": 130
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add mobile-header/graphite"
+        },
+        {
           "id": "mobile-header/hookflash",
           "title": "Hookflash",
           "description": "Clear iOS large-title header on a warm aura: a burnt-black capsule with a flame-chip action and the person's photo, over a 44px thin title.",
@@ -4609,6 +4821,43 @@
           "add": "npx kaaru add tab-bar/dialtone"
         },
         {
+          "id": "tab-bar/graphite",
+          "title": "Graphite",
+          "description": "A frosted white tab bar on one top hairline: gray icons over 10px labels, the current tab in ink with a thicker glyph, and counts in tiny charcoal pills on the icon.",
+          "useWhen": [
+            "Phone versions of light operations apps",
+            "Four or five top-level destinations"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Tabs whose state needs color to read"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "frosted",
+              "ios"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 390,
+            "height": 58
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add tab-bar/graphite"
+        },
+        {
           "id": "tab-bar/hookflash",
           "title": "Hookflash",
           "description": "A floating burnt-black capsule: the active tab grows into a white pill with icon and label, the rest are round glass buttons with a flame count badge.",
@@ -5231,6 +5480,41 @@
           ],
           "source": "crossbar",
           "add": "npx kaaru add tabs/crossbar"
+        },
+        {
+          "id": "tabs/graphite",
+          "title": "Graphite",
+          "description": "A segmented control on a near-white gray tray with a 2px inset: the chosen tab sits on white with one hairline and turns ink, the rest stay muted, and counts follow each label.",
+          "useWhen": [
+            "Switching between a few views of one table or list",
+            "Light dashboards that keep color for data"
+          ],
+          "avoidWhen": [
+            "More than five or six options at phone width",
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "segmented",
+              "neutral"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 471,
+            "height": 40
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add tabs/graphite"
         },
         {
           "id": "tabs/hookflash",
@@ -5987,6 +6271,42 @@
           "add": "npx kaaru add quick-actions/dialtone"
         },
         {
+          "id": "quick-actions/graphite",
+          "title": "Graphite",
+          "description": "A white card with 14px corners holding shortcuts as rows: a 32px colored tile with a white glyph, a 15px semibold name and a muted line under it, warming to a faint gray on hover.",
+          "useWhen": [
+            "A short list of shortcuts that should stand out by a little color",
+            "Light dashboards with an otherwise gray palette"
+          ],
+          "avoidWhen": [
+            "More than five shortcuts (tile colors repeat)",
+            "Interfaces that keep all color for data"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "colored-tiles"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 380,
+            "height": 292
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add quick-actions/graphite"
+        },
+        {
           "id": "quick-actions/hookflash",
           "title": "Hookflash",
           "description": "Burnt-black card with a faint ember glow; shortcuts are soft glass pills with a cream icon disc, a label over a short line, and a small arrow.",
@@ -6504,6 +6824,43 @@
       "props": "export type CommandItem = {\n  id: string\n  label: string\n  /** Heading the item is listed under, e.g. \"Pages\" or \"Numbers\". */\n  group: string\n  /** A short code or key shown in mono, e.g. a number or an id. */\n  code?: string\n  detail?: string\n  icon?: IconSvgElement\n}\n\nexport type CommandPaletteProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  placeholder: string\n  items: CommandItem[]\n  onSelect?: (id: string) => void\n  emptyLabel: string\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
       "variants": [
         {
+          "id": "command-palette/graphite",
+          "title": "Graphite",
+          "description": "A white search box with 14px corners on one hairline, dropped 14% down the window over a dim scrim: a tall 52px field with a 16px input, then results under quiet 13px headings as 38px rows, the row under the cursor on a soft gray and codes in mono.",
+          "useWhen": [
+            "Jumping to pages, records and settings by name",
+            "Light apps that open search from a sidebar or top bar"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Search that needs filters or previews beside the results"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral",
+              "keyboard"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 608,
+            "height": 658
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add command-palette/graphite"
+        },
+        {
           "id": "command-palette/linen",
           "title": "Linen",
           "description": "A white search panel with 16px corners on one hairline: a 48px field with an esc key cap, results under faint group headings, the row under the cursor on a soft gray tint, codes in mono and an arrow that appears on the active row.",
@@ -6729,6 +7086,41 @@
           ],
           "source": "dialtone",
           "add": "npx kaaru add kpi/dialtone"
+        },
+        {
+          "id": "kpi/graphite",
+          "title": "Graphite",
+          "description": "A white tile on one hairline with 14px corners: a gray label and what it is measured against on one line, a firm 28px figure, and under it the trend as one light blue line from a hollow gray start dot to a solid dot for now, blue when the change is good and red when it is not.",
+          "useWhen": [
+            "Light dashboards with a row of headline figures",
+            "Metrics whose change should read from one small mark, not a colored badge"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Tiles that need a full chart of history"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral",
+              "tile"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 300,
+            "height": 105
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add kpi/graphite"
         },
         {
           "id": "kpi/hookflash",
@@ -7481,6 +7873,40 @@
           ],
           "source": "dialtone",
           "add": "npx kaaru add live-now/dialtone"
+        },
+        {
+          "id": "live-now/graphite",
+          "title": "Graphite",
+          "description": "The live figures as one ledger instead of separate tiles: a single hairline frame, hairline columns, and under every figure a full-width picture of it. A figure with a limit gets forty thin slots filled to its share; one with recent readings gets a single line from a hollow start dot to a solid dot for now. Critical figures fill their marks in red. Folds to two columns below 1100px.",
+          "useWhen": [
+            "A strip of three or four numbers changing right now on a light page",
+            "When each figure deserves a small picture of what it means"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "More than eight figures"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "ledger"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 1120,
+            "height": 170
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add live-now/graphite"
         },
         {
           "id": "live-now/hookflash",
@@ -8573,6 +8999,41 @@
           "add": "npx kaaru add table/dialtone"
         },
         {
+          "id": "table/graphite",
+          "title": "Graphite",
+          "description": "A table in a white card with 14px corners: muted 12px headers, 13px rows on gray hairlines that warm on hover, status as a pill whose fill weight (solid ink, outline, soft gray) carries the state. On phones rows become list cells with a title, a muted detail line and the status at the end.",
+          "useWhen": [
+            "Records with a status column that should read by weight, not color",
+            "Lists that must turn into tappable-looking cells on phones"
+          ],
+          "avoidWhen": [
+            "Very wide tables with many numeric columns on phones (detail joins into one line)",
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral",
+              "responsive"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 760,
+            "height": 344
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add table/graphite"
+        },
+        {
           "id": "table/hookflash",
           "title": "Hookflash",
           "description": "Frosted glass card with airy 60px rows split by soft hairlines, a bold first column and small status pills (flame for critical, dashed for warning); muted columns drop out on phones.",
@@ -9323,6 +9784,40 @@
           ],
           "source": "dialtone",
           "add": "npx kaaru add list/dialtone"
+        },
+        {
+          "id": "list/graphite",
+          "title": "Graphite",
+          "description": "A plain feed on hairline rows: small gray context first with the figure in a pill at the end, then the item in full ink with its action as a small gray button, red when the row is critical. The pill carries state by fill weight alone: solid ink, outline or soft gray.",
+          "useWhen": [
+            "A short list of items that need a look, each with one figure",
+            "Light, gray interfaces that avoid green, amber and red badges"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Long tables with many columns"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 520,
+            "height": 442
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add list/graphite"
         },
         {
           "id": "list/hookflash",
@@ -10213,6 +10708,41 @@
       "props": "export type DeadlineItem = {\n  id: string\n  label: string\n  detail: string\n  /** Minutes until it is due. Negative means overdue. */\n  minutesLeft: number\n  priority?: \"high\" | \"normal\"\n}\n\nexport type DeadlineStripProps = {\n  title: string\n  subtitle: string\n  items: DeadlineItem[]\n  /** Items due within this many minutes count as due soon. */\n  soonWithinMin: number\n  /** How far ahead the strip reaches, in minutes. */\n  horizonMin: number\n  labels: { overdue: string; soon: string; later: string; now: string }\n  onSelect?: (id: string) => void\n}",
       "variants": [
         {
+          "id": "deadline-strip/graphite",
+          "title": "Graphite",
+          "description": "The count overdue as a 28px headline, then every item as a dot on one line of time left: overdue on a faint red hatch before an ink now mark, due soon up to a dashed mark, later beyond. Overdue dots are solid red, due-soon dots pale with a blue ring, later ones a lighter ring; high priority dots are larger. Pointing or tabbing to a dot names it in a small hairline card.",
+          "useWhen": [
+            "Callbacks, tickets or orders against a deadline, where the overdue count is the headline",
+            "Compact cards that need the whole queue at a glance"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Many items due at nearly the same time, where dots stack up"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "dot-plot",
+              "interactive"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 480,
+            "height": 219
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add deadline-strip/graphite"
+        },
+        {
           "id": "deadline-strip/linen",
           "title": "Linen",
           "description": "A strip of time left: overdue under a faint hatched blue wash, a \"now\" playhead with a knob, due soon up to a dashed rule, and later on a square-root scale. Each item is a thin blue mark; high priority stands taller, the most urgent is tallest. Hover or arrow keys quiet the rest and name the item in a small white card.",
@@ -10337,6 +10867,40 @@
           ],
           "source": "dialtone",
           "add": "npx kaaru add chart-line/dialtone"
+        },
+        {
+          "id": "chart-line/graphite",
+          "title": "Graphite",
+          "description": "Lines on five quiet gridlines with the names written at the line ends instead of a legend. The first series is the story in a thick red line ending in a dot and named in bold ink; the last is the yardstick as a dashed ink line named in gray; anything between stays light blue context.",
+          "useWhen": [
+            "One series measured against a target, a plan or last period",
+            "Charts where one line should carry the story and the rest stay quiet"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Three series of equal weight"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "direct-labels"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 328
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add chart-line/graphite"
         },
         {
           "id": "chart-line/linen",
@@ -10670,6 +11234,40 @@
           ],
           "source": "dialtone",
           "add": "npx kaaru add chart-bar/dialtone"
+        },
+        {
+          "id": "chart-bar/graphite",
+          "title": "Graphite",
+          "description": "A stack of horizontal charcoal bars on light gray tracks with 6px corners, the name and figure on a line above each. When one bar is called out, the rest step back to a lighter charcoal.",
+          "useWhen": [
+            "Comparing a handful of categories or the steps of a funnel",
+            "Calm gray interfaces where data color is kept for other charts"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "More than about ten categories"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "neutral",
+              "horizontal"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 420,
+            "height": 389
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add chart-bar/graphite"
         },
         {
           "id": "chart-bar/keepalive",
@@ -11235,6 +11833,74 @@
           ],
           "source": "crossbar",
           "add": "npx kaaru add chart-stacked/crossbar"
+        },
+        {
+          "id": "chart-stacked/graphite",
+          "title": "Graphite",
+          "description": "The total as a 28px headline, then one column per period built up from solid blue, pale blue and a red-hatched top part, each as tall as its total. The tallest column stays at full strength and the rest step back.",
+          "useWhen": [
+            "Two or three parts over a week or a few months",
+            "Cards where the total and the peak matter more than exact parts"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Many periods, where columns get too thin"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "columns",
+              "hatched"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 420,
+            "height": 331
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add chart-stacked/graphite"
+        },
+        {
+          "id": "chart-stacked/graphite-rows",
+          "title": "Graphite rows",
+          "description": "The total as a 28px headline, then one thin segmented bar per period with its name and total on a line above. Bar length is the period's total against the largest, and the parts run solid blue, mid blue, pale blue with 2px gaps between them.",
+          "useWhen": [
+            "Comparing the make-up of a handful of rows by size and parts at once",
+            "Narrow cards where columns would be too thin"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Long time series"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "horizontal",
+              "segmented"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 420,
+            "height": 423
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add chart-stacked/graphite-rows"
         },
         {
           "id": "chart-stacked/hookflash",
@@ -11853,6 +12519,40 @@
       "props": "export type VarianceRow = {\n  label: string\n  /** Difference from plan, in percent. Negative is behind. */\n  value: number\n  /** Optional context, e.g. the row's share of the total, shown as text. */\n  detail?: string\n}\n\nexport type VarianceBarsProps = {\n  title: string\n  subtitle: string\n  rows: VarianceRow[]\n  labels: { behind: string; ahead: string }\n  /** Differences smaller than this, either way, count as on plan. */\n  threshold?: number\n}",
       "variants": [
         {
+          "id": "variance-bars/graphite",
+          "title": "Graphite",
+          "description": "Difference from plan as a dot on one line per row, plan drawn as a dashed ink line through every row and a thin stem from plan to the dot. Rows behind past the threshold turn red and stand in full ink; the rest stay blue and gray. The furthest behind leads as a 28px headline.",
+          "useWhen": [
+            "Which teams, regions or lines are behind plan, and by how much",
+            "Light cards where the rows behind should be the only loud thing"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Absolute values with no plan to compare against"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "dot-plot",
+              "diverging"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 440,
+            "height": 365
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add variance-bars/graphite"
+        },
+        {
           "id": "variance-bars/linen",
           "title": "Linen",
           "description": "Bars from a center line on a thin gray track: ahead grows toward the end in solid blue, behind toward the start as a blue outline, behind past the threshold in fine hatching, and anything inside the soft gray on-plan band quieted. The two ends are named once above.",
@@ -11930,6 +12630,40 @@
           ],
           "source": "airtime",
           "add": "npx kaaru add chart-donut/airtime"
+        },
+        {
+          "id": "chart-donut/graphite",
+          "title": "Graphite",
+          "description": "Share of a whole as one row of twenty rounded squares instead of a ring, grouped by part, with each part's count and share written underneath. Parts step down by fill weight: solid blue, mid blue, pale blue, an outlined square, red hatching, then charcoal.",
+          "useWhen": [
+            "Two to six parts of a total where the counts matter as much as the shares",
+            "Wide, short cards where a ring would waste space"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Parts too small to earn a square of their own"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "waffle",
+              "neutral"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 440,
+            "height": 220
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add chart-donut/graphite"
         },
         {
           "id": "chart-donut/hookflash",
@@ -12478,6 +13212,40 @@
       "props": "export type HeatmapProps = {\n  title: string\n  subtitle: string\n  rows: string[]\n  columns: string[]\n  /** values[row][column] */\n  values: number[][]\n  unit?: string\n}\n\nconst hours = [\"8a\", \"9a\", \"10a\", \"11a\", \"12p\", \"1p\", \"2p\", \"3p\", \"4p\", \"5p\", \"6p\"]\nconst shape = [0.3, 0.7, 0.95, 1, 0.8, 0.65, 0.85, 0.9, 0.75, 0.5, 0.25]\nconst days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\nconst dayScale = [0.9, 1, 0.95, 1.05, 0.8]",
       "variants": [
         {
+          "id": "heatmap/graphite",
+          "title": "Graphite",
+          "description": "Small rounded cells in four blues by their share of the busiest cell, rows down the side and columns across, with the busiest cell outlined in red and leading as a 28px headline. The legend names each band's range.",
+          "useWhen": [
+            "Busy hours by day, or any grid where the peak is the story",
+            "Light dashboards with compact cards"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Grids where small differences between cells matter"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "heatmap",
+              "banded"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 288
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add heatmap/graphite"
+        },
+        {
           "id": "heatmap/partyline",
           "title": "Partyline",
           "description": "A white 28px-round card that stands forward on a dark page: rounded cells in a five-step lavender-to-violet ramp, gray day and hour labels, and a Fewer-to-More key.",
@@ -12588,6 +13356,43 @@
       "description": "A few lanes on one time axis, with joins and grace periods.",
       "props": "export type Lane = {\n  id: string\n  label: string\n  detail?: string\n  status: \"on\" | \"late\" | \"missed\" | \"done\"\n  /** When the lane was expected to start, in minutes from the range start. */\n  start: number\n  /** When it actually joined, if it did. */\n  joinedAt?: number\n  /** When it left, if it has. */\n  leftAt?: number\n  /** Until when a late join is still fine. */\n  graceUntil?: number\n}\n\nexport type LaneTimelineProps = {\n  title: string\n  subtitle: string\n  /** The time axis, in minutes. */\n  range: { from: number; to: number }\n  ticks: { at: number; label: string }[]\n  /** Where \"now\" is on the axis. */\n  now?: number\n  lanes: Lane[]\n  statusLabels: { on: string; late: string; missed: string; done: string }\n}",
       "variants": [
+        {
+          "id": "lane-timeline/graphite",
+          "title": "Graphite",
+          "description": "Lanes on one shared time axis, each with a small blue ring on the left that fills with time present and shows the minutes. The time present is a comet tail fading in from the join, with breadcrumbs at every tick it stayed through and a ringed head where it is now or where it left. An ink notch marks when the lane was due, a dashed bracket its grace period, and red hatching the lateness owed. Late and missing lanes stand in full ink and strong blue; the rest stay quiet.",
+          "useWhen": [
+            "Who joined a call, shift or session and when, against when they were expected",
+            "A handful of lanes where the ones that need a look should stand out by weight, not color"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Many lanes or long ranges, where a full Gantt chart fits better"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "timeline",
+              "comet"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 760,
+            "height": 268
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add lane-timeline/graphite"
+        },
         {
           "id": "lane-timeline/linen",
           "title": "Linen",
@@ -12701,6 +13506,40 @@
           ],
           "source": "busylamp",
           "add": "npx kaaru add gauge/busylamp"
+        },
+        {
+          "id": "gauge/graphite",
+          "title": "Graphite",
+          "description": "One score as a thin pale blue ring that fills clockwise from the top in solid blue, the figure in the middle. A short ink notch crosses the ring where good starts, and when the score falls short the missing stretch is hatched in red. A caption and a small key sit beside it.",
+          "useWhen": [
+            "One score against a good threshold",
+            "Light cards where the shortfall should show as a mark, not a color change"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Scores without a meaningful maximum"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "ring",
+              "hatched"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 400,
+            "height": 226
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add gauge/graphite"
         },
         {
           "id": "gauge/hookflash",
@@ -13165,6 +14004,40 @@
           ],
           "source": "dialtone",
           "add": "npx kaaru add meter/dialtone"
+        },
+        {
+          "id": "meter/graphite",
+          "title": "Graphite",
+          "description": "A white tile on one hairline with 14px corners: a muted label, a thin 6px gray track with a charcoal bar and short ink ticks for marks that stand just proud of it, the reading in tabular figures at the end, and a caption below.",
+          "useWhen": [
+            "One usage figure against a limit or plan on a dashboard grid",
+            "Light dashboards that keep color for charts"
+          ],
+          "avoidWhen": [
+            "Readings that must change color as they cross a threshold",
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "neutral",
+              "thin"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 360,
+            "height": 90
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add meter/graphite"
         },
         {
           "id": "meter/hookflash",
@@ -13801,6 +14674,38 @@
           "add": "npx kaaru add sparkline/backhaul"
         },
         {
+          "id": "sparkline/graphite",
+          "title": "Graphite",
+          "description": "A gray label over the latest figure in ink, then one light blue line from a hollow gray start dot to a solid dot for now, blue when the trend is good and red when it is not.",
+          "useWhen": [
+            "A trend next to a figure in a table cell, a tile or a list row"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "When the exact shape of the history matters"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "minimal"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 240,
+            "height": 57
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add sparkline/graphite"
+        },
+        {
           "id": "sparkline/hookflash",
           "title": "Hookflash",
           "description": "A plain burnt-ink trend line with round joins, a thin figure beside it and a flame knob with an ink ring on the latest point.",
@@ -14255,6 +15160,40 @@
       "description": "The one-sentence answer at the top of a page, with what to do.",
       "props": "export type VerdictProps = {\n  /** A short label above the headline, e.g. \"Right now\". */\n  eyebrow?: string\n  headline: string\n  body?: string\n  /** The one recommended action. */\n  action?: string\n  /** A quieter alternative, shown as a text link. */\n  altAction?: string\n  tone?: \"neutral\" | \"positive\" | \"warning\" | \"critical\"\n  onAction?: () => void\n  onAltAction?: () => void\n}",
       "variants": [
+        {
+          "id": "verdict/graphite",
+          "title": "Graphite",
+          "description": "The verdict as a frameless page header: the answer as a 26px semibold title, the reason in one softer 15px line, and the one recommended action as a red button at the end with a quiet underlined text link beside it and a small muted eyebrow.",
+          "useWhen": [
+            "The top of a page that leads with its answer and one action",
+            "Pages where the verdict replaces the page title"
+          ],
+          "avoidWhen": [
+            "Verdicts that must show their tone by color (tone is not shown)",
+            "Placing the verdict inside a card grid"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "neutral",
+              "two-line"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 1100,
+            "height": 121
+          },
+          "source": "client project",
+          "fonts": [
+            "SF Pro"
+          ],
+          "add": "npx kaaru add verdict/graphite"
+        },
         {
           "id": "verdict/linen",
           "title": "Linen",

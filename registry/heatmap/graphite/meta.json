@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "Small rounded cells in four blues by their share of the busiest cell, rows down the side and columns across, with the busiest cell outlined in red and leading as a 28px headline. The legend names each band's range.",
+  "useWhen": [
+    "Busy hours by day, or any grid where the peak is the story",
+    "Light dashboards with compact cards"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Grids where small differences between cells matter"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "heatmap",
+      "banded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 288
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

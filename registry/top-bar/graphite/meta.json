@@ -1,0 +1,34 @@
+{
+  "title": "Graphite",
+  "description": "A white 64px bar on one hairline: the workspace name after a small blue tile with a white glyph, plain 36px icon buttons that warm to a faint gray, counts in tiny charcoal pills, and the person's photo at the end.",
+  "useWhen": [
+    "Light operations apps whose main nav lives in a sidebar, with the workspace named in the bar",
+    "Bars that need only search, a couple of tools and the signed-in person"
+  ],
+  "avoidWhen": [
+    "Products whose main nav lives in the top bar (section links are not shown)",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 64
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

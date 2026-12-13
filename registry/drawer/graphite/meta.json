@@ -1,0 +1,35 @@
+{
+  "title": "Graphite",
+  "description": "A white bottom sheet with 16px top corners and a gray grabber over a dim scrim; on wide screens the same panel stands at the window edge on one hairline. A bold 20px title, facts on gray hairlines with state shown by pill fill weight, a red primary button and a gray one beside it.",
+  "useWhen": [
+    "Phone-first apps where details open as a bottom sheet",
+    "Detail panels with a few facts and one red primary action"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long forms or many sections of detail"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "sheet",
+      "neutral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 464
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

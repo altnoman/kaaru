@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "Difference from plan as a dot on one line per row, plan drawn as a dashed ink line through every row and a thin stem from plan to the dot. Rows behind past the threshold turn red and stand in full ink; the rest stay blue and gray. The furthest behind leads as a 28px headline.",
+  "useWhen": [
+    "Which teams, regions or lines are behind plan, and by how much",
+    "Light cards where the rows behind should be the only loud thing"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Absolute values with no plan to compare against"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "dot-plot",
+      "diverging"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 440,
+    "height": 365
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

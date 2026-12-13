@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "The total as a 28px headline, then one column per period built up from solid blue, pale blue and a red-hatched top part, each as tall as its total. The tallest column stays at full strength and the rest step back.",
+  "useWhen": [
+    "Two or three parts over a week or a few months",
+    "Cards where the total and the peak matter more than exact parts"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Many periods, where columns get too thin"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "columns",
+      "hatched"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 331
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

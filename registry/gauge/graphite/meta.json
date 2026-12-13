@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "One score as a thin pale blue ring that fills clockwise from the top in solid blue, the figure in the middle. A short ink notch crosses the ring where good starts, and when the score falls short the missing stretch is hatched in red. A caption and a small key sit beside it.",
+  "useWhen": [
+    "One score against a good threshold",
+    "Light cards where the shortfall should show as a mark, not a color change"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Scores without a meaningful maximum"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "ring",
+      "hatched"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 226
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

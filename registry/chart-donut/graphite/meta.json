@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "Share of a whole as one row of twenty rounded squares instead of a ring, grouped by part, with each part's count and share written underneath. Parts step down by fill weight: solid blue, mid blue, pale blue, an outlined square, red hatching, then charcoal.",
+  "useWhen": [
+    "Two to six parts of a total where the counts matter as much as the shares",
+    "Wide, short cards where a ring would waste space"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Parts too small to earn a square of their own"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "waffle",
+      "neutral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 440,
+    "height": 220
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

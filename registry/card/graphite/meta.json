@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "A white card on one gray hairline with 14px corners: a 15px semibold title over a muted 13px subtitle, and the corner action as a small gray filled button.",
+  "useWhen": [
+    "Light dashboards built on a grid of quiet white cards",
+    "Cards holding a figure, a table or a list"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Brands that want tinted card surfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 138
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

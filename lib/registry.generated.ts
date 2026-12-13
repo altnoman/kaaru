@@ -5,6 +5,7 @@ import Ex_sidebar_backhaul from "@/registry/sidebar/backhaul/example"
 import Ex_sidebar_busylamp from "@/registry/sidebar/busylamp/example"
 import Ex_sidebar_crossbar from "@/registry/sidebar/crossbar/example"
 import Ex_sidebar_dialtone from "@/registry/sidebar/dialtone/example"
+import Ex_sidebar_graphite from "@/registry/sidebar/graphite/example"
 import Ex_sidebar_hookflash from "@/registry/sidebar/hookflash/example"
 import Ex_sidebar_linen from "@/registry/sidebar/linen/example"
 import Ex_sidebar_loopback from "@/registry/sidebar/loopback/example"
@@ -19,6 +20,7 @@ import Ex_top_bar_airtime from "@/registry/top-bar/airtime/example"
 import Ex_top_bar_busylamp from "@/registry/top-bar/busylamp/example"
 import Ex_top_bar_crossbar from "@/registry/top-bar/crossbar/example"
 import Ex_top_bar_dialtone from "@/registry/top-bar/dialtone/example"
+import Ex_top_bar_graphite from "@/registry/top-bar/graphite/example"
 import Ex_top_bar_hookflash from "@/registry/top-bar/hookflash/example"
 import Ex_top_bar_huntgroup from "@/registry/top-bar/huntgroup/example"
 import Ex_top_bar_keepalive from "@/registry/top-bar/keepalive/example"
@@ -42,6 +44,7 @@ import Ex_header_backhaul from "@/registry/header/backhaul/example"
 import Ex_header_busylamp from "@/registry/header/busylamp/example"
 import Ex_header_crossbar from "@/registry/header/crossbar/example"
 import Ex_header_dialtone from "@/registry/header/dialtone/example"
+import Ex_header_graphite from "@/registry/header/graphite/example"
 import Ex_header_hookflash from "@/registry/header/hookflash/example"
 import Ex_header_huntgroup from "@/registry/header/huntgroup/example"
 import Ex_header_keepalive from "@/registry/header/keepalive/example"
@@ -65,6 +68,7 @@ import Ex_card_backhaul from "@/registry/card/backhaul/example"
 import Ex_card_busylamp from "@/registry/card/busylamp/example"
 import Ex_card_crossbar from "@/registry/card/crossbar/example"
 import Ex_card_dialtone from "@/registry/card/dialtone/example"
+import Ex_card_graphite from "@/registry/card/graphite/example"
 import Ex_card_hookflash from "@/registry/card/hookflash/example"
 import Ex_card_huntgroup from "@/registry/card/huntgroup/example"
 import Ex_card_keepalive from "@/registry/card/keepalive/example"
@@ -87,6 +91,7 @@ import Ex_drawer_airtime from "@/registry/drawer/airtime/example"
 import Ex_drawer_backhaul from "@/registry/drawer/backhaul/example"
 import Ex_drawer_busylamp from "@/registry/drawer/busylamp/example"
 import Ex_drawer_crossbar from "@/registry/drawer/crossbar/example"
+import Ex_drawer_graphite from "@/registry/drawer/graphite/example"
 import Ex_drawer_hookflash from "@/registry/drawer/hookflash/example"
 import Ex_drawer_huntgroup from "@/registry/drawer/huntgroup/example"
 import Ex_drawer_keepalive from "@/registry/drawer/keepalive/example"
@@ -109,6 +114,7 @@ import Ex_mobile_header_airtime from "@/registry/mobile-header/airtime/example"
 import Ex_mobile_header_backhaul from "@/registry/mobile-header/backhaul/example"
 import Ex_mobile_header_busylamp from "@/registry/mobile-header/busylamp/example"
 import Ex_mobile_header_dialtone from "@/registry/mobile-header/dialtone/example"
+import Ex_mobile_header_graphite from "@/registry/mobile-header/graphite/example"
 import Ex_mobile_header_hookflash from "@/registry/mobile-header/hookflash/example"
 import Ex_mobile_header_huntgroup from "@/registry/mobile-header/huntgroup/example"
 import Ex_mobile_header_keepalive from "@/registry/mobile-header/keepalive/example"
@@ -126,6 +132,7 @@ import Ex_tab_bar_airtime from "@/registry/tab-bar/airtime/example"
 import Ex_tab_bar_backhaul from "@/registry/tab-bar/backhaul/example"
 import Ex_tab_bar_busylamp from "@/registry/tab-bar/busylamp/example"
 import Ex_tab_bar_dialtone from "@/registry/tab-bar/dialtone/example"
+import Ex_tab_bar_graphite from "@/registry/tab-bar/graphite/example"
 import Ex_tab_bar_hookflash from "@/registry/tab-bar/hookflash/example"
 import Ex_tab_bar_huntgroup from "@/registry/tab-bar/huntgroup/example"
 import Ex_tab_bar_keepalive from "@/registry/tab-bar/keepalive/example"
@@ -143,6 +150,7 @@ import Ex_tab_bar_trunkcall from "@/registry/tab-bar/trunkcall/example"
 import Ex_tab_bar_wallboard from "@/registry/tab-bar/wallboard/example"
 import Ex_tab_bar_whisper from "@/registry/tab-bar/whisper/example"
 import Ex_tabs_crossbar from "@/registry/tabs/crossbar/example"
+import Ex_tabs_graphite from "@/registry/tabs/graphite/example"
 import Ex_tabs_hookflash from "@/registry/tabs/hookflash/example"
 import Ex_tabs_huntgroup from "@/registry/tabs/huntgroup/example"
 import Ex_tabs_keepalive from "@/registry/tabs/keepalive/example"
@@ -164,6 +172,7 @@ import Ex_quick_actions_backhaul from "@/registry/quick-actions/backhaul/example
 import Ex_quick_actions_busylamp from "@/registry/quick-actions/busylamp/example"
 import Ex_quick_actions_crossbar from "@/registry/quick-actions/crossbar/example"
 import Ex_quick_actions_dialtone from "@/registry/quick-actions/dialtone/example"
+import Ex_quick_actions_graphite from "@/registry/quick-actions/graphite/example"
 import Ex_quick_actions_hookflash from "@/registry/quick-actions/hookflash/example"
 import Ex_quick_actions_huntgroup from "@/registry/quick-actions/huntgroup/example"
 import Ex_quick_actions_keepalive from "@/registry/quick-actions/keepalive/example"
@@ -178,12 +187,14 @@ import Ex_quick_actions_sidetone from "@/registry/quick-actions/sidetone/example
 import Ex_quick_actions_switchboard from "@/registry/quick-actions/switchboard/example"
 import Ex_quick_actions_tandem from "@/registry/quick-actions/tandem/example"
 import Ex_quick_actions_whisper from "@/registry/quick-actions/whisper/example"
+import Ex_command_palette_graphite from "@/registry/command-palette/graphite/example"
 import Ex_command_palette_linen from "@/registry/command-palette/linen/example"
 import Ex_kpi_airtime from "@/registry/kpi/airtime/example"
 import Ex_kpi_backhaul from "@/registry/kpi/backhaul/example"
 import Ex_kpi_busylamp from "@/registry/kpi/busylamp/example"
 import Ex_kpi_crossbar from "@/registry/kpi/crossbar/example"
 import Ex_kpi_dialtone from "@/registry/kpi/dialtone/example"
+import Ex_kpi_graphite from "@/registry/kpi/graphite/example"
 import Ex_kpi_hookflash from "@/registry/kpi/hookflash/example"
 import Ex_kpi_huntgroup from "@/registry/kpi/huntgroup/example"
 import Ex_kpi_keepalive from "@/registry/kpi/keepalive/example"
@@ -205,6 +216,7 @@ import Ex_kpi_whisper from "@/registry/kpi/whisper/example"
 import Ex_live_now_busylamp from "@/registry/live-now/busylamp/example"
 import Ex_live_now_crossbar from "@/registry/live-now/crossbar/example"
 import Ex_live_now_dialtone from "@/registry/live-now/dialtone/example"
+import Ex_live_now_graphite from "@/registry/live-now/graphite/example"
 import Ex_live_now_hookflash from "@/registry/live-now/hookflash/example"
 import Ex_live_now_linen from "@/registry/live-now/linen/example"
 import Ex_live_now_multiplex from "@/registry/live-now/multiplex/example"
@@ -235,6 +247,7 @@ import Ex_table_backhaul from "@/registry/table/backhaul/example"
 import Ex_table_busylamp from "@/registry/table/busylamp/example"
 import Ex_table_crossbar from "@/registry/table/crossbar/example"
 import Ex_table_dialtone from "@/registry/table/dialtone/example"
+import Ex_table_graphite from "@/registry/table/graphite/example"
 import Ex_table_hookflash from "@/registry/table/hookflash/example"
 import Ex_table_huntgroup from "@/registry/table/huntgroup/example"
 import Ex_table_linen from "@/registry/table/linen/example"
@@ -256,6 +269,7 @@ import Ex_list_backhaul from "@/registry/list/backhaul/example"
 import Ex_list_busylamp from "@/registry/list/busylamp/example"
 import Ex_list_crossbar from "@/registry/list/crossbar/example"
 import Ex_list_dialtone from "@/registry/list/dialtone/example"
+import Ex_list_graphite from "@/registry/list/graphite/example"
 import Ex_list_hookflash from "@/registry/list/hookflash/example"
 import Ex_list_huntgroup from "@/registry/list/huntgroup/example"
 import Ex_list_huntgroup_status from "@/registry/list/huntgroup-status/example"
@@ -280,9 +294,11 @@ import Ex_list_trunkcall_activity from "@/registry/list/trunkcall-activity/examp
 import Ex_list_wallboard from "@/registry/list/wallboard/example"
 import Ex_list_wallboard_queues from "@/registry/list/wallboard-queues/example"
 import Ex_list_whisper from "@/registry/list/whisper/example"
+import Ex_deadline_strip_graphite from "@/registry/deadline-strip/graphite/example"
 import Ex_deadline_strip_linen from "@/registry/deadline-strip/linen/example"
 import Ex_step_progress_linen from "@/registry/step-progress/linen/example"
 import Ex_chart_line_dialtone from "@/registry/chart-line/dialtone/example"
+import Ex_chart_line_graphite from "@/registry/chart-line/graphite/example"
 import Ex_chart_line_linen from "@/registry/chart-line/linen/example"
 import Ex_chart_line_tandem from "@/registry/chart-line/tandem/example"
 import Ex_chart_line_wallboard from "@/registry/chart-line/wallboard/example"
@@ -292,6 +308,7 @@ import Ex_chart_bar_backhaul from "@/registry/chart-bar/backhaul/example"
 import Ex_chart_bar_busylamp from "@/registry/chart-bar/busylamp/example"
 import Ex_chart_bar_crossbar from "@/registry/chart-bar/crossbar/example"
 import Ex_chart_bar_dialtone from "@/registry/chart-bar/dialtone/example"
+import Ex_chart_bar_graphite from "@/registry/chart-bar/graphite/example"
 import Ex_chart_bar_keepalive from "@/registry/chart-bar/keepalive/example"
 import Ex_chart_bar_linen from "@/registry/chart-bar/linen/example"
 import Ex_chart_bar_linen_columns from "@/registry/chart-bar/linen-columns/example"
@@ -308,6 +325,8 @@ import Ex_chart_bar_whisper from "@/registry/chart-bar/whisper/example"
 import Ex_chart_stacked_backhaul from "@/registry/chart-stacked/backhaul/example"
 import Ex_chart_stacked_busylamp from "@/registry/chart-stacked/busylamp/example"
 import Ex_chart_stacked_crossbar from "@/registry/chart-stacked/crossbar/example"
+import Ex_chart_stacked_graphite from "@/registry/chart-stacked/graphite/example"
+import Ex_chart_stacked_graphite_rows from "@/registry/chart-stacked/graphite-rows/example"
 import Ex_chart_stacked_hookflash from "@/registry/chart-stacked/hookflash/example"
 import Ex_chart_stacked_huntgroup from "@/registry/chart-stacked/huntgroup/example"
 import Ex_chart_stacked_keepalive from "@/registry/chart-stacked/keepalive/example"
@@ -325,8 +344,10 @@ import Ex_chart_stacked_tandem from "@/registry/chart-stacked/tandem/example"
 import Ex_chart_stacked_trunkcall from "@/registry/chart-stacked/trunkcall/example"
 import Ex_chart_stacked_whisper from "@/registry/chart-stacked/whisper/example"
 import Ex_waterfall_linen from "@/registry/waterfall/linen/example"
+import Ex_variance_bars_graphite from "@/registry/variance-bars/graphite/example"
 import Ex_variance_bars_linen from "@/registry/variance-bars/linen/example"
 import Ex_chart_donut_airtime from "@/registry/chart-donut/airtime/example"
+import Ex_chart_donut_graphite from "@/registry/chart-donut/graphite/example"
 import Ex_chart_donut_hookflash from "@/registry/chart-donut/hookflash/example"
 import Ex_chart_donut_huntgroup from "@/registry/chart-donut/huntgroup/example"
 import Ex_chart_donut_keepalive from "@/registry/chart-donut/keepalive/example"
@@ -342,12 +363,15 @@ import Ex_chart_donut_trunkcall from "@/registry/chart-donut/trunkcall/example"
 import Ex_chart_donut_wallboard from "@/registry/chart-donut/wallboard/example"
 import Ex_chart_donut_whisper from "@/registry/chart-donut/whisper/example"
 import Ex_route_map_compass from "@/registry/route-map/compass/example"
+import Ex_heatmap_graphite from "@/registry/heatmap/graphite/example"
 import Ex_heatmap_partyline from "@/registry/heatmap/partyline/example"
 import Ex_heatmap_ringback from "@/registry/heatmap/ringback/example"
 import Ex_heatmap_switchboard from "@/registry/heatmap/switchboard/example"
+import Ex_lane_timeline_graphite from "@/registry/lane-timeline/graphite/example"
 import Ex_lane_timeline_linen from "@/registry/lane-timeline/linen/example"
 import Ex_gauge_backhaul from "@/registry/gauge/backhaul/example"
 import Ex_gauge_busylamp from "@/registry/gauge/busylamp/example"
+import Ex_gauge_graphite from "@/registry/gauge/graphite/example"
 import Ex_gauge_hookflash from "@/registry/gauge/hookflash/example"
 import Ex_gauge_huntgroup from "@/registry/gauge/huntgroup/example"
 import Ex_gauge_huntgroup_score from "@/registry/gauge/huntgroup-score/example"
@@ -361,6 +385,7 @@ import Ex_meter_backhaul from "@/registry/meter/backhaul/example"
 import Ex_meter_busylamp from "@/registry/meter/busylamp/example"
 import Ex_meter_crossbar from "@/registry/meter/crossbar/example"
 import Ex_meter_dialtone from "@/registry/meter/dialtone/example"
+import Ex_meter_graphite from "@/registry/meter/graphite/example"
 import Ex_meter_hookflash from "@/registry/meter/hookflash/example"
 import Ex_meter_huntgroup from "@/registry/meter/huntgroup/example"
 import Ex_meter_keepalive from "@/registry/meter/keepalive/example"
@@ -379,6 +404,7 @@ import Ex_meter_trunkcall from "@/registry/meter/trunkcall/example"
 import Ex_meter_wallboard from "@/registry/meter/wallboard/example"
 import Ex_meter_whisper from "@/registry/meter/whisper/example"
 import Ex_sparkline_backhaul from "@/registry/sparkline/backhaul/example"
+import Ex_sparkline_graphite from "@/registry/sparkline/graphite/example"
 import Ex_sparkline_hookflash from "@/registry/sparkline/hookflash/example"
 import Ex_sparkline_keepalive from "@/registry/sparkline/keepalive/example"
 import Ex_sparkline_linen from "@/registry/sparkline/linen/example"
@@ -392,6 +418,7 @@ import Ex_sparkline_tandem from "@/registry/sparkline/tandem/example"
 import Ex_sparkline_trunkcall from "@/registry/sparkline/trunkcall/example"
 import Ex_sparkline_wallboard from "@/registry/sparkline/wallboard/example"
 import Ex_sparkline_whisper from "@/registry/sparkline/whisper/example"
+import Ex_verdict_graphite from "@/registry/verdict/graphite/example"
 import Ex_verdict_linen from "@/registry/verdict/linen/example"
 import Ex_dialog_linen from "@/registry/dialog/linen/example"
 import Ex_empty_state_linen from "@/registry/empty-state/linen/example"
@@ -436,6 +463,7 @@ export const categories: Category[] = [
       "sidebar/busylamp",
       "sidebar/crossbar",
       "sidebar/dialtone",
+      "sidebar/graphite",
       "sidebar/hookflash",
       "sidebar/linen",
       "sidebar/loopback",
@@ -459,6 +487,7 @@ export const categories: Category[] = [
       "top-bar/busylamp",
       "top-bar/crossbar",
       "top-bar/dialtone",
+      "top-bar/graphite",
       "top-bar/hookflash",
       "top-bar/huntgroup",
       "top-bar/keepalive",
@@ -491,6 +520,7 @@ export const categories: Category[] = [
       "header/busylamp",
       "header/crossbar",
       "header/dialtone",
+      "header/graphite",
       "header/hookflash",
       "header/huntgroup",
       "header/keepalive",
@@ -523,6 +553,7 @@ export const categories: Category[] = [
       "card/busylamp",
       "card/crossbar",
       "card/dialtone",
+      "card/graphite",
       "card/hookflash",
       "card/huntgroup",
       "card/keepalive",
@@ -554,6 +585,7 @@ export const categories: Category[] = [
       "drawer/backhaul",
       "drawer/busylamp",
       "drawer/crossbar",
+      "drawer/graphite",
       "drawer/hookflash",
       "drawer/huntgroup",
       "drawer/keepalive",
@@ -585,6 +617,7 @@ export const categories: Category[] = [
       "mobile-header/backhaul",
       "mobile-header/busylamp",
       "mobile-header/dialtone",
+      "mobile-header/graphite",
       "mobile-header/hookflash",
       "mobile-header/huntgroup",
       "mobile-header/keepalive",
@@ -611,6 +644,7 @@ export const categories: Category[] = [
       "tab-bar/backhaul",
       "tab-bar/busylamp",
       "tab-bar/dialtone",
+      "tab-bar/graphite",
       "tab-bar/hookflash",
       "tab-bar/huntgroup",
       "tab-bar/keepalive",
@@ -637,6 +671,7 @@ export const categories: Category[] = [
     "props": "export type TabItem = { id: string; label: string; count?: number }\n\nexport type TabsProps = {\n  items: TabItem[]\n  value: string\n  onChange: (id: string) => void\n  /** Accessible name for the tab list. */\n  label: string\n}",
     "variants": [
       "tabs/crossbar",
+      "tabs/graphite",
       "tabs/hookflash",
       "tabs/huntgroup",
       "tabs/keepalive",
@@ -676,6 +711,7 @@ export const categories: Category[] = [
       "quick-actions/busylamp",
       "quick-actions/crossbar",
       "quick-actions/dialtone",
+      "quick-actions/graphite",
       "quick-actions/hookflash",
       "quick-actions/huntgroup",
       "quick-actions/keepalive",
@@ -699,6 +735,7 @@ export const categories: Category[] = [
     "description": "⌘K search over pages, records and actions.",
     "props": "export type CommandItem = {\n  id: string\n  label: string\n  /** Heading the item is listed under, e.g. \"Pages\" or \"Numbers\". */\n  group: string\n  /** A short code or key shown in mono, e.g. a number or an id. */\n  code?: string\n  detail?: string\n  icon?: IconSvgElement\n}\n\nexport type CommandPaletteProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  placeholder: string\n  items: CommandItem[]\n  onSelect?: (id: string) => void\n  emptyLabel: string\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
     "variants": [
+      "command-palette/graphite",
       "command-palette/linen"
     ]
   },
@@ -714,6 +751,7 @@ export const categories: Category[] = [
       "kpi/busylamp",
       "kpi/crossbar",
       "kpi/dialtone",
+      "kpi/graphite",
       "kpi/hookflash",
       "kpi/huntgroup",
       "kpi/keepalive",
@@ -744,6 +782,7 @@ export const categories: Category[] = [
       "live-now/busylamp",
       "live-now/crossbar",
       "live-now/dialtone",
+      "live-now/graphite",
       "live-now/hookflash",
       "live-now/linen",
       "live-now/multiplex",
@@ -792,6 +831,7 @@ export const categories: Category[] = [
       "table/busylamp",
       "table/crossbar",
       "table/dialtone",
+      "table/graphite",
       "table/hookflash",
       "table/huntgroup",
       "table/linen",
@@ -822,6 +862,7 @@ export const categories: Category[] = [
       "list/busylamp",
       "list/crossbar",
       "list/dialtone",
+      "list/graphite",
       "list/hookflash",
       "list/huntgroup",
       "list/huntgroup-status",
@@ -855,6 +896,7 @@ export const categories: Category[] = [
     "description": "Items placed by time left, from overdue to later.",
     "props": "export type DeadlineItem = {\n  id: string\n  label: string\n  detail: string\n  /** Minutes until it is due. Negative means overdue. */\n  minutesLeft: number\n  priority?: \"high\" | \"normal\"\n}\n\nexport type DeadlineStripProps = {\n  title: string\n  subtitle: string\n  items: DeadlineItem[]\n  /** Items due within this many minutes count as due soon. */\n  soonWithinMin: number\n  /** How far ahead the strip reaches, in minutes. */\n  horizonMin: number\n  labels: { overdue: string; soon: string; later: string; now: string }\n  onSelect?: (id: string) => void\n}",
     "variants": [
+      "deadline-strip/graphite",
       "deadline-strip/linen"
     ]
   },
@@ -876,6 +918,7 @@ export const categories: Category[] = [
     "props": "export type LineSeries = { id: string; label: string; values: number[] }\n\nexport type LineChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: LineSeries[]\n  unit?: string\n  /** A one-line takeaway shown with the chart. */\n  insight?: string\n}",
     "variants": [
       "chart-line/dialtone",
+      "chart-line/graphite",
       "chart-line/linen",
       "chart-line/tandem",
       "chart-line/wallboard"
@@ -903,6 +946,7 @@ export const categories: Category[] = [
       "chart-bar/busylamp",
       "chart-bar/crossbar",
       "chart-bar/dialtone",
+      "chart-bar/graphite",
       "chart-bar/keepalive",
       "chart-bar/linen",
       "chart-bar/linen-columns",
@@ -928,6 +972,8 @@ export const categories: Category[] = [
       "chart-stacked/backhaul",
       "chart-stacked/busylamp",
       "chart-stacked/crossbar",
+      "chart-stacked/graphite",
+      "chart-stacked/graphite-rows",
       "chart-stacked/hookflash",
       "chart-stacked/huntgroup",
       "chart-stacked/keepalive",
@@ -963,6 +1009,7 @@ export const categories: Category[] = [
     "description": "Bars that grow either way from plan, for ahead or behind.",
     "props": "export type VarianceRow = {\n  label: string\n  /** Difference from plan, in percent. Negative is behind. */\n  value: number\n  /** Optional context, e.g. the row's share of the total, shown as text. */\n  detail?: string\n}\n\nexport type VarianceBarsProps = {\n  title: string\n  subtitle: string\n  rows: VarianceRow[]\n  labels: { behind: string; ahead: string }\n  /** Differences smaller than this, either way, count as on plan. */\n  threshold?: number\n}",
     "variants": [
+      "variance-bars/graphite",
       "variance-bars/linen"
     ]
   },
@@ -974,6 +1021,7 @@ export const categories: Category[] = [
     "props": "export type DonutSegment = { label: string; value: number }\n\nexport type DonutChartProps = {\n  title: string\n  subtitle: string\n  segments: DonutSegment[]\n  /** Big figure in the middle, e.g. the total. */\n  centerValue: string\n  centerLabel: string\n}",
     "variants": [
       "chart-donut/airtime",
+      "chart-donut/graphite",
       "chart-donut/hookflash",
       "chart-donut/huntgroup",
       "chart-donut/keepalive",
@@ -1007,6 +1055,7 @@ export const categories: Category[] = [
     "description": "Values by day and hour, to show when things are busy.",
     "props": "export type HeatmapProps = {\n  title: string\n  subtitle: string\n  rows: string[]\n  columns: string[]\n  /** values[row][column] */\n  values: number[][]\n  unit?: string\n}\n\nconst hours = [\"8a\", \"9a\", \"10a\", \"11a\", \"12p\", \"1p\", \"2p\", \"3p\", \"4p\", \"5p\", \"6p\"]\nconst shape = [0.3, 0.7, 0.95, 1, 0.8, 0.65, 0.85, 0.9, 0.75, 0.5, 0.25]\nconst days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\nconst dayScale = [0.9, 1, 0.95, 1.05, 0.8]",
     "variants": [
+      "heatmap/graphite",
       "heatmap/partyline",
       "heatmap/ringback",
       "heatmap/switchboard"
@@ -1019,6 +1068,7 @@ export const categories: Category[] = [
     "description": "A few lanes on one time axis, with joins and grace periods.",
     "props": "export type Lane = {\n  id: string\n  label: string\n  detail?: string\n  status: \"on\" | \"late\" | \"missed\" | \"done\"\n  /** When the lane was expected to start, in minutes from the range start. */\n  start: number\n  /** When it actually joined, if it did. */\n  joinedAt?: number\n  /** When it left, if it has. */\n  leftAt?: number\n  /** Until when a late join is still fine. */\n  graceUntil?: number\n}\n\nexport type LaneTimelineProps = {\n  title: string\n  subtitle: string\n  /** The time axis, in minutes. */\n  range: { from: number; to: number }\n  ticks: { at: number; label: string }[]\n  /** Where \"now\" is on the axis. */\n  now?: number\n  lanes: Lane[]\n  statusLabels: { on: string; late: string; missed: string; done: string }\n}",
     "variants": [
+      "lane-timeline/graphite",
       "lane-timeline/linen"
     ]
   },
@@ -1031,6 +1081,7 @@ export const categories: Category[] = [
     "variants": [
       "gauge/backhaul",
       "gauge/busylamp",
+      "gauge/graphite",
       "gauge/hookflash",
       "gauge/huntgroup",
       "gauge/huntgroup-score",
@@ -1053,6 +1104,7 @@ export const categories: Category[] = [
       "meter/busylamp",
       "meter/crossbar",
       "meter/dialtone",
+      "meter/graphite",
       "meter/hookflash",
       "meter/huntgroup",
       "meter/keepalive",
@@ -1080,6 +1132,7 @@ export const categories: Category[] = [
     "props": "export type SparklineProps = {\n  values: number[]\n  label: string\n  /** Latest value, already formatted. */\n  current: string\n  upIsGood?: boolean\n}",
     "variants": [
       "sparkline/backhaul",
+      "sparkline/graphite",
       "sparkline/hookflash",
       "sparkline/keepalive",
       "sparkline/linen",
@@ -1102,6 +1155,7 @@ export const categories: Category[] = [
     "description": "The one-sentence answer at the top of a page, with what to do.",
     "props": "export type VerdictProps = {\n  /** A short label above the headline, e.g. \"Right now\". */\n  eyebrow?: string\n  headline: string\n  body?: string\n  /** The one recommended action. */\n  action?: string\n  /** A quieter alternative, shown as a text link. */\n  altAction?: string\n  tone?: \"neutral\" | \"positive\" | \"warning\" | \"critical\"\n  onAction?: () => void\n  onAltAction?: () => void\n}",
     "variants": [
+      "verdict/graphite",
       "verdict/linen"
     ]
   },
@@ -1290,6 +1344,44 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "dialtone"
+  },
+  {
+    "id": "sidebar/graphite",
+    "category": "sidebar",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A 276px pale gray sidebar on one hairline: the brand with a search button, quiet collapsible sections of 38px rows with the current page on a darker gray, small colored tiles with white glyphs on the secondary links, and the person on a hairline at the foot. Search opens a white field over a dim scrim that jumps to any link.",
+    "useWhen": [
+      "Light operations apps with a handful of pages and a few secondary destinations",
+      "Navigation that should stay calm and gray, with color kept to small tiles"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Narrow layouts that need a collapsible icon rail"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "collapsible"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 276,
+      "height": 640
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "sidebar/hookflash",
@@ -1821,6 +1913,43 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "dialtone"
+  },
+  {
+    "id": "top-bar/graphite",
+    "category": "top-bar",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A white 64px bar on one hairline: the workspace name after a small blue tile with a white glyph, plain 36px icon buttons that warm to a faint gray, counts in tiny charcoal pills, and the person's photo at the end.",
+    "useWhen": [
+      "Light operations apps whose main nav lives in a sidebar, with the workspace named in the bar",
+      "Bars that need only search, a couple of tools and the signed-in person"
+    ],
+    "avoidWhen": [
+      "Products whose main nav lives in the top bar (section links are not shown)",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1100,
+      "height": 64
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "top-bar/hookflash",
@@ -2689,6 +2818,41 @@ export const variants: Variant[] = [
     "source": "dialtone"
   },
   {
+    "id": "header/graphite",
+    "category": "header",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A frameless two-line page header: a small muted trail, a 26px semibold title with the one recommended action as a red button at its end, then one muted line. On phones the title grows to a bold 30px and the action drops below.",
+    "useWhen": [
+      "Pages with one recommended action and a one-line verdict or subtitle",
+      "Calm light dashboards where the header should carry no frame"
+    ],
+    "avoidWhen": [
+      "Pages that need several header actions (only the primary one is shown)",
+      "Headers that must hold search or the signed-in person"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "neutral",
+        "two-line"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 1100,
+      "height": 124
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "header/hookflash",
     "category": "header",
     "slug": "hookflash",
@@ -3531,6 +3695,41 @@ export const variants: Variant[] = [
     "source": "dialtone"
   },
   {
+    "id": "card/graphite",
+    "category": "card",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A white card on one gray hairline with 14px corners: a 15px semibold title over a muted 13px subtitle, and the corner action as a small gray filled button.",
+    "useWhen": [
+      "Light dashboards built on a grid of quiet white cards",
+      "Cards holding a figure, a table or a list"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Brands that want tinted card surfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 420,
+      "height": 138
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "card/hookflash",
     "category": "card",
     "slug": "hookflash",
@@ -4330,6 +4529,44 @@ export const variants: Variant[] = [
       "Outfit"
     ],
     "source": "crossbar"
+  },
+  {
+    "id": "drawer/graphite",
+    "category": "drawer",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A white bottom sheet with 16px top corners and a gray grabber over a dim scrim; on wide screens the same panel stands at the window edge on one hairline. A bold 20px title, facts on gray hairlines with state shown by pill fill weight, a red primary button and a gray one beside it.",
+    "useWhen": [
+      "Phone-first apps where details open as a bottom sheet",
+      "Detail panels with a few facts and one red primary action"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Long forms or many sections of detail"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "sheet",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 520,
+      "height": 464
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "drawer/hookflash",
@@ -5166,6 +5403,41 @@ export const variants: Variant[] = [
     "source": "dialtone"
   },
   {
+    "id": "mobile-header/graphite",
+    "category": "mobile-header",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A frosted white navigation bar with a gray pill button and the person's photo, over a bold 30px large title and one muted line, with no hairline under the bar.",
+    "useWhen": [
+      "Phone screens of light operations apps",
+      "Screens with one quick action and the signed-in person up top"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Screens that need a back button or several actions"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "frosted",
+        "ios"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 130
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "mobile-header/hookflash",
     "category": "mobile-header",
     "slug": "hookflash",
@@ -5804,6 +6076,44 @@ export const variants: Variant[] = [
     "source": "dialtone"
   },
   {
+    "id": "tab-bar/graphite",
+    "category": "tab-bar",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A frosted white tab bar on one top hairline: gray icons over 10px labels, the current tab in ink with a thicker glyph, and counts in tiny charcoal pills on the icon.",
+    "useWhen": [
+      "Phone versions of light operations apps",
+      "Four or five top-level destinations"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Tabs whose state needs color to read"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "frosted",
+        "ios"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 58
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "tab-bar/hookflash",
     "category": "tab-bar",
     "slug": "hookflash",
@@ -6434,6 +6744,42 @@ export const variants: Variant[] = [
       "Outfit"
     ],
     "source": "crossbar"
+  },
+  {
+    "id": "tabs/graphite",
+    "category": "tabs",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A segmented control on a near-white gray tray with a 2px inset: the chosen tab sits on white with one hairline and turns ink, the rest stay muted, and counts follow each label.",
+    "useWhen": [
+      "Switching between a few views of one table or list",
+      "Light dashboards that keep color for data"
+    ],
+    "avoidWhen": [
+      "More than five or six options at phone width",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "segmented",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 471,
+      "height": 40
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "tabs/hookflash",
@@ -7193,6 +7539,43 @@ export const variants: Variant[] = [
     "source": "dialtone"
   },
   {
+    "id": "quick-actions/graphite",
+    "category": "quick-actions",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A white card with 14px corners holding shortcuts as rows: a 32px colored tile with a white glyph, a 15px semibold name and a muted line under it, warming to a faint gray on hover.",
+    "useWhen": [
+      "A short list of shortcuts that should stand out by a little color",
+      "Light dashboards with an otherwise gray palette"
+    ],
+    "avoidWhen": [
+      "More than five shortcuts (tile colors repeat)",
+      "Interfaces that keep all color for data"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "colored-tiles"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 380,
+      "height": 292
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "quick-actions/hookflash",
     "category": "quick-actions",
     "slug": "hookflash",
@@ -7715,6 +8098,44 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "command-palette/graphite",
+    "category": "command-palette",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A white search box with 14px corners on one hairline, dropped 14% down the window over a dim scrim: a tall 52px field with a 16px input, then results under quiet 13px headings as 38px rows, the row under the cursor on a soft gray and codes in mono.",
+    "useWhen": [
+      "Jumping to pages, records and settings by name",
+      "Light apps that open search from a sidebar or top bar"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Search that needs filters or previews beside the results"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "keyboard"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 608,
+      "height": 658
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "command-palette/linen",
     "category": "command-palette",
     "slug": "linen",
@@ -7937,6 +8358,42 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "dialtone"
+  },
+  {
+    "id": "kpi/graphite",
+    "category": "kpi",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A white tile on one hairline with 14px corners: a gray label and what it is measured against on one line, a firm 28px figure, and under it the trend as one light blue line from a hollow gray start dot to a solid dot for now, blue when the change is good and red when it is not.",
+    "useWhen": [
+      "Light dashboards with a row of headline figures",
+      "Metrics whose change should read from one small mark, not a colored badge"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Tiles that need a full chart of history"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "tile"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 300,
+      "height": 105
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "kpi/hookflash",
@@ -8701,6 +9158,41 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "dialtone"
+  },
+  {
+    "id": "live-now/graphite",
+    "category": "live-now",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "The live figures as one ledger instead of separate tiles: a single hairline frame, hairline columns, and under every figure a full-width picture of it. A figure with a limit gets forty thin slots filled to its share; one with recent readings gets a single line from a hollow start dot to a solid dot for now. Critical figures fill their marks in red. Folds to two columns below 1100px.",
+    "useWhen": [
+      "A strip of three or four numbers changing right now on a light page",
+      "When each figure deserves a small picture of what it means"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than eight figures"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "ledger"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 1120,
+      "height": 170
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "live-now/hookflash",
@@ -9805,6 +10297,42 @@ export const variants: Variant[] = [
     "source": "dialtone"
   },
   {
+    "id": "table/graphite",
+    "category": "table",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A table in a white card with 14px corners: muted 12px headers, 13px rows on gray hairlines that warm on hover, status as a pill whose fill weight (solid ink, outline, soft gray) carries the state. On phones rows become list cells with a title, a muted detail line and the status at the end.",
+    "useWhen": [
+      "Records with a status column that should read by weight, not color",
+      "Lists that must turn into tappable-looking cells on phones"
+    ],
+    "avoidWhen": [
+      "Very wide tables with many numeric columns on phones (detail joins into one line)",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "responsive"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 760,
+      "height": 344
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "table/hookflash",
     "category": "table",
     "slug": "hookflash",
@@ -10567,6 +11095,41 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "dialtone"
+  },
+  {
+    "id": "list/graphite",
+    "category": "list",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A plain feed on hairline rows: small gray context first with the figure in a pill at the end, then the item in full ink with its action as a small gray button, red when the row is critical. The pill carries state by fill weight alone: solid ink, outline or soft gray.",
+    "useWhen": [
+      "A short list of items that need a look, each with one figure",
+      "Light, gray interfaces that avoid green, amber and red badges"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Long tables with many columns"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 520,
+      "height": 442
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "list/hookflash",
@@ -11472,6 +12035,42 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "deadline-strip/graphite",
+    "category": "deadline-strip",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "The count overdue as a 28px headline, then every item as a dot on one line of time left: overdue on a faint red hatch before an ink now mark, due soon up to a dashed mark, later beyond. Overdue dots are solid red, due-soon dots pale with a blue ring, later ones a lighter ring; high priority dots are larger. Pointing or tabbing to a dot names it in a small hairline card.",
+    "useWhen": [
+      "Callbacks, tickets or orders against a deadline, where the overdue count is the headline",
+      "Compact cards that need the whole queue at a glance"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Many items due at nearly the same time, where dots stack up"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "dot-plot",
+        "interactive"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 219
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "deadline-strip/linen",
     "category": "deadline-strip",
     "slug": "linen",
@@ -11581,6 +12180,41 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "dialtone"
+  },
+  {
+    "id": "chart-line/graphite",
+    "category": "chart-line",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "Lines on five quiet gridlines with the names written at the line ends instead of a legend. The first series is the story in a thick red line ending in a dot and named in bold ink; the last is the yardstick as a dashed ink line named in gray; anything between stays light blue context.",
+    "useWhen": [
+      "One series measured against a target, a plan or last period",
+      "Charts where one line should carry the story and the rest stay quiet"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Three series of equal weight"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "direct-labels"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 328
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "chart-line/linen",
@@ -11905,6 +12539,41 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "dialtone"
+  },
+  {
+    "id": "chart-bar/graphite",
+    "category": "chart-bar",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A stack of horizontal charcoal bars on light gray tracks with 6px corners, the name and figure on a line above each. When one bar is called out, the rest step back to a lighter charcoal.",
+    "useWhen": [
+      "Comparing a handful of categories or the steps of a funnel",
+      "Calm gray interfaces where data color is kept for other charts"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than about ten categories"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "neutral",
+        "horizontal"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 420,
+      "height": 389
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "chart-bar/keepalive",
@@ -12477,6 +13146,76 @@ export const variants: Variant[] = [
       "Outfit"
     ],
     "source": "crossbar"
+  },
+  {
+    "id": "chart-stacked/graphite",
+    "category": "chart-stacked",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "The total as a 28px headline, then one column per period built up from solid blue, pale blue and a red-hatched top part, each as tall as its total. The tallest column stays at full strength and the rest step back.",
+    "useWhen": [
+      "Two or three parts over a week or a few months",
+      "Cards where the total and the peak matter more than exact parts"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Many periods, where columns get too thin"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "columns",
+        "hatched"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 420,
+      "height": 331
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
+    "id": "chart-stacked/graphite-rows",
+    "category": "chart-stacked",
+    "slug": "graphite-rows",
+    "title": "Graphite rows",
+    "description": "The total as a 28px headline, then one thin segmented bar per period with its name and total on a line above. Bar length is the period's total against the largest, and the parts run solid blue, mid blue, pale blue with 2px gaps between them.",
+    "useWhen": [
+      "Comparing the make-up of a handful of rows by size and parts at once",
+      "Narrow cards where columns would be too thin"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Long time series"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "horizontal",
+        "segmented"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 420,
+      "height": 423
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "chart-stacked/hookflash",
@@ -13094,6 +13833,41 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "variance-bars/graphite",
+    "category": "variance-bars",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "Difference from plan as a dot on one line per row, plan drawn as a dashed ink line through every row and a thin stem from plan to the dot. Rows behind past the threshold turn red and stand in full ink; the rest stay blue and gray. The furthest behind leads as a 28px headline.",
+    "useWhen": [
+      "Which teams, regions or lines are behind plan, and by how much",
+      "Light cards where the rows behind should be the only loud thing"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Absolute values with no plan to compare against"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "dot-plot",
+        "diverging"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 440,
+      "height": 365
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "variance-bars/linen",
     "category": "variance-bars",
     "slug": "linen",
@@ -13164,6 +13938,41 @@ export const variants: Variant[] = [
       "Outfit"
     ],
     "source": "airtime"
+  },
+  {
+    "id": "chart-donut/graphite",
+    "category": "chart-donut",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "Share of a whole as one row of twenty rounded squares instead of a ring, grouped by part, with each part's count and share written underneath. Parts step down by fill weight: solid blue, mid blue, pale blue, an outlined square, red hatching, then charcoal.",
+    "useWhen": [
+      "Two to six parts of a total where the counts matter as much as the shares",
+      "Wide, short cards where a ring would waste space"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Parts too small to earn a square of their own"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "waffle",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 440,
+      "height": 220
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "chart-donut/hookflash",
@@ -13709,6 +14518,41 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "heatmap/graphite",
+    "category": "heatmap",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "Small rounded cells in four blues by their share of the busiest cell, rows down the side and columns across, with the busiest cell outlined in red and leading as a 28px headline. The legend names each band's range.",
+    "useWhen": [
+      "Busy hours by day, or any grid where the peak is the story",
+      "Light dashboards with compact cards"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Grids where small differences between cells matter"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "heatmap",
+        "banded"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 560,
+      "height": 288
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "heatmap/partyline",
     "category": "heatmap",
     "slug": "partyline",
@@ -13812,6 +14656,44 @@ export const variants: Variant[] = [
       "Lexend"
     ],
     "source": "switchboard"
+  },
+  {
+    "id": "lane-timeline/graphite",
+    "category": "lane-timeline",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "Lanes on one shared time axis, each with a small blue ring on the left that fills with time present and shows the minutes. The time present is a comet tail fading in from the join, with breadcrumbs at every tick it stayed through and a ringed head where it is now or where it left. An ink notch marks when the lane was due, a dashed bracket its grace period, and red hatching the lateness owed. Late and missing lanes stand in full ink and strong blue; the rest stay quiet.",
+    "useWhen": [
+      "Who joined a call, shift or session and when, against when they were expected",
+      "A handful of lanes where the ones that need a look should stand out by weight, not color"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Many lanes or long ranges, where a full Gantt chart fits better"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "timeline",
+        "comet"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 760,
+      "height": 268
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "lane-timeline/linen",
@@ -13920,6 +14802,41 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "busylamp"
+  },
+  {
+    "id": "gauge/graphite",
+    "category": "gauge",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "One score as a thin pale blue ring that fills clockwise from the top in solid blue, the figure in the middle. A short ink notch crosses the ring where good starts, and when the score falls short the missing stretch is hatched in red. A caption and a small key sit beside it.",
+    "useWhen": [
+      "One score against a good threshold",
+      "Light cards where the shortfall should show as a mark, not a color change"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Scores without a meaningful maximum"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "ring",
+        "hatched"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 400,
+      "height": 226
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "gauge/hookflash",
@@ -14388,6 +15305,41 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "dialtone"
+  },
+  {
+    "id": "meter/graphite",
+    "category": "meter",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A white tile on one hairline with 14px corners: a muted label, a thin 6px gray track with a charcoal bar and short ink ticks for marks that stand just proud of it, the reading in tabular figures at the end, and a caption below.",
+    "useWhen": [
+      "One usage figure against a limit or plan on a dashboard grid",
+      "Light dashboards that keep color for charts"
+    ],
+    "avoidWhen": [
+      "Readings that must change color as they cross a threshold",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "neutral",
+        "thin"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 90
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
   },
   {
     "id": "meter/hookflash",
@@ -15033,6 +15985,39 @@ export const variants: Variant[] = [
     "source": "backhaul"
   },
   {
+    "id": "sparkline/graphite",
+    "category": "sparkline",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A gray label over the latest figure in ink, then one light blue line from a hollow gray start dot to a solid dot for now, blue when the trend is good and red when it is not.",
+    "useWhen": [
+      "A trend next to a figure in a table cell, a tile or a list row"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "When the exact shape of the history matters"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "minimal"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 240,
+      "height": 57
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "sparkline/hookflash",
     "category": "sparkline",
     "slug": "hookflash",
@@ -15492,6 +16477,41 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "verdict/graphite",
+    "category": "verdict",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "The verdict as a frameless page header: the answer as a 26px semibold title, the reason in one softer 15px line, and the one recommended action as a red button at the end with a quiet underlined text link beside it and a small muted eyebrow.",
+    "useWhen": [
+      "The top of a page that leads with its answer and one action",
+      "Pages where the verdict replaces the page title"
+    ],
+    "avoidWhen": [
+      "Verdicts that must show their tone by color (tone is not shown)",
+      "Placing the verdict inside a card grid"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "neutral",
+        "two-line"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 1100,
+      "height": 121
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "verdict/linen",
     "category": "verdict",
     "slug": "linen",
@@ -15683,6 +16703,7 @@ export const examples: Record<string, ComponentType> = {
   "sidebar/busylamp": Ex_sidebar_busylamp,
   "sidebar/crossbar": Ex_sidebar_crossbar,
   "sidebar/dialtone": Ex_sidebar_dialtone,
+  "sidebar/graphite": Ex_sidebar_graphite,
   "sidebar/hookflash": Ex_sidebar_hookflash,
   "sidebar/linen": Ex_sidebar_linen,
   "sidebar/loopback": Ex_sidebar_loopback,
@@ -15697,6 +16718,7 @@ export const examples: Record<string, ComponentType> = {
   "top-bar/busylamp": Ex_top_bar_busylamp,
   "top-bar/crossbar": Ex_top_bar_crossbar,
   "top-bar/dialtone": Ex_top_bar_dialtone,
+  "top-bar/graphite": Ex_top_bar_graphite,
   "top-bar/hookflash": Ex_top_bar_hookflash,
   "top-bar/huntgroup": Ex_top_bar_huntgroup,
   "top-bar/keepalive": Ex_top_bar_keepalive,
@@ -15720,6 +16742,7 @@ export const examples: Record<string, ComponentType> = {
   "header/busylamp": Ex_header_busylamp,
   "header/crossbar": Ex_header_crossbar,
   "header/dialtone": Ex_header_dialtone,
+  "header/graphite": Ex_header_graphite,
   "header/hookflash": Ex_header_hookflash,
   "header/huntgroup": Ex_header_huntgroup,
   "header/keepalive": Ex_header_keepalive,
@@ -15743,6 +16766,7 @@ export const examples: Record<string, ComponentType> = {
   "card/busylamp": Ex_card_busylamp,
   "card/crossbar": Ex_card_crossbar,
   "card/dialtone": Ex_card_dialtone,
+  "card/graphite": Ex_card_graphite,
   "card/hookflash": Ex_card_hookflash,
   "card/huntgroup": Ex_card_huntgroup,
   "card/keepalive": Ex_card_keepalive,
@@ -15765,6 +16789,7 @@ export const examples: Record<string, ComponentType> = {
   "drawer/backhaul": Ex_drawer_backhaul,
   "drawer/busylamp": Ex_drawer_busylamp,
   "drawer/crossbar": Ex_drawer_crossbar,
+  "drawer/graphite": Ex_drawer_graphite,
   "drawer/hookflash": Ex_drawer_hookflash,
   "drawer/huntgroup": Ex_drawer_huntgroup,
   "drawer/keepalive": Ex_drawer_keepalive,
@@ -15787,6 +16812,7 @@ export const examples: Record<string, ComponentType> = {
   "mobile-header/backhaul": Ex_mobile_header_backhaul,
   "mobile-header/busylamp": Ex_mobile_header_busylamp,
   "mobile-header/dialtone": Ex_mobile_header_dialtone,
+  "mobile-header/graphite": Ex_mobile_header_graphite,
   "mobile-header/hookflash": Ex_mobile_header_hookflash,
   "mobile-header/huntgroup": Ex_mobile_header_huntgroup,
   "mobile-header/keepalive": Ex_mobile_header_keepalive,
@@ -15804,6 +16830,7 @@ export const examples: Record<string, ComponentType> = {
   "tab-bar/backhaul": Ex_tab_bar_backhaul,
   "tab-bar/busylamp": Ex_tab_bar_busylamp,
   "tab-bar/dialtone": Ex_tab_bar_dialtone,
+  "tab-bar/graphite": Ex_tab_bar_graphite,
   "tab-bar/hookflash": Ex_tab_bar_hookflash,
   "tab-bar/huntgroup": Ex_tab_bar_huntgroup,
   "tab-bar/keepalive": Ex_tab_bar_keepalive,
@@ -15821,6 +16848,7 @@ export const examples: Record<string, ComponentType> = {
   "tab-bar/wallboard": Ex_tab_bar_wallboard,
   "tab-bar/whisper": Ex_tab_bar_whisper,
   "tabs/crossbar": Ex_tabs_crossbar,
+  "tabs/graphite": Ex_tabs_graphite,
   "tabs/hookflash": Ex_tabs_hookflash,
   "tabs/huntgroup": Ex_tabs_huntgroup,
   "tabs/keepalive": Ex_tabs_keepalive,
@@ -15842,6 +16870,7 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/busylamp": Ex_quick_actions_busylamp,
   "quick-actions/crossbar": Ex_quick_actions_crossbar,
   "quick-actions/dialtone": Ex_quick_actions_dialtone,
+  "quick-actions/graphite": Ex_quick_actions_graphite,
   "quick-actions/hookflash": Ex_quick_actions_hookflash,
   "quick-actions/huntgroup": Ex_quick_actions_huntgroup,
   "quick-actions/keepalive": Ex_quick_actions_keepalive,
@@ -15856,12 +16885,14 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/switchboard": Ex_quick_actions_switchboard,
   "quick-actions/tandem": Ex_quick_actions_tandem,
   "quick-actions/whisper": Ex_quick_actions_whisper,
+  "command-palette/graphite": Ex_command_palette_graphite,
   "command-palette/linen": Ex_command_palette_linen,
   "kpi/airtime": Ex_kpi_airtime,
   "kpi/backhaul": Ex_kpi_backhaul,
   "kpi/busylamp": Ex_kpi_busylamp,
   "kpi/crossbar": Ex_kpi_crossbar,
   "kpi/dialtone": Ex_kpi_dialtone,
+  "kpi/graphite": Ex_kpi_graphite,
   "kpi/hookflash": Ex_kpi_hookflash,
   "kpi/huntgroup": Ex_kpi_huntgroup,
   "kpi/keepalive": Ex_kpi_keepalive,
@@ -15883,6 +16914,7 @@ export const examples: Record<string, ComponentType> = {
   "live-now/busylamp": Ex_live_now_busylamp,
   "live-now/crossbar": Ex_live_now_crossbar,
   "live-now/dialtone": Ex_live_now_dialtone,
+  "live-now/graphite": Ex_live_now_graphite,
   "live-now/hookflash": Ex_live_now_hookflash,
   "live-now/linen": Ex_live_now_linen,
   "live-now/multiplex": Ex_live_now_multiplex,
@@ -15913,6 +16945,7 @@ export const examples: Record<string, ComponentType> = {
   "table/busylamp": Ex_table_busylamp,
   "table/crossbar": Ex_table_crossbar,
   "table/dialtone": Ex_table_dialtone,
+  "table/graphite": Ex_table_graphite,
   "table/hookflash": Ex_table_hookflash,
   "table/huntgroup": Ex_table_huntgroup,
   "table/linen": Ex_table_linen,
@@ -15934,6 +16967,7 @@ export const examples: Record<string, ComponentType> = {
   "list/busylamp": Ex_list_busylamp,
   "list/crossbar": Ex_list_crossbar,
   "list/dialtone": Ex_list_dialtone,
+  "list/graphite": Ex_list_graphite,
   "list/hookflash": Ex_list_hookflash,
   "list/huntgroup": Ex_list_huntgroup,
   "list/huntgroup-status": Ex_list_huntgroup_status,
@@ -15958,9 +16992,11 @@ export const examples: Record<string, ComponentType> = {
   "list/wallboard": Ex_list_wallboard,
   "list/wallboard-queues": Ex_list_wallboard_queues,
   "list/whisper": Ex_list_whisper,
+  "deadline-strip/graphite": Ex_deadline_strip_graphite,
   "deadline-strip/linen": Ex_deadline_strip_linen,
   "step-progress/linen": Ex_step_progress_linen,
   "chart-line/dialtone": Ex_chart_line_dialtone,
+  "chart-line/graphite": Ex_chart_line_graphite,
   "chart-line/linen": Ex_chart_line_linen,
   "chart-line/tandem": Ex_chart_line_tandem,
   "chart-line/wallboard": Ex_chart_line_wallboard,
@@ -15970,6 +17006,7 @@ export const examples: Record<string, ComponentType> = {
   "chart-bar/busylamp": Ex_chart_bar_busylamp,
   "chart-bar/crossbar": Ex_chart_bar_crossbar,
   "chart-bar/dialtone": Ex_chart_bar_dialtone,
+  "chart-bar/graphite": Ex_chart_bar_graphite,
   "chart-bar/keepalive": Ex_chart_bar_keepalive,
   "chart-bar/linen": Ex_chart_bar_linen,
   "chart-bar/linen-columns": Ex_chart_bar_linen_columns,
@@ -15986,6 +17023,8 @@ export const examples: Record<string, ComponentType> = {
   "chart-stacked/backhaul": Ex_chart_stacked_backhaul,
   "chart-stacked/busylamp": Ex_chart_stacked_busylamp,
   "chart-stacked/crossbar": Ex_chart_stacked_crossbar,
+  "chart-stacked/graphite": Ex_chart_stacked_graphite,
+  "chart-stacked/graphite-rows": Ex_chart_stacked_graphite_rows,
   "chart-stacked/hookflash": Ex_chart_stacked_hookflash,
   "chart-stacked/huntgroup": Ex_chart_stacked_huntgroup,
   "chart-stacked/keepalive": Ex_chart_stacked_keepalive,
@@ -16003,8 +17042,10 @@ export const examples: Record<string, ComponentType> = {
   "chart-stacked/trunkcall": Ex_chart_stacked_trunkcall,
   "chart-stacked/whisper": Ex_chart_stacked_whisper,
   "waterfall/linen": Ex_waterfall_linen,
+  "variance-bars/graphite": Ex_variance_bars_graphite,
   "variance-bars/linen": Ex_variance_bars_linen,
   "chart-donut/airtime": Ex_chart_donut_airtime,
+  "chart-donut/graphite": Ex_chart_donut_graphite,
   "chart-donut/hookflash": Ex_chart_donut_hookflash,
   "chart-donut/huntgroup": Ex_chart_donut_huntgroup,
   "chart-donut/keepalive": Ex_chart_donut_keepalive,
@@ -16020,12 +17061,15 @@ export const examples: Record<string, ComponentType> = {
   "chart-donut/wallboard": Ex_chart_donut_wallboard,
   "chart-donut/whisper": Ex_chart_donut_whisper,
   "route-map/compass": Ex_route_map_compass,
+  "heatmap/graphite": Ex_heatmap_graphite,
   "heatmap/partyline": Ex_heatmap_partyline,
   "heatmap/ringback": Ex_heatmap_ringback,
   "heatmap/switchboard": Ex_heatmap_switchboard,
+  "lane-timeline/graphite": Ex_lane_timeline_graphite,
   "lane-timeline/linen": Ex_lane_timeline_linen,
   "gauge/backhaul": Ex_gauge_backhaul,
   "gauge/busylamp": Ex_gauge_busylamp,
+  "gauge/graphite": Ex_gauge_graphite,
   "gauge/hookflash": Ex_gauge_hookflash,
   "gauge/huntgroup": Ex_gauge_huntgroup,
   "gauge/huntgroup-score": Ex_gauge_huntgroup_score,
@@ -16039,6 +17083,7 @@ export const examples: Record<string, ComponentType> = {
   "meter/busylamp": Ex_meter_busylamp,
   "meter/crossbar": Ex_meter_crossbar,
   "meter/dialtone": Ex_meter_dialtone,
+  "meter/graphite": Ex_meter_graphite,
   "meter/hookflash": Ex_meter_hookflash,
   "meter/huntgroup": Ex_meter_huntgroup,
   "meter/keepalive": Ex_meter_keepalive,
@@ -16057,6 +17102,7 @@ export const examples: Record<string, ComponentType> = {
   "meter/wallboard": Ex_meter_wallboard,
   "meter/whisper": Ex_meter_whisper,
   "sparkline/backhaul": Ex_sparkline_backhaul,
+  "sparkline/graphite": Ex_sparkline_graphite,
   "sparkline/hookflash": Ex_sparkline_hookflash,
   "sparkline/keepalive": Ex_sparkline_keepalive,
   "sparkline/linen": Ex_sparkline_linen,
@@ -16070,6 +17116,7 @@ export const examples: Record<string, ComponentType> = {
   "sparkline/trunkcall": Ex_sparkline_trunkcall,
   "sparkline/wallboard": Ex_sparkline_wallboard,
   "sparkline/whisper": Ex_sparkline_whisper,
+  "verdict/graphite": Ex_verdict_graphite,
   "verdict/linen": Ex_verdict_linen,
   "dialog/linen": Ex_dialog_linen,
   "empty-state/linen": Ex_empty_state_linen,

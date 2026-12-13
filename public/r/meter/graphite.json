@@ -1,0 +1,18 @@
+{
+  "id": "meter/graphite",
+  "title": "Graphite",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "files": [
+    {
+      "path": "meter/_contract.ts",
+      "content": "// meter props from Kaaru (https://kaaru-components-lib.vercel.app). Apache-2.0, Copyright 2026 Rakibul Islam.\n/** Every meter variant takes these props: one value against a limit, as a bar. */\nexport type MeterProps = {\n  label: string\n  value: number\n  max: number\n  /** Formatted reading, e.g. \"8,420 of 12,000 min\". */\n  reading: string\n  caption?: string\n  /** Positions (in value units) of tick marks such as alert thresholds. */\n  marks?: number[]\n}\n\nexport const sample: MeterProps = {\n  label: \"Included minutes\",\n  value: 8420,\n  max: 12000,\n  reading: \"8,420 of 12,000 min\",\n  caption: \"Resets in 6 days\",\n  marks: [9600],\n}\n"
+    },
+    {
+      "path": "meter/graphite.tsx",
+      "content": "// meter/graphite from Kaaru (https://kaaru-components-lib.vercel.app). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport * as stylex from \"@stylexjs/stylex\"\n\nimport type { MeterProps } from \"./_contract\"\n\n/**\n * A thin 6px gray track with a charcoal bar and the reading set in tabular figures at its end. Marks\n * are short ink ticks that stand just proud of the track. A muted label leads and a caption follows,\n * all in a white tile on one hairline with 14px corners.\n */\nexport function Meter({ label, value, max, reading, caption, marks }: MeterProps) {\n  const pct = (n: number) => `${Math.min(100, Math.max(0, max > 0 ? (n / max) * 100 : 0))}%`\n  return (\n    <div {...stylex.props(styles.root)}>\n      <span {...stylex.props(styles.label)}>{label}</span>\n      <span {...stylex.props(styles.meter)}>\n        <span role=\"meter\" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-valuetext={reading} {...stylex.props(styles.track)}>\n          <span {...stylex.props(styles.bar)} style={{ inlineSize: pct(value) }} />\n          {marks?.map((m) => (\n            <span key={m} aria-hidden {...stylex.props(styles.tick)} style={{ insetInlineStart: pct(m) }} />\n          ))}\n        </span>\n        <span {...stylex.props(styles.reading)}>{reading}</span>\n      </span>\n      {caption ? <span {...stylex.props(styles.caption)}>{caption}</span> : null}\n    </div>\n  )\n}\n\nconst styles = stylex.create({\n  root: {\n    boxSizing: \"border-box\",\n    display: \"flex\",\n    flexDirection: \"column\",\n    gap: 6,\n    width: \"100%\",\n    minWidth: 0,\n    paddingBlock: 14,\n    paddingInline: { default: 16, \"@media (max-width: 767px)\": 12 },\n    backgroundColor: \"#FFFFFF\",\n    borderRadius: 14,\n    borderWidth: 1,\n    borderStyle: \"solid\",\n    borderColor: \"#E3E3E6\",\n    color: \"#1C1C1F\",\n    fontFamily: \"inherit\",\n  },\n  label: { fontSize: 12, color: \"#7A7A82\" },\n  meter: { display: \"flex\", alignItems: \"center\", gap: 8, minWidth: 0 },\n  track: { position: \"relative\", flexGrow: 1, minWidth: 80, height: 6, borderRadius: 999, backgroundColor: \"#E8E8EB\" },\n  bar: { position: \"absolute\", insetBlock: 0, insetInlineStart: 0, borderRadius: 999, backgroundColor: \"#4E504F\" },\n  tick: { position: \"absolute\", top: -3, bottom: -3, width: 2, marginInlineStart: -1, backgroundColor: \"#1C1C1F\" },\n  reading: { flexShrink: 0, fontSize: 13, fontVariantNumeric: \"tabular-nums\", textAlign: \"end\", whiteSpace: \"nowrap\" },\n  caption: { fontSize: 12, color: \"#7A7A82\" },\n})\n"
+    }
+  ]
+}

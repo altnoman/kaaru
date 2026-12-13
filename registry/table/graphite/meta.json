@@ -1,0 +1,33 @@
+{
+  "title": "Graphite",
+  "description": "A table in a white card with 14px corners: muted 12px headers, 13px rows on gray hairlines that warm on hover, status as a pill whose fill weight (solid ink, outline, soft gray) carries the state. On phones rows become list cells with a title, a muted detail line and the status at the end.",
+  "useWhen": [
+    "Records with a status column that should read by weight, not color",
+    "Lists that must turn into tappable-looking cells on phones"
+  ],
+  "avoidWhen": [
+    "Very wide tables with many numeric columns on phones (detail joins into one line)",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral",
+      "responsive"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 344
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

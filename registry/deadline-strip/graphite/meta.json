@@ -1,0 +1,33 @@
+{
+  "title": "Graphite",
+  "description": "The count overdue as a 28px headline, then every item as a dot on one line of time left: overdue on a faint red hatch before an ink now mark, due soon up to a dashed mark, later beyond. Overdue dots are solid red, due-soon dots pale with a blue ring, later ones a lighter ring; high priority dots are larger. Pointing or tabbing to a dot names it in a small hairline card.",
+  "useWhen": [
+    "Callbacks, tickets or orders against a deadline, where the overdue count is the headline",
+    "Compact cards that need the whole queue at a glance"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Many items due at nearly the same time, where dots stack up"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "dot-plot",
+      "interactive"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 219
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

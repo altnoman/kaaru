@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "Lines on five quiet gridlines with the names written at the line ends instead of a legend. The first series is the story in a thick red line ending in a dot and named in bold ink; the last is the yardstick as a dashed ink line named in gray; anything between stays light blue context.",
+  "useWhen": [
+    "One series measured against a target, a plan or last period",
+    "Charts where one line should carry the story and the rest stay quiet"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Three series of equal weight"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "direct-labels"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 328
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}
