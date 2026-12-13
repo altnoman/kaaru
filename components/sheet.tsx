@@ -1,33 +1,59 @@
 "use client"
 
-import { useEffect, useRef, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
 type Props = { open: boolean; onClose: () => void; title: string; children: ReactNode }
 
-/** A bottom sheet on a native <dialog>: Esc, the scrim and the close button all dismiss it. */
+// How long the sheet takes to rise or sink. The curve starts fast and settles softly, like a
+// native bottom sheet.
+const DURATION = 420
+const EASE = "cubic-bezier(0.32, 0.72, 0, 1)"
+const REDUCED = "@media (prefers-reduced-motion: reduce)"
+
+/**
+ * A bottom sheet on a native <dialog>: Esc, the scrim and the close button all dismiss it. It
+ * rises from the bottom edge as it opens and sinks back before the dialog actually closes.
+ */
 export function Sheet({ open, onClose, title, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
+  const [shown, setShown] = useState(false)
 
   useEffect(() => {
     const d = ref.current
     if (!d) return
-    if (open && !d.open) d.showModal()
-    else if (!open && d.open) d.close()
+    if (open) {
+      if (!d.open) d.showModal()
+      // Lay the sheet out below the screen first, so the change to "shown" animates. A forced
+      // layout, not a frame callback, since frames don't run in a background tab.
+      void d.offsetHeight
+      setShown(true)
+      return
+    }
+    setShown(false)
+    if (!d.open) return
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    // Close the dialog once the sheet has sunk out of view.
+    const t = window.setTimeout(() => d.open && d.close(), reduced ? 0 : DURATION)
+    return () => window.clearTimeout(t)
   }, [open])
 
   return (
     <dialog
       ref={ref}
       aria-label={title}
-      onClose={onClose}
-      onCancel={onClose}
+      onClose={() => open && onClose()}
+      onCancel={(e) => {
+        // Esc: let the sheet sink first instead of the dialog vanishing at once.
+        e.preventDefault()
+        onClose()
+      }}
       onClick={(e) => {
         if (e.target === ref.current) onClose()
       }}
-      {...stylex.props(styles.dialog)}
+      {...stylex.props(styles.dialog, shown && styles.shown)}
     >
       <div {...stylex.props(styles.panel)}>
         <div {...stylex.props(styles.head)}>
@@ -60,7 +86,24 @@ const styles = stylex.create({
     backgroundColor: "var(--k-canvas)",
     color: "var(--k-text)",
     overflow: "hidden",
-    "::backdrop": { backgroundColor: "var(--k-scrim)" },
+    transform: { default: "translateY(100%)", [REDUCED]: "none" },
+    opacity: { default: 1, [REDUCED]: 0 },
+    transitionProperty: "transform, opacity",
+    transitionDuration: { default: `${DURATION}ms`, [REDUCED]: "150ms" },
+    transitionTimingFunction: EASE,
+    willChange: "transform",
+    "::backdrop": {
+      backgroundColor: "var(--k-scrim)",
+      opacity: 0,
+      transitionProperty: "opacity",
+      transitionDuration: { default: `${DURATION}ms`, [REDUCED]: "150ms" },
+      transitionTimingFunction: "ease-out",
+    },
+  },
+  shown: {
+    transform: "translateY(0)",
+    opacity: 1,
+    "::backdrop": { opacity: 1 },
   },
   panel: { display: "flex", flexDirection: "column", maxHeight: "inherit", minHeight: 0 },
   head: {
