@@ -101,7 +101,7 @@ fi
 git add cli/package.json CHANGELOG.md
 git commit -q -m "release: kaaru CLI $version"
 git tag -a "$tag" -m "kaaru CLI $version"
-git push -q origin main "$tag"
+git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -q origin main "$tag"
 gh release create "$tag" --title "kaaru CLI $version" --notes-file "$notes_file"
 rm -f "$notes_file"
 
