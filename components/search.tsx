@@ -6,7 +6,9 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Search01Icon } from "@hugeicons/core-free-icons"
 
-const NARROW = "@media (max-width: 859px)"
+// Below this the top bar has no room for the pill, so search becomes an icon button.
+const NARROW = "@media (max-width: 1039px)"
+const PHONE = "@media (max-width: 639px)"
 const LIMIT = 60
 
 type ManifestVariant = {
@@ -18,10 +20,11 @@ type ManifestVariant = {
   fonts?: string[]
 }
 type ManifestCategory = { id: string; title: string; group: string; description: string; variants: ManifestVariant[] }
-type Manifest = { categories: ManifestCategory[] }
+type ManifestFamily = { id: string; title: string; count: number; themes: string[] }
+type Manifest = { categories: ManifestCategory[]; families?: ManifestFamily[] }
 
 type Entry = {
-  kind: "category" | "variant"
+  kind: "look" | "category" | "variant"
   href: string
   title: string
   context: string
@@ -36,8 +39,22 @@ let cache: Promise<Entry[]> | null = null
 function loadEntries(): Promise<Entry[]> {
   cache ??= fetch("/registry.json")
     .then((r) => r.json() as Promise<Manifest>)
-    .then((m) =>
-      m.categories.flatMap((c) => [
+    .then((m) => [
+      // Looks first: "graphite" or "hookflash" should land on the whole family.
+      ...(m.families ?? []).map((f) => ({
+        kind: "look" as const,
+        href: `/looks/${f.id}`,
+        title: f.title,
+        context: "Look",
+        detail: `Every part drawn in the ${f.title} look, ${f.themes.join(" and ")}.`,
+        meta: `${f.count} ${f.count === 1 ? "component" : "components"}`,
+        fields: [
+          [f.title.toLowerCase(), 7],
+          [f.id, 6],
+          [["look", "family", ...f.themes].join(" "), 2],
+        ] as [string, number][],
+      })),
+      ...m.categories.flatMap((c) => [
         {
           kind: "category" as const,
           href: `/${c.id}`,
@@ -69,7 +86,7 @@ function loadEntries(): Promise<Entry[]> {
           ] as [string, number][],
         })),
       ]),
-    )
+    ])
     .catch((e) => {
       cache = null
       throw e
@@ -83,7 +100,7 @@ function loadEntries(): Promise<Entry[]> {
  */
 function rank(entries: Entry[], query: string): { results: Entry[]; loose: boolean } {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  if (!words.length) return { results: entries.filter((e) => e.kind === "category"), loose: false }
+  if (!words.length) return { results: entries.filter((e) => e.kind !== "variant"), loose: false }
   const scored: { e: Entry; score: number; hits: number }[] = []
   for (const e of entries) {
     let score = 0
@@ -99,7 +116,7 @@ function rank(entries: Entry[], query: string): { results: Entry[]; loose: boole
       if (best) hits++
       score += best
     }
-    if (hits) scored.push({ e, score: score + (e.kind === "category" ? 3 : 0), hits })
+    if (hits) scored.push({ e, score: score + (e.kind === "look" ? 4 : e.kind === "category" ? 3 : 0), hits })
   }
   const exact = scored.filter((x) => x.hits === words.length)
   const pool = exact.length ? exact : scored
@@ -187,7 +204,7 @@ export function Search() {
   return (
     <>
       <button type="button" onClick={show} aria-label="Search components" aria-keyshortcuts="Meta+K Control+K /" {...stylex.props(styles.trigger)}>
-        <HugeiconsIcon icon={Search01Icon} size={15} strokeWidth={1.7} />
+        <HugeiconsIcon icon={Search01Icon} size={17} strokeWidth={1.6} />
         <span {...stylex.props(styles.triggerText)}>Search</span>
         <kbd {...stylex.props(styles.kbd)}>{mac ? "⌘K" : "Ctrl K"}</kbd>
       </button>
@@ -234,7 +251,7 @@ export function Search() {
                   ? loose
                     ? "No exact match · closest results"
                     : `${results.length === LIMIT ? `Top ${LIMIT}` : results.length} ${results.length === 1 ? "result" : "results"}`
-                  : "Categories · type to search every component"}
+                  : "Looks and categories · type to search every component"}
           </p>
 
           <ul ref={listRef} id={listId} role="listbox" aria-label="Results" {...stylex.props(styles.list)}>
@@ -259,7 +276,7 @@ export function Search() {
           </ul>
           {entries && query.trim() && !results.length ? (
             <p {...stylex.props(styles.empty)}>
-              No components match “{query.trim()}”. Try a category like “gauge”, a look like “dark”, or a project name.
+              No components match “{query.trim()}”. Try a category like “gauge”, a look like “graphite”, or a theme like “dark”.
             </p>
           ) : null}
         </div>
@@ -273,52 +290,54 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     gap: 8,
-    width: { default: "100%", [NARROW]: 30 },
-    height: { default: 32, [NARROW]: 30 },
-    paddingInline: { default: 10, [NARROW]: 0 },
+    width: { default: 216, [NARROW]: 36 },
+    height: { default: 40, [NARROW]: 36 },
+    paddingInline: { default: 14, [NARROW]: 0 },
     justifyContent: { default: "flex-start", [NARROW]: "center" },
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: { default: "var(--k-line)", ":hover": "var(--k-line-strong)" },
-    borderRadius: 8,
-    backgroundColor: { default: "var(--k-surface)", [NARROW]: "transparent" },
-    color: "var(--k-muted)",
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: {
+      default: "var(--k-fill)",
+      ":hover": "var(--k-fill-hover)",
+      [NARROW]: { default: "transparent", ":hover": "var(--k-fill)" },
+    },
+    color: { default: "var(--k-muted)", [NARROW]: "var(--k-text)" },
     font: "inherit",
-    fontSize: 13,
+    fontSize: 14,
     cursor: "pointer",
-    transitionProperty: "border-color",
+    transitionProperty: "background-color",
     transitionDuration: "120ms",
   },
   triggerText: { display: { default: "inline", [NARROW]: "none" }, flex: 1, textAlign: "start" },
   kbd: {
     display: { default: "inline-flex", [NARROW]: "none" },
     alignItems: "center",
-    height: 20,
-    paddingInline: 6,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: "var(--k-line)",
-    borderRadius: 5,
-    fontFamily: "var(--font-mono), ui-monospace, monospace",
-    fontSize: 11,
+    fontFamily: "inherit",
+    fontSize: 12,
     color: "var(--k-faint)",
   },
-  esc: { display: "inline-flex" },
+  esc: {
+    display: "inline-flex",
+    height: 24,
+    paddingInline: 8,
+    borderRadius: 999,
+    backgroundColor: "var(--k-fill)",
+  },
   dialog: {
-    width: "min(640px, calc(100vw - 32px))",
+    width: "min(640px, calc(100vw - 24px))",
     maxWidth: "none",
     maxHeight: "min(640px, calc(100dvh - 96px))",
-    marginTop: { default: "12vh", [NARROW]: 16 },
+    marginTop: { default: "12vh", [PHONE]: 12 },
     marginInline: "auto",
     padding: 0,
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: "var(--k-line-strong)",
-    borderRadius: 14,
-    backgroundColor: "var(--k-surface)",
+    borderRadius: 20,
+    backgroundColor: "var(--k-canvas)",
     color: "var(--k-text)",
     overflow: "hidden",
-    "::backdrop": { backgroundColor: "rgba(12, 11, 10, 0.32)" },
+    "::backdrop": { backgroundColor: "var(--k-scrim)" },
   },
   // Layout lives on an inner wrapper so the closed <dialog> stays hidden.
   panel: { display: "flex", flexDirection: "column", maxHeight: "inherit", minHeight: 0 },
@@ -326,8 +345,8 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     gap: 10,
-    paddingInline: 16,
-    height: 52,
+    paddingInline: 18,
+    height: 56,
     flexShrink: 0,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
@@ -343,34 +362,34 @@ const styles = stylex.create({
     backgroundColor: "transparent",
     color: "var(--k-text)",
     font: "inherit",
-    fontSize: 15,
+    fontSize: 16,
     "::placeholder": { color: "var(--k-faint)" },
     "::-webkit-search-cancel-button": { display: "none" },
   },
-  status: { margin: 0, paddingBlock: 10, paddingInline: 16, fontSize: 12, color: "var(--k-faint)", flexShrink: 0 },
-  list: { listStyle: "none", margin: 0, padding: 6, paddingTop: 0, overflowY: "auto", minHeight: 0 },
+  status: { margin: 0, paddingBlock: 10, paddingInline: 18, fontSize: 12, color: "var(--k-faint)", flexShrink: 0 },
+  list: { listStyle: "none", margin: 0, padding: 8, paddingTop: 0, overflowY: "auto", minHeight: 0 },
   option: {
     display: "flex",
     flexDirection: "column",
     gap: 3,
-    paddingBlock: 9,
-    paddingInline: 10,
-    borderRadius: 8,
+    paddingBlock: 10,
+    paddingInline: 12,
+    borderRadius: 14,
     cursor: "pointer",
   },
-  optionOn: { backgroundColor: "var(--k-sunken)" },
+  optionOn: { backgroundColor: "var(--k-fill)" },
   line: { display: "flex", alignItems: "baseline", gap: 8, minWidth: 0 },
   context: { fontSize: 12, color: "var(--k-muted)", whiteSpace: "nowrap", flexShrink: 0 },
   title: { fontSize: 14, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
   meta: { marginLeft: "auto", fontSize: 12, color: "var(--k-faint)", whiteSpace: "nowrap", flexShrink: 0 },
   detail: {
     margin: 0,
-    fontSize: 12.5,
+    fontSize: 13,
     lineHeight: 1.45,
     color: "var(--k-muted)",
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   },
-  empty: { margin: 0, paddingInline: 16, paddingBottom: 18, fontSize: 13, color: "var(--k-muted)", textWrap: "pretty" },
+  empty: { margin: 0, paddingInline: 18, paddingBottom: 18, fontSize: 13, color: "var(--k-muted)", textWrap: "pretty" },
 })

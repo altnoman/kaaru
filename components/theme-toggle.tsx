@@ -18,10 +18,10 @@ export function ThemeToggle() {
   return (
     <button type="button" onClick={toggle} aria-label="Switch light or dark" {...stylex.props(styles.button)}>
       <span {...stylex.props(styles.sun)}>
-        <HugeiconsIcon icon={Moon02Icon} size={16} strokeWidth={1.7} />
+        <HugeiconsIcon icon={Moon02Icon} size={18} strokeWidth={1.6} />
       </span>
       <span {...stylex.props(styles.moon)}>
-        <HugeiconsIcon icon={Sun03Icon} size={16} strokeWidth={1.7} />
+        <HugeiconsIcon icon={Sun03Icon} size={18} strokeWidth={1.6} />
       </span>
     </button>
   )
@@ -31,15 +31,17 @@ const styles = stylex.create({
   button: {
     display: "inline-grid",
     placeItems: "center",
-    width: 30,
-    height: 30,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: { default: "var(--k-line)", ":hover": "var(--k-line-strong)" },
-    borderRadius: 8,
-    backgroundColor: "transparent",
-    color: "var(--k-muted)",
+    flexShrink: 0,
+    width: 36,
+    height: 36,
+    padding: 0,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    color: "var(--k-text)",
     cursor: "pointer",
+    transitionProperty: "background-color",
+    transitionDuration: "120ms",
   },
   // Shows the moon in light mode and the sun in dark mode, by color-scheme.
   sun: { display: "var(--k-show-light, inline-flex)" },

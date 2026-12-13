@@ -422,6 +422,9 @@ export type Variant = {
   id: string
   category: string
   slug: string
+  /** Look family: the slug before the first "-". */
+  family: string
+  familyTitle: string
   title: string
   description: string
   useWhen: string[]
@@ -441,6 +444,802 @@ export type Category = {
   props: string
   variants: string[]
 }
+
+export type Family = {
+  id: string
+  title: string
+  count: number
+  themes: string[]
+  densities: string[]
+  categories: string[]
+}
+
+export const families: Family[] = [
+  {
+    "id": "linen",
+    "title": "Linen",
+    "count": 26,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "filter-bar",
+      "command-palette",
+      "kpi",
+      "figure-strip",
+      "table",
+      "action-queue",
+      "deadline-strip",
+      "step-progress",
+      "chart-line",
+      "chart-bar",
+      "chart-stacked",
+      "waterfall",
+      "variance-bars",
+      "lane-timeline",
+      "meter",
+      "verdict",
+      "empty-state",
+      "notifications"
+    ]
+  },
+  {
+    "id": "graphite",
+    "title": "Graphite",
+    "count": 24,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "mobile-header",
+      "tab-bar",
+      "workspace-switcher",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "stat-row",
+      "table",
+      "list",
+      "chart-line",
+      "chart-bar",
+      "breakdown",
+      "target-dots",
+      "dot-strip",
+      "tally",
+      "heatmap",
+      "trail-board",
+      "meter"
+    ]
+  },
+  {
+    "id": "switchboard",
+    "title": "Switchboard",
+    "count": 21,
+    "themes": [
+      "dark"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "heatmap",
+      "gauge",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "hookflash",
+    "title": "Hookflash",
+    "count": 19,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "chart-stacked",
+      "chart-donut",
+      "gauge",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "keepalive",
+    "title": "Keepalive",
+    "count": 18,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "filter-bar",
+      "quick-actions",
+      "kpi",
+      "balance",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "partyline",
+    "title": "Partyline",
+    "count": 18,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "heatmap",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "tandem",
+    "title": "Tandem",
+    "count": 18,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "chart-line",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "wallboard",
+    "title": "Wallboard",
+    "count": 18,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "chart-line",
+      "chart-bar",
+      "chart-donut",
+      "gauge",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "busylamp",
+    "title": "Busylamp",
+    "count": 17,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "gauge",
+      "meter"
+    ]
+  },
+  {
+    "id": "huntgroup",
+    "title": "Huntgroup",
+    "count": 17,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "table",
+      "list",
+      "chart-stacked",
+      "chart-donut",
+      "gauge",
+      "meter"
+    ]
+  },
+  {
+    "id": "multiplex",
+    "title": "Multiplex",
+    "count": 17,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "offhook",
+    "title": "Offhook",
+    "count": 17,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter"
+    ]
+  },
+  {
+    "id": "patchbay",
+    "title": "Patchbay",
+    "count": 17,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "chart-stacked",
+      "chart-donut",
+      "gauge",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "ringback",
+    "title": "Ringback",
+    "count": 17,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "tab-bar",
+      "tabs",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "heatmap",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "sidetone",
+    "title": "Sidetone",
+    "count": 17,
+    "themes": [
+      "dark"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "gauge",
+      "meter",
+      "empty-state"
+    ]
+  },
+  {
+    "id": "whisper",
+    "title": "Whisper",
+    "count": 17,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "backhaul",
+    "title": "Backhaul",
+    "count": 15,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact"
+    ],
+    "categories": [
+      "sidebar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "quick-actions",
+      "kpi",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "gauge",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "crossbar",
+    "title": "Crossbar",
+    "count": 15,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "meter"
+    ]
+  },
+  {
+    "id": "dialtone",
+    "title": "Dialtone",
+    "count": 15,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "mobile-header",
+      "tab-bar",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "chart-line",
+      "chart-bar",
+      "meter"
+    ]
+  },
+  {
+    "id": "ratedeck",
+    "title": "Ratedeck",
+    "count": 15,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "trunkcall",
+    "title": "Trunkcall",
+    "count": 15,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "tab-bar",
+      "tabs",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "loopback",
+    "title": "Loopback",
+    "count": 14,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "quick-actions",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "chart-stacked",
+      "chart-donut",
+      "gauge",
+      "meter"
+    ]
+  },
+  {
+    "id": "airtime",
+    "title": "Airtime",
+    "count": 13,
+    "themes": [
+      "dark"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "quick-actions",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "chart-bar",
+      "chart-donut"
+    ]
+  },
+  {
+    "id": "pickup",
+    "title": "Pickup",
+    "count": 13,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "tab-bar",
+      "tabs",
+      "kpi",
+      "live-now",
+      "list",
+      "chart-bar",
+      "chart-donut",
+      "gauge"
+    ]
+  },
+  {
+    "id": "compass",
+    "title": "Compass",
+    "count": 1,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable"
+    ],
+    "categories": [
+      "route-map"
+    ]
+  }
+]
 
 export const categories: Category[] = [
   {
@@ -1242,6 +2041,8 @@ export const variants: Variant[] = [
     "id": "sidebar/backhaul",
     "category": "sidebar",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "Pale-gray canvas sidebar: soft 12px-cornered rows, the live one an ink block, pink count pills, a hairline above the admin with a photo and a more button.",
     "useWhen": [
@@ -1280,6 +2081,8 @@ export const variants: Variant[] = [
     "id": "sidebar/busylamp",
     "category": "sidebar",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Cool gray rail with tall pill rows in a round geometric sans; the active row is a solid ink pill with a lime lamp dot.",
     "useWhen": [
@@ -1318,6 +2121,8 @@ export const variants: Variant[] = [
     "id": "sidebar/crossbar",
     "category": "sidebar",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "An 84px charcoal rail of outlined icon circles; the current page fills light gray and badges are orange pills.",
     "useWhen": [
@@ -1355,6 +2160,8 @@ export const variants: Variant[] = [
     "id": "sidebar/dialtone",
     "category": "sidebar",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Icon-only rail of translucent round buttons sitting straight on a cool gray canvas; the active one turns solid white.",
     "useWhen": [
@@ -1394,6 +2201,8 @@ export const variants: Variant[] = [
     "id": "sidebar/graphite",
     "category": "sidebar",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A 276px pale gray sidebar on one hairline: the brand with a search button, quiet collapsible sections of 38px rows with the current page on a darker gray, small colored tiles with white glyphs on the secondary links, and the person on a hairline at the foot. Search opens a white field over a dim scrim that jumps to any link.",
     "useWhen": [
@@ -1432,6 +2241,8 @@ export const variants: Variant[] = [
     "id": "sidebar/hookflash",
     "category": "sidebar",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Warm blush sidebar under a coral and gold aura: the first four items are big rounded tiles (the active one burnt black), the rest frosted glass pill rows, with a dark capsule of round buttons at the foot.",
     "useWhen": [
@@ -1473,6 +2284,8 @@ export const variants: Variant[] = [
     "id": "sidebar/linen",
     "category": "sidebar",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A quiet sidebar with no surface of its own on a soft gray frame: the mark, a bare search button and a fold toggle in the head; every workspace as a bare row, the current one open with its pages hanging on a faint guide line, the current page lifted onto white with a hairline and faint counts; one filled tile at the foot holding the person and a bell with an unread dot. Folds to a 60px icon rail.",
     "useWhen": [
@@ -1511,6 +2324,8 @@ export const variants: Variant[] = [
     "id": "sidebar/loopback",
     "category": "sidebar",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "Light sidebar on a pale canvas where the whole nav sits in one gray pill well and the live item is a black pill.",
     "useWhen": [
@@ -1548,6 +2363,8 @@ export const variants: Variant[] = [
     "id": "sidebar/multiplex",
     "category": "sidebar",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "Nav straight on a warm off-white canvas with no panel: muted 15px rows, the live one a black pill, counts as square acid-yellow tags.",
     "useWhen": [
@@ -1585,6 +2402,8 @@ export const variants: Variant[] = [
     "id": "sidebar/offhook",
     "category": "sidebar",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "Icon-only rail on a warm paper canvas: 48px circles, the current item an ink pill with a red lamp on its shoulder, names in a dark tooltip pill.",
     "useWhen": [
@@ -1623,6 +2442,8 @@ export const variants: Variant[] = [
     "id": "sidebar/pickup",
     "category": "sidebar",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "A 100px rail with no panel on a warm cream canvas: round-square icon tiles over 11px labels, the current one a solid off-white tile with a deep orange icon, and an orange logo tile on top.",
     "useWhen": [
@@ -1660,6 +2481,8 @@ export const variants: Variant[] = [
     "id": "sidebar/ringback",
     "category": "sidebar",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Round icon rail on a cool canvas: 44px gray wells, the current page a brand-lime well, labels as tooltips, the person's photo at the foot.",
     "useWhen": [
@@ -1698,6 +2521,8 @@ export const variants: Variant[] = [
     "id": "sidebar/sidetone",
     "category": "sidebar",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Narrow black icon rail of round charcoal knobs; the active one turns white and labels pop out as white pills on hover.",
     "useWhen": [
@@ -1736,6 +2561,8 @@ export const variants: Variant[] = [
     "id": "sidebar/switchboard",
     "category": "sidebar",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark 80px icon rail of round buttons on a near-black ground; the current page is a raised gray pill, labels show on hover.",
     "useWhen": [
@@ -1773,6 +2600,8 @@ export const variants: Variant[] = [
     "id": "sidebar/whisper",
     "category": "sidebar",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "A 76px icon rail on a mist canvas, no panel: the current item is a midnight circle with a sky-blue dot on its shoulder, and every name shows in a midnight pill tooltip on hover or focus.",
     "useWhen": [
@@ -1811,6 +2640,8 @@ export const variants: Variant[] = [
     "id": "top-bar/airtime",
     "category": "top-bar",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "Near-black bar in a light geometric sans: a glass search capsule centered, thin outline icon circles with pink badges, and a charcoal account pill with photo and chevron.",
     "useWhen": [
@@ -1849,6 +2680,8 @@ export const variants: Variant[] = [
     "id": "top-bar/busylamp",
     "category": "top-bar",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Light strip on a cool gray canvas: a frosted pill search with a ⌘K hint, round white icon buttons and a right-aligned account with a photo.",
     "useWhen": [
@@ -1888,6 +2721,8 @@ export const variants: Variant[] = [
     "id": "top-bar/crossbar",
     "category": "top-bar",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "Charcoal strip of pills: the workspace as a light-gray chosen pill, a frosted search pill, outlined icon circles and a dark account pill with a photo.",
     "useWhen": [
@@ -1925,6 +2760,8 @@ export const variants: Variant[] = [
     "id": "top-bar/dialtone",
     "category": "top-bar",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Airy top strip on a cool gray canvas: a pulse mark with the workspace name, a frosted search pill and round glass tool buttons.",
     "useWhen": [
@@ -1963,6 +2800,8 @@ export const variants: Variant[] = [
     "id": "top-bar/graphite",
     "category": "top-bar",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A white 64px bar on one hairline: the workspace name after a small blue tile with a white glyph, plain 36px icon buttons that warm to a faint gray, counts in tiny charcoal pills, and the person's photo at the end.",
     "useWhen": [
@@ -2000,6 +2839,8 @@ export const variants: Variant[] = [
     "id": "top-bar/hookflash",
     "category": "top-bar",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "No strip at all: a white workspace pill with a flame chevron, a frosted glass search pill and a burnt-black capsule of round buttons, sitting straight on a warm aura.",
     "useWhen": [
@@ -2039,6 +2880,8 @@ export const variants: Variant[] = [
     "id": "top-bar/huntgroup",
     "category": "top-bar",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Cool light-gray top strip: round-robin mark with the workspace, a frosted pill search in the middle, white round tools with lime count badges and the account.",
     "useWhen": [
@@ -2077,6 +2920,8 @@ export const variants: Variant[] = [
     "id": "top-bar/keepalive",
     "category": "top-bar",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "White pills on a soft gray canvas: a black mark tile, a black workspace pill in a white tray, a search pill with a shortcut key, round buttons with lime badges.",
     "useWhen": [
@@ -2114,6 +2959,8 @@ export const variants: Variant[] = [
     "id": "top-bar/linen",
     "category": "top-bar",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A plain white 54px bar on one hairline: workspace name, section links with a short blue bar under the current one, small outlined pill tools with a dot for news, and the person's role beside their photo.",
     "useWhen": [
@@ -2152,6 +2999,8 @@ export const variants: Variant[] = [
     "id": "top-bar/loopback",
     "category": "top-bar",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "Pale strip of white pill controls: an account pill with a mint status dot, a search pill, round icon buttons with a red unread dot and a round photo.",
     "useWhen": [
@@ -2190,6 +3039,8 @@ export const variants: Variant[] = [
     "id": "top-bar/multiplex",
     "category": "top-bar",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "Warm canvas strip: a white search pill, a workspace chip with a yellow round icon, round white actions with square yellow badges and a square-cornered photo.",
     "useWhen": [
@@ -2228,6 +3079,8 @@ export const variants: Variant[] = [
     "id": "top-bar/offhook",
     "category": "top-bar",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "White pills straight on a warm canvas: workspace and a wide search on the left, round icon buttons with a red alert lamp and an account pill on the right.",
     "useWhen": [
@@ -2265,6 +3118,8 @@ export const variants: Variant[] = [
     "id": "top-bar/partyline",
     "category": "top-bar",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Near-black strip with the workspace on a small white logo tile, frosted 14px-round search and action buttons, green count badges, and a photo with name and role.",
     "useWhen": [
@@ -2303,6 +3158,8 @@ export const variants: Variant[] = [
     "id": "top-bar/patchbay",
     "category": "top-bar",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Barless top strip on a warm lilac-gray canvas: tight wordmark, round hairline icon buttons with a hot-pink alert dot, and a round photo on lemon.",
     "useWhen": [
@@ -2340,6 +3197,8 @@ export const variants: Variant[] = [
     "id": "top-bar/pickup",
     "category": "top-bar",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "A thin 64px bar on a warm cream canvas: an orange logo tile and a light wordmark, then translucent white 12px-round search, icon buttons and a photo chip with an orange status dot.",
     "useWhen": [
@@ -2378,6 +3237,8 @@ export const variants: Variant[] = [
     "id": "top-bar/ratedeck",
     "category": "top-bar",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Deep teal hero strip with frosted glass pills: a search field, round icon actions with a coral unread dot, and the person in a glass pill.",
     "useWhen": [
@@ -2416,6 +3277,8 @@ export const variants: Variant[] = [
     "id": "top-bar/ringback",
     "category": "top-bar",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Top strip on the cool canvas: lime-and-ink logo disc with the workspace, a white search pill, round white action buttons and a round photo.",
     "useWhen": [
@@ -2454,6 +3317,8 @@ export const variants: Variant[] = [
     "id": "top-bar/sidetone",
     "category": "top-bar",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Black strip with a bold wordmark, a centered charcoal search pill, round knob buttons and an outlined account pill with a photo.",
     "useWhen": [
@@ -2491,6 +3356,8 @@ export const variants: Variant[] = [
     "id": "top-bar/switchboard",
     "category": "top-bar",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Pills and round buttons straight on a near-black canvas: a workspace pill with a green live dot, an outlined search pill and gray icon circles.",
     "useWhen": [
@@ -2528,6 +3395,8 @@ export const variants: Variant[] = [
     "id": "top-bar/tandem",
     "category": "top-bar",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Pill-shaped top strip on a pale lavender canvas: workspace in a gray capsule, round gray icon buttons and a round photo.",
     "useWhen": [
@@ -2566,6 +3435,8 @@ export const variants: Variant[] = [
     "id": "top-bar/trunkcall",
     "category": "top-bar",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Two floating sage pills: the workspace on the left, a rounded search field, round icon buttons and a photo on the right.",
     "useWhen": [
@@ -2605,6 +3476,8 @@ export const variants: Variant[] = [
     "id": "top-bar/wallboard",
     "category": "top-bar",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Light gray frame strip with a black capsule workspace switcher, a quiet capsule search and round white icon buttons.",
     "useWhen": [
@@ -2643,6 +3516,8 @@ export const variants: Variant[] = [
     "id": "top-bar/whisper",
     "category": "top-bar",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "Frosted white pills straight on a mist canvas: workspace switcher, a search pill with its icon in a white well, 44px circle actions and an account pill with photo.",
     "useWhen": [
@@ -2681,6 +3556,8 @@ export const variants: Variant[] = [
     "id": "header/airtime",
     "category": "header",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "Oversized light-weight title on near-black with the subtitle as a softer second line at the same size, outline pills and a light primary pill.",
     "useWhen": [
@@ -2717,6 +3594,8 @@ export const variants: Variant[] = [
     "id": "header/backhaul",
     "category": "header",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "A light 44px title over a slash breadcrumb; the primary action is an ink pill ending in a white round arrow, with a search field and a green status line below.",
     "useWhen": [
@@ -2755,6 +3634,8 @@ export const variants: Variant[] = [
     "id": "header/busylamp",
     "category": "header",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Big bold two-tone title (first word ink, the rest gray) under a mono uppercase kicker, with pill buttons on the right.",
     "useWhen": [
@@ -2792,6 +3673,8 @@ export const variants: Variant[] = [
     "id": "header/crossbar",
     "category": "header",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "Charcoal page header with a 56px light-weight title, a single meta line and pill actions: solid white for the main one, outlined for the rest.",
     "useWhen": [
@@ -2828,6 +3711,8 @@ export const variants: Variant[] = [
     "id": "header/dialtone",
     "category": "header",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Editorial page header: an oversized light title, a soft greeting line and a row of frosted pill actions on a cool gray canvas.",
     "useWhen": [
@@ -2866,6 +3751,8 @@ export const variants: Variant[] = [
     "id": "header/graphite",
     "category": "header",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A frameless two-line page header: a small gray back link with an arrow, a 26px semibold title with the as-of time and the one recommended action as a red button at its end, then one line: a verdict in a darker 15px, or the subtitle in gray. On phones the title grows to a bold 30px and the time and a full-width action drop below.",
     "useWhen": [
@@ -2901,6 +3788,8 @@ export const variants: Variant[] = [
     "id": "header/hookflash",
     "category": "header",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Hero-sized thin title (up to 84px) with the workspace as a white pill and flame chevron, tinted coral chips for secondary actions and a burnt-black primary pill with its icon in a round white chip.",
     "useWhen": [
@@ -2939,6 +3828,8 @@ export const variants: Variant[] = [
     "id": "header/huntgroup",
     "category": "header",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Two-tone page header: the page name in ink stacked over the workspace in light gray at the same 52px size, a small meta line, and black and white pill actions bottom-right.",
     "useWhen": [
@@ -2977,6 +3868,8 @@ export const variants: Variant[] = [
     "id": "header/keepalive",
     "category": "header",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "A light 40px title with a muted subline on the soft gray canvas; white pills for search and actions, and a black primary pill ending in a round white arrow.",
     "useWhen": [
@@ -3014,6 +3907,8 @@ export const variants: Variant[] = [
     "id": "header/linen",
     "category": "header",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "The top of a white page under a soft blue glow from both corners: a quiet slash-separated breadcrumb, a 24px title with one muted line, and pill actions with the primary filled in deep blue.",
     "useWhen": [
@@ -3052,6 +3947,8 @@ export const variants: Variant[] = [
     "id": "header/loopback",
     "category": "header",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "A huge light 64px title with a dot-separated breadcrumb above and a light meta line below; actions are white pills with one black primary.",
     "useWhen": [
@@ -3090,6 +3987,8 @@ export const variants: Variant[] = [
     "id": "header/multiplex",
     "category": "header",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "A huge light 64px title over a dot-separated meta line; white pill actions with one black primary.",
     "useWhen": [
@@ -3128,6 +4027,8 @@ export const variants: Variant[] = [
     "id": "header/offhook",
     "category": "header",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "A 60px light title on the canvas with the account line under it; the primary action is the one red pill, the rest white pills.",
     "useWhen": [
@@ -3166,6 +4067,8 @@ export const variants: Variant[] = [
     "id": "header/partyline",
     "category": "header",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Near-black hero header: a 64px thin display title with a light gray eyebrow and lede, and rounded-square actions at the lower right, white and one green.",
     "useWhen": [
@@ -3202,6 +4105,8 @@ export const variants: Variant[] = [
     "id": "header/patchbay",
     "category": "header",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Huge, thin, tightly tracked page title under a white pill chip with a pulsing pink dot; one black pill action beside hairline capsules.",
     "useWhen": [
@@ -3237,6 +4142,8 @@ export const variants: Variant[] = [
     "id": "header/pickup",
     "category": "header",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "A warm cream header with a small gray date line, a 56px light title and translucent white 12px-round controls beside one deep navy action.",
     "useWhen": [
@@ -3273,6 +4180,8 @@ export const variants: Variant[] = [
     "id": "header/ratedeck",
     "category": "header",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "A 60px light-weight title on a deep teal hero, pale context line below, and frosted glass pill actions with a white primary pill.",
     "useWhen": [
@@ -3309,6 +4218,8 @@ export const variants: Variant[] = [
     "id": "header/ringback",
     "category": "header",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Big 48px light title with a muted context line; quiet actions sit in one white pill bar and the primary is a lime pill.",
     "useWhen": [
@@ -3345,6 +4256,8 @@ export const variants: Variant[] = [
     "id": "header/sidetone",
     "category": "header",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "A tall blue-violet hero card with a 48px bold title, a short greeting line and white pill buttons, one solid and one outlined.",
     "useWhen": [
@@ -3381,6 +4294,8 @@ export const variants: Variant[] = [
     "id": "header/switchboard",
     "category": "header",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Big light-weight 40px title with a green live dot on the subtitle, pill controls on the right: gray outline pills and one white solid pill.",
     "useWhen": [
@@ -3418,6 +4333,8 @@ export const variants: Variant[] = [
     "id": "header/tandem",
     "category": "header",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Big 52px thin display title with a muted meta line, and round pill buttons (ink for primary, outline for the rest) aligned to its baseline.",
     "useWhen": [
@@ -3454,6 +4371,8 @@ export const variants: Variant[] = [
     "id": "header/trunkcall",
     "category": "header",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Large, thin 44px title under a small eyebrow, a plain meta line, and pill actions with the primary in soft lime.",
     "useWhen": [
@@ -3490,6 +4409,8 @@ export const variants: Variant[] = [
     "id": "header/wallboard",
     "category": "header",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Big light-weight page title over a muted context line, with capsule search and capsule buttons on the right (the primary one in near-black).",
     "useWhen": [
@@ -3527,6 +4448,8 @@ export const variants: Variant[] = [
     "id": "header/whisper",
     "category": "header",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "A huge, light 76px title under a quiet breadcrumb, with the subtitle in a frosted pill beside a breathing green dot and one sky-blue primary pill.",
     "useWhen": [
@@ -3563,6 +4486,8 @@ export const variants: Variant[] = [
     "id": "card/airtime",
     "category": "card",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "Charcoal squircle card on near-black with 28px corners; the title and its subtitle stack at the same light size in white and gray, with an outline pill in the corner.",
     "useWhen": [
@@ -3599,6 +4524,8 @@ export const variants: Variant[] = [
     "id": "card/backhaul",
     "category": "card",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "A white card with a 1px hairline and 22px corners; 17px medium title, muted subtitle and a round outlined action.",
     "useWhen": [
@@ -3635,6 +4562,8 @@ export const variants: Variant[] = [
     "id": "card/busylamp",
     "category": "card",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Off-white card with large 28px corners on a cool gray canvas; a bold two-tone title (first word ink, the rest gray), gray lede and an outline pill action.",
     "useWhen": [
@@ -3671,6 +4600,8 @@ export const variants: Variant[] = [
     "id": "card/crossbar",
     "category": "card",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "White panel with 32px corners, a 18px medium title over a gray lede, and a gray pill action. No borders, no shadows.",
     "useWhen": [
@@ -3706,6 +4637,8 @@ export const variants: Variant[] = [
     "id": "card/dialtone",
     "category": "card",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Borderless off-white card with 24px corners, a light title and subtitle, and a soft gray round arrow button in the corner.",
     "useWhen": [
@@ -3743,6 +4676,8 @@ export const variants: Variant[] = [
     "id": "card/graphite",
     "category": "card",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A white card on one gray hairline with 14px corners: a 15px semibold title over a muted 13px subtitle, and the corner action as a small gray filled button.",
     "useWhen": [
@@ -3778,6 +4713,8 @@ export const variants: Variant[] = [
     "id": "card/hookflash",
     "category": "card",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Plain white card with big 28px corners and no edge, a 19px title over a muted subtitle, and the corner action as a small tinted pill; made for a warm blush canvas.",
     "useWhen": [
@@ -3813,6 +4750,8 @@ export const variants: Variant[] = [
     "id": "card/huntgroup",
     "category": "card",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "White 28px-corner tile with a hairline edge, a two-tone title (first word ink, rest light gray), a muted lede and a solid black round arrow button.",
     "useWhen": [
@@ -3851,6 +4790,8 @@ export const variants: Variant[] = [
     "id": "card/keepalive",
     "category": "card",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "Big-radius white card with a bold 18px title, muted subtitle and a white outline pill action in the corner.",
     "useWhen": [
@@ -3888,6 +4829,8 @@ export const variants: Variant[] = [
     "id": "card/linen",
     "category": "card",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A white card on one soft hairline with 16px corners and roomy padding: a 16px medium title over a faint subtitle, and the corner action as an underlined text button instead of a box.",
     "useWhen": [
@@ -3923,6 +4866,8 @@ export const variants: Variant[] = [
     "id": "card/loopback",
     "category": "card",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "A borderless white card with near-square 4px corners on a pale canvas; light 15px title, muted subtitle, a gray pill for the action.",
     "useWhen": [
@@ -3959,6 +4904,8 @@ export const variants: Variant[] = [
     "id": "card/multiplex",
     "category": "card",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "A round 22px white card on a warm canvas with no border or shadow; 18px title, muted subtitle, a field pill for the action.",
     "useWhen": [
@@ -3995,6 +4942,8 @@ export const variants: Variant[] = [
     "id": "card/offhook",
     "category": "card",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "A warm translucent tray with a 1px white edge and 28px corners that holds white tiles; the corner action is a white pill with a round arrow.",
     "useWhen": [
@@ -4033,6 +4982,8 @@ export const variants: Variant[] = [
     "id": "card/partyline",
     "category": "card",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Quiet near-black card with 28px corners, a medium 18px title over a thin gray lede, and a green text link with an arrow.",
     "useWhen": [
@@ -4071,6 +5022,8 @@ export const variants: Variant[] = [
     "id": "card/patchbay",
     "category": "card",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Frosted white glass panel with 22px corners and a two-tone stacked title (first word ink, the rest gray), hairline capsule action.",
     "useWhen": [
@@ -4106,6 +5059,8 @@ export const variants: Variant[] = [
     "id": "card/pickup",
     "category": "card",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "Frosted cream glass with 20px corners, a lit white hairline edge and a soft top-left sheen; regular-weight title, gray lede, translucent action.",
     "useWhen": [
@@ -4141,6 +5096,8 @@ export const variants: Variant[] = [
     "id": "card/ratedeck",
     "category": "card",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Near-white paper card with a 22px radius, a medium 16px title over a muted subtitle, and an outlined pill action.",
     "useWhen": [
@@ -4177,6 +5134,8 @@ export const variants: Variant[] = [
     "id": "card/ringback",
     "category": "card",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Translucent cool-gray tray with a 1px white edge and 28px corners; 18px regular title, muted lede, a white pill action.",
     "useWhen": [
@@ -4213,6 +5172,8 @@ export const variants: Variant[] = [
     "id": "card/sidetone",
     "category": "card",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Solid charcoal card on near-black, 28px radius, bold title and a faint lime glow rising from the bottom-left corner.",
     "useWhen": [
@@ -4248,6 +5209,8 @@ export const variants: Variant[] = [
     "id": "card/switchboard",
     "category": "card",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Tinted dark-glass panel on a near-black control-room ground, 20px corners, a faint diagonal sheen and a hairline edge.",
     "useWhen": [
@@ -4283,6 +5246,8 @@ export const variants: Variant[] = [
     "id": "card/tandem",
     "category": "card",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Soft gray tile with 16px corners on a pale lavender canvas, thin 18px title and a round outline pill for the action.",
     "useWhen": [
@@ -4319,6 +5284,8 @@ export const variants: Variant[] = [
     "id": "card/trunkcall",
     "category": "card",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Soft sage glass card with a 24px radius, a medium 15px title over a muted lede, and a quiet pill action.",
     "useWhen": [
@@ -4355,6 +5322,8 @@ export const variants: Variant[] = [
     "id": "card/wallboard",
     "category": "card",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Borderless white card with 22px corners and a small orange square before a light-weight title, made for a soft gray page.",
     "useWhen": [
@@ -4391,6 +5360,8 @@ export const variants: Variant[] = [
     "id": "card/whisper",
     "category": "card",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "Borderless white card with big 26px corners on a mist canvas: light 18px title, muted subtitle, and a soft gray pill action in the corner.",
     "useWhen": [
@@ -4427,6 +5398,8 @@ export const variants: Variant[] = [
     "id": "drawer/airtime",
     "category": "drawer",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "Charcoal rounded side panel (a bottom sheet with a grabber on phones): a two-tone title, a grouped receipt of label and value lines with status dots, and light and outline pills.",
     "useWhen": [
@@ -4465,6 +5438,8 @@ export const variants: Variant[] = [
     "id": "drawer/backhaul",
     "category": "drawer",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "White side sheet with a hairline and 22px corners (a grabber bottom sheet on phones); facts on soft hairlines with tinted state pills and an ink arrow pill for the primary action.",
     "useWhen": [
@@ -4503,6 +5478,8 @@ export const variants: Variant[] = [
     "id": "drawer/busylamp",
     "category": "drawer",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Off-white rounded side panel (a bottom sheet with a grabber on phones): mono kicker, two-tone title, a grid of soft gray stat tiles with status lamps, and pill buttons in the footer.",
     "useWhen": [
@@ -4542,6 +5519,8 @@ export const variants: Variant[] = [
     "id": "drawer/crossbar",
     "category": "drawer",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "White side sheet with a 32px rounded leading edge, a gray close circle, a gray lede tile, dot-keyed rows with an orange pill for the critical value, and ink and gray pill actions.",
     "useWhen": [
@@ -4579,6 +5558,8 @@ export const variants: Variant[] = [
     "id": "drawer/hookflash",
     "category": "drawer",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Frosted blush sheet floating 12px off the edge with 28px corners (an iOS bottom sheet with grabber on phones); rows on one white tile with small status pills and a burnt-black primary pill.",
     "useWhen": [
@@ -4617,6 +5598,8 @@ export const variants: Variant[] = [
     "id": "drawer/huntgroup",
     "category": "drawer",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Floating white side sheet with 28px corners (a bottom sheet with a grabber on phones): uppercase kicker, light 28px title, gray fact tiles with tinted state badges and a black pill footer.",
     "useWhen": [
@@ -4655,6 +5638,8 @@ export const variants: Variant[] = [
     "id": "drawer/keepalive",
     "category": "drawer",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "A floating white side sheet inset 12px from the edges with a 28px radius, a round close button, facts as soft tiles and a lime primary pill.",
     "useWhen": [
@@ -4693,6 +5678,8 @@ export const variants: Variant[] = [
     "id": "drawer/linen",
     "category": "drawer",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A plain white side panel the full height of the window with one hairline on its inner edge (a bottom sheet with a grabber and 26px corners on phones); facts sit on soft hairlines with state shown by chip fill, hatching and outline, and a deep blue primary pill closes the footer.",
     "useWhen": [
@@ -4731,6 +5718,8 @@ export const variants: Variant[] = [
     "id": "drawer/loopback",
     "category": "drawer",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "A frosted white side sheet with 22px corners: a light 22px title, soft hairline rows with status dots, a ghost and a black pill at the foot.",
     "useWhen": [
@@ -4769,6 +5758,8 @@ export const variants: Variant[] = [
     "id": "drawer/multiplex",
     "category": "drawer",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "A round white side sheet on desktop, an iOS bottom sheet with a grabber on phones; big thin values on dotted rules with square state tags, two even pills at the foot.",
     "useWhen": [
@@ -4807,6 +5798,8 @@ export const variants: Variant[] = [
     "id": "drawer/offhook",
     "category": "drawer",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "A warm side sheet (bottom sheet with a grabber on phones) with a round white close button, a light title, rows on a white tile with tone pills, and ghost and ink pill actions.",
     "useWhen": [
@@ -4845,6 +5838,8 @@ export const variants: Variant[] = [
     "id": "drawer/partyline",
     "category": "drawer",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Dark side sheet with a hairline edge that becomes a bottom sheet with a grabber on phones; figures sit in rounded field tiles keyed by a short colored stat bar.",
     "useWhen": [
@@ -4883,6 +5878,8 @@ export const variants: Variant[] = [
     "id": "drawer/patchbay",
     "category": "drawer",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Frosted glass side sheet with 22px corners, inset 12px from the edge: thin 24px title, round hairline close, soft gray fact tiles with status dots, black pill primary.",
     "useWhen": [
@@ -4920,6 +5917,8 @@ export const variants: Variant[] = [
     "id": "drawer/pickup",
     "category": "drawer",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "The navy focus layer: a deep blue 20px-round panel fading down from a lighter top, a mint-washed lede, translucent rows keyed by mint, amber and orange dots, and a full-width orange action.",
     "useWhen": [
@@ -4958,6 +5957,8 @@ export const variants: Variant[] = [
     "id": "drawer/ratedeck",
     "category": "drawer",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Near-white side sheet with 24px rounded inner corners, a light 22px title, hairline fact rows with shaped status dots, and a teal pill primary button.",
     "useWhen": [
@@ -4996,6 +5997,8 @@ export const variants: Variant[] = [
     "id": "drawer/ringback",
     "category": "drawer",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "White side sheet with 28px leading corners, a 22px light title, a round close button, hairline stat rows on a gray tile and a lime primary.",
     "useWhen": [
@@ -5034,6 +6037,8 @@ export const variants: Variant[] = [
     "id": "drawer/sidetone",
     "category": "drawer",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Near-black side panel with a hairline edge, charcoal metric tiles with bold tone-colored values and white pill actions; a rounded bottom sheet on phones.",
     "useWhen": [
@@ -5072,6 +6077,8 @@ export const variants: Variant[] = [
     "id": "drawer/switchboard",
     "category": "drawer",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark glass side sheet that slides in from the right (a bottom sheet with a grabber on phones); each row is a raised tile with a status lamp and a big thin figure.",
     "useWhen": [
@@ -5109,6 +6116,8 @@ export const variants: Variant[] = [
     "id": "drawer/tandem",
     "category": "drawer",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Near-white side sheet with a large thin title, a two-column list of figures in lime, yellow and violet pills, and round pill buttons in the footer.",
     "useWhen": [
@@ -5147,6 +6156,8 @@ export const variants: Variant[] = [
     "id": "drawer/trunkcall",
     "category": "drawer",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Cream side sheet that floats 12px in from the edge with a 24px radius, a light 22px title, hairline fact rows and ink and ghost pill buttons.",
     "useWhen": [
@@ -5185,6 +6196,8 @@ export const variants: Variant[] = [
     "id": "drawer/wallboard",
     "category": "drawer",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "White side sheet with 26px corners and a hairline edge, gray stat tiles with shape-coded dots, and capsule actions; a grabber bottom sheet on phones.",
     "useWhen": [
@@ -5223,6 +6236,8 @@ export const variants: Variant[] = [
     "id": "drawer/whisper",
     "category": "drawer",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "A soft lavender-white side sheet with 28px corners and a midnight close circle; details sit in white stat tiles with light 30px figures, actions in a white footer. Becomes a swipe-down bottom sheet on phones.",
     "useWhen": [
@@ -5261,6 +6276,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/airtime",
     "category": "mobile-header",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "Dark phone header over a low pastel wash (butter, pink and periwinkle), a photo on the left, a lime pill action on the right and a large title with a lighter second line.",
     "useWhen": [
@@ -5299,6 +6316,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/backhaul",
     "category": "mobile-header",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "iOS large-title header on a pale canvas: the admin's photo on the left, a round ink plus on the right, then a bold 34px title.",
     "useWhen": [
@@ -5337,6 +6356,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/busylamp",
     "category": "mobile-header",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Phone header on a cool gray canvas with a warm corner bloom: photo and round white action up top, a bold two-tone large title below.",
     "useWhen": [
@@ -5375,6 +6396,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/dialtone",
     "category": "mobile-header",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Large-title phone header on a cool gray canvas: a frosted action pill and round photo up top, a soft context line over a 44px light title.",
     "useWhen": [
@@ -5413,6 +6436,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/graphite",
     "category": "mobile-header",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A frosted white phone bar with the app's mark at the start, the current workspace as a centered gray pill with an up-down glyph, and the person's photo at the end, over a bold 30px large title and one muted line.",
     "useWhen": [
@@ -5448,6 +6473,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/hookflash",
     "category": "mobile-header",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Clear iOS large-title header on a warm aura: a burnt-black capsule with a flame-chip action and the person's photo, over a 44px thin title.",
     "useWhen": [
@@ -5486,6 +6513,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/huntgroup",
     "category": "mobile-header",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "iOS large-title phone header on a cool light-gray ground: round photo left, a solid black round plus button right, a 34px title over a muted context line.",
     "useWhen": [
@@ -5523,6 +6552,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/keepalive",
     "category": "mobile-header",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "A large bold title over a dusty-blue sky gradient, with a black mark tile on the left and a round black action plus the photo on the right.",
     "useWhen": [
@@ -5560,6 +6591,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/linen",
     "category": "mobile-header",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "An iOS frame on white: a translucent 48px bar on a half-pixel hairline that leads with a bare workspace selector (small mark, name, up-down glyph), picks up the small title once the large one scrolls away, and ends with bare search and bell buttons (a blue unread dot) and the person's photo, over a 32px large title and one muted line.",
     "useWhen": [
@@ -5598,6 +6631,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/multiplex",
     "category": "mobile-header",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "iOS large-title header on a warm canvas: a black pill action and a square-cornered photo up top, then a bold 34px title and muted date.",
     "useWhen": [
@@ -5636,6 +6671,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/offhook",
     "category": "mobile-header",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "iOS large title on the warm canvas: a 40px light title and date line under a slim bar with a white action pill and the account photo.",
     "useWhen": [
@@ -5674,6 +6711,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/partyline",
     "category": "mobile-header",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Near-black iOS header: a clear bar with a green pill action and a round photo, then a 44px large title over a thin 20px subtitle.",
     "useWhen": [
@@ -5710,6 +6749,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/patchbay",
     "category": "mobile-header",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Clear phone header: round photo on a lemon disc, hairline capsule action, and a 44px thin large title under its date line.",
     "useWhen": [
@@ -5747,6 +6788,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/sidetone",
     "category": "mobile-header",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Black iOS nav bar with a charcoal pill action and a round photo, over a 34px bold large title and a gray date line.",
     "useWhen": [
@@ -5784,6 +6827,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/switchboard",
     "category": "mobile-header",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark large-title phone header: round gray controls and a photo at the top right, a 36px title and a muted subtitle with a green live dot.",
     "useWhen": [
@@ -5821,6 +6866,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/tandem",
     "category": "mobile-header",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "iOS-style phone header on a pale lavender canvas: two-pill mark, gray capsule action, round photo and a large thin 40px title.",
     "useWhen": [
@@ -5859,6 +6906,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/wallboard",
     "category": "mobile-header",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "iOS large-title header on a light gray frame: a black round mark, a white capsule action and a round photo.",
     "useWhen": [
@@ -5897,6 +6946,8 @@ export const variants: Variant[] = [
     "id": "mobile-header/whisper",
     "category": "mobile-header",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "iOS large-title header on mist: a white pill action and a 44pt photo up top, then a 40px light title under a quiet date line.",
     "useWhen": [
@@ -5935,6 +6986,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/airtime",
     "category": "tab-bar",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "Dark frosted capsule tab bar with a hairline edge; the active tab's icon sits in a lime pill, badges are small pink counters.",
     "useWhen": [
@@ -5973,6 +7026,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/backhaul",
     "category": "tab-bar",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "The ink capsule: near-black with white glyphs; the live tab widens into a white pill with its icon and label, the rest stay icon-only with pink dots.",
     "useWhen": [
@@ -6010,6 +7065,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/busylamp",
     "category": "tab-bar",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Floating frosted capsule tab bar; the active tab becomes a solid ink pill, badges are small lime counters.",
     "useWhen": [
@@ -6048,6 +7105,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/dialtone",
     "category": "tab-bar",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Floating frosted capsule tab bar on a cool gray canvas; the active tab sits in a solid white pill with ink icon and label.",
     "useWhen": [
@@ -6086,6 +7145,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/graphite",
     "category": "tab-bar",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A frosted white tab bar on one top hairline: gray icons over 10px labels, the current tab in ink with a thicker glyph, and counts in tiny charcoal pills on the icon.",
     "useWhen": [
@@ -6124,6 +7185,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/hookflash",
     "category": "tab-bar",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "A floating burnt-black capsule: the active tab grows into a white pill with icon and label, the rest are round glass buttons with a flame count badge.",
     "useWhen": [
@@ -6161,6 +7224,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/huntgroup",
     "category": "tab-bar",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Near-black floating capsule tab bar with gray icons; the live tab sits on a solid lime blob.",
     "useWhen": [
@@ -6199,6 +7264,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/keepalive",
     "category": "tab-bar",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "A frosted white pill tray with a hairline edge; the active tab grows into a black pill with icon and label, the rest stay icon over label.",
     "useWhen": [
@@ -6235,6 +7302,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/linen",
     "category": "tab-bar",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "The native iOS tab bar on translucent white with a half-pixel hairline: 23px icons over small gray labels, the current tab in deep blue, and counts in a small blue pill.",
     "useWhen": [
@@ -6273,6 +7342,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/multiplex",
     "category": "tab-bar",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "A dark frosted capsule with five icon-and-label tabs; the live tab sits on an acid-yellow pill.",
     "useWhen": [
@@ -6310,6 +7381,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/offhook",
     "category": "tab-bar",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "Near-black floating capsule; the current tab is a white pill with a tiny red lamp beside its label.",
     "useWhen": [
@@ -6348,6 +7421,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/partyline",
     "category": "tab-bar",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "A floating dark-glass capsule with a hairline edge; the current tab is a solid white pill, the rest gray icon-over-label with green count badges.",
     "useWhen": [
@@ -6385,6 +7460,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/patchbay",
     "category": "tab-bar",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Floating frosted capsule tab bar; the current tab is a slightly wider solid black pill, the rest gray icon-over-label.",
     "useWhen": [
@@ -6421,6 +7498,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/pickup",
     "category": "tab-bar",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "A frosted cream glass bar with 20px corners and a lit white hairline edge; tabs are gray icon-over-label, the current one ink, with orange count badges.",
     "useWhen": [
@@ -6458,6 +7537,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/ringback",
     "category": "tab-bar",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Frosted rounded tray of 44px round icon wells with small labels; the current tab is the brand-lime well.",
     "useWhen": [
@@ -6496,6 +7577,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/sidetone",
     "category": "tab-bar",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Floating frosted charcoal capsule with five tabs; the active icon sits in an acid-lime pill above its label.",
     "useWhen": [
@@ -6533,6 +7616,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/switchboard",
     "category": "tab-bar",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "A compact frosted dark pill that hugs its tabs; the current tab lights its icon in a small green capsule.",
     "useWhen": [
@@ -6570,6 +7655,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/tandem",
     "category": "tab-bar",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Floating frosted capsule tab bar with a hairline edge; the current tab's icon sits in a solid ink pill, badges are lime.",
     "useWhen": [
@@ -6607,6 +7694,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/trunkcall",
     "category": "tab-bar",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Rounded sage slab with icon-over-label tabs; the current tab is bold ink, the rest muted olive, no pill.",
     "useWhen": [
@@ -6645,6 +7734,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/wallboard",
     "category": "tab-bar",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Floating near-black capsule tab bar with white line icons and an orange capsule behind the active tab.",
     "useWhen": [
@@ -6683,6 +7774,8 @@ export const variants: Variant[] = [
     "id": "tab-bar/whisper",
     "category": "tab-bar",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "A floating frosted capsule: the current tab grows into a midnight pill holding its icon and label, with a sky-blue dot on the icon's shoulder.",
     "useWhen": [
@@ -6721,6 +7814,8 @@ export const variants: Variant[] = [
     "id": "workspace-switcher/graphite",
     "category": "workspace-switcher",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A white bottom sheet with 16px top corners and a gray grabber over a dim scrim: a bold 20px title with a close button, every workspace on a 32px colored tile with a white glyph, its name in semibold and who it is for in gray, the current one on a gray fill, then a labeled System / Light / Dark switch and one link on hairlines.",
     "useWhen": [
@@ -6759,6 +7854,8 @@ export const variants: Variant[] = [
     "id": "tabs/crossbar",
     "category": "tabs",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "A gray pill track with the chosen tab filled ink and white; counts sit beside labels in a lighter gray.",
     "useWhen": [
@@ -6794,6 +7891,8 @@ export const variants: Variant[] = [
     "id": "tabs/graphite",
     "category": "tabs",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A segmented control on a near-white gray tray with a 2px inset: the chosen tab sits on white with one hairline and turns ink, the rest stay muted, and counts follow each label.",
     "useWhen": [
@@ -6830,6 +7929,8 @@ export const variants: Variant[] = [
     "id": "tabs/hookflash",
     "category": "tabs",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Separate tinted coral chips with gaps between them; the chosen one turns white and semibold, with counts in a lighter weight.",
     "useWhen": [
@@ -6866,6 +7967,8 @@ export const variants: Variant[] = [
     "id": "tabs/huntgroup",
     "category": "tabs",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Frosted white pill track with the selected tab filled near-black and its count in lime; the rest are muted gray.",
     "useWhen": [
@@ -6901,6 +8004,8 @@ export const variants: Variant[] = [
     "id": "tabs/keepalive",
     "category": "tabs",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "White pill tray with a solid black active pill; counts sit in small pills that turn lime on the active tab.",
     "useWhen": [
@@ -6936,6 +8041,8 @@ export const variants: Variant[] = [
     "id": "tabs/linen",
     "category": "tabs",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A segmented control on a faint blue tray with a 3px inset; the chosen tab lifts onto white with a blue-tinted hairline instead of a shadow, and counts sit faint after each label.",
     "useWhen": [
@@ -6971,6 +8078,8 @@ export const variants: Variant[] = [
     "id": "tabs/offhook",
     "category": "tabs",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "A white pill track with the chosen item as an ink pill and counts in quiet gray; scrolls sideways when it runs out of room.",
     "useWhen": [
@@ -7007,6 +8116,8 @@ export const variants: Variant[] = [
     "id": "tabs/partyline",
     "category": "tabs",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Text tabs on a dark strip: gray labels with faint counts, the chosen one light with a thin 1.5px green underline.",
     "useWhen": [
@@ -7042,6 +8153,8 @@ export const variants: Variant[] = [
     "id": "tabs/pickup",
     "category": "tabs",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "Separate translucent white 12px-round pills on a warm sand strip; the chosen one turns solid off-white with ink text.",
     "useWhen": [
@@ -7077,6 +8190,8 @@ export const variants: Variant[] = [
     "id": "tabs/ratedeck",
     "category": "tabs",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Pill segmented control on a pale gray-teal track; the chosen tab is a near-white pill in ink with a teal count.",
     "useWhen": [
@@ -7112,6 +8227,8 @@ export const variants: Variant[] = [
     "id": "tabs/ringback",
     "category": "tabs",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Gray pill track; the chosen tab is an ink pill with white text, counts in muted gray.",
     "useWhen": [
@@ -7147,6 +8264,8 @@ export const variants: Variant[] = [
     "id": "tabs/sidetone",
     "category": "tabs",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Segmented pills on a black track; the chosen pill fills solid white with dark text, counts sit beside each label in gray.",
     "useWhen": [
@@ -7182,6 +8301,8 @@ export const variants: Variant[] = [
     "id": "tabs/switchboard",
     "category": "tabs",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark pill segmented control: a gray track with a pressed moss-gray capsule for the current tab and a green count beside its label.",
     "useWhen": [
@@ -7217,6 +8338,8 @@ export const variants: Variant[] = [
     "id": "tabs/tandem",
     "category": "tabs",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Segmented capsule with a hairline outline; the selected choice is a solid ink pill with white text.",
     "useWhen": [
@@ -7253,6 +8376,8 @@ export const variants: Variant[] = [
     "id": "tabs/trunkcall",
     "category": "tabs",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Segmented pill track in a faint olive wash; the selected tab sits on a cream pill in bold ink.",
     "useWhen": [
@@ -7289,6 +8414,8 @@ export const variants: Variant[] = [
     "id": "tabs/wallboard",
     "category": "tabs",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Capsule track on a light gray field; the chosen tab is a solid near-black capsule with white text.",
     "useWhen": [
@@ -7324,6 +8451,8 @@ export const variants: Variant[] = [
     "id": "filter-bar/keepalive",
     "category": "filter-bar",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "White pills on a soft gray tray: a search pill, dropdown pills with a chevron, and the result count in a black chip with a lime dot.",
     "useWhen": [
@@ -7361,6 +8490,8 @@ export const variants: Variant[] = [
     "id": "filter-bar/linen",
     "category": "filter-bar",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "One wrapping row above a list, closed by a hairline: a white search pill, small segmented controls on a faint blue tray for short choices, pill selects with a drawn caret for longer ones, and a muted count at the far end.",
     "useWhen": [
@@ -7399,6 +8530,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/airtime",
     "category": "quick-actions",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "Charcoal band card with a row of round hairline icon wells and small, light labels centered underneath.",
     "useWhen": [
@@ -7437,6 +8570,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/backhaul",
     "category": "quick-actions",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "Gray 16px-cornered tiles with a round white icon and a corner arrow; on phones a row of round ink buttons with short labels.",
     "useWhen": [
@@ -7475,6 +8610,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/busylamp",
     "category": "quick-actions",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "White card of big round ink buttons with lime icons, bold labels and gray detail lines centered underneath.",
     "useWhen": [
@@ -7513,6 +8650,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/crossbar",
     "category": "quick-actions",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "White panel of gray rounded rows, each with a white icon circle, label and hint, and a black arrow circle on the right.",
     "useWhen": [
@@ -7550,6 +8689,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/dialtone",
     "category": "quick-actions",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "A wrapping row of soft gray pill buttons, each led by a small icon, inside a borderless off-white card.",
     "useWhen": [
@@ -7587,6 +8728,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/graphite",
     "category": "quick-actions",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A white card with 14px corners holding shortcuts as rows: a 32px colored tile with a white glyph, a 15px semibold name and a muted line under it, warming to a faint gray on hover.",
     "useWhen": [
@@ -7624,6 +8767,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/hookflash",
     "category": "quick-actions",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Burnt-black card with a faint ember glow; shortcuts are soft glass pills with a cream icon disc, a label over a short line, and a small arrow.",
     "useWhen": [
@@ -7661,6 +8806,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/huntgroup",
     "category": "quick-actions",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Light-gray pill chips, each led by a black circle with a lime icon and a two-line label; on phones it turns into a sideways row of big round buttons.",
     "useWhen": [
@@ -7699,6 +8846,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/keepalive",
     "category": "quick-actions",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "Soft field tiles in a white card, led by a full-width lime tile with a black icon chip; every tile carries a round corner arrow.",
     "useWhen": [
@@ -7736,6 +8885,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/loopback",
     "category": "quick-actions",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "Gray tiles in a white card, each with a round white icon, a label over a muted detail and a small corner arrow.",
     "useWhen": [
@@ -7774,6 +8925,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/multiplex",
     "category": "quick-actions",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "Field tiles with round white icons, the first one ink; on phones they turn into a wallet-style row of round buttons with labels.",
     "useWhen": [
@@ -7811,6 +8964,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/offhook",
     "category": "quick-actions",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "A stack of white tile buttons in a warm tray, each with a round gray icon, label, detail and a small round arrow.",
     "useWhen": [
@@ -7849,6 +9004,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/partyline",
     "category": "quick-actions",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "A quiet heading over an auto-fit grid of near-black 22px-round tiles, each with a round field icon, a medium label and a thin gray detail.",
     "useWhen": [
@@ -7885,6 +9042,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/patchbay",
     "category": "quick-actions",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Tall frosted glass tiles with a round hairline icon, a corner arrow, and the label pinned to the bottom under a two-tone heading.",
     "useWhen": [
@@ -7922,6 +9081,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/ratedeck",
     "category": "quick-actions",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Row of soft paper tiles with 22px corners, each led by a solid teal icon circle, with the job, a muted detail and an out arrow.",
     "useWhen": [
@@ -7960,6 +9121,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/sidetone",
     "category": "quick-actions",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Charcoal card of rounded pill shortcuts, each with a round knob icon, a bold label and a gray hint.",
     "useWhen": [
@@ -7997,6 +9160,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/switchboard",
     "category": "quick-actions",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark glass card of pill shortcuts, each with a round deep-black icon well ringed by a dashed outline; on phones they become a swipe row of round tiles.",
     "useWhen": [
@@ -8034,6 +9199,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/tandem",
     "category": "quick-actions",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "A heading over a row of soft gray tile buttons, each with a rounded icon square, a 16px label and a muted detail line.",
     "useWhen": [
@@ -8070,6 +9237,8 @@ export const variants: Variant[] = [
     "id": "quick-actions/whisper",
     "category": "quick-actions",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "Soft gray 22px-rounded tiles on a white card: the icon in a white circle, label and detail, and a midnight arrow circle that slides and turns sky blue on hover.",
     "useWhen": [
@@ -8108,6 +9277,8 @@ export const variants: Variant[] = [
     "id": "command-palette/linen",
     "category": "command-palette",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A white search panel with 16px corners on one hairline: a 48px field with an esc key cap, results under faint group headings, the row under the cursor on a soft gray tint, codes in mono and an arrow that appears on the active row.",
     "useWhen": [
@@ -8146,6 +9317,8 @@ export const variants: Variant[] = [
     "id": "kpi/airtime",
     "category": "kpi",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "Charcoal squircle tile with a hairline icon well, a big figure whose currency and decimals go quiet, a soft green or coral delta badge and a tiny bar glyph of the trend.",
     "useWhen": [
@@ -8184,6 +9357,8 @@ export const variants: Variant[] = [
     "id": "kpi/backhaul",
     "category": "kpi",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "Hairline white stat: tiny uppercase label, a light 38px figure with a muted unit, a barcode spark whose latest bar is blue, and a tinted green or pink change pill.",
     "useWhen": [
@@ -8220,6 +9395,8 @@ export const variants: Variant[] = [
     "id": "kpi/busylamp",
     "category": "kpi",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "A warm citrus grain-gradient tile with a thin white line drawing of the trend and the figure set in dot-matrix lamps, beside a solid green or rose delta pill.",
     "useWhen": [
@@ -8257,6 +9434,8 @@ export const variants: Variant[] = [
     "id": "kpi/crossbar",
     "category": "kpi",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "White 24px-round tile with a black change pill that turns orange and says \"worse\" when the move is bad, and a big light-weight figure at the foot.",
     "useWhen": [
@@ -8293,6 +9472,8 @@ export const variants: Variant[] = [
     "id": "kpi/dialtone",
     "category": "kpi",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Off-white KPI card with a big thin figure whose trailing digits go soft, a solid green or red arrow dot, and a hairline trend with a marker and change pill.",
     "useWhen": [
@@ -8332,6 +9513,8 @@ export const variants: Variant[] = [
     "id": "kpi/graphite",
     "category": "kpi",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A white tile on one hairline with 14px corners: a 14px gray label, a firm 28px figure (20px on phones) and a 13px gray note with the change and what it is measured against, stacked.",
     "useWhen": [
@@ -8368,6 +9551,8 @@ export const variants: Variant[] = [
     "id": "kpi/hookflash",
     "category": "kpi",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Frosted glass tile with a big thin figure, a tinted arrow-and-number change pill and an ink sparkline at the foot; made to sit on a warm coral and gold aura.",
     "useWhen": [
@@ -8404,6 +9589,8 @@ export const variants: Variant[] = [
     "id": "kpi/huntgroup",
     "category": "kpi",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "White hairline tile: an outlined icon circle, a semibold label, a thin 44px figure whose decimals drop to half size, a tinted arrow pill and a strip of purple micro-bars.",
     "useWhen": [
@@ -8442,6 +9629,8 @@ export const variants: Variant[] = [
     "id": "kpi/keepalive",
     "category": "kpi",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "White tile with a huge light figure, a lime or rose delta pill, and the trend as a row of thin pill columns with the latest in black.",
     "useWhen": [
@@ -8478,6 +9667,8 @@ export const variants: Variant[] = [
     "id": "kpi/linen",
     "category": "kpi",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A white figure tile on a soft hairline: gray caption, a firm 28px number with a gray unit, and the change told by arrow and weight instead of green or red.",
     "useWhen": [
@@ -8516,6 +9707,8 @@ export const variants: Variant[] = [
     "id": "kpi/loopback",
     "category": "kpi",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "Frosted gray KPI tile: label and change on top, a big light centered figure with a raised unit, then a hairline barcode trend whose latest bar is mint.",
     "useWhen": [
@@ -8552,6 +9745,8 @@ export const variants: Variant[] = [
     "id": "kpi/multiplex",
     "category": "kpi",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "Round white KPI tile: muted label with a hairline spark ending on a yellow dot, a big thin figure, and a square tag that is yellow when better and ink when worse.",
     "useWhen": [
@@ -8588,6 +9783,8 @@ export const variants: Variant[] = [
     "id": "kpi/offhook",
     "category": "kpi",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "A white tile with a big light figure and two bars on one scale, now over the comparison period; the now bar turns red only when the change is worse.",
     "useWhen": [
@@ -8624,6 +9821,8 @@ export const variants: Variant[] = [
     "id": "kpi/partyline",
     "category": "kpi",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Dark 22px-round stat tile with a gray label, a 44px thin figure followed by a small green or yellow tick, and an arrowed change beside the comparison.",
     "useWhen": [
@@ -8660,6 +9859,8 @@ export const variants: Variant[] = [
     "id": "kpi/patchbay",
     "category": "kpi",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Boxless KPI: white pill chip label, a giant thin number with a small raised unit, gray caption, arrow delta and a black hairline sparkline.",
     "useWhen": [
@@ -8695,6 +9896,8 @@ export const variants: Variant[] = [
     "id": "kpi/pickup",
     "category": "kpi",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "A 20px-round tile on a soft blurred sunset wash of orange and amber under a white frost, with an ink label, a 40px light figure and the change in a small glass chip.",
     "useWhen": [
@@ -8733,6 +9936,8 @@ export const variants: Variant[] = [
     "id": "kpi/ratedeck",
     "category": "kpi",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Rounded tile on a soft blurred wash of sky and peach, a regular-weight 32px figure, the change in ink with an arrow, and hairline trend ticks ending in coral.",
     "useWhen": [
@@ -8769,6 +9974,8 @@ export const variants: Variant[] = [
     "id": "kpi/ringback",
     "category": "kpi",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "White 20px-radius tile: muted label, 34px light figure, arrowed change in green or red-brown and a small ink sparkline.",
     "useWhen": [
@@ -8804,6 +10011,8 @@ export const variants: Variant[] = [
     "id": "kpi/sidetone",
     "category": "kpi",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Solid acid-lime hero tile with dark ink, a bold 34px figure, short dark trend ticks and a dark-tinted change chip.",
     "useWhen": [
@@ -8840,6 +10049,8 @@ export const variants: Variant[] = [
     "id": "kpi/switchboard",
     "category": "kpi",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark glass KPI tile: muted label, a 30px thin figure with a tinted arrow pill, and a green hairline sparkline with its last point lit.",
     "useWhen": [
@@ -8875,6 +10086,8 @@ export const variants: Variant[] = [
     "id": "kpi/tandem",
     "category": "kpi",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Translucent slate tile on a dark ground: big thin figure with a lime (better) or yellow (worse) change pill and a white trace ending in a lime dot.",
     "useWhen": [
@@ -8911,6 +10124,8 @@ export const variants: Variant[] = [
     "id": "kpi/trunkcall",
     "category": "kpi",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Sage glass tile with a big thin 34px figure, a small teal trace beside it, and an arrowed olive or rust change.",
     "useWhen": [
@@ -8947,6 +10162,8 @@ export const variants: Variant[] = [
     "id": "kpi/wallboard",
     "category": "kpi",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "White split-cell KPI with a big light figure, an orange delta capsule and an orange dot-matrix trend underneath.",
     "useWhen": [
@@ -8984,6 +10201,8 @@ export const variants: Variant[] = [
     "id": "kpi/whisper",
     "category": "kpi",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "White 26px-rounded tile with a light 44px figure over a row of tiny ink stems whose peak turns sky blue, then the comparison and an arrowed change.",
     "useWhen": [
@@ -9020,6 +10239,8 @@ export const variants: Variant[] = [
     "id": "stat-row/graphite",
     "category": "stat-row",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "Four headline figures as one ledger with hairline columns, each over its own picture: a blue bar with an ink target notch and red-hatched shortfall, a row of thin slots, a slope from a hollow then-dot to a red now-dot, or two stacked period bars.",
     "useWhen": [
@@ -9056,6 +10277,8 @@ export const variants: Variant[] = [
     "id": "figure-strip/linen",
     "category": "figure-strip",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A white card holding one line of evidence: white figure tiles with a firm value, faint unit and a quiet note or arrowed change, a fixed 132 by 40 blue trend with a dashed target line and caption, and hairline rules between groups.",
     "useWhen": [
@@ -9094,6 +10317,8 @@ export const variants: Variant[] = [
     "id": "live-now/busylamp",
     "category": "live-now",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "A frosted capsule of status lamps: each reading gets a small lit dot (green, amber, rose or an empty ring) beside its label and value.",
     "useWhen": [
@@ -9131,6 +10356,8 @@ export const variants: Variant[] = [
     "id": "live-now/crossbar",
     "category": "live-now",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "A wrap of charcoal pills led by an orange live pill with a dot; each pill holds a gray label and a bright figure, and critical figures turn orange.",
     "useWhen": [
@@ -9166,6 +10393,8 @@ export const variants: Variant[] = [
     "id": "live-now/dialtone",
     "category": "live-now",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Gray panel of tall mesh-gradient tiles that scroll sideways, each with a white hairline drawing or trace and a big thin number; tone picks the gradient.",
     "useWhen": [
@@ -9206,6 +10435,8 @@ export const variants: Variant[] = [
     "id": "live-now/hookflash",
     "category": "live-now",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "The loud aurora card: a gold-coral-magenta gradient, a large thin title with a breathing ink dot, and white-glass columns of big thin live numbers with ink traces.",
     "useWhen": [
@@ -9244,6 +10475,8 @@ export const variants: Variant[] = [
     "id": "live-now/multiplex",
     "category": "live-now",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "A white card of field tiles: muted label, a thin 30px figure, a square state tag (yellow, hatched, ink or gray) and a hairline trace ending on a yellow dot.",
     "useWhen": [
@@ -9280,6 +10513,8 @@ export const variants: Variant[] = [
     "id": "live-now/patchbay",
     "category": "live-now",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Deep violet tile with a soft orchid corner glow: one giant thin live number, a row of facts with small status dots, and a white hairline trace.",
     "useWhen": [
@@ -9315,6 +10550,8 @@ export const variants: Variant[] = [
     "id": "live-now/pickup",
     "category": "live-now",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "Frosted cream glass card with a softly pulsing orange dot, big light numbers on a shared baseline, and the recent trend as floating amber dashes on hairline guides, the latest in orange.",
     "useWhen": [
@@ -9351,6 +10588,8 @@ export const variants: Variant[] = [
     "id": "live-now/ratedeck",
     "category": "live-now",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Deep teal pane with a coral pulse badge holding near-white rounded tiles, each a 32px live figure with hairline trend ticks.",
     "useWhen": [
@@ -9389,6 +10628,8 @@ export const variants: Variant[] = [
     "id": "live-now/ringback",
     "category": "live-now",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Black live card with a pulsing lime dot in the title and dark tiles of 40px light figures, tone dots and lime traces.",
     "useWhen": [
@@ -9425,6 +10666,8 @@ export const variants: Variant[] = [
     "id": "live-now/switchboard",
     "category": "live-now",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark console strip: a pulsing green Live chip, then pressed-glass tiles with a status lamp, a 34px thin figure and a lane of rounded bars whose newest bar breathes.",
     "useWhen": [
@@ -9460,6 +10703,8 @@ export const variants: Variant[] = [
     "id": "live-now/tandem",
     "category": "live-now",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Dark live block with a pulsing lime dot, one huge ultra-thin number centered over its trace, and the other live numbers in a row under a hairline.",
     "useWhen": [
@@ -9496,6 +10741,8 @@ export const variants: Variant[] = [
     "id": "live-now/wallboard",
     "category": "live-now",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Hot orange gradient hero with a big two-weight title, a 5-second tick row and the live numbers in dark glass capsules.",
     "useWhen": [
@@ -9533,6 +10780,8 @@ export const variants: Variant[] = [
     "id": "live-now/whisper",
     "category": "live-now",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "A midnight card for whatever is live: breathing green dot, a white Live pill, and dark tiles with light 38px figures over tiny stems whose latest one lights in its tone.",
     "useWhen": [
@@ -9569,6 +10818,8 @@ export const variants: Variant[] = [
     "id": "balance/airtime",
     "category": "balance",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "A lime-to-butter gradient card that stays light on a dark page: the balance in big dot-matrix type, frosted white cells for the cap (a row of dots) and auto top-up, ink and glass pills.",
     "useWhen": [
@@ -9606,6 +10857,8 @@ export const variants: Variant[] = [
     "id": "balance/busylamp",
     "category": "balance",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Near-black money card: the balance drawn in light dot-matrix numerals, an amber lamp on the runway line, a lime tick meter that turns amber past 75%, and lime and charcoal pill buttons.",
     "useWhen": [
@@ -9644,6 +10897,8 @@ export const variants: Variant[] = [
     "id": "balance/crossbar",
     "category": "balance",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "The page hero: a tall panel graded from electric blue through cyan to pale yellow, a 64px light amount in white, then frosted white tiles for the top-up rule and the spend meter.",
     "useWhen": [
@@ -9680,6 +10935,8 @@ export const variants: Variant[] = [
     "id": "balance/dialtone",
     "category": "balance",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Tall amber mesh-gradient tile with a white line-art dial, the runway said in one light sentence and a big thin balance with smaller currency and cents.",
     "useWhen": [
@@ -9717,6 +10974,8 @@ export const variants: Variant[] = [
     "id": "balance/hookflash",
     "category": "balance",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Frosted glass credit card with a heavy uppercase title, the balance big and thin inside a dotted 240° dial with a flame knob, a flame auto top-up switch and a burnt-black add-credit pill.",
     "useWhen": [
@@ -9757,6 +11016,8 @@ export const variants: Variant[] = [
     "id": "balance/keepalive",
     "category": "balance",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "A black utility card on a light page: the balance in a raised tile, auto top-up with a lime dot, and spend as a warm capacity bar with an 80% tick.",
     "useWhen": [
@@ -9793,6 +11054,8 @@ export const variants: Variant[] = [
     "id": "balance/loopback",
     "category": "balance",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "The one loud surface: an electric-blue card with a 60px light balance, a lime runway chip and a hatched usage meter with a lime cap.",
     "useWhen": [
@@ -9831,6 +11094,8 @@ export const variants: Variant[] = [
     "id": "balance/multiplex",
     "category": "balance",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "The acid-yellow block: a 56px thin balance with small raised cents, an ink usage bar on an olive track, a pale-yellow status strip and two even pill actions.",
     "useWhen": [
@@ -9869,6 +11134,8 @@ export const variants: Variant[] = [
     "id": "balance/offhook",
     "category": "balance",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "The one dark card of a warm page: a big light amount, the runway in words, the cap as a row of pill dashes, a hairline fact strip and a full-width red action.",
     "useWhen": [
@@ -9907,6 +11174,8 @@ export const variants: Variant[] = [
     "id": "balance/partyline",
     "category": "balance",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Dark card with the balance as a 40px thin figure in a raised tile beside a white add button, then quiet ledger lines, a green chip for auto top-up and a thin meter that turns yellow past 80%.",
     "useWhen": [
@@ -9945,6 +11214,8 @@ export const variants: Variant[] = [
     "id": "balance/ringback",
     "category": "balance",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Black credits card: 40px light balance, a lime dash meter for spend, an auto top-up switch on a dark tile and a lime primary.",
     "useWhen": [
@@ -9981,6 +11252,8 @@ export const variants: Variant[] = [
     "id": "balance/switchboard",
     "category": "balance",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark glass balance card: a 38px thin figure, spend on a deep-black instrument track with ticks and a white marker, and the top-up rule as a pressed tile with an on/off chip.",
     "useWhen": [
@@ -10016,6 +11289,8 @@ export const variants: Variant[] = [
     "id": "balance/trunkcall",
     "category": "balance",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Soft lime wallet card with a huge thin balance and raised currency sign, an ink spend bar, a clock runway line and an auto top-up tile.",
     "useWhen": [
@@ -10054,6 +11329,8 @@ export const variants: Variant[] = [
     "id": "table/airtime",
     "category": "table",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "A charcoal band with a small notch on its top edge holding a quiet table: light-weight type, hairline rows, gray column heads and small colored status dots.",
     "useWhen": [
@@ -10090,6 +11367,8 @@ export const variants: Variant[] = [
     "id": "table/backhaul",
     "category": "table",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "Tall 64px rows on soft hairlines under tiny uppercase headers; statuses are tinted pills in green, amber, pink or blue.",
     "useWhen": [
@@ -10126,6 +11405,8 @@ export const variants: Variant[] = [
     "id": "table/busylamp",
     "category": "table",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "White rounded card table with mono uppercase column heads, a bold first column and pill status tags; critical rows sit on a soft rose wash.",
     "useWhen": [
@@ -10163,6 +11444,8 @@ export const variants: Variant[] = [
     "id": "table/crossbar",
     "category": "table",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "White 32px-round panel with a gray pill-shaped header row, sortable columns, hairline row rules and small status pills: black for good, orange for trouble.",
     "useWhen": [
@@ -10198,6 +11481,8 @@ export const variants: Variant[] = [
     "id": "table/dialtone",
     "category": "table",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Live-calls style table in an off-white card: hairline rows, small muted headers, right-aligned tabular numbers and soft tinted status chips.",
     "useWhen": [
@@ -10234,6 +11519,8 @@ export const variants: Variant[] = [
     "id": "table/graphite",
     "category": "table",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A table in a white card with 14px corners: muted 12px headers, 13px rows on gray hairlines that warm on hover, status as a pill whose fill weight (solid ink, outline, soft gray) carries the state. On phones rows become list cells with a title, a muted detail line and the status at the end.",
     "useWhen": [
@@ -10270,6 +11557,8 @@ export const variants: Variant[] = [
     "id": "table/hookflash",
     "category": "table",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Frosted glass card with airy 60px rows split by soft hairlines, a bold first column and small status pills (flame for critical, dashed for warning); muted columns drop out on phones.",
     "useWhen": [
@@ -10307,6 +11596,8 @@ export const variants: Variant[] = [
     "id": "table/huntgroup",
     "category": "table",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "A near-black band with 40px corners: sortable column headers, hairline rows, a lime or coral flag dot on each row and tinted status pills.",
     "useWhen": [
@@ -10343,6 +11634,8 @@ export const variants: Variant[] = [
     "id": "table/linen",
     "category": "table",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A white card with the table running edge to edge: sentence-case column names on one hairline, roomy rows on softer hairlines, tabular numbers, and status in one chip shape: hatched for now, light blue for soon, gray for later, a tick for done.",
     "useWhen": [
@@ -10381,6 +11674,8 @@ export const variants: Variant[] = [
     "id": "table/loopback",
     "category": "table",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "Light figures in a hairline table with muted headers; status cells are gray pills with a mint, lime or red dot, the critical one inverted to ink.",
     "useWhen": [
@@ -10417,6 +11712,8 @@ export const variants: Variant[] = [
     "id": "table/multiplex",
     "category": "table",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "Tall 52px rows on dotted rules with tabular figures; statuses are small square tags in yellow, ink, outlined or gray.",
     "useWhen": [
@@ -10453,6 +11750,8 @@ export const variants: Variant[] = [
     "id": "table/offhook",
     "category": "table",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "Tall rows on one white tile in a warm tray with soft hairlines; statuses are pills whose dot changes shape by tone.",
     "useWhen": [
@@ -10489,6 +11788,8 @@ export const variants: Variant[] = [
     "id": "table/partyline",
     "category": "table",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Dark card whose rows are fully rounded field pills under a faint header, with green and yellow status chips; on phones it becomes stacked rows with the key number on the right.",
     "useWhen": [
@@ -10525,6 +11826,8 @@ export const variants: Variant[] = [
     "id": "table/patchbay",
     "category": "table",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Open hairline table on a soft pink-to-lilac wash tile: light gray headers, thin tabular numbers, a filled red chip for critical statuses; folds into two-line rows on phones.",
     "useWhen": [
@@ -10560,6 +11863,8 @@ export const variants: Variant[] = [
     "id": "table/ratedeck",
     "category": "table",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Airy table on a paper card with hairline rows, right-aligned tabular numbers, and status pills whose round, diamond or square dot carries the tone.",
     "useWhen": [
@@ -10596,6 +11901,8 @@ export const variants: Variant[] = [
     "id": "table/ringback",
     "category": "table",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Quiet table inside a white tile in the tray: muted 12px heads, hairline rows, right-aligned numbers and small status pills.",
     "useWhen": [
@@ -10631,6 +11938,8 @@ export const variants: Variant[] = [
     "id": "table/sidetone",
     "category": "table",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Plain hairline table on a charcoal card: gray headers, right-aligned figures, and status words in lime, amber or coral.",
     "useWhen": [
@@ -10666,6 +11975,8 @@ export const variants: Variant[] = [
     "id": "table/switchboard",
     "category": "table",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark glass table with hairline row rules, light 15px numbers and tinted status pills (green, amber, red, teal) that always carry words.",
     "useWhen": [
@@ -10701,6 +12012,8 @@ export const variants: Variant[] = [
     "id": "table/tandem",
     "category": "table",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Hairline-ruled table in a soft gray tile with muted 13px headers, tabular 15px cells and statuses as lime, yellow, violet or outline pills.",
     "useWhen": [
@@ -10737,6 +12050,8 @@ export const variants: Variant[] = [
     "id": "table/trunkcall",
     "category": "table",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Light table on sage glass with faint hairline rows, a slightly larger first column and lime, apricot or rust status pills.",
     "useWhen": [
@@ -10773,6 +12088,8 @@ export const variants: Variant[] = [
     "id": "table/wallboard",
     "category": "table",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Roomy 60px hairline rows on a borderless white card, a medium-weight first column and status as a teal, amber, orange or violet dot.",
     "useWhen": [
@@ -10809,6 +12126,8 @@ export const variants: Variant[] = [
     "id": "table/whisper",
     "category": "table",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "Every row is a soft gray pill floating on a white card, split by 6px of air instead of lines; status reads as a tinted pill with its dot.",
     "useWhen": [
@@ -10845,6 +12164,8 @@ export const variants: Variant[] = [
     "id": "list/airtime",
     "category": "list",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "A peach, pink and periwinkle gradient card that reads like a receipt: items run down a thin rail, each marked done, failed, live (pulsing lime) or waiting, with its value in a left column.",
     "useWhen": [
@@ -10883,6 +12204,8 @@ export const variants: Variant[] = [
     "id": "list/backhaul",
     "category": "list",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "Needs-you rows: a tinted circle by state (pink, amber, green or gray) with its glyph, a medium title over a muted line and the value on the right.",
     "useWhen": [
@@ -10921,6 +12244,8 @@ export const variants: Variant[] = [
     "id": "list/busylamp",
     "category": "list",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "White rounded card of alert rows: a solid rose, amber or green circle (or a hairline ring) with the icon, bold title, gray detail and the value on the right.",
     "useWhen": [
@@ -10959,6 +12284,8 @@ export const variants: Variant[] = [
     "id": "list/crossbar",
     "category": "list",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "White panel of gray 24px-round tiles, each with an icon circle (orange for trouble, black for done), a bold title with its figure, a gray line and a white Dismiss pill.",
     "useWhen": [
@@ -10996,6 +12323,8 @@ export const variants: Variant[] = [
     "id": "list/dialtone",
     "category": "list",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Needs-attention list in an off-white card: a small status chip column (solid red for urgent, soft gray for the rest) beside a title and a light two-line detail.",
     "useWhen": [
@@ -11034,6 +12363,8 @@ export const variants: Variant[] = [
     "id": "list/graphite",
     "category": "list",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A plain log on gray hairlines inside a white card with 14px corners: each row leads with small gray context and a status pill (solid ink when urgent, an outline to watch, soft gray otherwise), then the item in full ink and a second gray line for what changed.",
     "useWhen": [
@@ -11069,6 +12400,8 @@ export const variants: Variant[] = [
     "id": "list/hookflash",
     "category": "list",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Dusk card running oxblood to crimson with a heavy uppercase title; rows open with round checklist circles (flame for urgent, white for done) and end in a small value pill.",
     "useWhen": [
@@ -11108,6 +12441,8 @@ export const variants: Variant[] = [
     "id": "list/huntgroup",
     "category": "list",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Needs-attention row of pastel aura tiles that scroll sideways: warm amber-to-rose for urgent items, cool sky-to-lilac for the rest, each with white line art and one big light number.",
     "useWhen": [
@@ -11147,6 +12482,8 @@ export const variants: Variant[] = [
     "id": "list/huntgroup-status",
     "category": "list",
     "slug": "huntgroup-status",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup status",
     "description": "System-health style list in a white tile: rounded light-gray pill rows with a semibold label over a muted value, a tinted dot-and-word state badge and a chevron.",
     "useWhen": [
@@ -11185,6 +12522,8 @@ export const variants: Variant[] = [
     "id": "list/keepalive",
     "category": "list",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "A morning-sky gradient card: the first item becomes a big bold lead with a giant figure, the rest sit as tinted-icon rows on a frosted white column.",
     "useWhen": [
@@ -11223,6 +12562,8 @@ export const variants: Variant[] = [
     "id": "list/keepalive-changes",
     "category": "list",
     "slug": "keepalive-changes",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive changes",
     "description": "A timeline on a white card: a gray rail with one node per item, filled lime, yellow or coral by tone, the value set right in small bold type.",
     "useWhen": [
@@ -11260,6 +12601,8 @@ export const variants: Variant[] = [
     "id": "list/loopback",
     "category": "list",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "Borderless white card with soft hairline rows, each led by a round gray tile; urgent rows get an ink tile and values sit light on the right.",
     "useWhen": [
@@ -11298,6 +12641,8 @@ export const variants: Variant[] = [
     "id": "list/multiplex",
     "category": "list",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "Round white card of rows on dotted rules, each led by a square-cornered tile; urgent rows get an ink tile with a yellow glyph, values sit in gray pills.",
     "useWhen": [
@@ -11336,6 +12681,8 @@ export const variants: Variant[] = [
     "id": "list/offhook",
     "category": "list",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "Each item its own white tile in a warm tray: a round icon that turns solid red when critical, a bold title, the detail line and the figure on the right.",
     "useWhen": [
@@ -11374,6 +12721,8 @@ export const variants: Variant[] = [
     "id": "list/partyline",
     "category": "list",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Dark card of 22px-round field rows: a round icon, a one-line title and thin meta, and the value as a chip, solid yellow for critical, green for done.",
     "useWhen": [
@@ -11411,6 +12760,8 @@ export const variants: Variant[] = [
     "id": "list/partyline-attention",
     "category": "list",
     "slug": "partyline-attention",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline attention",
     "description": "One dark panel split by hairlines into stat cells: each leads with a big thin value and a yellow tick when it needs action, then a quiet line; cells can be dismissed, and on phones it becomes a grouped list.",
     "useWhen": [
@@ -11449,6 +12800,8 @@ export const variants: Variant[] = [
     "id": "list/patchbay",
     "category": "list",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Dotted vertical stepper on frosted glass: hollow, lemon or black nodes on a dotted spine, a hot-pink node and black chip for critical items.",
     "useWhen": [
@@ -11484,6 +12837,8 @@ export const variants: Variant[] = [
     "id": "list/patchbay-gateways",
     "category": "list",
     "slug": "patchbay-gateways",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay gateways",
     "description": "Status rows on frosted glass: hollow rings for healthy items, a hot-pink dot with a soft ring for down ones, name over a gray detail and a right-aligned reading.",
     "useWhen": [
@@ -11519,6 +12874,8 @@ export const variants: Variant[] = [
     "id": "list/pickup",
     "category": "list",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "Frosted cream glass card of 12px-round tinted rows with hairline edges: a round tone icon (orange for trouble, navy for done), the item and a gray meta line, and the value at the right.",
     "useWhen": [
@@ -11557,6 +12914,8 @@ export const variants: Variant[] = [
     "id": "list/ratedeck",
     "category": "list",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Paper card of alert rows, each led by a 40px round icon badge that turns solid coral when urgent, with a medium title and a muted detail line.",
     "useWhen": [
@@ -11595,6 +12954,8 @@ export const variants: Variant[] = [
     "id": "list/ringback",
     "category": "list",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "White alert tiles in a soft tray with round icon wells (red-orange when urgent, lime when done), a black count pill and Show more.",
     "useWhen": [
@@ -11633,6 +12994,8 @@ export const variants: Variant[] = [
     "id": "list/sidetone",
     "category": "list",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Stack of charcoal mini cards inside a charcoal card, each with a round coral, amber or lime icon, a title, gray context and a bold value.",
     "useWhen": [
@@ -11670,6 +13033,8 @@ export const variants: Variant[] = [
     "id": "list/switchboard",
     "category": "list",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark alert feed: tinted urgency counters on top, then round tinted icons joined by a dashed line, each item with an urgency pill and its figure.",
     "useWhen": [
@@ -11707,6 +13072,8 @@ export const variants: Variant[] = [
     "id": "list/tandem",
     "category": "list",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Gray tile of rows with rounded icon squares (violet for urgent), a small meta line over each title, and values in lime, yellow or violet pills.",
     "useWhen": [
@@ -11745,6 +13112,8 @@ export const variants: Variant[] = [
     "id": "list/trunkcall",
     "category": "list",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Needs-attention items as soft olive tiles in a wrapping grid, each with an apricot, lime or cream chip icon and a plain-words explanation.",
     "useWhen": [
@@ -11783,6 +13152,8 @@ export const variants: Variant[] = [
     "id": "list/trunkcall-activity",
     "category": "list",
     "slug": "trunkcall-activity",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall activity",
     "description": "Ledger-style rows on sage glass: a round cream icon, a title over a muted detail line and a right-aligned amount, tinting on hover.",
     "useWhen": [
@@ -11821,6 +13192,8 @@ export const variants: Variant[] = [
     "id": "list/wallboard",
     "category": "list",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Gray capsule rows on a white card with shape-coded state capsules; the top critical item becomes a dark green-into-orange row.",
     "useWhen": [
@@ -11857,6 +13230,8 @@ export const variants: Variant[] = [
     "id": "list/wallboard-queues",
     "category": "list",
     "slug": "wallboard-queues",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard queues",
     "description": "Stacked gray tickets, darker down the stack and notched where they meet, inside a near-black card with a soft green corner tint.",
     "useWhen": [
@@ -11895,6 +13270,8 @@ export const variants: Variant[] = [
     "id": "list/whisper",
     "category": "list",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "A quiet feed on a white card: hairlines between items, a small glyph circle and meta line over each title, and only urgent items earn sky-blue color. Each row can be dismissed.",
     "useWhen": [
@@ -11933,6 +13310,8 @@ export const variants: Variant[] = [
     "id": "action-queue/linen",
     "category": "action-queue",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "Soft blue trays set 8px inside a white card, each headed by who has to move and one small action for the whole tray. White rows carry a face or a dashed nobody circle, a quiet line, the amount and one time chip (hatched over, light blue soon, gray later); acting fades the rows to their done note with Undo.",
     "useWhen": [
@@ -11970,6 +13349,8 @@ export const variants: Variant[] = [
     "id": "deadline-strip/linen",
     "category": "deadline-strip",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A strip of time left: overdue under a faint hatched blue wash, a \"now\" playhead with a knob, due soon up to a dashed rule, and later on a square-root scale. Each item is a thin blue mark; high priority stands taller, the most urgent is tallest. Hover or arrow keys quiet the rest and name the item in a small white card.",
     "useWhen": [
@@ -12008,6 +13389,8 @@ export const variants: Variant[] = [
     "id": "step-progress/linen",
     "category": "step-progress",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "Stage names as small words over a thin 3px blue line: done stages gray, the current one in weight, later ones faint; a held step stops the line halfway and names what it waits on, and phones show only the current stage with its count.",
     "useWhen": [
@@ -12044,6 +13427,8 @@ export const variants: Variant[] = [
     "id": "chart-line/dialtone",
     "category": "chart-line",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "This-period-against-last-period line chart: smooth hairlines on dashed gridlines, crossing dots and a ▼ marker with a tinted green or red change pill.",
     "useWhen": [
@@ -12081,6 +13466,8 @@ export const variants: Variant[] = [
     "id": "chart-line/graphite",
     "category": "chart-line",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "Lines on five quiet gridlines with the names written at the line ends instead of a legend. The first series is the story in a thick red line ending in a dot and named in bold ink; the last is the yardstick as a dashed ink line named in gray; anything between stays light blue context.",
     "useWhen": [
@@ -12116,6 +13503,8 @@ export const variants: Variant[] = [
     "id": "chart-line/linen",
     "category": "chart-line",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "One blue series with a faint wash on a small fixed frame that scales with its card: a dashed ink threshold labelled in ink on the axis, a dashed rule and ringed dot where the series crosses it with the crossing's label, a dot on now, and a status chip beside the title.",
     "useWhen": [
@@ -12153,6 +13542,8 @@ export const variants: Variant[] = [
     "id": "chart-line/tandem",
     "category": "chart-line",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Solid ink line over a dashed comparison on a hairline grid, axis on the right, a lime now-dot and a floating card above the hovered point.",
     "useWhen": [
@@ -12189,6 +13580,8 @@ export const variants: Variant[] = [
     "id": "chart-line/wallboard",
     "category": "chart-line",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Near-black chart card: a white line with orange peaks above its average, and the second series drawn as a teal-to-indigo barcode band underneath.",
     "useWhen": [
@@ -12226,6 +13619,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/airtime",
     "category": "chart-bar",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "Lollipop chart on a charcoal card: hairline light stems with ring caps over a dashed grid, the called-out bar's cap filled lime, and a light pill callout as you scrub.",
     "useWhen": [
@@ -12262,6 +13657,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/backhaul",
     "category": "chart-bar",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "Barcode bars: thick rounded gray lines, the called-out one solid blue; picking a bar turns it ink inside a soft halo with a dark tooltip.",
     "useWhen": [
@@ -12298,6 +13695,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/busylamp",
     "category": "chart-bar",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Bar list of soft gray rounded tiles, each with a bold name, its value, a thin blue capsule and the share; the called-out row gets an ink outline and an ink bar.",
     "useWhen": [
@@ -12334,6 +13733,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/crossbar",
     "category": "chart-bar",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "Horizontal breakdown rows on a white panel: label, bold figure and share above an 8px rounded track filled orange, with the called-out row in ink.",
     "useWhen": [
@@ -12369,6 +13770,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/dialtone",
     "category": "chart-bar",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Horizontal bar list in an off-white card: 6px rounded tracks, soft gray fills, and the called-out bar in near-black ink.",
     "useWhen": [
@@ -12405,6 +13808,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/graphite",
     "category": "chart-bar",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A stack of horizontal charcoal bars on light gray tracks with 6px corners, the name and figure on a line above each. When one bar is called out, the rest step back to a lighter charcoal.",
     "useWhen": [
@@ -12440,6 +13845,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/keepalive",
     "category": "chart-bar",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "Black pill bars on a white card with the story's bar in coral, a dotted average line and a black value chip that follows the pointer.",
     "useWhen": [
@@ -12476,6 +13883,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/linen",
     "category": "chart-bar",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "Horizontal bars on a soft rounded track: the name with a quiet line under it, a blue fill, a thin ink tick for the previous period, and the figure set firm at the end with its change. A small legend names the bar and the tick.",
     "useWhen": [
@@ -12512,6 +13921,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/offhook",
     "category": "chart-bar",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "Horizontal bars as rows of pill dashes on one white tile; the highlighted bar is off-hook red, the rest ink, each with its value and share in text.",
     "useWhen": [
@@ -12548,6 +13959,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/partyline",
     "category": "chart-bar",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Dark card of three-column rows, label then a thin 8px bar in a field track then the count; the called-out bar stays green while the rest drop to gray.",
     "useWhen": [
@@ -12583,6 +13996,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/pickup",
     "category": "chart-bar",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "Frosted cream glass card with 5px stone-gray capsule bars standing on a fine vertical hairline comb; the called-out bar turns bright orange.",
     "useWhen": [
@@ -12619,6 +14034,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/ratedeck",
     "category": "chart-bar",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Bars as rows of twenty small dots on a paper card, filled in ink with the highlighted row in coral; hover dims the other rows.",
     "useWhen": [
@@ -12655,6 +14072,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/ringback",
     "category": "chart-bar",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Ranked rows of short ink pill dashes in a white tile, value and share in text; the called-out row fills red-orange.",
     "useWhen": [
@@ -12690,6 +14109,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/sidetone",
     "category": "chart-bar",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Horizontal bar list on a charcoal card: a pill track hatched in olive gray, an acid-lime fill for the called-out row and plain figures on the right.",
     "useWhen": [
@@ -12726,6 +14147,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/switchboard",
     "category": "chart-bar",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark LED-meter bars of small lit cells; the bar the story is about lights green with its value on top, the rest stay slate.",
     "useWhen": [
@@ -12761,6 +14184,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/tandem",
     "category": "chart-bar",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "A list of labeled counts in a soft gray tile, each over a thin round ink bar on a gray track; the highlighted bar turns violet.",
     "useWhen": [
@@ -12797,6 +14222,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/wallboard",
     "category": "chart-bar",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "White card of hairline rows, each category a row of ten violet dots; the highlighted one fills in orange.",
     "useWhen": [
@@ -12833,6 +14260,8 @@ export const variants: Variant[] = [
     "id": "chart-bar/whisper",
     "category": "chart-bar",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "Bars drawn as thin ink stems with round heads over a faint comb; the highlighted category turns sky blue and a frosted card reads it, following the pointer or the arrow keys.",
     "useWhen": [
@@ -12869,6 +14298,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/backhaul",
     "category": "chart-stacked",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "The barcode chart: one rounded line per bucket in ink with a pink cap on top; picking a bucket thickens it inside a soft halo with a dark tooltip.",
     "useWhen": [
@@ -12905,6 +14336,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/busylamp",
     "category": "chart-stacked",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Stacked capsule columns in deep blue, burnt orange and ochre on a white card, with toggleable legend chips and an ink tooltip as you scrub.",
     "useWhen": [
@@ -12940,6 +14373,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/crossbar",
     "category": "chart-stacked",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "Slim capsule bars stacked orange under gray on a white 32px-round panel, dashed hairline grid, and a gray readout tile that fills with the hovered day's values.",
     "useWhen": [
@@ -12976,6 +14411,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/hookflash",
     "category": "chart-stacked",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "White card with a large thin title, chips to isolate one part, and fully rounded capsule bars in burnt ink, ember red and apricot over dotted grid lines, read out in a tinted pill on hover.",
     "useWhen": [
@@ -13012,6 +14449,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/huntgroup",
     "category": "chart-stacked",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Stacked lollipop chart in a white tile: each part is a rounded stem with a dot on top in ink, violet or coral; scrubbing lights a bucket in lime and reads it in a black callout.",
     "useWhen": [
@@ -13049,6 +14488,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/keepalive",
     "category": "chart-stacked",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "Black and coral stacked pill bars on a white card, a dotted average line, and a black value chip with a lime label that follows the pointer.",
     "useWhen": [
@@ -13085,6 +14526,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/linen",
     "category": "chart-stacked",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A rail of columns, blue at the bottom with light blue stacked over it. Slots that have happened stand solid and slots still to come are faint, an ink now line carries its time, and blue dots above the rail mark what needs a look with one count label.",
     "useWhen": [
@@ -13123,6 +14566,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/loopback",
     "category": "chart-stacked",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "Hairline barcode bars stacked in ink and grays; hover turns the bottom part mint with an ink edge and fills a gray readout tile above.",
     "useWhen": [
@@ -13159,6 +14604,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/multiplex",
     "category": "chart-stacked",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "Square hairline bars: the first part hatched with an ink outline, the next a solid ink cap; the picked bar (latest by default) fills acid yellow and the readout stays after tap.",
     "useWhen": [
@@ -13195,6 +14642,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/offhook",
     "category": "chart-stacked",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "A call waveform: mirrored capsules rise above and hang below a pill timeline lane with the dates in it; hover turns the date into an ink chip and shows a floating card with the split.",
     "useWhen": [
@@ -13232,6 +14681,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/partyline",
     "category": "chart-stacked",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "Round-topped stacked columns on a near-black card, green then purple then grays, split by thin card-colored seams, with a frosted hairline tip on hover and a drag-to-scrub reading on touch.",
     "useWhen": [
@@ -13268,6 +14719,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/patchbay",
     "category": "chart-stacked",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "White lollipops on a deep teal tile with a pale-blue corner glow: a filled dot for the first part, a hollow ring for the total, faint overlapping circles behind and a pill readout on hover.",
     "useWhen": [
@@ -13304,6 +14757,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/ratedeck",
     "category": "chart-stacked",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Each period's parts as paired hairline ticks in green and coral over faint idle ticks and a dotted grid, with a gray readout tile that fills in on hover.",
     "useWhen": [
@@ -13340,6 +14795,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/ringback",
     "category": "chart-stacked",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Pill bars stacked in ink, red-orange and gray on a dashed grid, with a white readout pill that fills on hover or arrow keys.",
     "useWhen": [
@@ -13376,6 +14833,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/sidetone",
     "category": "chart-stacked",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Rounded stacked bars on a charcoal card, acid lime at the base and charcoal grays on top, dashed hairline grid and a hover readout.",
     "useWhen": [
@@ -13412,6 +14871,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/switchboard",
     "category": "chart-stacked",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark LED-meter columns: each bar is a stack of small lit cells in green and teal over faint unlit ones, with the peak labeled and a live hover readout.",
     "useWhen": [
@@ -13447,6 +14908,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/tandem",
     "category": "chart-stacked",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Thin ink-and-tint stacked bars on a hairline grid with the axis on the right, a lime dot on the latest bar and a floating card on hover.",
     "useWhen": [
@@ -13483,6 +14946,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/trunkcall",
     "category": "chart-stacked",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Thin rounded pill bars in teal and burnt orange stacked on sage glass, dashed gridlines, and an olive readout tile that fills on hover.",
     "useWhen": [
@@ -13519,6 +14984,8 @@ export const variants: Variant[] = [
     "id": "chart-stacked/whisper",
     "category": "chart-stacked",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "Stems instead of stacks: a thin ink stem per period for the first series, topped by a sky-blue dot sized by the second, over a faint comb, with a frosted card that names the busiest period and follows the pointer.",
     "useWhen": [
@@ -13555,6 +15022,8 @@ export const variants: Variant[] = [
     "id": "breakdown/graphite",
     "category": "breakdown",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "One full-height 40px column per row, split into shares with the first part at the base and the last on top, red hatching for the part to watch. The called-out column stays in full color while the rest fade back. No column labels; a legend underneath.",
     "useWhen": [
@@ -13590,6 +15059,8 @@ export const variants: Variant[] = [
     "id": "breakdown/graphite-beds",
     "category": "breakdown",
     "slug": "graphite-beds",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite progress",
     "description": "Everything planned on one 12px bar: what is done as one solid block, then one outlined block per row for what is still to come, largest first and hatched in blue. The two totals sit under the ends.",
     "useWhen": [
@@ -13625,6 +15096,8 @@ export const variants: Variant[] = [
     "id": "breakdown/graphite-rows",
     "category": "breakdown",
     "slug": "graphite-rows",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite rows",
     "description": "One thin segmented bar per row, its name and figure on the line above. Bar length is the row's total against the largest, so size and make-up read together; a dashed red outline marks the part with nothing behind it. Rows link out.",
     "useWhen": [
@@ -13660,6 +15133,8 @@ export const variants: Variant[] = [
     "id": "waterfall/linen",
     "category": "waterfall",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "Plan-to-actual bridge: totals stand on the floor (the first in light blue, later ones deep blue), steps float between running levels joined by dashed hairlines, gains solid blue and losses outlined. Figures sit above each bar; hover or arrow keys quiet the rest and show the level before and after.",
     "useWhen": [
@@ -13697,6 +15172,8 @@ export const variants: Variant[] = [
     "id": "variance-bars/linen",
     "category": "variance-bars",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "Bars from a center line on a thin gray track and a fixed 10% scale: ahead grows toward the end in solid blue, behind toward the start as a blue outline, behind past the threshold in fine hatching, and a stale row muted. The two ends are named once above.",
     "useWhen": [
@@ -13733,6 +15210,8 @@ export const variants: Variant[] = [
     "id": "target-dots/graphite",
     "category": "target-dots",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "One row per item: name and value on top, then a dot on a 0-to-max line with a thin stem from zero and a dashed ink target line through every row. Rows past the target turn red with the name and value in full ink; the rest stay blue and muted.",
     "useWhen": [
@@ -13768,6 +15247,8 @@ export const variants: Variant[] = [
     "id": "dot-strip/graphite",
     "category": "dot-strip",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "The worst item as a 28px headline with a short note beside it, then every item as a dot on one even axis with plain tick labels. Dot size follows volume; only the worst dot is solid red, the rest pale blue with a blue ring.",
     "useWhen": [
@@ -13803,6 +15284,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/airtime",
     "category": "chart-donut",
     "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
     "title": "Airtime",
     "description": "Share of a whole drawn as one segmented bar of grainy pastel gradients (lime, peach, periwinkle, pink, mint) on charcoal, with dotted-leader rows to each value and share.",
     "useWhen": [
@@ -13839,6 +15322,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/hookflash",
     "category": "chart-donut",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Frosted glass card with a thin ring donut in burnt ink, ember red and apricot (extra parts fold into Other) and a legend of round swatches with tabular counts.",
     "useWhen": [
@@ -13875,6 +15360,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/huntgroup",
     "category": "chart-donut",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Share of a whole as a segmented bar on a blush pink panel: the total in big light numerals, one rounded split bar, then each part with a swatch, share and thin progress line.",
     "useWhen": [
@@ -13912,6 +15399,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/keepalive",
     "category": "chart-donut",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "Share of a whole as a 100-dot field on a black card: filled lime, hollow lime and hollow coral dots under a giant light figure. Hover a legend item to light its dots.",
     "useWhen": [
@@ -13947,6 +15436,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/loopback",
     "category": "chart-donut",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "A thick ring in ink, mint and grays with a light center figure, beside a legend that carries every value and share in text.",
     "useWhen": [
@@ -13983,6 +15474,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/multiplex",
     "category": "chart-donut",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "An ink-and-yellow ring with a thin center figure, then the parts as dotted rows with square ink-edged swatches, counts and shares.",
     "useWhen": [
@@ -14019,6 +15512,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/offhook",
     "category": "chart-donut",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "A thick ink, red and warm gray ring on a white tile in a warm tray, total in the middle and a hairline legend with values and shares; hover lifts a slice.",
     "useWhen": [
@@ -14054,6 +15549,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/patchbay",
     "category": "chart-donut",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Shares drawn as overlapping hairline spheres with faint meridians and pink dots where they meet, beside a big thin total and a legend of thin numbers, on frosted glass.",
     "useWhen": [
@@ -14089,6 +15586,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/pickup",
     "category": "chart-donut",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "A thin 9px half-arc split into orange, amber, stone and sand parts with hairline gaps, on frosted cream glass, the total set large and light inside it and a two-column legend below.",
     "useWhen": [
@@ -14125,6 +15624,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/ratedeck",
     "category": "chart-donut",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Thick ring on a pale track in green, coral, blue and orange with the total in the middle and a hairline legend of percents and counts; hover picks a segment.",
     "useWhen": [
@@ -14161,6 +15662,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/switchboard",
     "category": "chart-donut",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Thin dark-console ring of arcs with small gaps between them, a thin total in the middle and a dot legend with shares; hovering a part dims the rest.",
     "useWhen": [
@@ -14196,6 +15699,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/tandem",
     "category": "chart-donut",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Thick ink, lavender and tint ring on a gray track in a soft gray tile, with a hairline legend that carries the counts and shares.",
     "useWhen": [
@@ -14232,6 +15737,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/trunkcall",
     "category": "chart-donut",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Thick teal and burnt-orange ring on a faint olive track with the total in its middle and a hairline legend of counts and shares.",
     "useWhen": [
@@ -14268,6 +15775,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/wallboard",
     "category": "chart-donut",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Near-black card with a big light total, a thick round-capped ring on a raised disc, and a hairline legend whose rows highlight their slice.",
     "useWhen": [
@@ -14304,6 +15813,8 @@ export const variants: Variant[] = [
     "id": "chart-donut/whisper",
     "category": "chart-donut",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "A thin segmented ring on a midnight card, its parts split by small gaps in working green, sky and amber, with a light figure in the middle and a count-and-share legend beside it.",
     "useWhen": [
@@ -14340,6 +15851,8 @@ export const variants: Variant[] = [
     "id": "tally/graphite",
     "category": "tally",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "Every item as one rounded square grouped by status: solid blue, outlined blue, then solid red. A 28px headline leads, the counts sit underneath with small swatches, and one underlined link points at the item that needs a new plan.",
     "useWhen": [
@@ -14375,6 +15888,8 @@ export const variants: Variant[] = [
     "id": "route-map/compass",
     "category": "route-map",
     "slug": "compass",
+    "family": "compass",
+    "familyTitle": "Compass",
     "title": "Compass",
     "description": "A hub-centered world map that keeps distance and bearing true: straight hairline spokes to every stop, dots sized by volume in red, ink or gold, dashed distance rings, and a compass bezel you drag to turn, with zoom and pinch.",
     "useWhen": [
@@ -14417,6 +15932,8 @@ export const variants: Variant[] = [
     "id": "heatmap/graphite",
     "category": "heatmap",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "Small rounded cells in four blues, rows down the side and columns across. With fixed bands and an alert line, every cell under it is pale with a red outline so the gaps show as a pattern; otherwise the busiest cell is outlined in red and leads as a 28px headline. Missing cells are dashed and row names can link out.",
     "useWhen": [
@@ -14452,6 +15969,8 @@ export const variants: Variant[] = [
     "id": "heatmap/partyline",
     "category": "heatmap",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "A white 28px-round card that stands forward on a dark page: rounded cells in a five-step lavender-to-violet ramp, gray day and hour labels, and a Fewer-to-More key.",
     "useWhen": [
@@ -14487,6 +16006,8 @@ export const variants: Variant[] = [
     "id": "heatmap/ringback",
     "category": "heatmap",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "Rounded cells in five lime steps, darkest busiest, with the busiest slot written out and a Fewer to More key.",
     "useWhen": [
@@ -14522,6 +16043,8 @@ export const variants: Variant[] = [
     "id": "heatmap/switchboard",
     "category": "heatmap",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Dark dot-matrix heatmap: each cell is a round lamp whose size and green step grow with its value; on phones the grid turns on its side so hours run down the screen.",
     "useWhen": [
@@ -14557,6 +16080,8 @@ export const variants: Variant[] = [
     "id": "lane-timeline/linen",
     "category": "lane-timeline",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "Lanes on one time axis: a dashed white band for each grace period, an ink tick where the lane was expected, a solid bar for time present in blue or light blue by side with a ringed join dot, a free-text status per lane and a legend naming each grace period.",
     "useWhen": [
@@ -14593,6 +16118,8 @@ export const variants: Variant[] = [
     "id": "trail-board/graphite",
     "category": "trail-board",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "One lane per row on a shared scale: fading breadcrumbs and a soft tail for past values, a ringed head for now, an ink notch for the target and red hatching for what is still short. An age ring, the name and a lever with its icon lead each row; rows link out with a soft hover.",
     "useWhen": [
@@ -14631,6 +16158,8 @@ export const variants: Variant[] = [
     "id": "gauge/backhaul",
     "category": "gauge",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "A thick half gauge split into round-capped bands with gaps, gray then green above the target, an ink marker ringed in white at the value.",
     "useWhen": [
@@ -14667,6 +16196,8 @@ export const variants: Variant[] = [
     "id": "gauge/busylamp",
     "category": "gauge",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "Near-black card with a thick lime half-ring, a dotted outer scale that lights up to the score, and the reading in light dot-matrix numerals.",
     "useWhen": [
@@ -14703,6 +16234,8 @@ export const variants: Variant[] = [
     "id": "gauge/hookflash",
     "category": "gauge",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "Frosted glass score card: a 240° hairline dial inside a dotted ring, a solid ink arc ending in a flame knob with two dot eyes, a big thin number in the middle and the good line ticked.",
     "useWhen": [
@@ -14741,6 +16274,8 @@ export const variants: Variant[] = [
     "id": "gauge/huntgroup",
     "category": "gauge",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Half-circle gauge in a white tile: a ring of dot ticks that fill in ink, a hairline arc, a dashed needle and a lime knob at the value, with a green tick where good starts.",
     "useWhen": [
@@ -14778,6 +16313,8 @@ export const variants: Variant[] = [
     "id": "gauge/huntgroup-score",
     "category": "gauge",
     "slug": "huntgroup-score",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup score",
     "description": "Lemon-to-mint gradient score card: an uppercase kicker, one huge 88px light number and a 20-by-3 dot matrix whose ink dots are the share reached.",
     "useWhen": [
@@ -14816,6 +16353,8 @@ export const variants: Variant[] = [
     "id": "gauge/loopback",
     "category": "gauge",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "A thin half dial: gray track, a short ink run up to the value and a mint dot at its end, the score set big and light in the bowl.",
     "useWhen": [
@@ -14852,6 +16391,8 @@ export const variants: Variant[] = [
     "id": "gauge/patchbay",
     "category": "gauge",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Dashed hairline three-quarter arc, solid up to the score with a black dot at the tip and a pink tick where good starts, big thin number inside, on frosted glass.",
     "useWhen": [
@@ -14887,6 +16428,8 @@ export const variants: Variant[] = [
     "id": "gauge/pickup",
     "category": "gauge",
     "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
     "title": "Pickup",
     "description": "A ticked half gauge of 49 hairline ticks on frosted cream glass: lit ticks orange up to the score, the rest faint stone, the good-above line a longer ink tick, and the score set light beneath.",
     "useWhen": [
@@ -14923,6 +16466,8 @@ export const variants: Variant[] = [
     "id": "gauge/sidetone",
     "category": "gauge",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Half dial on a charcoal card: a hatched outer ring, an acid-lime arc with a white marker, an amber goal tick and a bold figure underneath.",
     "useWhen": [
@@ -14959,6 +16504,8 @@ export const variants: Variant[] = [
     "id": "gauge/switchboard",
     "category": "gauge",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Console instrument dial on a raised moss-gray tile: a 240-degree ring of ticks lit green up to the value (red when below target), a white notch at the target and a thin reading in the middle.",
     "useWhen": [
@@ -14994,6 +16541,8 @@ export const variants: Variant[] = [
     "id": "gauge/wallboard",
     "category": "gauge",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "White card with a thick round-capped orange ring on a gray disc, a light center figure and a shape-coded target capsule.",
     "useWhen": [
@@ -15030,6 +16579,8 @@ export const variants: Variant[] = [
     "id": "meter/backhaul",
     "category": "meter",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "A pill track filled with diagonal blue hatching up to the value; thresholds are ink ticks that overhang the track.",
     "useWhen": [
@@ -15066,6 +16617,8 @@ export const variants: Variant[] = [
     "id": "meter/busylamp",
     "category": "meter",
     "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
     "title": "Busylamp",
     "description": "A row of 40 small rounded ticks lit in ink up to the value, amber past the first alert mark, with taller outlined ticks at each mark.",
     "useWhen": [
@@ -15101,6 +16654,8 @@ export const variants: Variant[] = [
     "id": "meter/crossbar",
     "category": "meter",
     "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
     "title": "Crossbar",
     "description": "Gray 24px-round tile with a 12px ink meter, threshold ticks cut through it in the tile color, and the tick percentages under the bar.",
     "useWhen": [
@@ -15136,6 +16691,8 @@ export const variants: Variant[] = [
     "id": "meter/dialtone",
     "category": "meter",
     "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
     "title": "Dialtone",
     "description": "Spend-limit style meter: name and reading on one line, a thin rounded ink track that turns coral past 80%, and a light plain-words note.",
     "useWhen": [
@@ -15171,6 +16728,8 @@ export const variants: Variant[] = [
     "id": "meter/graphite",
     "category": "meter",
     "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
     "title": "Graphite",
     "description": "A white tile on one hairline with 14px corners: a muted label, a thin 6px gray track with a charcoal bar and short ink ticks for marks that stand just proud of it, the reading in tabular figures at the end, and a caption below.",
     "useWhen": [
@@ -15206,6 +16765,8 @@ export const variants: Variant[] = [
     "id": "meter/hookflash",
     "category": "meter",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "A slim 6px pill track with a solid burnt-ink fill and 2px notch marks, the reading in bold above and the caption muted below.",
     "useWhen": [
@@ -15241,6 +16802,8 @@ export const variants: Variant[] = [
     "id": "meter/huntgroup",
     "category": "meter",
     "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
     "title": "Huntgroup",
     "description": "Plan-usage tile drawn as a line-art ring instead of a bar: concentric hairlines, the used arc in ink (coral past 80%), a lime knob and the percent in the center.",
     "useWhen": [
@@ -15277,6 +16840,8 @@ export const variants: Variant[] = [
     "id": "meter/keepalive",
     "category": "meter",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "A pill capacity bar whose warm gradient (yellow, orange, coral) runs hotter as it fills, with white tick marks and an orange \"used\" pill past 80%.",
     "useWhen": [
@@ -15312,6 +16877,8 @@ export const variants: Variant[] = [
     "id": "meter/linen",
     "category": "meter",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A white tile: the name over a firm reading, a thin blue bar on a gray track and a dashed ink marker where the plan says the value should be by now, named in a quiet line underneath.",
     "useWhen": [
@@ -15348,6 +16915,8 @@ export const variants: Variant[] = [
     "id": "meter/loopback",
     "category": "meter",
     "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
     "title": "Loopback",
     "description": "A solid ink run with a mint cap over a finely hatched track, thresholds as thin ink ticks, the reading set light on the right.",
     "useWhen": [
@@ -15384,6 +16953,8 @@ export const variants: Variant[] = [
     "id": "meter/multiplex",
     "category": "meter",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "A thin rounded ink bar on a warm gray track; thresholds cut through it as white notches.",
     "useWhen": [
@@ -15420,6 +16991,8 @@ export const variants: Variant[] = [
     "id": "meter/offhook",
     "category": "meter",
     "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
     "title": "Offhook",
     "description": "A row of 24 pill dashes on a white tile, ink filling up and turning red once it passes the first mark, with ink notches for the marks.",
     "useWhen": [
@@ -15455,6 +17028,8 @@ export const variants: Variant[] = [
     "id": "meter/partyline",
     "category": "meter",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "A raised near-black 22px-round tile with the label and reading, a thin 6px green meter that turns yellow past 80%, hairline tick marks and a thin gray note.",
     "useWhen": [
@@ -15491,6 +17066,8 @@ export const variants: Variant[] = [
     "id": "meter/patchbay",
     "category": "meter",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Runway meter: a 2px black hairline up to the value, a tiny red stop dot, then a dotted gray remainder with tick marks for thresholds.",
     "useWhen": [
@@ -15526,6 +17103,8 @@ export const variants: Variant[] = [
     "id": "meter/ratedeck",
     "category": "meter",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "A ruler of 48 hairline ticks filled in ink up to the value, with taller coral ticks at thresholds.",
     "useWhen": [
@@ -15562,6 +17141,8 @@ export const variants: Variant[] = [
     "id": "meter/ringback",
     "category": "meter",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "White tile with a muted label, 28px light reading and a row of ink pill dashes; marks are taller dashes.",
     "useWhen": [
@@ -15597,6 +17178,8 @@ export const variants: Variant[] = [
     "id": "meter/sidetone",
     "category": "meter",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Pill target bar: an acid-lime fill over an olive-gray hatched remainder, amber threshold ticks and the reading in gray on the right.",
     "useWhen": [
@@ -15633,6 +17216,8 @@ export const variants: Variant[] = [
     "id": "meter/switchboard",
     "category": "meter",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Instrument-style meter: a deep-black track with tick marks, a thin green fill that turns amber past an alert mark, and a white needle at the reading.",
     "useWhen": [
@@ -15668,6 +17253,8 @@ export const variants: Variant[] = [
     "id": "meter/tandem",
     "category": "meter",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Bold name and muted reading over a thin round ink bar on a gray track, with threshold marks cut through in the ground color; past a mark the bar turns violet.",
     "useWhen": [
@@ -15704,6 +17291,8 @@ export const variants: Variant[] = [
     "id": "meter/trunkcall",
     "category": "meter",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Sage glass tile with a slim 6px ink bar, cream threshold notches, and the reading in big thin type under it.",
     "useWhen": [
@@ -15740,6 +17329,8 @@ export const variants: Variant[] = [
     "id": "meter/wallboard",
     "category": "meter",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Big thin percentage over a 10px capsule track with an orange gradient fill and white threshold notches.",
     "useWhen": [
@@ -15777,6 +17368,8 @@ export const variants: Variant[] = [
     "id": "meter/whisper",
     "category": "meter",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "A ruler of fine ticks lit in ink up to the value, a midnight post with a pill label at each threshold, and a green dot that turns sky blue once it passes one.",
     "useWhen": [
@@ -15813,6 +17406,8 @@ export const variants: Variant[] = [
     "id": "sparkline/backhaul",
     "category": "sparkline",
     "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
     "title": "Backhaul",
     "description": "A tiny barcode of thin rounded gray bars that fills its container, the latest bar solid blue (pink when the trend is worse).",
     "useWhen": [
@@ -15849,6 +17444,8 @@ export const variants: Variant[] = [
     "id": "sparkline/hookflash",
     "category": "sparkline",
     "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
     "title": "Hookflash",
     "description": "A plain burnt-ink trend line with round joins, a thin figure beside it and a flame knob with an ink ring on the latest point.",
     "useWhen": [
@@ -15884,6 +17481,8 @@ export const variants: Variant[] = [
     "id": "sparkline/keepalive",
     "category": "sparkline",
     "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
     "title": "Keepalive",
     "description": "A quiet gray hairline that ends in a solid black dot (red when the trend goes the wrong way), beside a light figure.",
     "useWhen": [
@@ -15919,6 +17518,8 @@ export const variants: Variant[] = [
     "id": "sparkline/multiplex",
     "category": "sparkline",
     "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
     "title": "Multiplex",
     "description": "A hairline ink trend on a dotted baseline ending on a yellow dot, with the figure set thin beside it.",
     "useWhen": [
@@ -15955,6 +17556,8 @@ export const variants: Variant[] = [
     "id": "sparkline/partyline",
     "category": "sparkline",
     "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
     "title": "Partyline",
     "description": "A dark list row with the label, a thin green trace that stretches to fill, the latest value and an arrowed change in green or yellow.",
     "useWhen": [
@@ -15990,6 +17593,8 @@ export const variants: Variant[] = [
     "id": "sparkline/patchbay",
     "category": "sparkline",
     "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
     "title": "Patchbay",
     "description": "Black 1.5px hairline trend beside a gray label and a thin number; the end dot turns red when the trend goes the wrong way.",
     "useWhen": [
@@ -16025,6 +17630,8 @@ export const variants: Variant[] = [
     "id": "sparkline/ratedeck",
     "category": "sparkline",
     "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
     "title": "Ratedeck",
     "description": "Hairline tick trend in faint gray-teal beside its figure, the latest tick green when the move is good and coral when it isn't.",
     "useWhen": [
@@ -16060,6 +17667,8 @@ export const variants: Variant[] = [
     "id": "sparkline/ringback",
     "category": "sparkline",
     "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
     "title": "Ringback",
     "description": "White pill-rounded tile: muted label and 22px light figure beside an ink hairline that ends in a lime or red-orange dot.",
     "useWhen": [
@@ -16095,6 +17704,8 @@ export const variants: Variant[] = [
     "id": "sparkline/switchboard",
     "category": "sparkline",
     "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
     "title": "Switchboard",
     "description": "Hairline green sparkline with a soft fade under it and the latest point lit, next to a thin figure; it turns red when the trend goes the wrong way.",
     "useWhen": [
@@ -16129,6 +17740,8 @@ export const variants: Variant[] = [
     "id": "sparkline/tandem",
     "category": "sparkline",
     "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
     "title": "Tandem",
     "description": "Muted label over a thin 26px figure, with a small ink trace ending in a lime dot (yellow when the trend is going the wrong way).",
     "useWhen": [
@@ -16165,6 +17778,8 @@ export const variants: Variant[] = [
     "id": "sparkline/trunkcall",
     "category": "sparkline",
     "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
     "title": "Trunkcall",
     "description": "Medium label over a big thin figure in deep olive, with a slim teal trace that turns burnt orange when the trend is bad.",
     "useWhen": [
@@ -16200,6 +17815,8 @@ export const variants: Variant[] = [
     "id": "sparkline/wallboard",
     "category": "sparkline",
     "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
     "title": "Wallboard",
     "description": "Dot-matrix sparkline: columns of orange dots beside a light-weight current value and a direction arrow.",
     "useWhen": [
@@ -16235,6 +17852,8 @@ export const variants: Variant[] = [
     "id": "sparkline/whisper",
     "category": "sparkline",
     "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
     "title": "Whisper",
     "description": "A single 1.5px ink line with no fill or axes, beside a muted label and the current value with a small green or blue arrow.",
     "useWhen": [
@@ -16270,6 +17889,8 @@ export const variants: Variant[] = [
     "id": "verdict/linen",
     "category": "verdict",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "The page's first card: a faint eyebrow, one firm 19px medium sentence, a gray line of why, and a deep blue pill with an underlined text link beside it; tone changes the surface (hatched blue, a light blue wash, an outline or plain white) instead of using red or green.",
     "useWhen": [
@@ -16306,6 +17927,8 @@ export const variants: Variant[] = [
     "id": "empty-state/linen",
     "category": "empty-state",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "Quiet and centered on a white hairline panel: a bare muted icon, a medium title and one faint line, then one deep blue pill for the recommended step and an underlined text link for the alternative.",
     "useWhen": [
@@ -16344,6 +17967,8 @@ export const variants: Variant[] = [
     "id": "empty-state/sidetone",
     "category": "empty-state",
     "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
     "title": "Sidetone",
     "description": "Centered on a charcoal card: a lime-tinted round icon, a bold short title, a gray line of context and small white and ghost pill buttons.",
     "useWhen": [
@@ -16381,6 +18006,8 @@ export const variants: Variant[] = [
     "id": "notifications/linen",
     "category": "notifications",
     "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
     "title": "Linen",
     "description": "A white panel with 12px corners on one hairline: the title and a quiet mark-all-read in the header, updates under faint day headings, unread rows on a soft gray tint with their time set in ink, and a photo or a ringed bell leading each row.",
     "useWhen": [

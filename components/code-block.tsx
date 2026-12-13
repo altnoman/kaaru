@@ -11,16 +11,13 @@ export function CodeBlock({ code, label }: { code: string; label: string }) {
 const styles = stylex.create({
   pre: {
     margin: 0,
-    padding: 16,
+    padding: 20,
     overflowX: "auto",
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: "var(--k-line)",
-    borderRadius: 12,
-    backgroundColor: "var(--k-surface)",
+    borderRadius: 20,
+    backgroundColor: "var(--k-fill)",
     fontFamily: "var(--font-mono), ui-monospace, monospace",
-    fontSize: 12,
-    lineHeight: 1.65,
+    fontSize: 12.5,
+    lineHeight: 1.7,
     color: "var(--k-text)",
   },
 })

@@ -1,34 +1,47 @@
 import Link from "next/link"
 import * as stylex from "@stylexjs/stylex"
 
-import { examples, getCategory, type Variant } from "@/lib/catalog"
+import { examples, getCategory, lower, type Variant } from "@/lib/catalog"
 import { ScaledPreview } from "./scaled-preview"
 
-type Props = { variant: Variant; boxHeight?: number; showCategory?: boolean }
+/**
+ * What the caption leads with depends on where the card sits: on a mixed grid the look and
+ * the part, on a category page the look, on a look page the part.
+ */
+export type TileContext = "all" | "category" | "look"
 
-export function VariantTile({ variant, boxHeight = 240, showCategory = true }: Props) {
+type Props = { variant: Variant; context?: TileContext; aspect?: number }
+
+export function captionOf(v: Variant, context: TileContext) {
+  const category = getCategory(v.category)?.title ?? v.category
+  const named = v.title !== v.familyTitle
+  const tags = `${v.tags.theme}, ${v.tags.density}`
+  if (context === "look") return { name: category, meta: named ? v.title : tags }
+  if (context === "category") return { name: v.title, meta: named ? `${v.familyTitle} look, ${tags}` : tags }
+  return named
+    ? { name: v.title, meta: `${category} · ${v.familyTitle} look` }
+    : { name: `${v.familyTitle} ${lower(category)}`, meta: tags }
+}
+
+export function VariantTile({ variant, context = "all", aspect = 0.68 }: Props) {
   const Example = examples[variant.id]
-  const category = getCategory(variant.category)
+  const { name, meta } = captionOf(variant, context)
   return (
-    <article {...stylex.props(styles.tile)}>
+    <article {...stylex.props(styles.tile, stylex.defaultMarker())}>
       <div inert {...stylex.props(styles.stage)}>
         {Example ? (
-          <ScaledPreview width={variant.preview.width} height={variant.preview.height} boxHeight={boxHeight} padding={20}>
+          <ScaledPreview width={variant.preview.width} height={variant.preview.height} aspect={aspect} padding={20}>
             <Example />
           </ScaledPreview>
         ) : null}
       </div>
       <div {...stylex.props(styles.caption)}>
-        <h3 {...stylex.props(styles.title)}>
+        <h3 {...stylex.props(styles.name)}>
           <Link href={`/${variant.id}`} {...stylex.props(styles.link)}>
-            {showCategory && category ? <span {...stylex.props(styles.category)}>{category.title} · </span> : null}
-            {variant.title}
+            {name}
           </Link>
         </h3>
-        <p {...stylex.props(styles.meta)}>
-          {variant.tags.theme}, {variant.tags.density}
-          {variant.tags.style?.length ? `, ${variant.tags.style.slice(0, 2).join(", ")}` : ""}
-        </p>
+        <p {...stylex.props(styles.meta)}>{meta}</p>
       </div>
     </article>
   )
@@ -40,35 +53,43 @@ const styles = stylex.create({
     flex: 1,
     display: "flex",
     flexDirection: "column",
+    gap: 12,
     minWidth: 0,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: { default: "var(--k-line)", ":hover": "var(--k-line-strong)" },
-    borderRadius: 14,
-    overflow: "hidden",
-    backgroundColor: "var(--k-surface)",
     color: "var(--k-text)",
-    textDecoration: "none",
-    transitionProperty: "border-color",
-    transitionDuration: "140ms",
   },
   stage: {
-    backgroundColor: "var(--k-sunken)",
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: "var(--k-line)",
+    borderRadius: 20,
+    overflow: "hidden",
+    backgroundColor: { default: "var(--k-fill)", [stylex.when.ancestor(":hover")]: "var(--k-fill-hover)" },
     pointerEvents: "none",
+    transitionProperty: "background-color",
+    transitionDuration: "140ms",
   },
-  caption: { display: "flex", flexDirection: "column", gap: 2, paddingBlock: 12, paddingInline: 14 },
-  title: { margin: 0, fontSize: 13, fontWeight: 500 },
+  caption: { display: "flex", flexDirection: "column", gap: 2, paddingInline: 4, minWidth: 0 },
+  name: {
+    margin: 0,
+    fontSize: 14,
+    fontWeight: 500,
+    lineHeight: "20px",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  },
   // The link's hit area covers the whole tile, so the tile never nests links.
   link: {
     color: "inherit",
     textDecoration: "none",
     outline: "none",
-    "::after": { content: '""', position: "absolute", inset: 0, borderRadius: 14 },
-    ":focus-visible::after": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
+    "::after": { content: '""', position: "absolute", inset: 0, borderRadius: 20 },
+    ":focus-visible::after": { outline: "2px solid var(--k-focus)", outlineOffset: 4 },
   },
-  category: { color: "var(--k-muted)", fontWeight: 400 },
-  meta: { margin: 0, fontSize: 12, color: "var(--k-faint)" },
+  meta: {
+    margin: 0,
+    fontSize: 13,
+    lineHeight: "18px",
+    color: "var(--k-muted)",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  },
 })

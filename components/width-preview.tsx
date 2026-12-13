@@ -56,7 +56,8 @@ export function WidthPreview({ src, natural, fullBleed, children }: Props) {
 
   return (
     <div {...stylex.props(styles.root)}>
-      <div role="group" aria-label="Preview width" {...stylex.props(styles.bar)}>
+      <div {...stylex.props(styles.bar)}>
+        <div role="group" aria-label="Preview width" {...stylex.props(styles.segment)}>
         {widths.map((w) => (
           <button
             key={w.id}
@@ -68,6 +69,7 @@ export function WidthPreview({ src, natural, fullBleed, children }: Props) {
             {w.label}
           </button>
         ))}
+        </div>
         <span {...stylex.props(styles.size)}>{width}px</span>
       </div>
       <div {...stylex.props(styles.stage)}>
@@ -94,29 +96,38 @@ export function WidthPreview({ src, natural, fullBleed, children }: Props) {
 
 const styles = stylex.create({
   root: { display: "flex", flexDirection: "column", gap: 12, minWidth: 0 },
-  bar: { display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" },
+  bar: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" },
+  segment: {
+    display: "inline-flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 2,
+    padding: 3,
+    borderRadius: 999,
+    backgroundColor: "var(--k-fill)",
+  },
   option: {
-    height: 28,
-    paddingInline: 10,
-    borderWidth: 0,
-    borderRadius: 7,
-    backgroundColor: { default: "transparent", ":hover": "var(--k-sunken)" },
-    color: "var(--k-muted)",
+    height: 30,
+    paddingInline: 12,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "transparent",
+    borderRadius: 999,
+    backgroundColor: "transparent",
+    color: { default: "var(--k-muted)", ":hover": "var(--k-text)" },
     font: "inherit",
-    fontSize: 12,
+    fontSize: 13,
+    fontWeight: 500,
     fontVariantNumeric: "tabular-nums",
     cursor: "pointer",
   },
-  optionOn: { backgroundColor: { default: "var(--k-sunken)", ":hover": "var(--k-sunken)" }, color: "var(--k-text)", fontWeight: 500 },
+  optionOn: { backgroundColor: "var(--k-raised)", borderColor: "var(--k-line)", color: "var(--k-text)" },
   size: { marginLeft: "auto", fontSize: 12, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
   stage: {
     padding: 0,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: "var(--k-line)",
-    borderRadius: 14,
+    borderRadius: 20,
     overflow: "hidden",
-    backgroundColor: "var(--k-sunken)",
+    backgroundColor: "var(--k-fill)",
   },
   frame: { display: "block", borderWidth: 0, backgroundColor: "transparent" },
 })

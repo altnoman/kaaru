@@ -5,11 +5,14 @@
 //   npx kaaru search <words…> [--limit 20] [--json]
 //   npx kaaru info <category>/<variant>
 //   npx kaaru add <category>/<variant> [more…] [--dir components/kaaru] [--force]
+//   npx kaaru mcp                         (MCP server on stdio, for agents)
 //
 // The registry defaults to the hosted catalog. Point it elsewhere with
 // --registry <url-or-folder> or KAARU_REGISTRY (a local folder works too).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
-import { dirname, isAbsolute, join, relative, resolve } from "node:path"
+import { existsSync, readFileSync } from "node:fs"
+import { isAbsolute, join, resolve } from "node:path"
+import { addComponents } from "../lib/add.js"
+import { rank } from "../lib/tools.js"
 
 const DEFAULT_REGISTRY = "https://kaaru-components-lib.vercel.app"
 
@@ -26,7 +29,6 @@ for (let i = 0; i < argv.length; i++) {
 }
 const [command, ...rest] = args
 const registry = flags.registry || process.env.KAARU_REGISTRY || DEFAULT_REGISTRY
-const outDir = resolve(process.cwd(), flags.dir || "components/kaaru")
 
 async function load(path) {
   if (/^https?:\/\//.test(registry)) {
@@ -40,14 +42,6 @@ async function load(path) {
   return JSON.parse(readFileSync(file, "utf8"))
 }
 
-function packageManager() {
-  const cwd = process.cwd()
-  if (existsSync(join(cwd, "pnpm-lock.yaml"))) return "pnpm add"
-  if (existsSync(join(cwd, "yarn.lock"))) return "yarn add"
-  if (existsSync(join(cwd, "bun.lock")) || existsSync(join(cwd, "bun.lockb"))) return "bun add"
-  return "npm install"
-}
-
 async function list(category) {
   const manifest = await load("registry.json")
   for (const c of manifest.categories) {
@@ -55,66 +49,6 @@ async function list(category) {
     console.log(`\n${c.title} (${c.id})  ${c.description}`)
     for (const v of c.variants) console.log(`  ${v.id.padEnd(26)} ${v.tags.theme}, ${v.tags.density}  ${v.description}`)
   }
-}
-
-// Same ranking as the catalog's search: every word must match somewhere, titles and word starts
-// count most, and when nothing matches every word the closest results come back, marked loose.
-function rank(manifest, query) {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  const entries = manifest.categories.flatMap((c) => [
-    {
-      kind: "category",
-      id: c.id,
-      title: c.title,
-      category: c.title,
-      description: c.description,
-      count: c.variants.length,
-      fields: [
-        [c.title.toLowerCase(), 6],
-        [c.id, 5],
-        [c.group.toLowerCase(), 2],
-        [c.description.toLowerCase(), 1],
-      ],
-    },
-    ...c.variants.map((v) => ({
-      kind: "variant",
-      id: v.id,
-      title: v.title,
-      category: c.title,
-      description: v.description,
-      theme: v.tags.theme,
-      density: v.tags.density,
-      fields: [
-        [v.title.toLowerCase(), 6],
-        [c.title.toLowerCase(), 5],
-        [v.id, 4],
-        [[v.tags.theme, v.tags.density, ...(v.tags.style || []), ...(v.fonts || [])].join(" ").toLowerCase(), 3],
-        [v.description.toLowerCase(), 1],
-        [(v.useWhen || []).join(" ").toLowerCase(), 1],
-      ],
-    })),
-  ])
-  const scored = []
-  for (const e of entries) {
-    let score = 0
-    let hits = 0
-    for (const w of words) {
-      let best = 0
-      for (const [text, weight] of e.fields) {
-        const at = text.indexOf(w)
-        if (at < 0) continue
-        const startsWord = at === 0 || /[\s/·,-]/.test(text[at - 1])
-        best = Math.max(best, weight * (startsWord ? 2 : 1))
-      }
-      if (best) hits++
-      score += best
-    }
-    if (hits) scored.push({ e, score: score + (e.kind === "category" ? 3 : 0), hits })
-  }
-  const exact = scored.filter((x) => x.hits === words.length)
-  const pool = exact.length ? exact : scored
-  pool.sort((a, b) => b.hits - a.hits || b.score - a.score || a.e.title.localeCompare(b.e.title))
-  return { results: pool.map((x) => x.e), loose: !exact.length && pool.length > 0 }
 }
 
 async function search(words) {
@@ -160,27 +94,38 @@ async function info(id) {
 
 async function add(ids) {
   if (!ids.length) throw new Error("Name at least one variant, e.g. npx kaaru add sidebar/hookflash")
-  const deps = new Set()
-  for (const id of ids) {
-    if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(id)) throw new Error(`"${id}" should look like category/variant`)
-    const item = await load(`r/${id}.json`)
-    for (const f of item.files) {
-      const target = join(outDir, f.path)
-      const shown = relative(process.cwd(), target)
-      const isContract = f.path.endsWith("/_contract.ts")
-      if (existsSync(target) && !flags.force) {
-        if (isContract && readFileSync(target, "utf8") === f.content) continue
-        console.log(`skip   ${shown} (exists; use --force to overwrite)`)
-        continue
-      }
-      mkdirSync(dirname(target), { recursive: true })
-      writeFileSync(target, f.content)
-      console.log(`write  ${shown}`)
-    }
-    for (const d of item.dependencies || []) deps.add(d)
-  }
-  if (deps.size) console.log(`\nInstall dependencies:\n  ${packageManager()} ${[...deps].join(" ")}`)
+  const r = await addComponents({ ids, dir: flags.dir, force: flags.force, loadItem: (id) => load(`r/${id}.json`) })
+  for (const f of r.written) console.log(`write  ${f}`)
+  for (const f of r.unchanged) if (!f.endsWith("_contract.ts")) console.log(`skip   ${f} (exists; use --force to overwrite)`)
+  for (const f of r.skipped) console.log(`skip   ${f} (exists; use --force to overwrite)`)
+  if (r.install) console.log(`\nInstall dependencies:\n  ${r.install}`)
   console.log("\nStyleX needs its compiler set up in the app (Babel + PostCSS plugin).")
+}
+
+// Runs an MCP server on stdio with the same tools as the catalog's /mcp endpoint, plus
+// add_components, which writes into the project the server was started in.
+async function mcp() {
+  const [{ serveStdio }, { createKaaruServer }] = await Promise.all([
+    import("@modelcontextprotocol/server/stdio"),
+    import("../lib/server.js"),
+  ])
+  const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"))
+  // Keep the manifest for a minute so a burst of tool calls reads it once.
+  let manifest
+  let loadedAt = 0
+  const ctx = {
+    loadManifest: async () => {
+      if (!manifest || Date.now() - loadedAt > 60_000) {
+        manifest = await load("registry.json")
+        loadedAt = Date.now()
+      }
+      return manifest
+    },
+    loadItem: (id) => load(`r/${id}.json`),
+    // --dir sets the default folder for add_components; the tool's own dir argument wins.
+    addComponents: (opts) => addComponents({ ...opts, dir: opts.dir || flags.dir, loadItem: (id) => load(`r/${id}.json`) }),
+  }
+  serveStdio(() => createKaaruServer(ctx, { version }), { onerror: (err) => console.error(`kaaru mcp: ${err.message}`) })
 }
 
 const help = `Kaaru: components for AI agents.
@@ -189,6 +134,8 @@ const help = `Kaaru: components for AI agents.
   npx kaaru search <words…>          Find variants by name, project, look or use
   npx kaaru info <category>/<variant> Show a variant's tags, use cases and props
   npx kaaru add <id> [<id>…]         Copy variants into components/kaaru/
+  npx kaaru mcp                      Run an MCP server on stdio for agents
+                                     (claude mcp add kaaru -- npx -y kaaru mcp)
 
 Options: --dir <folder>  --registry <url|folder>  --force
 Search:  --limit <n>  --json`
@@ -199,6 +146,7 @@ try {
   else if (command === "search") await search(rest)
   else if (command === "info") await info(rest[0] || "")
   else if (command === "add") await add(rest)
+  else if (command === "mcp") await mcp()
   else {
     console.log(help)
     process.exitCode = 1

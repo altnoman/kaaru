@@ -10,6 +10,7 @@
   },
   "files": [
     "bin",
+    "lib",
     "README.md",
     "LICENSE",
     "NOTICE"
@@ -39,5 +40,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0"
   }
 }

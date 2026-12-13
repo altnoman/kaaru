@@ -20,7 +20,7 @@ export function CopyButton({ text, label, done = "Copied", variant = "quiet" }: 
   }
   return (
     <button type="button" onClick={copy} {...stylex.props(styles.button, variant === "solid" && styles.solid)}>
-      <HugeiconsIcon icon={copied ? Tick02Icon : Copy01Icon} size={15} strokeWidth={1.7} />
+      <HugeiconsIcon icon={copied ? Tick02Icon : Copy01Icon} size={16} strokeWidth={1.6} />
       <span aria-live="polite">{copied ? done : label}</span>
     </button>
   )
@@ -31,24 +31,23 @@ const styles = stylex.create({
     display: "inline-flex",
     alignItems: "center",
     gap: 6,
-    height: 30,
-    paddingInline: 10,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: { default: "var(--k-line)", ":hover": "var(--k-line-strong)" },
-    borderRadius: 8,
-    backgroundColor: "var(--k-surface)",
+    flexShrink: 0,
+    height: 36,
+    paddingInline: 14,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" },
     color: "var(--k-text)",
     font: "inherit",
-    fontSize: 12,
+    fontSize: 13,
+    fontWeight: 500,
     whiteSpace: "nowrap",
     cursor: "pointer",
-    transitionProperty: "border-color",
+    transitionProperty: "background-color",
     transitionDuration: "120ms",
   },
   solid: {
-    borderColor: { default: "var(--k-text)", ":hover": "var(--k-text)" },
-    backgroundColor: "var(--k-text)",
+    backgroundColor: { default: "var(--k-text)", ":hover": "var(--k-text)" },
     color: "var(--k-canvas)",
   },
 })

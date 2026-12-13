@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist_Mono, Inter } from "next/font/google"
 import Script from "next/script"
 
 import "./globals.css"
 import "./stylex.css"
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-sans" })
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -32,8 +32,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#121110" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 }
 

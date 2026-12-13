@@ -2,12 +2,11 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 
+import { Browse } from "@/components/browse"
+import { browseItems } from "@/components/browse-items"
+import { CatalogRail } from "@/components/catalog-rail"
 import { CodeBlock } from "@/components/code-block"
-import { PageIntro } from "@/components/page-intro"
-import { Stitch } from "@/components/stitch"
-import { VariantGrid } from "@/components/variant-grid"
-import { VariantTile } from "@/components/variant-tile"
-import { categories, getCategory, variantsOf } from "@/lib/catalog"
+import { categories, getCategory, lower, variantsOf } from "@/lib/catalog"
 
 type Params = { params: Promise<{ category: string }> }
 
@@ -24,49 +23,32 @@ export default async function CategoryPage({ params }: Params) {
   const category = getCategory((await params).category)
   if (!category) notFound()
   const list = variantsOf(category.id)
+  const looks = new Set(list.map((v) => v.family)).size
 
   return (
-    <>
-      <PageIntro eyebrow={category.group} title={category.title}>
-        <p {...stylex.props(styles.p)}>{category.description}</p>
-        <p {...stylex.props(styles.p)}>
-          {list.length} {list.length === 1 ? "variant" : "variants"}, all with the same props. Swap one for another without
-          touching the data.
-        </p>
-      </PageIntro>
-
-      {list.length ? (
-        <VariantGrid
-          minTile={360}
-          items={list.map((v) => ({
-            id: v.id,
-            theme: v.tags.theme,
-            density: v.tags.density,
-            node: <VariantTile variant={v} boxHeight={300} showCategory={false} />,
-          }))}
-        />
-      ) : (
-        <p {...stylex.props(styles.p)}>No variants yet.</p>
-      )}
-
-      <Stitch />
-
-      <section aria-labelledby="props" {...stylex.props(styles.section)}>
-        <div>
-          <h2 id="props" {...stylex.props(styles.h2)}>
-            Props
-          </h2>
-          <p {...stylex.props(styles.sub)}>Every {category.title.toLowerCase()} variant takes exactly these.</p>
-        </div>
-        <CodeBlock code={category.props} label={`${category.title} props`} />
-      </section>
-    </>
+    <Browse
+      title={category.title}
+      subtitle={`${category.description} ${list.length} ${list.length === 1 ? "look takes" : "looks take"} the same props, so one swaps for another without touching the data.`}
+      rail={<CatalogRail />}
+      items={browseItems(list, "category")}
+      facets={looks > 1 ? ["look", "theme", "density"] : ["theme", "density"]}
+      after={
+        <section aria-labelledby="props" {...stylex.props(styles.props)}>
+          <div>
+            <h2 id="props" {...stylex.props(styles.h2)}>
+              Props
+            </h2>
+            <p {...stylex.props(styles.sub)}>Every one of these {lower(category.title)} takes exactly these.</p>
+          </div>
+          <CodeBlock code={category.props} label={`${category.title} props`} />
+        </section>
+      }
+    />
   )
 }
 
 const styles = stylex.create({
-  p: { margin: 0 },
-  section: { display: "flex", flexDirection: "column", gap: 14, maxWidth: 820 },
-  h2: { margin: 0, fontSize: 18, fontWeight: 400, letterSpacing: "-0.01em" },
-  sub: { margin: 0, marginTop: 2, fontSize: 13, color: "var(--k-muted)" },
+  props: { display: "flex", flexDirection: "column", gap: 16, marginTop: 40, maxWidth: 880 },
+  h2: { margin: 0, fontSize: 24, lineHeight: "32px", fontWeight: 500, letterSpacing: "-0.02em" },
+  sub: { margin: 0, marginTop: 4, fontSize: 14, color: "var(--k-muted)" },
 })

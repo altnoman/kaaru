@@ -1,30 +1,25 @@
 import * as stylex from "@stylexjs/stylex"
 
-import { CatalogNav } from "@/components/catalog-nav"
-import { categories, variants } from "@/lib/catalog"
+import { TopBar } from "@/components/top-bar"
 
-const NARROW = "@media (max-width: 859px)"
+const PHONE = "@media (max-width: 639px)"
 
 export default function CatalogLayout({ children }: { children: React.ReactNode }) {
-  const nav = categories.map((c) => ({ id: c.id, title: c.title, group: c.group, count: c.variants.length }))
   return (
     <div {...stylex.props(styles.shell)}>
-      <CatalogNav categories={nav} total={variants.length} />
+      <TopBar />
       <main {...stylex.props(styles.main)}>{children}</main>
     </div>
   )
 }
 
 const styles = stylex.create({
-  shell: {
-    display: "grid",
-    gridTemplateColumns: { default: "232px minmax(0, 1fr)", [NARROW]: "minmax(0, 1fr)" },
-    minHeight: "100dvh",
-  },
+  shell: { minHeight: "100dvh", display: "flex", flexDirection: "column" },
   main: {
+    flex: 1,
     minWidth: 0,
-    paddingBlock: { default: 40, [NARROW]: 24 },
-    paddingInline: { default: 40, [NARROW]: 16 },
-    paddingBottom: 64,
+    paddingTop: { default: 56, [PHONE]: 32 },
+    paddingInline: { default: 20, [PHONE]: 16 },
+    paddingBottom: 96,
   },
 })

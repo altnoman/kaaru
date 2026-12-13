@@ -9,12 +9,14 @@ type Props = {
   height: number
   /** Fixed box height; the child scales to fit both ways. Omit to follow the width. */
   boxHeight?: number
+  /** Box height as a share of its width (0.625 is 16:10); the child scales to fit both ways. */
+  aspect?: number
   padding?: number
   children: ReactNode
 }
 
 /** Renders a child at its natural size and scales it down to fit the box. */
-export function ScaledPreview({ width, height, boxHeight, padding = 0, children }: Props) {
+export function ScaledPreview({ width, height, boxHeight, aspect, padding = 0, children }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState<number | null>(null)
 
@@ -26,15 +28,20 @@ export function ScaledPreview({ width, height, boxHeight, padding = 0, children 
     return () => ro.disconnect()
   }, [])
 
+  const fixedH = boxHeight ?? (aspect && box !== null ? box * aspect : undefined)
   const availW = (box ?? width) - padding * 2
-  const availH = boxHeight ? boxHeight - padding * 2 : Infinity
-  const scale = Math.min(1, availW / width, availH / height)
-  const outerH = boxHeight ?? height * scale + padding * 2
+  const availH = fixedH ? fixedH - padding * 2 : Infinity
+  const scale = Math.max(0, Math.min(1, availW / width, availH / height))
+  const outerH = fixedH ?? height * scale + padding * 2
   const left = ((box ?? width) - width * scale) / 2
   const top = (outerH - height * scale) / 2
 
   return (
-    <div ref={ref} {...stylex.props(styles.outer)} style={{ height: outerH }}>
+    <div
+      ref={ref}
+      {...stylex.props(styles.outer)}
+      style={aspect && !boxHeight ? { aspectRatio: `1 / ${aspect}` } : { height: outerH }}
+    >
       <div
         {...stylex.props(styles.inner)}
         style={{ width, height, transform: `translate(${left}px, ${top}px) scale(${scale})`, opacity: box === null ? 0 : 1 }}

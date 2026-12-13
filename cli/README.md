@@ -28,17 +28,48 @@ npx kaaru info balance/multiplex
 npx kaaru add sidebar/hookflash kpi/hookflash
 ```
 
+```bash
+npx kaaru mcp
+```
+
 `search` finds variants by name, project, look (light, dark, compact…), typeface or use. Add `--json` for a machine-readable list with each result's `add` command, and `--limit <n>` to show more than 20.
 
 `add` copies each component and its category's shared props into `components/kaaru/<category>/`, then prints the dependencies to install. Run it again with `--force` to overwrite files you already have.
 
 | Option | What it does |
 |---|---|
-| `--dir <folder>` | Copy into another folder instead of `components/kaaru` |
+| `--dir <folder>` | Copy into another folder instead of `components/kaaru` (for `mcp`, the default folder of `add_components`) |
 | `--registry <url or folder>` | Use another registry, such as a local build (also `KAARU_REGISTRY`) |
 | `--force` | Overwrite existing files |
 | `--limit <n>` | How many search results to show (default 20) |
 | `--json` | Print search results as JSON |
+
+## MCP server
+
+Agents that speak the Model Context Protocol can browse and add components directly.
+
+With nothing to install, connect to the catalog's read-only endpoint:
+
+```bash
+claude mcp add --transport http kaaru https://kaaru-components-lib.vercel.app/mcp
+```
+
+Or run the server locally on stdio, which can also write components into your project:
+
+```bash
+claude mcp add kaaru -- npx -y kaaru mcp
+```
+
+`kaaru mcp` takes `--registry` (or `KAARU_REGISTRY`) like the other commands, and `--dir` to change the default folder for `add_components`.
+
+| Tool | What it does |
+|---|---|
+| `list_categories` | Every category with its group, purpose and variant count |
+| `list_looks` | Every look (family of variants that share one style) with counts, light/dark split, density and typeface |
+| `search_components` | The same ranking as `kaaru search`, with optional `theme`, `density`, `category`, `family` and `limit` |
+| `get_component` | One variant's look, use and avoid notes, typeface, dependencies, its category's props type and the add command |
+| `get_component_code` | The files with their license headers and the packages to install, to paste without the CLI |
+| `add_components` | Local only. Writes variants into `components/kaaru/` (or `dir`) like `kaaru add`, and returns the install command |
 
 ## What the components need
 
@@ -48,7 +79,7 @@ npx kaaru add sidebar/hookflash kpi/hookflash
 
 ## For agents
 
-Read https://kaaru-components-lib.vercel.app/llms.txt for every category's props and every variant's look, tags and "use when" notes. The same data is in `/registry.json`.
+Read https://kaaru-components-lib.vercel.app/llms.txt for every category's props and every variant's look, tags and "use when" notes. The same data is in `/registry.json`, and the MCP server above serves it as tools.
 
 ## License
 

@@ -30,6 +30,8 @@ const propsOf = (contract) =>
     .join("\n")
     .trim()
 
+const titleCase = (s) => s.split(/[-_]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
+
 const categories = []
 const variants = []
 
@@ -47,10 +49,14 @@ for (const cat of categoryList) {
   for (const slug of ids) {
     const meta = JSON.parse(read(cat.id, slug, "meta.json"))
     const component = read(cat.id, slug, "component.tsx")
+    // A look family is the slug before the first "-": graphite-rows belongs to graphite.
+    const family = slug.split("-")[0]
     variants.push({
       id: `${cat.id}/${slug}`,
       category: cat.id,
       slug,
+      family,
+      familyTitle: titleCase(family),
       ...meta,
       hasExample: existsSync(join(dir, slug, "example.tsx")),
       component,
@@ -58,6 +64,21 @@ for (const cat of categoryList) {
   }
   categories.push({ ...cat, props: propsOf(contract), contract, variants: ids.map((s) => `${cat.id}/${s}`) })
 }
+
+// ---- look families: every variant that shares a slug prefix, biggest first
+const families = [...new Set(variants.map((v) => v.family))]
+  .map((id) => {
+    const list = variants.filter((v) => v.family === id)
+    return {
+      id,
+      title: list[0].familyTitle,
+      count: list.length,
+      themes: [...new Set(list.map((v) => v.tags.theme))].sort(),
+      densities: [...new Set(list.map((v) => v.tags.density))].sort(),
+      categories: [...new Set(list.map((v) => v.category))],
+    }
+  })
+  .sort((a, b) => b.count - a.count || a.title.localeCompare(b.title))
 
 // ---- public/r/<category>/<variant>.json
 rmSync(join(root, "public", "r"), { recursive: true, force: true })
@@ -89,15 +110,18 @@ for (const v of variants) {
 
 // ---- public/registry.json
 const manifestVariant = ({ component, hasExample, category, slug, ...v }) => ({ ...v, add: `npx kaaru add ${v.id}` })
+const manifestFamily = ({ id, title, count, themes }) => ({ id, title, count, themes })
 const manifest = {
   name: "kaaru",
   version: LIBRARY_VERSION,
   variantCount: variants.length,
   categoryCount: categories.length,
+  familyCount: families.length,
   license: LICENSE,
   homepage: SITE,
   description: "Components for AI agents: many styled variants per component, one set of props per category.",
   add: "npx kaaru add <category>/<variant>",
+  families: families.map(manifestFamily),
   categories: categories.map((c) => ({
     id: c.id,
     title: c.title,
@@ -125,6 +149,8 @@ const llms = [
   "",
   "Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.",
   "",
+  "MCP: connect `https://kaaru-components-lib.vercel.app/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio).",
+  "",
   `Library version ${LIBRARY_VERSION}: ${variants.length} variants in ${categories.length} categories. The version is the build date; check it to see if the catalog changed.`,
   "",
   "License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.",
@@ -135,6 +161,14 @@ const llms = [
   "- Every card has a heading and a subtitle.",
   "- Icons from Hugeicons only. People shown with photos, never initials.",
   "- Works at every width from 375 to 1440.",
+  "",
+  "## Looks",
+  "",
+  "A look is a family of variants drawn in one style, named by the slug before the first \"-\" (`graphite-rows` belongs to `graphite`). Build a page from one look so every part agrees. Browse one at /looks/<look>.",
+  "",
+  ...families.map(
+    (f) => `- \`${f.id}\` ${f.title}: ${f.count} ${f.count === 1 ? "variant" : "variants"}, ${f.themes.join(" and ")}, ${f.categories.length} ${f.categories.length === 1 ? "category" : "categories"}`,
+  ),
   "",
   ...categories.flatMap((c) => [
     `## ${c.title} (\`${c.id}\`)`,
@@ -152,6 +186,7 @@ const llms = [
         "",
         v.description,
         "",
+        `- Look: ${v.familyTitle} (\`${v.family}\`)`,
         `- Tags: ${v.tags.theme}, ${v.tags.density}, ${(v.tags.style ?? []).join(", ")}`,
         ...(v.fonts?.length ? [`- Typeface: ${v.fonts.join(", ")} (load it in your app; the component inherits the font)`] : []),
         `- Use when: ${(v.useWhen ?? []).join("; ")}`,
@@ -177,6 +212,9 @@ export type Variant = {
   id: string
   category: string
   slug: string
+  /** Look family: the slug before the first "-". */
+  family: string
+  familyTitle: string
   title: string
   description: string
   useWhen: string[]
@@ -197,6 +235,17 @@ export type Category = {
   variants: string[]
 }
 
+export type Family = {
+  id: string
+  title: string
+  count: number
+  themes: string[]
+  densities: string[]
+  categories: string[]
+}
+
+export const families: Family[] = ${JSON.stringify(families, null, 2)}
+
 export const categories: Category[] = ${JSON.stringify(
   categories.map(({ contract, ...c }) => c),
   null,
@@ -215,4 +264,4 @@ ${withExample.map((v) => `  ${JSON.stringify(v.id)}: ${ident(v.id)},`).join("\n"
 `
 writeFileSync(join(root, "lib", "registry.generated.ts"), ts)
 
-console.log(`registry ${LIBRARY_VERSION}: ${categories.length} categories, ${variants.length} variants`)
+console.log(`registry ${LIBRARY_VERSION}: ${categories.length} categories, ${families.length} looks, ${variants.length} variants`)

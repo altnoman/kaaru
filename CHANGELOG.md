@@ -9,6 +9,8 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### Unreleased
 
+- New `kaaru mcp`: an MCP server on stdio for agents (`claude mcp add kaaru -- npx -y kaaru mcp`). Its tools list categories and looks, search with the same ranking as `kaaru search`, show a variant's details and props, return its code, and `add_components` writes variants into the project like `kaaru add` and returns the install command. The catalog serves the same tools, read-only, at https://kaaru-components-lib.vercel.app/mcp.
+
 ### 0.2.1 · 2026-12-09
 
 - The npm package links to its source, now public at https://github.com/rakibulism/kaaru, with an issues link for bug reports.
