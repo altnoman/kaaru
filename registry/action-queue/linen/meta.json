@@ -1,0 +1,34 @@
+{
+  "title": "Linen",
+  "description": "Soft blue trays set 8px inside a white card, each headed by who has to move and one small action for the whole tray. White rows carry a face or a dashed nobody circle, a quiet line, the amount and one time chip (hatched over, light blue soon, gray later); acting fades the rows to their done note with Undo.",
+  "useWhen": [
+    "Decision queues where whole groups can be approved, chased or taken at once",
+    "Light, calm dashboards that sort work by who has to move next"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long flat lists with no natural grouping"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "soft",
+      "tray",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 616
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

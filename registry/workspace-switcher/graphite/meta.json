@@ -1,0 +1,35 @@
+{
+  "title": "Graphite",
+  "description": "A white bottom sheet with 16px top corners and a gray grabber over a dim scrim: a bold 20px title with a close button, every workspace on a 32px colored tile with a white glyph, its name in semibold and who it is for in gray, the current one on a gray fill, then a labeled System / Light / Dark switch and one link on hairlines.",
+  "useWhen": [
+    "Phone screens of an app with several workspaces or products to jump between",
+    "A switcher that also holds appearance and language"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Apps with one workspace, or more than about eight"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "sheet",
+      "ios"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 581
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

@@ -1,13 +1,13 @@
 {
   "title": "Graphite",
-  "description": "A frameless two-line page header: a small muted trail, a 26px semibold title with the one recommended action as a red button at its end, then one muted line. On phones the title grows to a bold 30px and the action drops below.",
+  "description": "A frameless two-line page header: a small gray back link with an arrow, a 26px semibold title with the as-of time and the one recommended action as a red button at its end, then one line: a verdict in a darker 15px, or the subtitle in gray. On phones the title grows to a bold 30px and the time and a full-width action drop below.",
   "useWhen": [
-    "Pages with one recommended action and a one-line verdict or subtitle",
-    "Calm light dashboards where the header should carry no frame"
+    "Pages with one recommended action and a one-line verdict",
+    "Detail pages that link back to their parent, with an as-of time"
   ],
   "avoidWhen": [
     "Pages that need several header actions (only the primary one is shown)",
-    "Headers that must hold search or the signed-in person"
+    "Headers that must hold search, a breadcrumb trail or the signed-in person"
   ],
   "tags": {
     "theme": "light",
@@ -23,7 +23,7 @@
   ],
   "preview": {
     "width": 1100,
-    "height": 124
+    "height": 125
   },
   "source": "client project",
   "fonts": [

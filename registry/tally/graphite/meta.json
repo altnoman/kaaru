@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "Every item as one rounded square grouped by status: solid blue, outlined blue, then solid red. A 28px headline leads, the counts sit underneath with small swatches, and one underlined link points at the item that needs a new plan.",
+  "useWhen": [
+    "A log of fixes, actions or tickets where each item's outcome matters",
+    "Light cards where the one item that failed should be the only loud thing"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than about twenty items, where squares get too thin"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "waffle",
+      "neutral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 240
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

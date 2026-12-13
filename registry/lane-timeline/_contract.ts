@@ -12,6 +12,12 @@ export type Lane = {
   leftAt?: number
   /** Until when a late join is still fine. */
   graceUntil?: number
+  /** Which side of the call the lane is; tells two kinds of lanes apart by color. */
+  tone?: "primary" | "secondary"
+  /** Free-text status shown in place of the status label, e.g. "Joined 12 min late". */
+  statusText?: string
+  /** Names this lane's grace period in the legend, e.g. "Carrier grace 10 min". */
+  graceLabel?: string
 }
 
 export type LaneTimelineProps = {
@@ -24,6 +30,11 @@ export type LaneTimelineProps = {
   now?: number
   lanes: Lane[]
   statusLabels: { on: string; late: string; missed: string; done: string }
+  /**
+   * Extra marks for variants that keep a plain look by default: the hatch for time owed past grace, the
+   * dot where a lane left, and the now line. Variants that always draw them ignore this.
+   */
+  marks?: { owed?: boolean; leave?: boolean; now?: boolean }
 }
 
 export const sample: LaneTimelineProps = {
@@ -39,10 +50,10 @@ export const sample: LaneTimelineProps = {
   ],
   now: 38,
   lanes: [
-    { id: "host", label: "Faisal Rahman", detail: "Host", status: "on", start: 0, joinedAt: 0 },
-    { id: "carrier", label: "Carrier NOC", detail: "Upstream carrier", status: "late", start: 0, joinedAt: 12, graceUntil: 10 },
-    { id: "eng", label: "Omar Siddiqui", detail: "On-call engineer", status: "done", start: 5, joinedAt: 6, leftAt: 31, graceUntil: 15 },
-    { id: "lead", label: "Ravi Menon", detail: "Team lead", status: "missed", start: 15, graceUntil: 25 },
+    { id: "host", label: "Faisal Rahman", detail: "Host", status: "on", start: 0, joinedAt: 0, tone: "primary", statusText: "On time" },
+    { id: "carrier", label: "Carrier NOC", detail: "Upstream carrier", status: "late", start: 0, joinedAt: 12, graceUntil: 10, tone: "secondary", statusText: "Joined 12 min late", graceLabel: "Carrier grace 10 min" },
+    { id: "eng", label: "Omar Siddiqui", detail: "On-call engineer", status: "done", start: 5, joinedAt: 6, leftAt: 31, graceUntil: 15, tone: "primary", statusText: "Left at 2:31", graceLabel: "Engineer grace 10 min" },
+    { id: "lead", label: "Ravi Menon", detail: "Team lead", status: "missed", start: 15, graceUntil: 25, tone: "primary", statusText: "Not joined, 23 min past start", graceLabel: "Team lead grace 10 min" },
   ],
   statusLabels: { on: "On the call", late: "Joined late", missed: "Not joined", done: "Left" },
 }

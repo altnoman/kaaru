@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "One row per item: name and value on top, then a dot on a 0-to-max line with a thin stem from zero and a dashed ink target line through every row. Rows past the target turn red with the name and value in full ink; the rest stay blue and muted.",
+  "useWhen": [
+    "Rates against one shared target, like drop or denial rates",
+    "Light cards where only the rows past target should be loud"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Values with no shared target"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "dot-plot",
+      "target"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 372
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

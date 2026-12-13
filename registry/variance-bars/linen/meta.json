@@ -1,9 +1,9 @@
 {
   "title": "Linen",
-  "description": "Bars from a center line on a thin gray track: ahead grows toward the end in solid blue, behind toward the start as a blue outline, behind past the threshold in fine hatching, and anything inside the soft gray on-plan band quieted. The two ends are named once above.",
+  "description": "Bars from a center line on a thin gray track and a fixed 10% scale: ahead grows toward the end in solid blue, behind toward the start as a blue outline, behind past the threshold in fine hatching, and a stale row muted. The two ends are named once above.",
   "useWhen": [
     "Showing which teams, regions or lines are ahead of or behind plan, and by how much",
-    "Light, calm dashboards where a small tolerance counts as on plan"
+    "Light, calm dashboards where some rows come from stale feeds"
   ],
   "avoidWhen": [
     "Dark interfaces",
@@ -23,8 +23,8 @@
     "@stylexjs/stylex"
   ],
   "preview": {
-    "width": 640,
-    "height": 412
+    "width": 600,
+    "height": 408
   },
   "source": "client project",
   "fonts": [

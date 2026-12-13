@@ -91,7 +91,6 @@ import Ex_drawer_airtime from "@/registry/drawer/airtime/example"
 import Ex_drawer_backhaul from "@/registry/drawer/backhaul/example"
 import Ex_drawer_busylamp from "@/registry/drawer/busylamp/example"
 import Ex_drawer_crossbar from "@/registry/drawer/crossbar/example"
-import Ex_drawer_graphite from "@/registry/drawer/graphite/example"
 import Ex_drawer_hookflash from "@/registry/drawer/hookflash/example"
 import Ex_drawer_huntgroup from "@/registry/drawer/huntgroup/example"
 import Ex_drawer_keepalive from "@/registry/drawer/keepalive/example"
@@ -149,6 +148,7 @@ import Ex_tab_bar_tandem from "@/registry/tab-bar/tandem/example"
 import Ex_tab_bar_trunkcall from "@/registry/tab-bar/trunkcall/example"
 import Ex_tab_bar_wallboard from "@/registry/tab-bar/wallboard/example"
 import Ex_tab_bar_whisper from "@/registry/tab-bar/whisper/example"
+import Ex_workspace_switcher_graphite from "@/registry/workspace-switcher/graphite/example"
 import Ex_tabs_crossbar from "@/registry/tabs/crossbar/example"
 import Ex_tabs_graphite from "@/registry/tabs/graphite/example"
 import Ex_tabs_hookflash from "@/registry/tabs/hookflash/example"
@@ -176,7 +176,6 @@ import Ex_quick_actions_graphite from "@/registry/quick-actions/graphite/example
 import Ex_quick_actions_hookflash from "@/registry/quick-actions/hookflash/example"
 import Ex_quick_actions_huntgroup from "@/registry/quick-actions/huntgroup/example"
 import Ex_quick_actions_keepalive from "@/registry/quick-actions/keepalive/example"
-import Ex_quick_actions_linen from "@/registry/quick-actions/linen/example"
 import Ex_quick_actions_loopback from "@/registry/quick-actions/loopback/example"
 import Ex_quick_actions_multiplex from "@/registry/quick-actions/multiplex/example"
 import Ex_quick_actions_offhook from "@/registry/quick-actions/offhook/example"
@@ -187,7 +186,6 @@ import Ex_quick_actions_sidetone from "@/registry/quick-actions/sidetone/example
 import Ex_quick_actions_switchboard from "@/registry/quick-actions/switchboard/example"
 import Ex_quick_actions_tandem from "@/registry/quick-actions/tandem/example"
 import Ex_quick_actions_whisper from "@/registry/quick-actions/whisper/example"
-import Ex_command_palette_graphite from "@/registry/command-palette/graphite/example"
 import Ex_command_palette_linen from "@/registry/command-palette/linen/example"
 import Ex_kpi_airtime from "@/registry/kpi/airtime/example"
 import Ex_kpi_backhaul from "@/registry/kpi/backhaul/example"
@@ -214,12 +212,11 @@ import Ex_kpi_trunkcall from "@/registry/kpi/trunkcall/example"
 import Ex_kpi_wallboard from "@/registry/kpi/wallboard/example"
 import Ex_kpi_whisper from "@/registry/kpi/whisper/example"
 import Ex_stat_row_graphite from "@/registry/stat-row/graphite/example"
+import Ex_figure_strip_linen from "@/registry/figure-strip/linen/example"
 import Ex_live_now_busylamp from "@/registry/live-now/busylamp/example"
 import Ex_live_now_crossbar from "@/registry/live-now/crossbar/example"
 import Ex_live_now_dialtone from "@/registry/live-now/dialtone/example"
-import Ex_live_now_graphite from "@/registry/live-now/graphite/example"
 import Ex_live_now_hookflash from "@/registry/live-now/hookflash/example"
-import Ex_live_now_linen from "@/registry/live-now/linen/example"
 import Ex_live_now_multiplex from "@/registry/live-now/multiplex/example"
 import Ex_live_now_patchbay from "@/registry/live-now/patchbay/example"
 import Ex_live_now_pickup from "@/registry/live-now/pickup/example"
@@ -235,7 +232,6 @@ import Ex_balance_crossbar from "@/registry/balance/crossbar/example"
 import Ex_balance_dialtone from "@/registry/balance/dialtone/example"
 import Ex_balance_hookflash from "@/registry/balance/hookflash/example"
 import Ex_balance_keepalive from "@/registry/balance/keepalive/example"
-import Ex_balance_linen from "@/registry/balance/linen/example"
 import Ex_balance_loopback from "@/registry/balance/loopback/example"
 import Ex_balance_multiplex from "@/registry/balance/multiplex/example"
 import Ex_balance_offhook from "@/registry/balance/offhook/example"
@@ -276,7 +272,6 @@ import Ex_list_huntgroup from "@/registry/list/huntgroup/example"
 import Ex_list_huntgroup_status from "@/registry/list/huntgroup-status/example"
 import Ex_list_keepalive from "@/registry/list/keepalive/example"
 import Ex_list_keepalive_changes from "@/registry/list/keepalive-changes/example"
-import Ex_list_linen from "@/registry/list/linen/example"
 import Ex_list_loopback from "@/registry/list/loopback/example"
 import Ex_list_multiplex from "@/registry/list/multiplex/example"
 import Ex_list_offhook from "@/registry/list/offhook/example"
@@ -295,7 +290,7 @@ import Ex_list_trunkcall_activity from "@/registry/list/trunkcall-activity/examp
 import Ex_list_wallboard from "@/registry/list/wallboard/example"
 import Ex_list_wallboard_queues from "@/registry/list/wallboard-queues/example"
 import Ex_list_whisper from "@/registry/list/whisper/example"
-import Ex_deadline_strip_graphite from "@/registry/deadline-strip/graphite/example"
+import Ex_action_queue_linen from "@/registry/action-queue/linen/example"
 import Ex_deadline_strip_linen from "@/registry/deadline-strip/linen/example"
 import Ex_step_progress_linen from "@/registry/step-progress/linen/example"
 import Ex_chart_line_dialtone from "@/registry/chart-line/dialtone/example"
@@ -303,7 +298,6 @@ import Ex_chart_line_graphite from "@/registry/chart-line/graphite/example"
 import Ex_chart_line_linen from "@/registry/chart-line/linen/example"
 import Ex_chart_line_tandem from "@/registry/chart-line/tandem/example"
 import Ex_chart_line_wallboard from "@/registry/chart-line/wallboard/example"
-import Ex_chart_area_linen from "@/registry/chart-area/linen/example"
 import Ex_chart_bar_airtime from "@/registry/chart-bar/airtime/example"
 import Ex_chart_bar_backhaul from "@/registry/chart-bar/backhaul/example"
 import Ex_chart_bar_busylamp from "@/registry/chart-bar/busylamp/example"
@@ -312,7 +306,6 @@ import Ex_chart_bar_dialtone from "@/registry/chart-bar/dialtone/example"
 import Ex_chart_bar_graphite from "@/registry/chart-bar/graphite/example"
 import Ex_chart_bar_keepalive from "@/registry/chart-bar/keepalive/example"
 import Ex_chart_bar_linen from "@/registry/chart-bar/linen/example"
-import Ex_chart_bar_linen_columns from "@/registry/chart-bar/linen-columns/example"
 import Ex_chart_bar_offhook from "@/registry/chart-bar/offhook/example"
 import Ex_chart_bar_partyline from "@/registry/chart-bar/partyline/example"
 import Ex_chart_bar_pickup from "@/registry/chart-bar/pickup/example"
@@ -326,8 +319,6 @@ import Ex_chart_bar_whisper from "@/registry/chart-bar/whisper/example"
 import Ex_chart_stacked_backhaul from "@/registry/chart-stacked/backhaul/example"
 import Ex_chart_stacked_busylamp from "@/registry/chart-stacked/busylamp/example"
 import Ex_chart_stacked_crossbar from "@/registry/chart-stacked/crossbar/example"
-import Ex_chart_stacked_graphite from "@/registry/chart-stacked/graphite/example"
-import Ex_chart_stacked_graphite_rows from "@/registry/chart-stacked/graphite-rows/example"
 import Ex_chart_stacked_hookflash from "@/registry/chart-stacked/hookflash/example"
 import Ex_chart_stacked_huntgroup from "@/registry/chart-stacked/huntgroup/example"
 import Ex_chart_stacked_keepalive from "@/registry/chart-stacked/keepalive/example"
@@ -344,11 +335,14 @@ import Ex_chart_stacked_switchboard from "@/registry/chart-stacked/switchboard/e
 import Ex_chart_stacked_tandem from "@/registry/chart-stacked/tandem/example"
 import Ex_chart_stacked_trunkcall from "@/registry/chart-stacked/trunkcall/example"
 import Ex_chart_stacked_whisper from "@/registry/chart-stacked/whisper/example"
+import Ex_breakdown_graphite from "@/registry/breakdown/graphite/example"
+import Ex_breakdown_graphite_beds from "@/registry/breakdown/graphite-beds/example"
+import Ex_breakdown_graphite_rows from "@/registry/breakdown/graphite-rows/example"
 import Ex_waterfall_linen from "@/registry/waterfall/linen/example"
-import Ex_variance_bars_graphite from "@/registry/variance-bars/graphite/example"
 import Ex_variance_bars_linen from "@/registry/variance-bars/linen/example"
+import Ex_target_dots_graphite from "@/registry/target-dots/graphite/example"
+import Ex_dot_strip_graphite from "@/registry/dot-strip/graphite/example"
 import Ex_chart_donut_airtime from "@/registry/chart-donut/airtime/example"
-import Ex_chart_donut_graphite from "@/registry/chart-donut/graphite/example"
 import Ex_chart_donut_hookflash from "@/registry/chart-donut/hookflash/example"
 import Ex_chart_donut_huntgroup from "@/registry/chart-donut/huntgroup/example"
 import Ex_chart_donut_keepalive from "@/registry/chart-donut/keepalive/example"
@@ -363,16 +357,16 @@ import Ex_chart_donut_tandem from "@/registry/chart-donut/tandem/example"
 import Ex_chart_donut_trunkcall from "@/registry/chart-donut/trunkcall/example"
 import Ex_chart_donut_wallboard from "@/registry/chart-donut/wallboard/example"
 import Ex_chart_donut_whisper from "@/registry/chart-donut/whisper/example"
+import Ex_tally_graphite from "@/registry/tally/graphite/example"
 import Ex_route_map_compass from "@/registry/route-map/compass/example"
 import Ex_heatmap_graphite from "@/registry/heatmap/graphite/example"
 import Ex_heatmap_partyline from "@/registry/heatmap/partyline/example"
 import Ex_heatmap_ringback from "@/registry/heatmap/ringback/example"
 import Ex_heatmap_switchboard from "@/registry/heatmap/switchboard/example"
-import Ex_lane_timeline_graphite from "@/registry/lane-timeline/graphite/example"
 import Ex_lane_timeline_linen from "@/registry/lane-timeline/linen/example"
+import Ex_trail_board_graphite from "@/registry/trail-board/graphite/example"
 import Ex_gauge_backhaul from "@/registry/gauge/backhaul/example"
 import Ex_gauge_busylamp from "@/registry/gauge/busylamp/example"
-import Ex_gauge_graphite from "@/registry/gauge/graphite/example"
 import Ex_gauge_hookflash from "@/registry/gauge/hookflash/example"
 import Ex_gauge_huntgroup from "@/registry/gauge/huntgroup/example"
 import Ex_gauge_huntgroup_score from "@/registry/gauge/huntgroup-score/example"
@@ -405,10 +399,8 @@ import Ex_meter_trunkcall from "@/registry/meter/trunkcall/example"
 import Ex_meter_wallboard from "@/registry/meter/wallboard/example"
 import Ex_meter_whisper from "@/registry/meter/whisper/example"
 import Ex_sparkline_backhaul from "@/registry/sparkline/backhaul/example"
-import Ex_sparkline_graphite from "@/registry/sparkline/graphite/example"
 import Ex_sparkline_hookflash from "@/registry/sparkline/hookflash/example"
 import Ex_sparkline_keepalive from "@/registry/sparkline/keepalive/example"
-import Ex_sparkline_linen from "@/registry/sparkline/linen/example"
 import Ex_sparkline_multiplex from "@/registry/sparkline/multiplex/example"
 import Ex_sparkline_partyline from "@/registry/sparkline/partyline/example"
 import Ex_sparkline_patchbay from "@/registry/sparkline/patchbay/example"
@@ -419,9 +411,7 @@ import Ex_sparkline_tandem from "@/registry/sparkline/tandem/example"
 import Ex_sparkline_trunkcall from "@/registry/sparkline/trunkcall/example"
 import Ex_sparkline_wallboard from "@/registry/sparkline/wallboard/example"
 import Ex_sparkline_whisper from "@/registry/sparkline/whisper/example"
-import Ex_verdict_graphite from "@/registry/verdict/graphite/example"
 import Ex_verdict_linen from "@/registry/verdict/linen/example"
-import Ex_dialog_linen from "@/registry/dialog/linen/example"
 import Ex_empty_state_linen from "@/registry/empty-state/linen/example"
 import Ex_empty_state_sidetone from "@/registry/empty-state/sidetone/example"
 import Ex_notifications_linen from "@/registry/notifications/linen/example"
@@ -458,7 +448,7 @@ export const categories: Category[] = [
     "title": "Sidebars",
     "group": "Layout",
     "description": "Primary navigation down the left edge.",
-    "props": "export type SidebarItem = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type SidebarProps = {\n  brand: { name: string; logo?: string }\n  items: SidebarItem[]\n  /** Pinned to the bottom: settings, help. */\n  secondary?: SidebarItem[]\n  activeId: string\n  user: { name: string; role: string; avatar: string }\n  onSelect?: (id: string) => void\n}",
+    "props": "export type SidebarItem = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type SidebarGroup = { id: string; label: string; icon: IconSvgElement; items: SidebarItem[] }\n\nexport type SidebarProps = {\n  brand: { name: string; logo?: string }\n  items: SidebarItem[]\n  /** Pinned to the bottom: settings, help. */\n  secondary?: SidebarItem[]\n  activeId: string\n  user: { name: string; role: string; avatar: string }\n  onSelect?: (id: string) => void\n  /** Every workspace, for sidebars that show them all; the active one lists its pages. */\n  groups?: SidebarGroup[]\n  activeGroupId?: string\n  onGroupSelect?: (id: string) => void\n  /** A search control in the sidebar head. */\n  search?: { label: string }\n  onSearch?: () => void\n  /** A notifications button beside the person, with a dot when something is unread. */\n  notifications?: { unread: boolean; label: string }\n  onNotifications?: () => void\n}",
     "variants": [
       "sidebar/backhaul",
       "sidebar/busylamp",
@@ -514,7 +504,7 @@ export const categories: Category[] = [
     "title": "Page headers",
     "group": "Layout",
     "description": "Title, context and actions at the top of a page.",
-    "props": "export type HeaderAction = { id: string; label: string; primary?: boolean }\n\nexport type HeaderProps = {\n  title: string\n  subtitle?: string\n  breadcrumb?: string[]\n  actions?: HeaderAction[]\n  searchPlaceholder?: string\n  user?: { name: string; avatar: string }\n  onAction?: (id: string) => void\n}",
+    "props": "export type HeaderAction = { id: string; label: string; primary?: boolean }\n\nexport type HeaderProps = {\n  title: string\n  subtitle?: string\n  breadcrumb?: string[]\n  actions?: HeaderAction[]\n  searchPlaceholder?: string\n  user?: { name: string; avatar: string }\n  onAction?: (id: string) => void\n  /** A short as-of or freshness note that sits beside the action, e.g. \"As of 10:42 am\". */\n  meta?: string\n  /** A link back to the parent page, drawn with a leading arrow above the title. */\n  back?: { label: string }\n  onBack?: () => void\n  /** One verdict sentence; variants that support it show it as the line under the title in place of the subtitle. */\n  verdict?: string\n}",
     "variants": [
       "header/airtime",
       "header/backhaul",
@@ -586,7 +576,6 @@ export const categories: Category[] = [
       "drawer/backhaul",
       "drawer/busylamp",
       "drawer/crossbar",
-      "drawer/graphite",
       "drawer/hookflash",
       "drawer/huntgroup",
       "drawer/keepalive",
@@ -612,7 +601,7 @@ export const categories: Category[] = [
     "title": "Mobile headers",
     "group": "Mobile",
     "description": "The large-title header at the top of a phone screen.",
-    "props": "export type MobileHeaderProps = {\n  title: string\n  subtitle?: string\n  user: { name: string; avatar: string }\n  /** Short label for the trailing button, e.g. \"New\". */\n  action?: string\n  onAction?: () => void\n}",
+    "props": "export type MobileHeaderProps = {\n  title: string\n  subtitle?: string\n  user: { name: string; avatar: string }\n  /** Short label for the trailing button, e.g. \"New\". */\n  action?: string\n  onAction?: () => void\n  /** The app's mark or name, for bars that lead with it. */\n  brand?: { name: string; logo?: string }\n  /** The current workspace, drawn as a pill or selector that opens a workspace switcher. */\n  switcher?: { label: string }\n  onSwitch?: () => void\n  /** Icon buttons in the bar, e.g. search and notifications; `dot` marks unread. */\n  actions?: { id: string; icon: IconSvgElement; label: string; dot?: boolean }[]\n  onActionPress?: (id: string) => void\n}",
     "variants": [
       "mobile-header/airtime",
       "mobile-header/backhaul",
@@ -662,6 +651,16 @@ export const categories: Category[] = [
       "tab-bar/trunkcall",
       "tab-bar/wallboard",
       "tab-bar/whisper"
+    ]
+  },
+  {
+    "id": "workspace-switcher",
+    "title": "Workspace switchers",
+    "group": "Mobile",
+    "description": "A sheet listing workspaces with colored tiles, settings and a link, to jump between products.",
+    "props": "export type Workspace = {\n  id: string\n  name: string\n  /** Who it is for, or what it holds, in a few words. */\n  description?: string\n  icon: IconSvgElement\n  /** The tile color, as any CSS color. Glyphs on it are white. */\n  color: string\n  current?: boolean\n}\n\nexport type ThemeMode = \"system\" | \"light\" | \"dark\"\n\nexport type WorkspaceSwitcherProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  workspaces: Workspace[]\n  onSelect?: (id: string) => void\n  /** Label over the appearance switch. Leave out to hide the switch. */\n  settingsLabel?: string\n  theme?: ThemeMode\n  onThemeChange?: (mode: ThemeMode) => void\n  /** One extra link at the foot, e.g. the other language. */\n  link?: { label: string }\n  onLink?: () => void\n  /**\n   * \"modal\" (default) opens over the page with the native <dialog> top layer.\n   * \"inline\" renders the sheet in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
+    "variants": [
+      "workspace-switcher/graphite"
     ]
   },
   {
@@ -716,7 +715,6 @@ export const categories: Category[] = [
       "quick-actions/hookflash",
       "quick-actions/huntgroup",
       "quick-actions/keepalive",
-      "quick-actions/linen",
       "quick-actions/loopback",
       "quick-actions/multiplex",
       "quick-actions/offhook",
@@ -736,7 +734,6 @@ export const categories: Category[] = [
     "description": "⌘K search over pages, records and actions.",
     "props": "export type CommandItem = {\n  id: string\n  label: string\n  /** Heading the item is listed under, e.g. \"Pages\" or \"Numbers\". */\n  group: string\n  /** A short code or key shown in mono, e.g. a number or an id. */\n  code?: string\n  detail?: string\n  icon?: IconSvgElement\n}\n\nexport type CommandPaletteProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  placeholder: string\n  items: CommandItem[]\n  onSelect?: (id: string) => void\n  emptyLabel: string\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
     "variants": [
-      "command-palette/graphite",
       "command-palette/linen"
     ]
   },
@@ -784,6 +781,16 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "figure-strip",
+    "title": "Figure strips",
+    "group": "Data",
+    "description": "Figures, small trend lines and dividers in one strip, each figure with its own note or change.",
+    "props": "export type StripFigure = {\n  kind: \"figure\"\n  label: string\n  /** Already formatted, e.g. \"96.8\". */\n  value: string\n  /** Small unit after the value, e.g. \"%\". */\n  unit?: string\n  /** One quiet line under the value. Ignored when `delta` is given. */\n  note?: string\n  /** Change against a previous period. `value` is a signed fraction (0.064 = +6.4%); `label` is shown. */\n  delta?: { value: number; label: string; good?: \"up\" | \"down\" }\n  /** The figure is off its target and needs a look. */\n  attention?: boolean\n}\n\nexport type StripSpark = {\n  kind: \"spark\"\n  values: number[]\n  /** Drawn as a dashed line across the trend. */\n  target?: number\n  /** Small caption under the trend, e.g. \"Last 12 weeks\". */\n  caption?: string\n  /** Value range of the trend; defaults to the data and target. */\n  domain?: [number, number]\n}\n\nexport type StripRule = { kind: \"rule\" }\n\nexport type FigureStripProps = {\n  title?: string\n  subtitle?: string\n  items: (StripFigure | StripSpark | StripRule)[]\n  /** Sit the strip on a soft tinted tray instead of a white card. */\n  tray?: boolean\n}",
+    "variants": [
+      "figure-strip/linen"
+    ]
+  },
+  {
     "id": "live-now",
     "title": "Live strips",
     "group": "Data",
@@ -793,9 +800,7 @@ export const categories: Category[] = [
       "live-now/busylamp",
       "live-now/crossbar",
       "live-now/dialtone",
-      "live-now/graphite",
       "live-now/hookflash",
-      "live-now/linen",
       "live-now/multiplex",
       "live-now/patchbay",
       "live-now/pickup",
@@ -820,7 +825,6 @@ export const categories: Category[] = [
       "balance/dialtone",
       "balance/hookflash",
       "balance/keepalive",
-      "balance/linen",
       "balance/loopback",
       "balance/multiplex",
       "balance/offhook",
@@ -866,7 +870,7 @@ export const categories: Category[] = [
     "title": "Lists",
     "group": "Data",
     "description": "A short, scannable feed of items that need a look.",
-    "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A short button label for this row, e.g. \"Call back\" or \"Fix\". */\n  action?: string\n}\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n  /** Called with the item id when a row's own action is pressed. */\n  onItemAction?: (id: string) => void\n}",
+    "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A second gray line under the title, e.g. what changed or by how much. */\n  detail?: string\n  /** A short button label for this row, e.g. \"Call back\" or \"Fix\". */\n  action?: string\n}\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n  /** Called with the item id when a row's own action is pressed. */\n  onItemAction?: (id: string) => void\n}",
     "variants": [
       "list/airtime",
       "list/backhaul",
@@ -879,7 +883,6 @@ export const categories: Category[] = [
       "list/huntgroup-status",
       "list/keepalive",
       "list/keepalive-changes",
-      "list/linen",
       "list/loopback",
       "list/multiplex",
       "list/offhook",
@@ -901,13 +904,22 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "action-queue",
+    "title": "Action queues",
+    "group": "Data",
+    "description": "Work grouped by who has to move, with one action per group, faces, amounts and undo.",
+    "props": "export type QueueChip = {\n  text: string\n  /** over = past its line or stuck, soon = needs someone soon, later = can wait. */\n  tone: \"over\" | \"soon\" | \"later\"\n}\n\nexport type QueueRow = {\n  id: string\n  /** What it is, in a few words. */\n  title: string\n  /** One quiet line: who, where, why. */\n  meta?: string\n  /** Who holds it. `null` means nobody has taken it yet; leave it out when owners don't apply. */\n  person?: { name: string; avatar: string } | null\n  chip?: QueueChip\n  /** A figure beside the chip, already formatted, e.g. \"$4,200\". */\n  amount?: string\n  /** The row's own action, e.g. \"Take\". */\n  action?: string\n  /** Shown once the row (or its group) is done, e.g. \"Yours\" or \"Approved\". */\n  doneLabel?: string\n}\n\nexport type QueueGroup = {\n  id: string\n  /** Names who has to move and what is at stake, e.g. \"3 port-ins to approve · $12,480\". */\n  title: string\n  /** One action for every row in the group, e.g. \"Approve all 3\". */\n  action?: string\n  /** Shown in place of the action once taken, e.g. \"Chased at 10:42\". */\n  doneLabel?: string\n  rows: QueueRow[]\n}\n\nexport type ActionQueueProps = {\n  title: string\n  /** A short count or note beside the title, e.g. \"5 items\". */\n  note?: string\n  groups: QueueGroup[]\n  /** Label of the undo control. Defaults to \"Undo\". */\n  undoLabel?: string\n  /** Called when a group action (rowId undefined) or a row action runs. */\n  onAction?: (groupId: string, rowId?: string) => void\n}",
+    "variants": [
+      "action-queue/linen"
+    ]
+  },
+  {
     "id": "deadline-strip",
     "title": "Deadline strips",
     "group": "Data",
     "description": "Items placed by time left, from overdue to later.",
     "props": "export type DeadlineItem = {\n  id: string\n  label: string\n  detail: string\n  /** Minutes until it is due. Negative means overdue. */\n  minutesLeft: number\n  priority?: \"high\" | \"normal\"\n}\n\nexport type DeadlineStripProps = {\n  title: string\n  subtitle: string\n  items: DeadlineItem[]\n  /** Items due within this many minutes count as due soon. */\n  soonWithinMin: number\n  /** How far ahead the strip reaches, in minutes. */\n  horizonMin: number\n  labels: { overdue: string; soon: string; later: string; now: string }\n  onSelect?: (id: string) => void\n}",
     "variants": [
-      "deadline-strip/graphite",
       "deadline-strip/linen"
     ]
   },
@@ -926,7 +938,7 @@ export const categories: Category[] = [
     "title": "Line charts",
     "group": "Charts",
     "description": "Change over time for one to three series.",
-    "props": "export type LineSeries = { id: string; label: string; values: number[] }\n\nexport type LineChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: LineSeries[]\n  unit?: string\n  /** A one-line takeaway shown with the chart. */\n  insight?: string\n}",
+    "props": "export type LineSeries = { id: string; label: string; values: number[] }\n\nexport type LineChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: LineSeries[]\n  unit?: string\n  /** A one-line takeaway shown with the chart. */\n  insight?: string\n  /** A level the lead series should stay under (or over), drawn as a dashed line; `label` is its axis text. */\n  threshold?: { value: number; label: string }\n  /** Where the lead series crosses the threshold: the point's index and its label, e.g. the date. */\n  crossing?: { index: number; label: string }\n  /** Which end of the lead series is \"now\" and gets the dot. Defaults to \"last\". */\n  anchor?: \"first\" | \"last\"\n  /** Fixed value range for the y axis, e.g. [0.6, 1]. Defaults to the data. */\n  yDomain?: [number, number]\n  /** A short status chip beside the title, e.g. \"Crosses 210 at 11a\". */\n  badge?: { text: string; tone?: \"over\" | \"soon\" | \"later\" }\n}",
     "variants": [
       "chart-line/dialtone",
       "chart-line/graphite",
@@ -936,21 +948,11 @@ export const categories: Category[] = [
     ]
   },
   {
-    "id": "chart-area",
-    "title": "Area charts",
-    "group": "Charts",
-    "description": "Volume over time, one or two series.",
-    "props": "export type AreaSeries = { id: string; label: string; values: number[] }\n\nexport type AreaChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: AreaSeries[]\n  unit?: string\n  total?: string\n}",
-    "variants": [
-      "chart-area/linen"
-    ]
-  },
-  {
     "id": "chart-bar",
     "title": "Bar charts",
     "group": "Charts",
     "description": "Compare a handful of categories, with one bar called out.",
-    "props": "export type BarDatum = { label: string; value: number }\n\nexport type BarChartProps = {\n  title: string\n  subtitle: string\n  data: BarDatum[]\n  unit?: string\n  /** Label of the bar the story is about; it gets the accent. */\n  highlight?: string\n}",
+    "props": "export type BarDatum = {\n  label: string\n  value: number\n  /** One quiet line under the label, e.g. \"Peak at 11a\". */\n  meta?: string\n  /** The same bar in the previous period, drawn as a tick on the track. */\n  previous?: number\n  /** Change against the previous period, already formatted, e.g. \"+7%\". */\n  delta?: string\n  /** The change is a drop; it is set firmer. */\n  deltaDown?: boolean\n}\n\nexport type BarChartProps = {\n  title: string\n  subtitle: string\n  data: BarDatum[]\n  unit?: string\n  /** Label of the bar the story is about; it gets the accent. */\n  highlight?: string\n  /** Legend labels for the bar (current) and the tick (previous). */\n  legend?: { current: string; previous: string }\n}",
     "variants": [
       "chart-bar/airtime",
       "chart-bar/backhaul",
@@ -960,7 +962,6 @@ export const categories: Category[] = [
       "chart-bar/graphite",
       "chart-bar/keepalive",
       "chart-bar/linen",
-      "chart-bar/linen-columns",
       "chart-bar/offhook",
       "chart-bar/partyline",
       "chart-bar/pickup",
@@ -978,13 +979,11 @@ export const categories: Category[] = [
     "title": "Stacked charts",
     "group": "Charts",
     "description": "Bars split into two or three parts over time.",
-    "props": "export type StackedSeries = { id: string; label: string; values: number[] }\n\nexport type StackedChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: StackedSeries[]\n  unit?: string\n  total?: string\n}",
+    "props": "export type StackedSeries = { id: string; label: string; values: number[] }\n\nexport type StackedChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: StackedSeries[]\n  unit?: string\n  total?: string\n  /** A \"now\" line across the rail: `position` from 0 (start) to 1 (end), `label` such as \"Now 2:40 pm\". */\n  now?: { position: number; label: string }\n  /** Columns before this index have happened and stand solid; the rest are still to come. */\n  pastUntil?: number\n  /** Dots above the rail for things that need a look (0 to 1 along it); one may carry the label. */\n  markers?: { position: number; label?: string }[]\n  /** Legend labels for the faint still-to-come columns and the marker dots. */\n  legend?: { future?: string; marker?: string }\n}",
     "variants": [
       "chart-stacked/backhaul",
       "chart-stacked/busylamp",
       "chart-stacked/crossbar",
-      "chart-stacked/graphite",
-      "chart-stacked/graphite-rows",
       "chart-stacked/hookflash",
       "chart-stacked/huntgroup",
       "chart-stacked/keepalive",
@@ -1004,6 +1003,18 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "breakdown",
+    "title": "Breakdowns",
+    "group": "Charts",
+    "description": "Rows or columns split into named parts, as shares or as counts, with one part called out.",
+    "props": "export type BreakdownPart = {\n  id: string\n  label: string\n  /** How the part is drawn. Defaults by order: solid, mid, soft, hatch, dashedAlert, outline. */\n  style?: \"solid\" | \"mid\" | \"soft\" | \"hatch\" | \"dashedAlert\" | \"outline\"\n}\n\nexport type BreakdownRow = {\n  id: string\n  name: string\n  href?: string\n  /** The figure written beside the row, like \"18 short\". */\n  valueLabel?: string\n  /** One value per part, in the order of `parts`. */\n  values: number[]\n  /** Called-out row. When no row sets it, the row with the largest share of the last part is called out. */\n  focus?: boolean\n}\n\nexport type BreakdownProps = {\n  title: string\n  subtitle: string\n  headline?: string\n  detail?: string\n  /** Where the headline links to. */\n  href?: string\n  parts: BreakdownPart[]\n  rows: BreakdownRow[]\n  /** share: each row fills its own length. absolute: bar length follows the row's total against the largest. */\n  mode?: \"share\" | \"absolute\"\n}",
+    "variants": [
+      "breakdown/graphite",
+      "breakdown/graphite-beds",
+      "breakdown/graphite-rows"
+    ]
+  },
+  {
     "id": "waterfall",
     "title": "Waterfalls",
     "group": "Charts",
@@ -1018,10 +1029,29 @@ export const categories: Category[] = [
     "title": "Variance bars",
     "group": "Charts",
     "description": "Bars that grow either way from plan, for ahead or behind.",
-    "props": "export type VarianceRow = {\n  label: string\n  /** Difference from plan, in percent. Negative is behind. */\n  value: number\n  /** Optional context, e.g. the row's share of the total, shown as text. */\n  detail?: string\n}\n\nexport type VarianceBarsProps = {\n  title: string\n  subtitle: string\n  rows: VarianceRow[]\n  labels: { behind: string; ahead: string }\n  /** Differences smaller than this, either way, count as on plan. */\n  threshold?: number\n}",
+    "props": "export type VarianceRow = {\n  label: string\n  /** Difference from plan, in percent. Negative is behind. */\n  value: number\n  /** Optional context, e.g. the row's share of the total, shown as text. */\n  detail?: string\n  /** The row's data is out of date; its bar is shown muted, never hidden. */\n  stale?: boolean\n}\n\nexport type VarianceBarsProps = {\n  title: string\n  subtitle: string\n  rows: VarianceRow[]\n  labels: { behind: string; ahead: string }\n  /** Differences smaller than this, either way, count as on plan. */\n  threshold?: number\n}",
     "variants": [
-      "variance-bars/graphite",
       "variance-bars/linen"
+    ]
+  },
+  {
+    "id": "target-dots",
+    "title": "Target dots",
+    "group": "Charts",
+    "description": "One dot per row on a shared scale, with a dashed target line; rows past target stand out.",
+    "props": "export type TargetDotsRow = {\n  id: string\n  name: string\n  value: number\n  /** The value as written beside the row, like \"3.4%\". */\n  valueLabel: string\n}\n\nexport type TargetDotsProps = {\n  title: string\n  subtitle: string\n  headline?: string\n  detail?: string\n  /** Where the headline links to. */\n  href?: string\n  rows: TargetDotsRow[]\n  target: number\n  /** The right end of the scale. Values past it sit at the end. */\n  max: number\n  /** The footnote that names the target, like \"Dashed line: 2% target\". */\n  targetLabel?: string\n  /** Rows past the target stand out. When false, rows under the target stand out instead. Defaults to true. */\n  higherIsWorse?: boolean\n}",
+    "variants": [
+      "target-dots/graphite"
+    ]
+  },
+  {
+    "id": "dot-strip",
+    "title": "Dot strips",
+    "group": "Charts",
+    "description": "Dots on one even axis, sized by volume, with the worst one called out.",
+    "props": "export type StripDot = {\n  id: string\n  name: string\n  /** Where the dot sits on the axis, in the axis unit. */\n  value: number\n  /** Volume behind the dot. Bigger weight, bigger dot. */\n  weight?: number\n  /** The called-out dot. When no dot sets it, the one with the largest value is called out. */\n  focus?: boolean\n}\n\nexport type DotStripProps = {\n  title: string\n  subtitle: string\n  headline?: string\n  /** A short note beside the headline, like \"+31 s vs the fastest\". */\n  aside?: string\n  detail?: string\n  /** Where the headline links to. */\n  href?: string\n  dots: StripDot[]\n  /** The value at the right end of the axis. The left end is 0. */\n  axisMax: number\n  ticks: { at: number; label: string }[]\n}",
+    "variants": [
+      "dot-strip/graphite"
     ]
   },
   {
@@ -1032,7 +1062,6 @@ export const categories: Category[] = [
     "props": "export type DonutSegment = { label: string; value: number }\n\nexport type DonutChartProps = {\n  title: string\n  subtitle: string\n  segments: DonutSegment[]\n  /** Big figure in the middle, e.g. the total. */\n  centerValue: string\n  centerLabel: string\n}",
     "variants": [
       "chart-donut/airtime",
-      "chart-donut/graphite",
       "chart-donut/hookflash",
       "chart-donut/huntgroup",
       "chart-donut/keepalive",
@@ -1050,6 +1079,16 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "tally",
+    "title": "Tallies",
+    "group": "Charts",
+    "description": "One square per item, filled by status, with counts and one call to action.",
+    "props": "export type TallyStatus = {\n  id: string\n  label: string\n  /** The count written under the squares. Counted from `items` when left out. */\n  count?: string\n  /** How the status fills its squares. Defaults by order: solid, outline, alert. */\n  style?: \"solid\" | \"outline\" | \"alert\"\n}\n\nexport type TallyItem = {\n  id: string\n  /** The `id` of one of `statuses`. */\n  status: string\n  /** Shown when the square is hovered. */\n  title: string\n}\n\nexport type TallyProps = {\n  title: string\n  subtitle: string\n  headline?: string\n  detail?: string\n  items: TallyItem[]\n  /** In the order the squares are grouped. */\n  statuses: TallyStatus[]\n  cta?: { label: string; href?: string }\n  onCta?: () => void\n}",
+    "variants": [
+      "tally/graphite"
+    ]
+  },
+  {
     "id": "route-map",
     "title": "Route maps",
     "group": "Charts",
@@ -1064,7 +1103,7 @@ export const categories: Category[] = [
     "title": "Heatmaps",
     "group": "Charts",
     "description": "Values by day and hour, to show when things are busy.",
-    "props": "export type HeatmapProps = {\n  title: string\n  subtitle: string\n  rows: string[]\n  columns: string[]\n  /** values[row][column] */\n  values: number[][]\n  unit?: string\n}\n\nconst hours = [\"8a\", \"9a\", \"10a\", \"11a\", \"12p\", \"1p\", \"2p\", \"3p\", \"4p\", \"5p\", \"6p\"]\nconst shape = [0.3, 0.7, 0.95, 1, 0.8, 0.65, 0.85, 0.9, 0.75, 0.5, 0.25]\nconst days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\nconst dayScale = [0.9, 1, 0.95, 1.05, 0.8]",
+    "props": "export type HeatmapProps = {\n  title: string\n  subtitle: string\n  rows: string[]\n  columns: string[]\n  /** values[row][column] */\n  values: number[][]\n  unit?: string\n  /** A figure that leads the card, like \"8 hours\". */\n  headline?: string\n  /** One line under the headline. */\n  detail?: string\n  /** Fixed bands instead of shares of the largest value: three ascending edges in the values' unit make four bands, each with a label. */\n  bands?: { edges: [number, number, number]; labels: [string, string, string, string] }\n  /** Cells under this value are problem cells and get a red outline. */\n  alertBelow?: number\n  /** Cells with no value, as [row, column] pairs. Drawn as a dashed outline. */\n  missing?: [number, number][]\n  /** What a missing cell means, like \"Closed\". */\n  missingLabel?: string\n  /** Links for the row names, in the order of `rows`. */\n  rowHrefs?: string[]\n  /** Full names for the columns, shown on hover. */\n  columnTitles?: string[]\n}\n\nconst hours = [\"8a\", \"9a\", \"10a\", \"11a\", \"12p\", \"1p\", \"2p\", \"3p\", \"4p\", \"5p\", \"6p\"]\nconst hourTitles = [\"8 am\", \"9 am\", \"10 am\", \"11 am\", \"12 pm\", \"1 pm\", \"2 pm\", \"3 pm\", \"4 pm\", \"5 pm\", \"6 pm\"]\nconst shape = [0.3, 0.7, 0.95, 1, 0.8, 0.65, 0.85, 0.9, 0.75, 0.5, 0.25]\nconst days = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]\nconst dayScale = [0.9, 1, 0.95, 1.05, 0.8]",
     "variants": [
       "heatmap/graphite",
       "heatmap/partyline",
@@ -1077,10 +1116,19 @@ export const categories: Category[] = [
     "title": "Lane timelines",
     "group": "Charts",
     "description": "A few lanes on one time axis, with joins and grace periods.",
-    "props": "export type Lane = {\n  id: string\n  label: string\n  detail?: string\n  status: \"on\" | \"late\" | \"missed\" | \"done\"\n  /** When the lane was expected to start, in minutes from the range start. */\n  start: number\n  /** When it actually joined, if it did. */\n  joinedAt?: number\n  /** When it left, if it has. */\n  leftAt?: number\n  /** Until when a late join is still fine. */\n  graceUntil?: number\n}\n\nexport type LaneTimelineProps = {\n  title: string\n  subtitle: string\n  /** The time axis, in minutes. */\n  range: { from: number; to: number }\n  ticks: { at: number; label: string }[]\n  /** Where \"now\" is on the axis. */\n  now?: number\n  lanes: Lane[]\n  statusLabels: { on: string; late: string; missed: string; done: string }\n}",
+    "props": "export type Lane = {\n  id: string\n  label: string\n  detail?: string\n  status: \"on\" | \"late\" | \"missed\" | \"done\"\n  /** When the lane was expected to start, in minutes from the range start. */\n  start: number\n  /** When it actually joined, if it did. */\n  joinedAt?: number\n  /** When it left, if it has. */\n  leftAt?: number\n  /** Until when a late join is still fine. */\n  graceUntil?: number\n  /** Which side of the call the lane is; tells two kinds of lanes apart by color. */\n  tone?: \"primary\" | \"secondary\"\n  /** Free-text status shown in place of the status label, e.g. \"Joined 12 min late\". */\n  statusText?: string\n  /** Names this lane's grace period in the legend, e.g. \"Carrier grace 10 min\". */\n  graceLabel?: string\n}\n\nexport type LaneTimelineProps = {\n  title: string\n  subtitle: string\n  /** The time axis, in minutes. */\n  range: { from: number; to: number }\n  ticks: { at: number; label: string }[]\n  /** Where \"now\" is on the axis. */\n  now?: number\n  lanes: Lane[]\n  statusLabels: { on: string; late: string; missed: string; done: string }\n  /**\n   * Extra marks for variants that keep a plain look by default: the hatch for time owed past grace, the\n   * dot where a lane left, and the now line. Variants that always draw them ignore this.\n   */\n  marks?: { owed?: boolean; leave?: boolean; now?: boolean }\n}",
     "variants": [
-      "lane-timeline/graphite",
       "lane-timeline/linen"
+    ]
+  },
+  {
+    "id": "trail-board",
+    "title": "Trail boards",
+    "group": "Charts",
+    "description": "One lane per row: the value against its target, a trail of past values, and an age ring.",
+    "props": "export type TrailRow = {\n  id: string\n  name: string\n  href?: string\n  /** How far along the row is, like month 14 of 36. `label` sits inside the ring; `title` is read out and shown on hover. */\n  ring: { value: number; max: number; label: string; title?: string }\n  /** A short line under the name, like the main lever. `quiet` mutes it. */\n  sub?: { label: string; icon?: IconSvgElement; quiet?: boolean }\n  value: number\n  target: number\n  /** Past values, oldest first. */\n  trail: number[]\n  valueLabel: string\n  gapLabel: string\n  /** Rows that need attention get full color and a bold name. */\n  attention?: boolean\n}\n\nexport type TrailBoardProps = {\n  title: string\n  subtitle: string\n  /** Scale labels; a faint grid line is drawn at each. */\n  axis: { value: number; label: string }[]\n  min: number\n  max: number\n  /** A note above the ring column, like \"Ring: month of a 36-month ramp\". */\n  ringHint?: string\n  /** The four-item key in the card header: trail, now, short of target, target. */\n  legend?: { trail: string; now: string; short: string; target: string }\n  rows: TrailRow[]\n}\n\nconst pct = (v: number) => `${Math.round(v * 100)}%`\nconst pts = (v: number) => `${v > 0.005 ? \"+\" : \"\"}${Math.round(v * 100)} pts`\nconst row = (\n  id: string,\n  name: string,\n  month: number,\n  value: number,\n  target: number,\n  trail: number[],\n  sub: TrailRow[\"sub\"],\n): TrailRow => ({\n  id,\n  name,\n  href: `#${id}`,\n  ring: { value: month, max: 36, label: String(month), title: `Month ${month} since launch` },\n  sub,\n  value,\n  target,\n  trail,\n  valueLabel: pct(value),\n  gapLabel: pts(value - target),\n  attention: value - target < -0.03,\n})",
+    "variants": [
+      "trail-board/graphite"
     ]
   },
   {
@@ -1092,7 +1140,6 @@ export const categories: Category[] = [
     "variants": [
       "gauge/backhaul",
       "gauge/busylamp",
-      "gauge/graphite",
       "gauge/hookflash",
       "gauge/huntgroup",
       "gauge/huntgroup-score",
@@ -1109,7 +1156,7 @@ export const categories: Category[] = [
     "title": "Meters",
     "group": "Charts",
     "description": "One value against a limit, as a bar.",
-    "props": "export type MeterProps = {\n  label: string\n  value: number\n  max: number\n  /** Formatted reading, e.g. \"8,420 of 12,000 min\". */\n  reading: string\n  caption?: string\n  /** Positions (in value units) of tick marks such as alert thresholds. */\n  marks?: number[]\n}",
+    "props": "export type MeterProps = {\n  label: string\n  value: number\n  max: number\n  /** Formatted reading, e.g. \"8,420 of 12,000 min\". */\n  reading: string\n  caption?: string\n  /** Positions (in value units) of tick marks such as alert thresholds. */\n  marks?: number[]\n  /** Where the plan says the value should be by now (in value units), drawn as a dashed marker. */\n  planned?: number\n  /** Names the planned marker, e.g. \"Pace for today: 7,600 min\". */\n  plannedLabel?: string\n  /** The value needs a look, e.g. it is off the planned pace. */\n  attention?: boolean\n}",
     "variants": [
       "meter/backhaul",
       "meter/busylamp",
@@ -1143,10 +1190,8 @@ export const categories: Category[] = [
     "props": "export type SparklineProps = {\n  values: number[]\n  label: string\n  /** Latest value, already formatted. */\n  current: string\n  upIsGood?: boolean\n}",
     "variants": [
       "sparkline/backhaul",
-      "sparkline/graphite",
       "sparkline/hookflash",
       "sparkline/keepalive",
-      "sparkline/linen",
       "sparkline/multiplex",
       "sparkline/partyline",
       "sparkline/patchbay",
@@ -1166,18 +1211,7 @@ export const categories: Category[] = [
     "description": "The one-sentence answer at the top of a page, with what to do.",
     "props": "export type VerdictProps = {\n  /** A short label above the headline, e.g. \"Right now\". */\n  eyebrow?: string\n  headline: string\n  body?: string\n  /** The one recommended action. */\n  action?: string\n  /** A quieter alternative, shown as a text link. */\n  altAction?: string\n  tone?: \"neutral\" | \"positive\" | \"warning\" | \"critical\"\n  onAction?: () => void\n  onAltAction?: () => void\n}",
     "variants": [
-      "verdict/graphite",
       "verdict/linen"
-    ]
-  },
-  {
-    "id": "dialog",
-    "title": "Dialogs",
-    "group": "Feedback",
-    "description": "Confirm a decision before it happens.",
-    "props": "export type DialogProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  description: string\n  confirmLabel: string\n  cancelLabel?: string\n  tone?: \"default\" | \"critical\"\n  onConfirm?: () => void\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
-    "variants": [
-      "dialog/linen"
     ]
   },
   {
@@ -1440,9 +1474,9 @@ export const variants: Variant[] = [
     "category": "sidebar",
     "slug": "linen",
     "title": "Linen",
-    "description": "A quiet sidebar with no surface of its own on a soft gray frame: muted 32px rows, the current page lifted onto white with a hairline, faint counts at the row end, a filled profile tile at the foot, and a toggle that folds it to a 60px icon rail.",
+    "description": "A quiet sidebar with no surface of its own on a soft gray frame: the mark, a bare search button and a fold toggle in the head; every workspace as a bare row, the current one open with its pages hanging on a faint guide line, the current page lifted onto white with a hairline and faint counts; one filled tile at the foot holding the person and a bell with an unread dot. Folds to a 60px icon rail.",
     "useWhen": [
-      "Light operations dashboards where the page sits in its own white container beside the nav",
+      "Light operations apps with several workspaces, each with its own pages",
       "Navigation with live counts next to each page"
     ],
     "avoidWhen": [
@@ -2833,14 +2867,14 @@ export const variants: Variant[] = [
     "category": "header",
     "slug": "graphite",
     "title": "Graphite",
-    "description": "A frameless two-line page header: a small muted trail, a 26px semibold title with the one recommended action as a red button at its end, then one muted line. On phones the title grows to a bold 30px and the action drops below.",
+    "description": "A frameless two-line page header: a small gray back link with an arrow, a 26px semibold title with the as-of time and the one recommended action as a red button at its end, then one line: a verdict in a darker 15px, or the subtitle in gray. On phones the title grows to a bold 30px and the time and a full-width action drop below.",
     "useWhen": [
-      "Pages with one recommended action and a one-line verdict or subtitle",
-      "Calm light dashboards where the header should carry no frame"
+      "Pages with one recommended action and a one-line verdict",
+      "Detail pages that link back to their parent, with an as-of time"
     ],
     "avoidWhen": [
       "Pages that need several header actions (only the primary one is shown)",
-      "Headers that must hold search or the signed-in person"
+      "Headers that must hold search, a breadcrumb trail or the signed-in person"
     ],
     "tags": {
       "theme": "light",
@@ -2856,7 +2890,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 1100,
-      "height": 124
+      "height": 125
     },
     "source": "client project",
     "fonts": [
@@ -3007,7 +3041,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 1100,
-      "height": 149
+      "height": 151
     },
     "source": "client project",
     "fonts": [
@@ -4542,44 +4576,6 @@ export const variants: Variant[] = [
     "source": "crossbar"
   },
   {
-    "id": "drawer/graphite",
-    "category": "drawer",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "A white bottom sheet with 16px top corners and a gray grabber over a dim scrim; on wide screens the same panel stands at the window edge on one hairline. A bold 20px title, facts on gray hairlines with state shown by pill fill weight, a red primary button and a gray one beside it.",
-    "useWhen": [
-      "Phone-first apps where details open as a bottom sheet",
-      "Detail panels with a few facts and one red primary action"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Long forms or many sections of detail"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "sheet",
-        "neutral"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex",
-      "@hugeicons/react",
-      "@hugeicons/core-free-icons"
-    ],
-    "preview": {
-      "width": 520,
-      "height": 464
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
-  },
-  {
     "id": "drawer/hookflash",
     "category": "drawer",
     "slug": "hookflash",
@@ -5418,10 +5414,10 @@ export const variants: Variant[] = [
     "category": "mobile-header",
     "slug": "graphite",
     "title": "Graphite",
-    "description": "A frosted white navigation bar with a gray pill button and the person's photo, over a bold 30px large title and one muted line, with no hairline under the bar.",
+    "description": "A frosted white phone bar with the app's mark at the start, the current workspace as a centered gray pill with an up-down glyph, and the person's photo at the end, over a bold 30px large title and one muted line.",
     "useWhen": [
-      "Phone screens of light operations apps",
-      "Screens with one quick action and the signed-in person up top"
+      "Phone screens of an app with several workspaces, where the pill opens a switcher",
+      "Light, calm iOS-style screens"
     ],
     "avoidWhen": [
       "Dark interfaces",
@@ -5565,14 +5561,14 @@ export const variants: Variant[] = [
     "category": "mobile-header",
     "slug": "linen",
     "title": "Linen",
-    "description": "An iOS frame on white: a translucent 48px bar on a half-pixel hairline that picks up the small title once the large one scrolls away, a quiet gray action pill, the person's photo, and a 32px large title with one muted line.",
+    "description": "An iOS frame on white: a translucent 48px bar on a half-pixel hairline that leads with a bare workspace selector (small mark, name, up-down glyph), picks up the small title once the large one scrolls away, and ends with bare search and bell buttons (a blue unread dot) and the person's photo, over a 32px large title and one muted line.",
     "useWhen": [
       "Light phone screens of an operations app that should feel native on iOS",
-      "Pages that scroll, where the title needs to stay in view"
+      "Apps with several workspaces, search and notifications on phones"
     ],
     "avoidWhen": [
       "Dark interfaces",
-      "Screens that need a search field in the header"
+      "Screens that need a labeled action button in the bar"
     ],
     "tags": {
       "theme": "light",
@@ -5591,7 +5587,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 390,
-      "height": 130
+      "height": 139
     },
     "source": "client project",
     "fonts": [
@@ -6722,6 +6718,44 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "workspace-switcher/graphite",
+    "category": "workspace-switcher",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "A white bottom sheet with 16px top corners and a gray grabber over a dim scrim: a bold 20px title with a close button, every workspace on a 32px colored tile with a white glyph, its name in semibold and who it is for in gray, the current one on a gray fill, then a labeled System / Light / Dark switch and one link on hairlines.",
+    "useWhen": [
+      "Phone screens of an app with several workspaces or products to jump between",
+      "A switcher that also holds appearance and language"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Apps with one workspace, or more than about eight"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "sheet",
+        "ios"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 581
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "tabs/crossbar",
     "category": "tabs",
     "slug": "crossbar",
@@ -7699,44 +7733,6 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
-    "id": "quick-actions/linen",
-    "category": "quick-actions",
-    "slug": "linen",
-    "title": "Linen",
-    "description": "A white hairline card holding a faint blue tray inset 8px from its edge; each shortcut is a white row on a soft hairline with a bare muted icon, a label over a quiet line, and a faint chevron.",
-    "useWhen": [
-      "Light dashboards that list a handful of common next steps",
-      "Shortcuts that each need a short line of context"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "More than six actions, where a grid reads faster"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "tray",
-        "list"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex",
-      "@hugeicons/react",
-      "@hugeicons/core-free-icons"
-    ],
-    "preview": {
-      "width": 480,
-      "height": 330
-    },
-    "source": "client project",
-    "fonts": [
-      "Geist"
-    ]
-  },
-  {
     "id": "quick-actions/loopback",
     "category": "quick-actions",
     "slug": "loopback",
@@ -8109,44 +8105,6 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
-    "id": "command-palette/graphite",
-    "category": "command-palette",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "A white search box with 14px corners on one hairline, dropped 14% down the window over a dim scrim: a tall 52px field with a 16px input, then results under quiet 13px headings as 38px rows, the row under the cursor on a soft gray and codes in mono.",
-    "useWhen": [
-      "Jumping to pages, records and settings by name",
-      "Light apps that open search from a sidebar or top bar"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Search that needs filters or previews beside the results"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "neutral",
-        "keyboard"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex",
-      "@hugeicons/react",
-      "@hugeicons/core-free-icons"
-    ],
-    "preview": {
-      "width": 608,
-      "height": 658
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
-  },
-  {
     "id": "command-palette/linen",
     "category": "command-palette",
     "slug": "linen",
@@ -8375,14 +8333,14 @@ export const variants: Variant[] = [
     "category": "kpi",
     "slug": "graphite",
     "title": "Graphite",
-    "description": "A white tile on one hairline with 14px corners: a gray label and what it is measured against on one line, a firm 28px figure, and under it the trend as one light blue line from a hollow gray start dot to a solid dot for now, blue when the change is good and red when it is not.",
+    "description": "A white tile on one hairline with 14px corners: a 14px gray label, a firm 28px figure (20px on phones) and a 13px gray note with the change and what it is measured against, stacked.",
     "useWhen": [
       "Light dashboards with a row of headline figures",
-      "Metrics whose change should read from one small mark, not a colored badge"
+      "Metrics whose change should read as words, not color"
     ],
     "avoidWhen": [
       "Dark interfaces",
-      "Tiles that need a full chart of history"
+      "Tiles that need a trend line or a colored change badge"
     ],
     "tags": {
       "theme": "light",
@@ -8399,7 +8357,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 300,
-      "height": 105
+      "height": 101
     },
     "source": "client project",
     "fonts": [
@@ -8521,7 +8479,7 @@ export const variants: Variant[] = [
     "category": "kpi",
     "slug": "linen",
     "title": "Linen",
-    "description": "A white figure tile on a soft hairline: gray caption, a firm 28px number with a gray unit, a blue trace ending in a dot, and the change told by arrow and weight instead of green or red.",
+    "description": "A white figure tile on a soft hairline: gray caption, a firm 28px number with a gray unit, and the change told by arrow and weight instead of green or red.",
     "useWhen": [
       "Light, calm dashboards where a row of tiles sits on a tray or wash",
       "Metrics where better or worse should not shout"
@@ -8547,7 +8505,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 280,
-      "height": 166
+      "height": 110
     },
     "source": "client project",
     "fonts": [
@@ -9095,6 +9053,44 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "figure-strip/linen",
+    "category": "figure-strip",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A white card holding one line of evidence: white figure tiles with a firm value, faint unit and a quiet note or arrowed change, a fixed 132 by 40 blue trend with a dashed target line and caption, and hairline rules between groups.",
+    "useWhen": [
+      "A metric against its target, with its recent weeks and a few related figures beside it",
+      "Light, calm dashboards where figures sit as small white tiles"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "When the trend needs axes or exact values along it"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "trace"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 760,
+      "height": 334
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "live-now/busylamp",
     "category": "live-now",
     "slug": "busylamp",
@@ -9207,41 +9203,6 @@ export const variants: Variant[] = [
     "source": "dialtone"
   },
   {
-    "id": "live-now/graphite",
-    "category": "live-now",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "The live figures as one ledger instead of separate tiles: a single hairline frame, hairline columns, and under every figure a full-width picture of it. A figure with a limit gets forty thin slots filled to its share; one with recent readings gets a single line from a hollow start dot to a solid dot for now. Critical figures fill their marks in red. Folds to two columns below 1100px.",
-    "useWhen": [
-      "A strip of three or four numbers changing right now on a light page",
-      "When each figure deserves a small picture of what it means"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "More than eight figures"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "ledger"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 1120,
-      "height": 170
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
-  },
-  {
     "id": "live-now/hookflash",
     "category": "live-now",
     "slug": "hookflash",
@@ -9277,42 +9238,6 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
-    ]
-  },
-  {
-    "id": "live-now/linen",
-    "category": "live-now",
-    "slug": "linen",
-    "title": "Linen",
-    "description": "White figure tiles on a soft blue tray inside a white card: caption, firm number, then a thin blue meter against its limit or a short trace. Urgent tiles wear fine hatching, ones to watch a light blue tint.",
-    "useWhen": [
-      "The one bright band on a calm light page, for numbers changing right now",
-      "Live counts that sit against a limit"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Pages that already have a colorful hero"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "tray",
-        "tiles"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 760,
-      "height": 261
-    },
-    "source": "client project",
-    "fonts": [
-      "Geist"
     ]
   },
   {
@@ -9863,44 +9788,6 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "keepalive"
-  },
-  {
-    "id": "balance/linen",
-    "category": "balance",
-    "slug": "linen",
-    "title": "Linen",
-    "description": "Balance as a firm figure in a white tile with its runway sentence and a thin blue bar, top-up rules as label and value rows on soft hairlines, spend against the cap as a second bar, and a deep-blue pill with an underlined text alternative.",
-    "useWhen": [
-      "Light billing and wallet cards that need to read calm",
-      "When the runway matters more than the number"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Tight spaces under about 280px wide"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "soft",
-        "pill"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex",
-      "@hugeicons/react",
-      "@hugeicons/core-free-icons"
-    ],
-    "preview": {
-      "width": 380,
-      "height": 531
-    },
-    "source": "client project",
-    "fonts": [
-      "Geist"
-    ]
   },
   {
     "id": "balance/loopback",
@@ -11148,14 +11035,14 @@ export const variants: Variant[] = [
     "category": "list",
     "slug": "graphite",
     "title": "Graphite",
-    "description": "A plain feed on hairline rows: small gray context first with the figure in a pill at the end, then the item in full ink with its action as a small gray button, red when the row is critical. The pill carries state by fill weight alone: solid ink, outline or soft gray.",
+    "description": "A plain log on gray hairlines inside a white card with 14px corners: each row leads with small gray context and a status pill (solid ink when urgent, an outline to watch, soft gray otherwise), then the item in full ink and a second gray line for what changed.",
     "useWhen": [
-      "A short list of items that need a look, each with one figure",
-      "Light, gray interfaces that avoid green, amber and red badges"
+      "Logs of actions or incidents with a status and a before-to-after line",
+      "Light dashboards where state should read by fill weight, not color"
     ],
     "avoidWhen": [
       "Dark interfaces",
-      "Long tables with many columns"
+      "Lists where each row needs its own button or a figure on the end"
     ],
     "tags": {
       "theme": "light",
@@ -11171,7 +11058,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 520,
-      "height": 442
+      "height": 535
     },
     "source": "client project",
     "fonts": [
@@ -11368,45 +11255,6 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "keepalive"
-  },
-  {
-    "id": "list/linen",
-    "category": "list",
-    "slug": "linen",
-    "title": "Linen",
-    "description": "White rows on a soft blue tray set 8px inside a white card: the item and a quiet line of what is at stake, its figure in one chip shape (hatched for now, light blue for soon, gray for later) and a small pill for the row's own action.",
-    "useWhen": [
-      "Needs-attention feeds on light, calm dashboards",
-      "Lists where each row has one clear action"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Long lists of dozens of rows"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "soft",
-        "tray",
-        "pill"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex",
-      "@hugeicons/react",
-      "@hugeicons/core-free-icons"
-    ],
-    "preview": {
-      "width": 560,
-      "height": 636
-    },
-    "source": "client project",
-    "fonts": [
-      "Geist"
-    ]
   },
   {
     "id": "list/loopback",
@@ -12082,39 +11930,40 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
-    "id": "deadline-strip/graphite",
-    "category": "deadline-strip",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "The count overdue as a 28px headline, then every item as a dot on one line of time left: overdue on a faint red hatch before an ink now mark, due soon up to a dashed mark, later beyond. Overdue dots are solid red, due-soon dots pale with a blue ring, later ones a lighter ring; high priority dots are larger. Pointing or tabbing to a dot names it in a small hairline card.",
+    "id": "action-queue/linen",
+    "category": "action-queue",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "Soft blue trays set 8px inside a white card, each headed by who has to move and one small action for the whole tray. White rows carry a face or a dashed nobody circle, a quiet line, the amount and one time chip (hatched over, light blue soon, gray later); acting fades the rows to their done note with Undo.",
     "useWhen": [
-      "Callbacks, tickets or orders against a deadline, where the overdue count is the headline",
-      "Compact cards that need the whole queue at a glance"
+      "Decision queues where whole groups can be approved, chased or taken at once",
+      "Light, calm dashboards that sort work by who has to move next"
     ],
     "avoidWhen": [
       "Dark interfaces",
-      "Many items due at nearly the same time, where dots stack up"
+      "Long flat lists with no natural grouping"
     ],
     "tags": {
       "theme": "light",
-      "density": "compact",
+      "density": "comfortable",
       "style": [
         "flat",
         "hairline",
-        "dot-plot",
-        "interactive"
+        "soft",
+        "tray",
+        "pill"
       ]
     },
     "dependencies": [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 480,
-      "height": 219
+      "width": 520,
+      "height": 616
     },
     "source": "client project",
     "fonts": [
-      "SF Pro"
+      "Geist"
     ]
   },
   {
@@ -12268,14 +12117,15 @@ export const variants: Variant[] = [
     "category": "chart-line",
     "slug": "linen",
     "title": "Linen",
-    "description": "Blue, clay and light-blue lines on a quiet frame: soft gridlines, the middle level labelled in ink, a faint wash under the lead series and a dot on the latest point. Hover or arrow keys drop a dashed rule and a small white card.",
+    "description": "One blue series with a faint wash on a small fixed frame that scales with its card: a dashed ink threshold labelled in ink on the axis, a dashed rule and ringed dot where the series crosses it with the crossing's label, a dot on now, and a status chip beside the title.",
     "useWhen": [
-      "Light dashboards showing one to three series over time",
-      "Pages that pair a chart with calm white surfaces"
+      "One series heading toward a limit, with the day it crosses called out",
+      "Small cards on light, calm dashboards"
     ],
     "avoidWhen": [
       "Dark interfaces",
-      "Charts where the y axis needs many ticks"
+      "Comparing two or three series; it draws only the first",
+      "Wide single cards: the whole drawing, labels included, scales with the card width, so keep it in narrow small-multiple cards (about 280 to 420px)"
     ],
     "tags": {
       "theme": "light",
@@ -12284,15 +12134,15 @@ export const variants: Variant[] = [
         "flat",
         "hairline",
         "soft",
-        "tooltip"
+        "threshold"
       ]
     },
     "dependencies": [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 720,
-      "height": 392
+      "width": 360,
+      "height": 252
     },
     "source": "client project",
     "fonts": [
@@ -12370,42 +12220,6 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
-    ]
-  },
-  {
-    "id": "chart-area/linen",
-    "category": "chart-area",
-    "slug": "linen",
-    "title": "Linen",
-    "description": "Two areas from a zero floor: blue in front and clay behind, each a line over a soft wash of its own color, the total set firm in the header, and a dashed rule with a small white card on hover or arrow keys.",
-    "useWhen": [
-      "Light dashboards comparing two volumes over time",
-      "When the total matters as much as the shape"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "More than two series, where the washes muddy"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "soft",
-        "tooltip"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 720,
-      "height": 392
-    },
-    "source": "client project",
-    "fonts": [
-      "Geist"
     ]
   },
   {
@@ -12663,9 +12477,9 @@ export const variants: Variant[] = [
     "category": "chart-bar",
     "slug": "linen",
     "title": "Linen",
-    "description": "Horizontal share bars: name, a soft rounded gray track and the figure with its share of the total. The bar the story is about fills blue, the rest light blue; on phones each bar drops under its name.",
+    "description": "Horizontal bars on a soft rounded track: the name with a quiet line under it, a blue fill, a thin ink tick for the previous period, and the figure set firm at the end with its change. A small legend names the bar and the tick.",
     "useWhen": [
-      "Ranked categories on light, calm dashboards",
+      "Ranked categories against the previous period on light, calm dashboards",
       "Long labels that would not fit under vertical columns"
     ],
     "avoidWhen": [
@@ -12686,44 +12500,8 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 560,
-      "height": 458
-    },
-    "source": "client project",
-    "fonts": [
-      "Geist"
-    ]
-  },
-  {
-    "id": "chart-bar/linen-columns",
-    "category": "chart-bar",
-    "slug": "linen-columns",
-    "title": "Linen columns",
-    "description": "Columns drawn like a bridge chart's totals: each stands on one hairline with its figure above and name below; the highlighted column is solid blue, the rest are outlined in it.",
-    "useWhen": [
-      "Short series such as weekdays or months on light dashboards",
-      "When one bar is the story and the rest are context"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "More than about twelve bars"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "outline",
-        "columns"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 640,
-      "height": 400
+      "width": 520,
+      "height": 408
     },
     "source": "client project",
     "fonts": [
@@ -13195,76 +12973,6 @@ export const variants: Variant[] = [
     "source": "crossbar"
   },
   {
-    "id": "chart-stacked/graphite",
-    "category": "chart-stacked",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "The total as a 28px headline, then one column per period built up from solid blue, pale blue and a red-hatched top part, each as tall as its total. The tallest column stays at full strength and the rest step back.",
-    "useWhen": [
-      "Two or three parts over a week or a few months",
-      "Cards where the total and the peak matter more than exact parts"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Many periods, where columns get too thin"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "columns",
-        "hatched"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 420,
-      "height": 331
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
-  },
-  {
-    "id": "chart-stacked/graphite-rows",
-    "category": "chart-stacked",
-    "slug": "graphite-rows",
-    "title": "Graphite rows",
-    "description": "The total as a 28px headline, then one thin segmented bar per period with its name and total on a line above. Bar length is the period's total against the largest, and the parts run solid blue, mid blue, pale blue with 2px gaps between them.",
-    "useWhen": [
-      "Comparing the make-up of a handful of rows by size and parts at once",
-      "Narrow cards where columns would be too thin"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Long time series"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "compact",
-      "style": [
-        "flat",
-        "horizontal",
-        "segmented"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 420,
-      "height": 423
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
-  },
-  {
     "id": "chart-stacked/hookflash",
     "category": "chart-stacked",
     "slug": "hookflash",
@@ -13378,14 +13086,15 @@ export const variants: Variant[] = [
     "category": "chart-stacked",
     "slug": "linen",
     "title": "Linen",
-    "description": "A rail of columns split bottom-up into blue, light blue and clay with a one-pixel gap between parts. Hover or arrow keys quiet the other columns and name the parts in a small white card.",
+    "description": "A rail of columns, blue at the bottom with light blue stacked over it. Slots that have happened stand solid and slots still to come are faint, an ink now line carries its time, and blue dots above the rail mark what needs a look with one count label.",
     "useWhen": [
-      "Light dashboards splitting a daily or hourly count into two or three parts",
+      "A day or week split into two parts, with what has happened set apart from what is to come",
       "Dense rails of up to about 24 periods"
     ],
     "avoidWhen": [
       "Dark interfaces",
-      "When exact part values must be read without hovering"
+      "Three-part splits; it draws the first two series",
+      "When exact part values must be read at a glance"
     ],
     "tags": {
       "theme": "light",
@@ -13395,15 +13104,15 @@ export const variants: Variant[] = [
         "hairline",
         "soft",
         "rail",
-        "tooltip"
+        "marker"
       ]
     },
     "dependencies": [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 720,
-      "height": 364
+      "width": 660,
+      "height": 290
     },
     "source": "client project",
     "fonts": [
@@ -13843,6 +13552,111 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "breakdown/graphite",
+    "category": "breakdown",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "One full-height 40px column per row, split into shares with the first part at the base and the last on top, red hatching for the part to watch. The called-out column stays in full color while the rest fade back. No column labels; a legend underneath.",
+    "useWhen": [
+      "Share of each row by two to four parts, where one row leaning on the top part is the story",
+      "Narrow cards with a headline figure"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Rows that need their names visible"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "columns",
+        "hatched"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 200
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
+    "id": "breakdown/graphite-beds",
+    "category": "breakdown",
+    "slug": "graphite-beds",
+    "title": "Graphite progress",
+    "description": "Everything planned on one 12px bar: what is done as one solid block, then one outlined block per row for what is still to come, largest first and hatched in blue. The two totals sit under the ends.",
+    "useWhen": [
+      "Done against planned, with the rows still to come shown block by block",
+      "Short cards with a headline figure"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Rows that need their names visible without hovering"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "progress",
+        "outlined"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 172
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
+    "id": "breakdown/graphite-rows",
+    "category": "breakdown",
+    "slug": "graphite-rows",
+    "title": "Graphite rows",
+    "description": "One thin segmented bar per row, its name and figure on the line above. Bar length is the row's total against the largest, so size and make-up read together; a dashed red outline marks the part with nothing behind it. Rows link out.",
+    "useWhen": [
+      "Where each row's shortfall is stuck, from closest to done to not started",
+      "A handful of rows in a narrow card"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Long time series"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "horizontal",
+        "segmented"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 252
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "waterfall/linen",
     "category": "waterfall",
     "slug": "linen",
@@ -13880,49 +13694,14 @@ export const variants: Variant[] = [
     ]
   },
   {
-    "id": "variance-bars/graphite",
-    "category": "variance-bars",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "Difference from plan as a dot on one line per row, plan drawn as a dashed ink line through every row and a thin stem from plan to the dot. Rows behind past the threshold turn red and stand in full ink; the rest stay blue and gray. The furthest behind leads as a 28px headline.",
-    "useWhen": [
-      "Which teams, regions or lines are behind plan, and by how much",
-      "Light cards where the rows behind should be the only loud thing"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Absolute values with no plan to compare against"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "compact",
-      "style": [
-        "flat",
-        "dot-plot",
-        "diverging"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 440,
-      "height": 365
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
-  },
-  {
     "id": "variance-bars/linen",
     "category": "variance-bars",
     "slug": "linen",
     "title": "Linen",
-    "description": "Bars from a center line on a thin gray track: ahead grows toward the end in solid blue, behind toward the start as a blue outline, behind past the threshold in fine hatching, and anything inside the soft gray on-plan band quieted. The two ends are named once above.",
+    "description": "Bars from a center line on a thin gray track and a fixed 10% scale: ahead grows toward the end in solid blue, behind toward the start as a blue outline, behind past the threshold in fine hatching, and a stale row muted. The two ends are named once above.",
     "useWhen": [
       "Showing which teams, regions or lines are ahead of or behind plan, and by how much",
-      "Light, calm dashboards where a small tolerance counts as on plan"
+      "Light, calm dashboards where some rows come from stale feeds"
     ],
     "avoidWhen": [
       "Dark interfaces",
@@ -13942,12 +13721,82 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
-      "height": 412
+      "width": 600,
+      "height": 408
     },
     "source": "client project",
     "fonts": [
       "Geist"
+    ]
+  },
+  {
+    "id": "target-dots/graphite",
+    "category": "target-dots",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "One row per item: name and value on top, then a dot on a 0-to-max line with a thin stem from zero and a dashed ink target line through every row. Rows past the target turn red with the name and value in full ink; the rest stay blue and muted.",
+    "useWhen": [
+      "Rates against one shared target, like drop or denial rates",
+      "Light cards where only the rows past target should be loud"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Values with no shared target"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "dot-plot",
+        "target"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 372
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
+    "id": "dot-strip/graphite",
+    "category": "dot-strip",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "The worst item as a 28px headline with a short note beside it, then every item as a dot on one even axis with plain tick labels. Dot size follows volume; only the worst dot is solid red, the rest pale blue with a blue ring.",
+    "useWhen": [
+      "Wait or answer times across sites, where a slow, busy site should stand out",
+      "Short cards with one headline figure"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Many items close together, where dots overlap"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "dot-plot",
+        "hairline"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 182
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
     ]
   },
   {
@@ -13985,41 +13834,6 @@ export const variants: Variant[] = [
       "Outfit"
     ],
     "source": "airtime"
-  },
-  {
-    "id": "chart-donut/graphite",
-    "category": "chart-donut",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "Share of a whole as one row of twenty rounded squares instead of a ring, grouped by part, with each part's count and share written underneath. Parts step down by fill weight: solid blue, mid blue, pale blue, an outlined square, red hatching, then charcoal.",
-    "useWhen": [
-      "Two to six parts of a total where the counts matter as much as the shares",
-      "Wide, short cards where a ring would waste space"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Parts too small to earn a square of their own"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "waffle",
-        "neutral"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 440,
-      "height": 220
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
   },
   {
     "id": "chart-donut/hookflash",
@@ -14523,6 +14337,41 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "tally/graphite",
+    "category": "tally",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "Every item as one rounded square grouped by status: solid blue, outlined blue, then solid red. A 28px headline leads, the counts sit underneath with small swatches, and one underlined link points at the item that needs a new plan.",
+    "useWhen": [
+      "A log of fixes, actions or tickets where each item's outcome matters",
+      "Light cards where the one item that failed should be the only loud thing"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than about twenty items, where squares get too thin"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "waffle",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 240
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
+    ]
+  },
+  {
     "id": "route-map/compass",
     "category": "route-map",
     "slug": "compass",
@@ -14569,9 +14418,9 @@ export const variants: Variant[] = [
     "category": "heatmap",
     "slug": "graphite",
     "title": "Graphite",
-    "description": "Small rounded cells in four blues by their share of the busiest cell, rows down the side and columns across, with the busiest cell outlined in red and leading as a 28px headline. The legend names each band's range.",
+    "description": "Small rounded cells in four blues, rows down the side and columns across. With fixed bands and an alert line, every cell under it is pale with a red outline so the gaps show as a pattern; otherwise the busiest cell is outlined in red and leads as a 28px headline. Missing cells are dashed and row names can link out.",
     "useWhen": [
-      "Busy hours by day, or any grid where the peak is the story",
+      "Busy hours by day, or any grid where the gaps or the peak are the story",
       "Light dashboards with compact cards"
     ],
     "avoidWhen": [
@@ -14592,7 +14441,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 560,
-      "height": 288
+      "height": 284
     },
     "source": "client project",
     "fonts": [
@@ -14705,49 +14554,11 @@ export const variants: Variant[] = [
     "source": "switchboard"
   },
   {
-    "id": "lane-timeline/graphite",
-    "category": "lane-timeline",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "Lanes on one shared time axis, each with a small blue ring on the left that fills with time present and shows the minutes. The time present is a comet tail fading in from the join, with breadcrumbs at every tick it stayed through and a ringed head where it is now or where it left. An ink notch marks when the lane was due, a dashed bracket its grace period, and red hatching the lateness owed. Late and missing lanes stand in full ink and strong blue; the rest stay quiet.",
-    "useWhen": [
-      "Who joined a call, shift or session and when, against when they were expected",
-      "A handful of lanes where the ones that need a look should stand out by weight, not color"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Many lanes or long ranges, where a full Gantt chart fits better"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "timeline",
-        "comet"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex",
-      "@hugeicons/react",
-      "@hugeicons/core-free-icons"
-    ],
-    "preview": {
-      "width": 760,
-      "height": 268
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
-  },
-  {
     "id": "lane-timeline/linen",
     "category": "lane-timeline",
     "slug": "linen",
     "title": "Linen",
-    "description": "Lanes on one time axis over soft gray tracks: a dashed white band for each grace period, an ink tick where the lane was due, a blue bar for time present with a ringed dot at the join and a hollow dot where it left, fine hatching for time owed past grace, and a soft blue now playhead.",
+    "description": "Lanes on one time axis: a dashed white band for each grace period, an ink tick where the lane was expected, a solid bar for time present in blue or light blue by side with a ringed join dot, a free-text status per lane and a legend naming each grace period.",
     "useWhen": [
       "Who joined a call, shift or session and when, against when they were expected",
       "A handful of lanes on a light, calm dashboard"
@@ -14770,12 +14581,50 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
-      "height": 376
+      "width": 572,
+      "height": 324
     },
     "source": "client project",
     "fonts": [
       "Geist"
+    ]
+  },
+  {
+    "id": "trail-board/graphite",
+    "category": "trail-board",
+    "slug": "graphite",
+    "title": "Graphite",
+    "description": "One lane per row on a shared scale: fading breadcrumbs and a soft tail for past values, a ringed head for now, an ink notch for the target and red hatching for what is still short. An age ring, the name and a lever with its icon lead each row; rows link out with a soft hover.",
+    "useWhen": [
+      "Sites, markets or teams against a ramp or adoption target, furthest behind first",
+      "Wide cards where pace and gap should read together"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than about ten rows"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "timeline",
+        "comet"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 880,
+      "height": 364
+    },
+    "source": "client project",
+    "fonts": [
+      "SF Pro"
     ]
   },
   {
@@ -14849,41 +14698,6 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "busylamp"
-  },
-  {
-    "id": "gauge/graphite",
-    "category": "gauge",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "One score as a thin pale blue ring that fills clockwise from the top in solid blue, the figure in the middle. A short ink notch crosses the ring where good starts, and when the score falls short the missing stretch is hatched in red. A caption and a small key sit beside it.",
-    "useWhen": [
-      "One score against a good threshold",
-      "Light cards where the shortfall should show as a mark, not a color change"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Scores without a meaningful maximum"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "ring",
-        "hatched"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 400,
-      "height": 226
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
   },
   {
     "id": "gauge/hookflash",
@@ -15499,10 +15313,10 @@ export const variants: Variant[] = [
     "category": "meter",
     "slug": "linen",
     "title": "Linen",
-    "description": "A white tile with name and reading on one line, a thin blue bar on a gray track and each mark as a dashed ink line standing proud of it. Past a mark the fill turns deep blue.",
+    "description": "A white tile: the name over a firm reading, a thin blue bar on a gray track and a dashed ink marker where the plan says the value should be by now, named in a quiet line underneath.",
     "useWhen": [
       "Allowances and limits on light, calm dashboards",
-      "When an alert threshold needs to be visible on the bar"
+      "When progress needs to read against where the plan says it should be today"
     ],
     "avoidWhen": [
       "Dark interfaces",
@@ -15522,8 +15336,8 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 320,
-      "height": 142
+      "width": 300,
+      "height": 123
     },
     "source": "client project",
     "fonts": [
@@ -16032,39 +15846,6 @@ export const variants: Variant[] = [
     "source": "backhaul"
   },
   {
-    "id": "sparkline/graphite",
-    "category": "sparkline",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "A gray label over the latest figure in ink, then one light blue line from a hollow gray start dot to a solid dot for now, blue when the trend is good and red when it is not.",
-    "useWhen": [
-      "A trend next to a figure in a table cell, a tile or a list row"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "When the exact shape of the history matters"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "compact",
-      "style": [
-        "flat",
-        "minimal"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 240,
-      "height": 57
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
-  },
-  {
     "id": "sparkline/hookflash",
     "category": "sparkline",
     "slug": "hookflash",
@@ -16133,44 +15914,6 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "keepalive"
-  },
-  {
-    "id": "sparkline/linen",
-    "category": "sparkline",
-    "slug": "linen",
-    "title": "Linen",
-    "description": "A white tile with caption and a firm latest value with a direction arrow, over a full-width blue trace ending in a dot and a faint dashed line at the first reading.",
-    "useWhen": [
-      "Light dashboards that pair a figure with its recent shape",
-      "Narrow cards, since the trace takes the container's width"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "When the exact values along the trace matter"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "soft",
-        "trace"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex",
-      "@hugeicons/react",
-      "@hugeicons/core-free-icons"
-    ],
-    "preview": {
-      "width": 280,
-      "height": 185
-    },
-    "source": "client project",
-    "fonts": [
-      "Geist"
-    ]
   },
   {
     "id": "sparkline/multiplex",
@@ -16524,41 +16267,6 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
-    "id": "verdict/graphite",
-    "category": "verdict",
-    "slug": "graphite",
-    "title": "Graphite",
-    "description": "The verdict as a frameless page header: the answer as a 26px semibold title, the reason in one softer 15px line, and the one recommended action as a red button at the end with a quiet underlined text link beside it and a small muted eyebrow.",
-    "useWhen": [
-      "The top of a page that leads with its answer and one action",
-      "Pages where the verdict replaces the page title"
-    ],
-    "avoidWhen": [
-      "Verdicts that must show their tone by color (tone is not shown)",
-      "Placing the verdict inside a card grid"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "neutral",
-        "two-line"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 1100,
-      "height": 121
-    },
-    "source": "client project",
-    "fonts": [
-      "SF Pro"
-    ]
-  },
-  {
     "id": "verdict/linen",
     "category": "verdict",
     "slug": "linen",
@@ -16588,42 +16296,6 @@ export const variants: Variant[] = [
     "preview": {
       "width": 900,
       "height": 133
-    },
-    "source": "client project",
-    "fonts": [
-      "Geist"
-    ]
-  },
-  {
-    "id": "dialog/linen",
-    "category": "dialog",
-    "slug": "linen",
-    "title": "Linen",
-    "description": "A white hairline box with 16px corners set high over a soft ink scrim: the question and its consequence lead, and the footer pairs a ghost cancel with a deep blue pill, or an ink pill when the step can't be undone. No red anywhere.",
-    "useWhen": [
-      "Confirming a decision in a light operations app before it happens",
-      "Products that show stakes by weight and fill instead of traffic-light colors"
-    ],
-    "avoidWhen": [
-      "Dark interfaces",
-      "Confirmations that need a form; use a drawer instead"
-    ],
-    "tags": {
-      "theme": "light",
-      "density": "comfortable",
-      "style": [
-        "flat",
-        "hairline",
-        "neutral",
-        "pill"
-      ]
-    },
-    "dependencies": [
-      "@stylexjs/stylex"
-    ],
-    "preview": {
-      "width": 520,
-      "height": 260
     },
     "source": "client project",
     "fonts": [
@@ -16836,7 +16508,6 @@ export const examples: Record<string, ComponentType> = {
   "drawer/backhaul": Ex_drawer_backhaul,
   "drawer/busylamp": Ex_drawer_busylamp,
   "drawer/crossbar": Ex_drawer_crossbar,
-  "drawer/graphite": Ex_drawer_graphite,
   "drawer/hookflash": Ex_drawer_hookflash,
   "drawer/huntgroup": Ex_drawer_huntgroup,
   "drawer/keepalive": Ex_drawer_keepalive,
@@ -16894,6 +16565,7 @@ export const examples: Record<string, ComponentType> = {
   "tab-bar/trunkcall": Ex_tab_bar_trunkcall,
   "tab-bar/wallboard": Ex_tab_bar_wallboard,
   "tab-bar/whisper": Ex_tab_bar_whisper,
+  "workspace-switcher/graphite": Ex_workspace_switcher_graphite,
   "tabs/crossbar": Ex_tabs_crossbar,
   "tabs/graphite": Ex_tabs_graphite,
   "tabs/hookflash": Ex_tabs_hookflash,
@@ -16921,7 +16593,6 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/hookflash": Ex_quick_actions_hookflash,
   "quick-actions/huntgroup": Ex_quick_actions_huntgroup,
   "quick-actions/keepalive": Ex_quick_actions_keepalive,
-  "quick-actions/linen": Ex_quick_actions_linen,
   "quick-actions/loopback": Ex_quick_actions_loopback,
   "quick-actions/multiplex": Ex_quick_actions_multiplex,
   "quick-actions/offhook": Ex_quick_actions_offhook,
@@ -16932,7 +16603,6 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/switchboard": Ex_quick_actions_switchboard,
   "quick-actions/tandem": Ex_quick_actions_tandem,
   "quick-actions/whisper": Ex_quick_actions_whisper,
-  "command-palette/graphite": Ex_command_palette_graphite,
   "command-palette/linen": Ex_command_palette_linen,
   "kpi/airtime": Ex_kpi_airtime,
   "kpi/backhaul": Ex_kpi_backhaul,
@@ -16959,12 +16629,11 @@ export const examples: Record<string, ComponentType> = {
   "kpi/wallboard": Ex_kpi_wallboard,
   "kpi/whisper": Ex_kpi_whisper,
   "stat-row/graphite": Ex_stat_row_graphite,
+  "figure-strip/linen": Ex_figure_strip_linen,
   "live-now/busylamp": Ex_live_now_busylamp,
   "live-now/crossbar": Ex_live_now_crossbar,
   "live-now/dialtone": Ex_live_now_dialtone,
-  "live-now/graphite": Ex_live_now_graphite,
   "live-now/hookflash": Ex_live_now_hookflash,
-  "live-now/linen": Ex_live_now_linen,
   "live-now/multiplex": Ex_live_now_multiplex,
   "live-now/patchbay": Ex_live_now_patchbay,
   "live-now/pickup": Ex_live_now_pickup,
@@ -16980,7 +16649,6 @@ export const examples: Record<string, ComponentType> = {
   "balance/dialtone": Ex_balance_dialtone,
   "balance/hookflash": Ex_balance_hookflash,
   "balance/keepalive": Ex_balance_keepalive,
-  "balance/linen": Ex_balance_linen,
   "balance/loopback": Ex_balance_loopback,
   "balance/multiplex": Ex_balance_multiplex,
   "balance/offhook": Ex_balance_offhook,
@@ -17021,7 +16689,6 @@ export const examples: Record<string, ComponentType> = {
   "list/huntgroup-status": Ex_list_huntgroup_status,
   "list/keepalive": Ex_list_keepalive,
   "list/keepalive-changes": Ex_list_keepalive_changes,
-  "list/linen": Ex_list_linen,
   "list/loopback": Ex_list_loopback,
   "list/multiplex": Ex_list_multiplex,
   "list/offhook": Ex_list_offhook,
@@ -17040,7 +16707,7 @@ export const examples: Record<string, ComponentType> = {
   "list/wallboard": Ex_list_wallboard,
   "list/wallboard-queues": Ex_list_wallboard_queues,
   "list/whisper": Ex_list_whisper,
-  "deadline-strip/graphite": Ex_deadline_strip_graphite,
+  "action-queue/linen": Ex_action_queue_linen,
   "deadline-strip/linen": Ex_deadline_strip_linen,
   "step-progress/linen": Ex_step_progress_linen,
   "chart-line/dialtone": Ex_chart_line_dialtone,
@@ -17048,7 +16715,6 @@ export const examples: Record<string, ComponentType> = {
   "chart-line/linen": Ex_chart_line_linen,
   "chart-line/tandem": Ex_chart_line_tandem,
   "chart-line/wallboard": Ex_chart_line_wallboard,
-  "chart-area/linen": Ex_chart_area_linen,
   "chart-bar/airtime": Ex_chart_bar_airtime,
   "chart-bar/backhaul": Ex_chart_bar_backhaul,
   "chart-bar/busylamp": Ex_chart_bar_busylamp,
@@ -17057,7 +16723,6 @@ export const examples: Record<string, ComponentType> = {
   "chart-bar/graphite": Ex_chart_bar_graphite,
   "chart-bar/keepalive": Ex_chart_bar_keepalive,
   "chart-bar/linen": Ex_chart_bar_linen,
-  "chart-bar/linen-columns": Ex_chart_bar_linen_columns,
   "chart-bar/offhook": Ex_chart_bar_offhook,
   "chart-bar/partyline": Ex_chart_bar_partyline,
   "chart-bar/pickup": Ex_chart_bar_pickup,
@@ -17071,8 +16736,6 @@ export const examples: Record<string, ComponentType> = {
   "chart-stacked/backhaul": Ex_chart_stacked_backhaul,
   "chart-stacked/busylamp": Ex_chart_stacked_busylamp,
   "chart-stacked/crossbar": Ex_chart_stacked_crossbar,
-  "chart-stacked/graphite": Ex_chart_stacked_graphite,
-  "chart-stacked/graphite-rows": Ex_chart_stacked_graphite_rows,
   "chart-stacked/hookflash": Ex_chart_stacked_hookflash,
   "chart-stacked/huntgroup": Ex_chart_stacked_huntgroup,
   "chart-stacked/keepalive": Ex_chart_stacked_keepalive,
@@ -17089,11 +16752,14 @@ export const examples: Record<string, ComponentType> = {
   "chart-stacked/tandem": Ex_chart_stacked_tandem,
   "chart-stacked/trunkcall": Ex_chart_stacked_trunkcall,
   "chart-stacked/whisper": Ex_chart_stacked_whisper,
+  "breakdown/graphite": Ex_breakdown_graphite,
+  "breakdown/graphite-beds": Ex_breakdown_graphite_beds,
+  "breakdown/graphite-rows": Ex_breakdown_graphite_rows,
   "waterfall/linen": Ex_waterfall_linen,
-  "variance-bars/graphite": Ex_variance_bars_graphite,
   "variance-bars/linen": Ex_variance_bars_linen,
+  "target-dots/graphite": Ex_target_dots_graphite,
+  "dot-strip/graphite": Ex_dot_strip_graphite,
   "chart-donut/airtime": Ex_chart_donut_airtime,
-  "chart-donut/graphite": Ex_chart_donut_graphite,
   "chart-donut/hookflash": Ex_chart_donut_hookflash,
   "chart-donut/huntgroup": Ex_chart_donut_huntgroup,
   "chart-donut/keepalive": Ex_chart_donut_keepalive,
@@ -17108,16 +16774,16 @@ export const examples: Record<string, ComponentType> = {
   "chart-donut/trunkcall": Ex_chart_donut_trunkcall,
   "chart-donut/wallboard": Ex_chart_donut_wallboard,
   "chart-donut/whisper": Ex_chart_donut_whisper,
+  "tally/graphite": Ex_tally_graphite,
   "route-map/compass": Ex_route_map_compass,
   "heatmap/graphite": Ex_heatmap_graphite,
   "heatmap/partyline": Ex_heatmap_partyline,
   "heatmap/ringback": Ex_heatmap_ringback,
   "heatmap/switchboard": Ex_heatmap_switchboard,
-  "lane-timeline/graphite": Ex_lane_timeline_graphite,
   "lane-timeline/linen": Ex_lane_timeline_linen,
+  "trail-board/graphite": Ex_trail_board_graphite,
   "gauge/backhaul": Ex_gauge_backhaul,
   "gauge/busylamp": Ex_gauge_busylamp,
-  "gauge/graphite": Ex_gauge_graphite,
   "gauge/hookflash": Ex_gauge_hookflash,
   "gauge/huntgroup": Ex_gauge_huntgroup,
   "gauge/huntgroup-score": Ex_gauge_huntgroup_score,
@@ -17150,10 +16816,8 @@ export const examples: Record<string, ComponentType> = {
   "meter/wallboard": Ex_meter_wallboard,
   "meter/whisper": Ex_meter_whisper,
   "sparkline/backhaul": Ex_sparkline_backhaul,
-  "sparkline/graphite": Ex_sparkline_graphite,
   "sparkline/hookflash": Ex_sparkline_hookflash,
   "sparkline/keepalive": Ex_sparkline_keepalive,
-  "sparkline/linen": Ex_sparkline_linen,
   "sparkline/multiplex": Ex_sparkline_multiplex,
   "sparkline/partyline": Ex_sparkline_partyline,
   "sparkline/patchbay": Ex_sparkline_patchbay,
@@ -17164,9 +16828,7 @@ export const examples: Record<string, ComponentType> = {
   "sparkline/trunkcall": Ex_sparkline_trunkcall,
   "sparkline/wallboard": Ex_sparkline_wallboard,
   "sparkline/whisper": Ex_sparkline_whisper,
-  "verdict/graphite": Ex_verdict_graphite,
   "verdict/linen": Ex_verdict_linen,
-  "dialog/linen": Ex_dialog_linen,
   "empty-state/linen": Ex_empty_state_linen,
   "empty-state/sidetone": Ex_empty_state_sidetone,
   "notifications/linen": Ex_notifications_linen,

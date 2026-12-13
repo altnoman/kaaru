@@ -1,17 +1,35 @@
 {
   "title": "Linen",
-  "description": "An iOS frame on white: a translucent 48px bar on a half-pixel hairline that picks up the small title once the large one scrolls away, a quiet gray action pill, the person's photo, and a 32px large title with one muted line.",
+  "description": "An iOS frame on white: a translucent 48px bar on a half-pixel hairline that leads with a bare workspace selector (small mark, name, up-down glyph), picks up the small title once the large one scrolls away, and ends with bare search and bell buttons (a blue unread dot) and the person's photo, over a 32px large title and one muted line.",
   "useWhen": [
     "Light phone screens of an operations app that should feel native on iOS",
-    "Pages that scroll, where the title needs to stay in view"
+    "Apps with several workspaces, search and notifications on phones"
   ],
   "avoidWhen": [
     "Dark interfaces",
-    "Screens that need a search field in the header"
+    "Screens that need a labeled action button in the bar"
   ],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "ios", "translucent"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 390, "height": 130 },
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "ios",
+      "translucent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 139
+  },
   "source": "client project",
-  "fonts": ["Geist"]
+  "fonts": [
+    "Geist"
+  ]
 }

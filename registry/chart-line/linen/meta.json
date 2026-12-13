@@ -1,13 +1,14 @@
 {
   "title": "Linen",
-  "description": "Blue, clay and light-blue lines on a quiet frame: soft gridlines, the middle level labelled in ink, a faint wash under the lead series and a dot on the latest point. Hover or arrow keys drop a dashed rule and a small white card.",
+  "description": "One blue series with a faint wash on a small fixed frame that scales with its card: a dashed ink threshold labelled in ink on the axis, a dashed rule and ringed dot where the series crosses it with the crossing's label, a dot on now, and a status chip beside the title.",
   "useWhen": [
-    "Light dashboards showing one to three series over time",
-    "Pages that pair a chart with calm white surfaces"
+    "One series heading toward a limit, with the day it crosses called out",
+    "Small cards on light, calm dashboards"
   ],
   "avoidWhen": [
     "Dark interfaces",
-    "Charts where the y axis needs many ticks"
+    "Comparing two or three series; it draws only the first",
+    "Wide single cards: the whole drawing, labels included, scales with the card width, so keep it in narrow small-multiple cards (about 280 to 420px)"
   ],
   "tags": {
     "theme": "light",
@@ -16,15 +17,15 @@
       "flat",
       "hairline",
       "soft",
-      "tooltip"
+      "threshold"
     ]
   },
   "dependencies": [
     "@stylexjs/stylex"
   ],
   "preview": {
-    "width": 720,
-    "height": 392
+    "width": 360,
+    "height": 252
   },
   "source": "client project",
   "fonts": [

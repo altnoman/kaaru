@@ -7,24 +7,17 @@ const pct = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFr
 
 const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${pct.format(Math.abs(v))}%`
 
-/** A tidy end for the scale: 2, 2.5, 5 or 10 times a power of ten, just above the widest bar. */
-function niceMax(v: number) {
-  const m = Math.max(v, 0.1)
-  const p = Math.pow(10, Math.floor(Math.log10(m)))
-  for (const k of [1, 2, 2.5, 5, 10]) if (k * p >= m) return k * p
-  return 10 * p
-}
+/** A fixed scale: a full half-bar is 10% either side of plan, so rows compare across cards. */
+const MAX = 10
 
 /**
  * Difference from plan as a bar from a center line: it grows toward the inline end when ahead and toward
  * the start when behind, so the bar always points to the better side and mirrors in right-to-left.
- * Ahead is solid blue, behind is an outline; behind by more than the threshold wears fine hatching, and
- * anything inside the threshold band (on plan) is quieted. The two ends of the scale are named once above.
+ * Ahead is solid blue, behind is an outline; behind by more than the threshold wears fine hatching. A row
+ * from a stale feed is muted, never hidden. The two ends of the scale are named once above.
  */
 export function VarianceBars({ title, subtitle, rows, labels, threshold = 0 }: VarianceBarsProps) {
-  const max = niceMax(Math.max(...rows.map((r) => Math.abs(r.value)), threshold))
-  const half = (v: number) => `${(Math.min(1, Math.abs(v) / max) * 50).toFixed(2)}%`
-  const band = threshold > 0 ? half(threshold) : null
+  const half = (v: number) => `${(Math.min(1, Math.abs(v) / MAX) * 50).toFixed(2)}%`
 
   return (
     <section {...stylex.props(s.card)}>
@@ -42,8 +35,7 @@ export function VarianceBars({ title, subtitle, rows, labels, threshold = 0 }: V
         <ul aria-label={title} {...stylex.props(s.list)}>
           {rows.map((r) => {
             const ahead = r.value >= 0
-            const onPlan = Math.abs(r.value) < threshold
-            const attention = !ahead && !onPlan && threshold > 0
+            const attention = threshold > 0 && r.value < -threshold
             const w = half(r.value)
             return (
               <li key={r.label} {...stylex.props(s.row)}>
@@ -53,18 +45,17 @@ export function VarianceBars({ title, subtitle, rows, labels, threshold = 0 }: V
                 </span>
                 <span
                   role="img"
-                  aria-label={`${r.label}: ${signed(r.value)}, ${onPlan ? "on plan" : ahead ? labels.ahead : labels.behind}`}
+                  aria-label={`${r.label}: ${signed(r.value)}, ${ahead ? labels.ahead : labels.behind}${r.stale ? ", data out of date" : ""}`}
                   {...stylex.props(s.bar)}
                 >
-                  {band ? <span {...stylex.props(s.band)} style={{ insetInlineStart: `calc(50% - ${band})`, width: `calc(${band} * 2)` }} /> : null}
                   <span {...stylex.props(s.track)} />
                   <span {...stylex.props(s.axis)} />
                   <span
-                    {...stylex.props(s.fill, ahead ? s.ahead : s.behind, attention && s.attention, onPlan && s.muted)}
+                    {...stylex.props(s.fill, ahead ? s.ahead : s.behind, attention && s.attention, r.stale && s.muted)}
                     style={ahead ? { insetInlineStart: "50%", width: w } : { insetInlineEnd: "50%", width: w }}
                   />
                 </span>
-                <span {...stylex.props(s.value, onPlan && s.valueMuted)}>{signed(r.value)}</span>
+                <span {...stylex.props(s.value)}>{signed(r.value)}</span>
               </li>
             )
           })}
@@ -78,11 +69,6 @@ export function VarianceBars({ title, subtitle, rows, labels, threshold = 0 }: V
             <span {...stylex.props(s.swatch, s.behind)} />
             {labels.behind}
           </li>
-          {threshold > 0 ? (
-            <li {...stylex.props(s.key)}>
-              <span {...stylex.props(s.swatch, s.bandSwatch)} />±{pct.format(threshold)}%
-            </li>
-          ) : null}
         </ul>
       </div>
     </section>
@@ -127,14 +113,12 @@ const s = stylex.create({
   label: { fontSize: 13, fontWeight: 500, color: "#2A3342", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   detail: { fontSize: 11.5, color: "#6E7480", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   bar: { gridArea: "bar", position: "relative", display: "block", height: 10, minWidth: 80, width: "100%" },
-  // On plan: a soft band either side of the center line.
-  band: { position: "absolute", top: -4, bottom: -4, borderRadius: 4, backgroundColor: "#F4F4F5" },
   track: { position: "absolute", insetInline: 0, top: 4, height: 2, backgroundColor: "#EFEFF1", borderRadius: 999 },
   axis: { position: "absolute", insetInlineStart: "50%", top: -1, bottom: -1, width: 1, backgroundColor: "rgba(42,51,66,0.11)" },
-  fill: { position: "absolute", top: 1, height: 8, boxSizing: "border-box" },
+  fill: { position: "absolute", top: 1, height: 8 },
   ahead: { backgroundColor: "#3284F6", borderStartEndRadius: 2, borderEndEndRadius: 2 },
   behind: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "transparent",
     borderWidth: 1.5,
     borderStyle: "solid",
     borderColor: "#3284F6",
@@ -147,9 +131,7 @@ const s = stylex.create({
   },
   muted: { opacity: 0.45 },
   value: { gridArea: "value", fontSize: 13, fontWeight: 500, color: "#2A3342", fontVariantNumeric: "tabular-nums", textAlign: "end", whiteSpace: "nowrap" },
-  valueMuted: { color: "#6E7480" },
   legend: { listStyle: "none", margin: 0, padding: 0, paddingTop: 6, display: "flex", flexWrap: "wrap", gap: 14, fontSize: 12, color: "#5E6673" },
   key: { display: "inline-flex", alignItems: "center", gap: 6, fontVariantNumeric: "tabular-nums" },
   swatch: { display: "block", flexShrink: 0, width: 14, height: 8, borderRadius: 2, boxSizing: "border-box" },
-  bandSwatch: { backgroundColor: "#F4F4F5", borderWidth: 1, borderStyle: "solid", borderColor: "rgba(42,51,66,0.075)" },
 })

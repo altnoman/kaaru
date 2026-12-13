@@ -1,0 +1,32 @@
+{
+  "title": "Graphite rows",
+  "description": "One thin segmented bar per row, its name and figure on the line above. Bar length is the row's total against the largest, so size and make-up read together; a dashed red outline marks the part with nothing behind it. Rows link out.",
+  "useWhen": [
+    "Where each row's shortfall is stuck, from closest to done to not started",
+    "A handful of rows in a narrow card"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long time series"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "horizontal",
+      "segmented"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 252
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

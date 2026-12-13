@@ -42,6 +42,12 @@
     "description": "The bottom tab bar of a phone app."
   },
   {
+    "id": "workspace-switcher",
+    "title": "Workspace switchers",
+    "group": "Mobile",
+    "description": "A sheet listing workspaces with colored tiles, settings and a link, to jump between products."
+  },
+  {
     "id": "tabs",
     "title": "Tabs",
     "group": "Navigation",
@@ -78,6 +84,12 @@
     "description": "A few headline figures in one frame, each with a small picture of what it means: a target, a share, a change or a comparison."
   },
   {
+    "id": "figure-strip",
+    "title": "Figure strips",
+    "group": "Data",
+    "description": "Figures, small trend lines and dividers in one strip, each figure with its own note or change."
+  },
+  {
     "id": "live-now",
     "title": "Live strips",
     "group": "Data",
@@ -100,6 +112,12 @@
     "title": "Lists",
     "group": "Data",
     "description": "A short, scannable feed of items that need a look."
+  },
+  {
+    "id": "action-queue",
+    "title": "Action queues",
+    "group": "Data",
+    "description": "Work grouped by who has to move, with one action per group, faces, amounts and undo."
   },
   {
     "id": "deadline-strip",
@@ -138,6 +156,12 @@
     "description": "Bars split into two or three parts over time."
   },
   {
+    "id": "breakdown",
+    "title": "Breakdowns",
+    "group": "Charts",
+    "description": "Rows or columns split into named parts, as shares or as counts, with one part called out."
+  },
+  {
     "id": "waterfall",
     "title": "Waterfalls",
     "group": "Charts",
@@ -150,10 +174,28 @@
     "description": "Bars that grow either way from plan, for ahead or behind."
   },
   {
+    "id": "target-dots",
+    "title": "Target dots",
+    "group": "Charts",
+    "description": "One dot per row on a shared scale, with a dashed target line; rows past target stand out."
+  },
+  {
+    "id": "dot-strip",
+    "title": "Dot strips",
+    "group": "Charts",
+    "description": "Dots on one even axis, sized by volume, with the worst one called out."
+  },
+  {
     "id": "chart-donut",
     "title": "Donut charts",
     "group": "Charts",
     "description": "Share of a whole across two to six parts."
+  },
+  {
+    "id": "tally",
+    "title": "Tallies",
+    "group": "Charts",
+    "description": "One square per item, filled by status, with counts and one call to action."
   },
   {
     "id": "route-map",
@@ -172,6 +214,12 @@
     "title": "Lane timelines",
     "group": "Charts",
     "description": "A few lanes on one time axis, with joins and grace periods."
+  },
+  {
+    "id": "trail-board",
+    "title": "Trail boards",
+    "group": "Charts",
+    "description": "One lane per row: the value against its target, a trail of past values, and an age ring."
   },
   {
     "id": "gauge",

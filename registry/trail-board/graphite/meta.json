@@ -1,0 +1,35 @@
+{
+  "title": "Graphite",
+  "description": "One lane per row on a shared scale: fading breadcrumbs and a soft tail for past values, a ringed head for now, an ink notch for the target and red hatching for what is still short. An age ring, the name and a lever with its icon lead each row; rows link out with a soft hover.",
+  "useWhen": [
+    "Sites, markets or teams against a ramp or adoption target, furthest behind first",
+    "Wide cards where pace and gap should read together"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than about ten rows"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "timeline",
+      "comet"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 880,
+    "height": 364
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

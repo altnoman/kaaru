@@ -1,17 +1,35 @@
 {
   "title": "Linen",
-  "description": "A quiet sidebar with no surface of its own on a soft gray frame: muted 32px rows, the current page lifted onto white with a hairline, faint counts at the row end, a filled profile tile at the foot, and a toggle that folds it to a 60px icon rail.",
+  "description": "A quiet sidebar with no surface of its own on a soft gray frame: the mark, a bare search button and a fold toggle in the head; every workspace as a bare row, the current one open with its pages hanging on a faint guide line, the current page lifted onto white with a hairline and faint counts; one filled tile at the foot holding the person and a bell with an unread dot. Folds to a 60px icon rail.",
   "useWhen": [
-    "Light operations dashboards where the page sits in its own white container beside the nav",
+    "Light operations apps with several workspaces, each with its own pages",
     "Navigation with live counts next to each page"
   ],
   "avoidWhen": [
     "Dark interfaces",
     "Brands that need a colored nav surface"
   ],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "neutral", "collapsible"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 228, "height": 640 },
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral",
+      "collapsible"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 228,
+    "height": 640
+  },
   "source": "client project",
-  "fonts": ["Geist"]
+  "fonts": [
+    "Geist"
+  ]
 }

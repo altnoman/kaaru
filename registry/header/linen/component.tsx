@@ -70,7 +70,7 @@ const styles = stylex.create({
     boxSizing: "border-box",
     display: "flex",
     flexDirection: "column",
-    gap: 26,
+    gap: 32,
     width: "100%",
     paddingTop: 20,
     paddingBottom: 18,

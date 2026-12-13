@@ -12,7 +12,7 @@
 
 Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.
 
-Library version 2026.12.13: 424 variants in 36 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.13: 414 variants in 42 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -30,6 +30,8 @@ Primary navigation down the left edge.
 ```ts
 export type SidebarItem = { id: string; label: string; icon: IconSvgElement; badge?: number }
 
+export type SidebarGroup = { id: string; label: string; icon: IconSvgElement; items: SidebarItem[] }
+
 export type SidebarProps = {
   brand: { name: string; logo?: string }
   items: SidebarItem[]
@@ -38,6 +40,16 @@ export type SidebarProps = {
   activeId: string
   user: { name: string; role: string; avatar: string }
   onSelect?: (id: string) => void
+  /** Every workspace, for sidebars that show them all; the active one lists its pages. */
+  groups?: SidebarGroup[]
+  activeGroupId?: string
+  onGroupSelect?: (id: string) => void
+  /** A search control in the sidebar head. */
+  search?: { label: string }
+  onSearch?: () => void
+  /** A notifications button beside the person, with a dot when something is unread. */
+  notifications?: { unread: boolean; label: string }
+  onNotifications?: () => void
 }
 ```
 
@@ -103,11 +115,11 @@ Warm blush sidebar under a coral and gold aura: the first four items are big rou
 
 ### sidebar/linen — Linen
 
-A quiet sidebar with no surface of its own on a soft gray frame: muted 32px rows, the current page lifted onto white with a hairline, faint counts at the row end, a filled profile tile at the foot, and a toggle that folds it to a 60px icon rail.
+A quiet sidebar with no surface of its own on a soft gray frame: the mark, a bare search button and a fold toggle in the head; every workspace as a bare row, the current one open with its pages hanging on a faint guide line, the current page lifted onto white with a hairline and faint counts; one filled tile at the foot holding the person and a bell with an unread dot. Folds to a 60px icon rail.
 
 - Tags: light, compact, flat, hairline, neutral, collapsible
 - Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Light operations dashboards where the page sits in its own white container beside the nav; Navigation with live counts next to each page
+- Use when: Light operations apps with several workspaces, each with its own pages; Navigation with live counts next to each page
 - Avoid when: Dark interfaces; Brands that need a colored nav surface
 - Add: `npx kaaru add sidebar/linen`
 
@@ -459,6 +471,13 @@ export type HeaderProps = {
   searchPlaceholder?: string
   user?: { name: string; avatar: string }
   onAction?: (id: string) => void
+  /** A short as-of or freshness note that sits beside the action, e.g. "As of 10:42 am". */
+  meta?: string
+  /** A link back to the parent page, drawn with a leading arrow above the title. */
+  back?: { label: string }
+  onBack?: () => void
+  /** One verdict sentence; variants that support it show it as the line under the title in place of the subtitle. */
+  verdict?: string
 }
 ```
 
@@ -514,12 +533,12 @@ Editorial page header: an oversized light title, a soft greeting line and a row 
 
 ### header/graphite — Graphite
 
-A frameless two-line page header: a small muted trail, a 26px semibold title with the one recommended action as a red button at its end, then one muted line. On phones the title grows to a bold 30px and the action drops below.
+A frameless two-line page header: a small gray back link with an arrow, a 26px semibold title with the as-of time and the one recommended action as a red button at its end, then one line: a verdict in a darker 15px, or the subtitle in gray. On phones the title grows to a bold 30px and the time and a full-width action drop below.
 
 - Tags: light, comfortable, flat, neutral, two-line
 - Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Pages with one recommended action and a one-line verdict or subtitle; Calm light dashboards where the header should carry no frame
-- Avoid when: Pages that need several header actions (only the primary one is shown); Headers that must hold search or the signed-in person
+- Use when: Pages with one recommended action and a one-line verdict; Detail pages that link back to their parent, with an as-of time
+- Avoid when: Pages that need several header actions (only the primary one is shown); Headers that must hold search, a breadcrumb trail or the signed-in person
 - Add: `npx kaaru add header/graphite`
 
 ### header/hookflash — Hookflash
@@ -1024,16 +1043,6 @@ White side sheet with a 32px rounded leading edge, a gray close circle, a gray l
 - Avoid when: Long forms that need many inputs; All-dark interfaces
 - Add: `npx kaaru add drawer/crossbar`
 
-### drawer/graphite — Graphite
-
-A white bottom sheet with 16px top corners and a gray grabber over a dim scrim; on wide screens the same panel stands at the window edge on one hairline. A bold 20px title, facts on gray hairlines with state shown by pill fill weight, a red primary button and a gray one beside it.
-
-- Tags: light, comfortable, flat, hairline, sheet, neutral
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Phone-first apps where details open as a bottom sheet; Detail panels with a few facts and one red primary action
-- Avoid when: Dark interfaces; Long forms or many sections of detail
-- Add: `npx kaaru add drawer/graphite`
-
 ### drawer/hookflash — Hookflash
 
 Frosted blush sheet floating 12px off the edge with 28px corners (an iOS bottom sheet with grabber on phones); rows on one white tile with small status pills and a burnt-black primary pill.
@@ -1226,6 +1235,14 @@ export type MobileHeaderProps = {
   /** Short label for the trailing button, e.g. "New". */
   action?: string
   onAction?: () => void
+  /** The app's mark or name, for bars that lead with it. */
+  brand?: { name: string; logo?: string }
+  /** The current workspace, drawn as a pill or selector that opens a workspace switcher. */
+  switcher?: { label: string }
+  onSwitch?: () => void
+  /** Icon buttons in the bar, e.g. search and notifications; `dot` marks unread. */
+  actions?: { id: string; icon: IconSvgElement; label: string; dot?: boolean }[]
+  onActionPress?: (id: string) => void
 }
 ```
 
@@ -1271,11 +1288,11 @@ Large-title phone header on a cool gray canvas: a frosted action pill and round 
 
 ### mobile-header/graphite — Graphite
 
-A frosted white navigation bar with a gray pill button and the person's photo, over a bold 30px large title and one muted line, with no hairline under the bar.
+A frosted white phone bar with the app's mark at the start, the current workspace as a centered gray pill with an up-down glyph, and the person's photo at the end, over a bold 30px large title and one muted line.
 
 - Tags: light, comfortable, flat, frosted, ios
 - Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Phone screens of light operations apps; Screens with one quick action and the signed-in person up top
+- Use when: Phone screens of an app with several workspaces, where the pill opens a switcher; Light, calm iOS-style screens
 - Avoid when: Dark interfaces; Screens that need a back button or several actions
 - Add: `npx kaaru add mobile-header/graphite`
 
@@ -1311,12 +1328,12 @@ A large bold title over a dusty-blue sky gradient, with a black mark tile on the
 
 ### mobile-header/linen — Linen
 
-An iOS frame on white: a translucent 48px bar on a half-pixel hairline that picks up the small title once the large one scrolls away, a quiet gray action pill, the person's photo, and a 32px large title with one muted line.
+An iOS frame on white: a translucent 48px bar on a half-pixel hairline that leads with a bare workspace selector (small mark, name, up-down glyph), picks up the small title once the large one scrolls away, and ends with bare search and bell buttons (a blue unread dot) and the person's photo, over a 32px large title and one muted line.
 
 - Tags: light, comfortable, flat, hairline, ios, translucent
 - Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Light phone screens of an operations app that should feel native on iOS; Pages that scroll, where the title needs to stay in view
-- Avoid when: Dark interfaces; Screens that need a search field in the header
+- Use when: Light phone screens of an operations app that should feel native on iOS; Apps with several workspaces, search and notifications on phones
+- Avoid when: Dark interfaces; Screens that need a labeled action button in the bar
 - Add: `npx kaaru add mobile-header/linen`
 
 ### mobile-header/multiplex — Multiplex
@@ -1632,6 +1649,55 @@ A floating frosted capsule: the current tab grows into a midnight pill holding i
 - Use when: Phone layouts of light dashboards; Apps with four or five top-level sections
 - Avoid when: Dark interfaces; More than five tabs
 - Add: `npx kaaru add tab-bar/whisper`
+
+## Workspace switchers (`workspace-switcher`)
+
+A sheet listing workspaces with colored tiles, settings and a link, to jump between products.
+
+```ts
+export type Workspace = {
+  id: string
+  name: string
+  /** Who it is for, or what it holds, in a few words. */
+  description?: string
+  icon: IconSvgElement
+  /** The tile color, as any CSS color. Glyphs on it are white. */
+  color: string
+  current?: boolean
+}
+
+export type ThemeMode = "system" | "light" | "dark"
+
+export type WorkspaceSwitcherProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  workspaces: Workspace[]
+  onSelect?: (id: string) => void
+  /** Label over the appearance switch. Leave out to hide the switch. */
+  settingsLabel?: string
+  theme?: ThemeMode
+  onThemeChange?: (mode: ThemeMode) => void
+  /** One extra link at the foot, e.g. the other language. */
+  link?: { label: string }
+  onLink?: () => void
+  /**
+   * "modal" (default) opens over the page with the native <dialog> top layer.
+   * "inline" renders the sheet in place, for previews and docs.
+   */
+  presentation?: "modal" | "inline"
+}
+```
+
+### workspace-switcher/graphite — Graphite
+
+A white bottom sheet with 16px top corners and a gray grabber over a dim scrim: a bold 20px title with a close button, every workspace on a 32px colored tile with a white glyph, its name in semibold and who it is for in gray, the current one on a gray fill, then a labeled System / Light / Dark switch and one link on hairlines.
+
+- Tags: light, comfortable, flat, hairline, sheet, ios
+- Typeface: SF Pro (load it in your app; the component inherits the font)
+- Use when: Phone screens of an app with several workspaces or products to jump between; A switcher that also holds appearance and language
+- Avoid when: Dark interfaces; Apps with one workspace, or more than about eight
+- Add: `npx kaaru add workspace-switcher/graphite`
 
 ## Tabs (`tabs`)
 
@@ -1953,16 +2019,6 @@ Soft field tiles in a white card, led by a full-width lime tile with a black ico
 - Avoid when: Dark interfaces; Equal-weight shortcuts, where the lime lead tile misleads
 - Add: `npx kaaru add quick-actions/keepalive`
 
-### quick-actions/linen — Linen
-
-A white hairline card holding a faint blue tray inset 8px from its edge; each shortcut is a white row on a soft hairline with a bare muted icon, a label over a quiet line, and a faint chevron.
-
-- Tags: light, comfortable, flat, hairline, tray, list
-- Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Light dashboards that list a handful of common next steps; Shortcuts that each need a short line of context
-- Avoid when: Dark interfaces; More than six actions, where a grid reads faster
-- Add: `npx kaaru add quick-actions/linen`
-
 ### quick-actions/loopback — Loopback
 
 Gray tiles in a white card, each with a round white icon, a label over a muted detail and a small corner arrow.
@@ -2094,16 +2150,6 @@ export type CommandPaletteProps = {
 }
 ```
 
-### command-palette/graphite — Graphite
-
-A white search box with 14px corners on one hairline, dropped 14% down the window over a dim scrim: a tall 52px field with a 16px input, then results under quiet 13px headings as 38px rows, the row under the cursor on a soft gray and codes in mono.
-
-- Tags: light, comfortable, flat, hairline, neutral, keyboard
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Jumping to pages, records and settings by name; Light apps that open search from a sidebar or top bar
-- Avoid when: Dark interfaces; Search that needs filters or previews beside the results
-- Add: `npx kaaru add command-palette/graphite`
-
 ### command-palette/linen — Linen
 
 A white search panel with 16px corners on one hairline: a 48px field with an esc key cap, results under faint group headings, the row under the cursor on a soft gray tint, codes in mono and an arrow that appears on the active row.
@@ -2185,12 +2231,12 @@ Off-white KPI card with a big thin figure whose trailing digits go soft, a solid
 
 ### kpi/graphite — Graphite
 
-A white tile on one hairline with 14px corners: a gray label and what it is measured against on one line, a firm 28px figure, and under it the trend as one light blue line from a hollow gray start dot to a solid dot for now, blue when the change is good and red when it is not.
+A white tile on one hairline with 14px corners: a 14px gray label, a firm 28px figure (20px on phones) and a 13px gray note with the change and what it is measured against, stacked.
 
 - Tags: light, comfortable, flat, hairline, neutral, tile
 - Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Light dashboards with a row of headline figures; Metrics whose change should read from one small mark, not a colored badge
-- Avoid when: Dark interfaces; Tiles that need a full chart of history
+- Use when: Light dashboards with a row of headline figures; Metrics whose change should read as words, not color
+- Avoid when: Dark interfaces; Tiles that need a trend line or a colored change badge
 - Add: `npx kaaru add kpi/graphite`
 
 ### kpi/hookflash — Hookflash
@@ -2225,7 +2271,7 @@ White tile with a huge light figure, a lime or rose delta pill, and the trend as
 
 ### kpi/linen — Linen
 
-A white figure tile on a soft hairline: gray caption, a firm 28px number with a gray unit, a blue trace ending in a dot, and the change told by arrow and weight instead of green or red.
+A white figure tile on a soft hairline: gray caption, a firm 28px number with a gray unit, and the change told by arrow and weight instead of green or red.
 
 - Tags: light, comfortable, flat, hairline, soft, tile
 - Typeface: Geist (load it in your app; the component inherits the font)
@@ -2415,6 +2461,58 @@ Four headline figures as one ledger with hairline columns, each over its own pic
 - Avoid when: More than four figures in one row; Dark interfaces
 - Add: `npx kaaru add stat-row/graphite`
 
+## Figure strips (`figure-strip`)
+
+Figures, small trend lines and dividers in one strip, each figure with its own note or change.
+
+```ts
+export type StripFigure = {
+  kind: "figure"
+  label: string
+  /** Already formatted, e.g. "96.8". */
+  value: string
+  /** Small unit after the value, e.g. "%". */
+  unit?: string
+  /** One quiet line under the value. Ignored when `delta` is given. */
+  note?: string
+  /** Change against a previous period. `value` is a signed fraction (0.064 = +6.4%); `label` is shown. */
+  delta?: { value: number; label: string; good?: "up" | "down" }
+  /** The figure is off its target and needs a look. */
+  attention?: boolean
+}
+
+export type StripSpark = {
+  kind: "spark"
+  values: number[]
+  /** Drawn as a dashed line across the trend. */
+  target?: number
+  /** Small caption under the trend, e.g. "Last 12 weeks". */
+  caption?: string
+  /** Value range of the trend; defaults to the data and target. */
+  domain?: [number, number]
+}
+
+export type StripRule = { kind: "rule" }
+
+export type FigureStripProps = {
+  title?: string
+  subtitle?: string
+  items: (StripFigure | StripSpark | StripRule)[]
+  /** Sit the strip on a soft tinted tray instead of a white card. */
+  tray?: boolean
+}
+```
+
+### figure-strip/linen — Linen
+
+A white card holding one line of evidence: white figure tiles with a firm value, faint unit and a quiet note or arrowed change, a fixed 132 by 40 blue trend with a dashed target line and caption, and hairline rules between groups.
+
+- Tags: light, comfortable, flat, hairline, soft, trace
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: A metric against its target, with its recent weeks and a few related figures beside it; Light, calm dashboards where figures sit as small white tiles
+- Avoid when: Dark interfaces; When the trend needs axes or exact values along it
+- Add: `npx kaaru add figure-strip/linen`
+
 ## Live strips (`live-now`)
 
 A few numbers that are changing right now.
@@ -2469,16 +2567,6 @@ Gray panel of tall mesh-gradient tiles that scroll sideways, each with a white h
 - Avoid when: Strict, dense monitoring screens; Dark interfaces; When tone must be read from a status word, not a color
 - Add: `npx kaaru add live-now/dialtone`
 
-### live-now/graphite — Graphite
-
-The live figures as one ledger instead of separate tiles: a single hairline frame, hairline columns, and under every figure a full-width picture of it. A figure with a limit gets forty thin slots filled to its share; one with recent readings gets a single line from a hollow start dot to a solid dot for now. Critical figures fill their marks in red. Folds to two columns below 1100px.
-
-- Tags: light, comfortable, flat, hairline, ledger
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: A strip of three or four numbers changing right now on a light page; When each figure deserves a small picture of what it means
-- Avoid when: Dark interfaces; More than eight figures
-- Add: `npx kaaru add live-now/graphite`
-
 ### live-now/hookflash — Hookflash
 
 The loud aurora card: a gold-coral-magenta gradient, a large thin title with a breathing ink dot, and white-glass columns of big thin live numbers with ink traces.
@@ -2488,16 +2576,6 @@ The loud aurora card: a gold-coral-magenta gradient, a large thin title with a b
 - Use when: The one hero card of a warm, bold dashboard; Three or four numbers that change by the second
 - Avoid when: Pages that already have a loud gradient card; Sober or dark interfaces; More than four live numbers
 - Add: `npx kaaru add live-now/hookflash`
-
-### live-now/linen — Linen
-
-White figure tiles on a soft blue tray inside a white card: caption, firm number, then a thin blue meter against its limit or a short trace. Urgent tiles wear fine hatching, ones to watch a light blue tint.
-
-- Tags: light, comfortable, flat, hairline, tray, tiles
-- Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: The one bright band on a calm light page, for numbers changing right now; Live counts that sit against a limit
-- Avoid when: Dark interfaces; Pages that already have a colorful hero
-- Add: `npx kaaru add live-now/linen`
 
 ### live-now/multiplex — Multiplex
 
@@ -2672,16 +2750,6 @@ A black utility card on a light page: the balance in a raised tile, auto top-up 
 - Use when: Light dashboards that want one dark, weighty money card; Prepaid accounts with a monthly spend cap
 - Avoid when: Pages that already have several dark cards; Postpaid billing with no balance to show
 - Add: `npx kaaru add balance/keepalive`
-
-### balance/linen — Linen
-
-Balance as a firm figure in a white tile with its runway sentence and a thin blue bar, top-up rules as label and value rows on soft hairlines, spend against the cap as a second bar, and a deep-blue pill with an underlined text alternative.
-
-- Tags: light, comfortable, flat, hairline, soft, pill
-- Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Light billing and wallet cards that need to read calm; When the runway matters more than the number
-- Avoid when: Dark interfaces; Tight spaces under about 280px wide
-- Add: `npx kaaru add balance/linen`
 
 ### balance/loopback — Loopback
 
@@ -3009,6 +3077,8 @@ export type ListItem = {
   meta: string
   value?: string
   tone?: "positive" | "warning" | "critical" | "neutral"
+  /** A second gray line under the title, e.g. what changed or by how much. */
+  detail?: string
   /** A short button label for this row, e.g. "Call back" or "Fix". */
   action?: string
 }
@@ -3076,12 +3146,12 @@ Needs-attention list in an off-white card: a small status chip column (solid red
 
 ### list/graphite — Graphite
 
-A plain feed on hairline rows: small gray context first with the figure in a pill at the end, then the item in full ink with its action as a small gray button, red when the row is critical. The pill carries state by fill weight alone: solid ink, outline or soft gray.
+A plain log on gray hairlines inside a white card with 14px corners: each row leads with small gray context and a status pill (solid ink when urgent, an outline to watch, soft gray otherwise), then the item in full ink and a second gray line for what changed.
 
 - Tags: light, comfortable, flat, hairline, neutral
 - Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: A short list of items that need a look, each with one figure; Light, gray interfaces that avoid green, amber and red badges
-- Avoid when: Dark interfaces; Long tables with many columns
+- Use when: Logs of actions or incidents with a status and a before-to-after line; Light dashboards where state should read by fill weight, not color
+- Avoid when: Dark interfaces; Lists where each row needs its own button or a figure on the end
 - Add: `npx kaaru add list/graphite`
 
 ### list/hookflash — Hookflash
@@ -3133,16 +3203,6 @@ A timeline on a white card: a gray rail with one node per item, filled lime, yel
 - Use when: Activity and audit feeds on a light dashboard; Items that read in time order
 - Avoid when: Dark interfaces; Lists where each item needs an action
 - Add: `npx kaaru add list/keepalive-changes`
-
-### list/linen — Linen
-
-White rows on a soft blue tray set 8px inside a white card: the item and a quiet line of what is at stake, its figure in one chip shape (hatched for now, light blue for soon, gray for later) and a small pill for the row's own action.
-
-- Tags: light, comfortable, flat, hairline, soft, tray, pill
-- Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Needs-attention feeds on light, calm dashboards; Lists where each row has one clear action
-- Avoid when: Dark interfaces; Long lists of dozens of rows
-- Add: `npx kaaru add list/linen`
 
 ### list/loopback — Loopback
 
@@ -3324,6 +3384,67 @@ A quiet feed on a white card: hairlines between items, a small glyph circle and 
 - Avoid when: Dark interfaces; Long logs that need sorting or paging
 - Add: `npx kaaru add list/whisper`
 
+## Action queues (`action-queue`)
+
+Work grouped by who has to move, with one action per group, faces, amounts and undo.
+
+```ts
+export type QueueChip = {
+  text: string
+  /** over = past its line or stuck, soon = needs someone soon, later = can wait. */
+  tone: "over" | "soon" | "later"
+}
+
+export type QueueRow = {
+  id: string
+  /** What it is, in a few words. */
+  title: string
+  /** One quiet line: who, where, why. */
+  meta?: string
+  /** Who holds it. `null` means nobody has taken it yet; leave it out when owners don't apply. */
+  person?: { name: string; avatar: string } | null
+  chip?: QueueChip
+  /** A figure beside the chip, already formatted, e.g. "$4,200". */
+  amount?: string
+  /** The row's own action, e.g. "Take". */
+  action?: string
+  /** Shown once the row (or its group) is done, e.g. "Yours" or "Approved". */
+  doneLabel?: string
+}
+
+export type QueueGroup = {
+  id: string
+  /** Names who has to move and what is at stake, e.g. "3 port-ins to approve · $12,480". */
+  title: string
+  /** One action for every row in the group, e.g. "Approve all 3". */
+  action?: string
+  /** Shown in place of the action once taken, e.g. "Chased at 10:42". */
+  doneLabel?: string
+  rows: QueueRow[]
+}
+
+export type ActionQueueProps = {
+  title: string
+  /** A short count or note beside the title, e.g. "5 items". */
+  note?: string
+  groups: QueueGroup[]
+  /** Label of the undo control. Defaults to "Undo". */
+  undoLabel?: string
+  /** Called when a group action (rowId undefined) or a row action runs. */
+  onAction?: (groupId: string, rowId?: string) => void
+}
+```
+
+### action-queue/linen — Linen
+
+Soft blue trays set 8px inside a white card, each headed by who has to move and one small action for the whole tray. White rows carry a face or a dashed nobody circle, a quiet line, the amount and one time chip (hatched over, light blue soon, gray later); acting fades the rows to their done note with Undo.
+
+- Tags: light, comfortable, flat, hairline, soft, tray, pill
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Decision queues where whole groups can be approved, chased or taken at once; Light, calm dashboards that sort work by who has to move next
+- Avoid when: Dark interfaces; Long flat lists with no natural grouping
+- Add: `npx kaaru add action-queue/linen`
+
 ## Deadline strips (`deadline-strip`)
 
 Items placed by time left, from overdue to later.
@@ -3350,16 +3471,6 @@ export type DeadlineStripProps = {
   onSelect?: (id: string) => void
 }
 ```
-
-### deadline-strip/graphite — Graphite
-
-The count overdue as a 28px headline, then every item as a dot on one line of time left: overdue on a faint red hatch before an ink now mark, due soon up to a dashed mark, later beyond. Overdue dots are solid red, due-soon dots pale with a blue ring, later ones a lighter ring; high priority dots are larger. Pointing or tabbing to a dot names it in a small hairline card.
-
-- Tags: light, compact, flat, hairline, dot-plot, interactive
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Callbacks, tickets or orders against a deadline, where the overdue count is the headline; Compact cards that need the whole queue at a glance
-- Avoid when: Dark interfaces; Many items due at nearly the same time, where dots stack up
-- Add: `npx kaaru add deadline-strip/graphite`
 
 ### deadline-strip/linen — Linen
 
@@ -3412,6 +3523,16 @@ export type LineChartProps = {
   unit?: string
   /** A one-line takeaway shown with the chart. */
   insight?: string
+  /** A level the lead series should stay under (or over), drawn as a dashed line; `label` is its axis text. */
+  threshold?: { value: number; label: string }
+  /** Where the lead series crosses the threshold: the point's index and its label, e.g. the date. */
+  crossing?: { index: number; label: string }
+  /** Which end of the lead series is "now" and gets the dot. Defaults to "last". */
+  anchor?: "first" | "last"
+  /** Fixed value range for the y axis, e.g. [0.6, 1]. Defaults to the data. */
+  yDomain?: [number, number]
+  /** A short status chip beside the title, e.g. "Crosses 210 at 11a". */
+  badge?: { text: string; tone?: "over" | "soon" | "later" }
 }
 ```
 
@@ -3437,12 +3558,12 @@ Lines on five quiet gridlines with the names written at the line ends instead of
 
 ### chart-line/linen — Linen
 
-Blue, clay and light-blue lines on a quiet frame: soft gridlines, the middle level labelled in ink, a faint wash under the lead series and a dot on the latest point. Hover or arrow keys drop a dashed rule and a small white card.
+One blue series with a faint wash on a small fixed frame that scales with its card: a dashed ink threshold labelled in ink on the axis, a dashed rule and ringed dot where the series crosses it with the crossing's label, a dot on now, and a status chip beside the title.
 
-- Tags: light, comfortable, flat, hairline, soft, tooltip
+- Tags: light, comfortable, flat, hairline, soft, threshold
 - Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Light dashboards showing one to three series over time; Pages that pair a chart with calm white surfaces
-- Avoid when: Dark interfaces; Charts where the y axis needs many ticks
+- Use when: One series heading toward a limit, with the day it crosses called out; Small cards on light, calm dashboards
+- Avoid when: Dark interfaces; Comparing two or three series; it draws only the first; Wide single cards: the whole drawing, labels included, scales with the card width, so keep it in narrow small-multiple cards (about 280 to 420px)
 - Add: `npx kaaru add chart-line/linen`
 
 ### chart-line/tandem — Tandem
@@ -3465,39 +3586,23 @@ Near-black chart card: a white line with orange peaks above its average, and the
 - Avoid when: Three series that need equal weight; Precise comparisons between two lines
 - Add: `npx kaaru add chart-line/wallboard`
 
-## Area charts (`chart-area`)
-
-Volume over time, one or two series.
-
-```ts
-export type AreaSeries = { id: string; label: string; values: number[] }
-
-export type AreaChartProps = {
-  title: string
-  subtitle: string
-  labels: string[]
-  series: AreaSeries[]
-  unit?: string
-  total?: string
-}
-```
-
-### chart-area/linen — Linen
-
-Two areas from a zero floor: blue in front and clay behind, each a line over a soft wash of its own color, the total set firm in the header, and a dashed rule with a small white card on hover or arrow keys.
-
-- Tags: light, comfortable, flat, hairline, soft, tooltip
-- Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Light dashboards comparing two volumes over time; When the total matters as much as the shape
-- Avoid when: Dark interfaces; More than two series, where the washes muddy
-- Add: `npx kaaru add chart-area/linen`
-
 ## Bar charts (`chart-bar`)
 
 Compare a handful of categories, with one bar called out.
 
 ```ts
-export type BarDatum = { label: string; value: number }
+export type BarDatum = {
+  label: string
+  value: number
+  /** One quiet line under the label, e.g. "Peak at 11a". */
+  meta?: string
+  /** The same bar in the previous period, drawn as a tick on the track. */
+  previous?: number
+  /** Change against the previous period, already formatted, e.g. "+7%". */
+  delta?: string
+  /** The change is a drop; it is set firmer. */
+  deltaDown?: boolean
+}
 
 export type BarChartProps = {
   title: string
@@ -3506,6 +3611,8 @@ export type BarChartProps = {
   unit?: string
   /** Label of the bar the story is about; it gets the accent. */
   highlight?: string
+  /** Legend labels for the bar (current) and the tick (previous). */
+  legend?: { current: string; previous: string }
 }
 ```
 
@@ -3581,23 +3688,13 @@ Black pill bars on a white card with the story's bar in coral, a dotted average 
 
 ### chart-bar/linen — Linen
 
-Horizontal share bars: name, a soft rounded gray track and the figure with its share of the total. The bar the story is about fills blue, the rest light blue; on phones each bar drops under its name.
+Horizontal bars on a soft rounded track: the name with a quiet line under it, a blue fill, a thin ink tick for the previous period, and the figure set firm at the end with its change. A small legend names the bar and the tick.
 
 - Tags: light, comfortable, flat, soft, horizontal, ranked
 - Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Ranked categories on light, calm dashboards; Long labels that would not fit under vertical columns
+- Use when: Ranked categories against the previous period on light, calm dashboards; Long labels that would not fit under vertical columns
 - Avoid when: Dark interfaces; Time series, where order along an axis matters
 - Add: `npx kaaru add chart-bar/linen`
-
-### chart-bar/linen-columns — Linen columns
-
-Columns drawn like a bridge chart's totals: each stands on one hairline with its figure above and name below; the highlighted column is solid blue, the rest are outlined in it.
-
-- Tags: light, comfortable, flat, hairline, outline, columns
-- Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Short series such as weekdays or months on light dashboards; When one bar is the story and the rest are context
-- Avoid when: Dark interfaces; More than about twelve bars
-- Add: `npx kaaru add chart-bar/linen-columns`
 
 ### chart-bar/offhook — Offhook
 
@@ -3713,6 +3810,14 @@ export type StackedChartProps = {
   series: StackedSeries[]
   unit?: string
   total?: string
+  /** A "now" line across the rail: `position` from 0 (start) to 1 (end), `label` such as "Now 2:40 pm". */
+  now?: { position: number; label: string }
+  /** Columns before this index have happened and stand solid; the rest are still to come. */
+  pastUntil?: number
+  /** Dots above the rail for things that need a look (0 to 1 along it); one may carry the label. */
+  markers?: { position: number; label?: string }[]
+  /** Legend labels for the faint still-to-come columns and the marker dots. */
+  legend?: { future?: string; marker?: string }
 }
 ```
 
@@ -3746,26 +3851,6 @@ Slim capsule bars stacked orange under gray on a white 32px-round panel, dashed 
 - Avoid when: More than three parts per bar; All-dark interfaces
 - Add: `npx kaaru add chart-stacked/crossbar`
 
-### chart-stacked/graphite — Graphite
-
-The total as a 28px headline, then one column per period built up from solid blue, pale blue and a red-hatched top part, each as tall as its total. The tallest column stays at full strength and the rest step back.
-
-- Tags: light, comfortable, flat, columns, hatched
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Two or three parts over a week or a few months; Cards where the total and the peak matter more than exact parts
-- Avoid when: Dark interfaces; Many periods, where columns get too thin
-- Add: `npx kaaru add chart-stacked/graphite`
-
-### chart-stacked/graphite-rows — Graphite rows
-
-The total as a 28px headline, then one thin segmented bar per period with its name and total on a line above. Bar length is the period's total against the largest, and the parts run solid blue, mid blue, pale blue with 2px gaps between them.
-
-- Tags: light, compact, flat, horizontal, segmented
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Comparing the make-up of a handful of rows by size and parts at once; Narrow cards where columns would be too thin
-- Avoid when: Dark interfaces; Long time series
-- Add: `npx kaaru add chart-stacked/graphite-rows`
-
 ### chart-stacked/hookflash — Hookflash
 
 White card with a large thin title, chips to isolate one part, and fully rounded capsule bars in burnt ink, ember red and apricot over dotted grid lines, read out in a tinted pill on hover.
@@ -3798,12 +3883,12 @@ Black and coral stacked pill bars on a white card, a dotted average line, and a 
 
 ### chart-stacked/linen — Linen
 
-A rail of columns split bottom-up into blue, light blue and clay with a one-pixel gap between parts. Hover or arrow keys quiet the other columns and name the parts in a small white card.
+A rail of columns, blue at the bottom with light blue stacked over it. Slots that have happened stand solid and slots still to come are faint, an ink now line carries its time, and blue dots above the rail mark what needs a look with one count label.
 
-- Tags: light, comfortable, flat, hairline, soft, rail, tooltip
+- Tags: light, comfortable, flat, hairline, soft, rail, marker
 - Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Light dashboards splitting a daily or hourly count into two or three parts; Dense rails of up to about 24 periods
-- Avoid when: Dark interfaces; When exact part values must be read without hovering
+- Use when: A day or week split into two parts, with what has happened set apart from what is to come; Dense rails of up to about 24 periods
+- Avoid when: Dark interfaces; Three-part splits; it draws the first two series; When exact part values must be read at a glance
 - Add: `npx kaaru add chart-stacked/linen`
 
 ### chart-stacked/loopback — Loopback
@@ -3926,6 +4011,74 @@ Stems instead of stacks: a thin ink stem per period for the first series, topped
 - Avoid when: Three-part splits, since only the first two series are drawn; Readers who need to compare part sizes exactly
 - Add: `npx kaaru add chart-stacked/whisper`
 
+## Breakdowns (`breakdown`)
+
+Rows or columns split into named parts, as shares or as counts, with one part called out.
+
+```ts
+export type BreakdownPart = {
+  id: string
+  label: string
+  /** How the part is drawn. Defaults by order: solid, mid, soft, hatch, dashedAlert, outline. */
+  style?: "solid" | "mid" | "soft" | "hatch" | "dashedAlert" | "outline"
+}
+
+export type BreakdownRow = {
+  id: string
+  name: string
+  href?: string
+  /** The figure written beside the row, like "18 short". */
+  valueLabel?: string
+  /** One value per part, in the order of `parts`. */
+  values: number[]
+  /** Called-out row. When no row sets it, the row with the largest share of the last part is called out. */
+  focus?: boolean
+}
+
+export type BreakdownProps = {
+  title: string
+  subtitle: string
+  headline?: string
+  detail?: string
+  /** Where the headline links to. */
+  href?: string
+  parts: BreakdownPart[]
+  rows: BreakdownRow[]
+  /** share: each row fills its own length. absolute: bar length follows the row's total against the largest. */
+  mode?: "share" | "absolute"
+}
+```
+
+### breakdown/graphite — Graphite
+
+One full-height 40px column per row, split into shares with the first part at the base and the last on top, red hatching for the part to watch. The called-out column stays in full color while the rest fade back. No column labels; a legend underneath.
+
+- Tags: light, compact, flat, columns, hatched
+- Typeface: SF Pro (load it in your app; the component inherits the font)
+- Use when: Share of each row by two to four parts, where one row leaning on the top part is the story; Narrow cards with a headline figure
+- Avoid when: Dark interfaces; Rows that need their names visible
+- Add: `npx kaaru add breakdown/graphite`
+
+### breakdown/graphite-beds — Graphite progress
+
+Everything planned on one 12px bar: what is done as one solid block, then one outlined block per row for what is still to come, largest first and hatched in blue. The two totals sit under the ends.
+
+- Tags: light, compact, flat, progress, outlined
+- Typeface: SF Pro (load it in your app; the component inherits the font)
+- Use when: Done against planned, with the rows still to come shown block by block; Short cards with a headline figure
+- Avoid when: Dark interfaces; Rows that need their names visible without hovering
+- Add: `npx kaaru add breakdown/graphite-beds`
+
+### breakdown/graphite-rows — Graphite rows
+
+One thin segmented bar per row, its name and figure on the line above. Bar length is the row's total against the largest, so size and make-up read together; a dashed red outline marks the part with nothing behind it. Rows link out.
+
+- Tags: light, compact, flat, horizontal, segmented
+- Typeface: SF Pro (load it in your app; the component inherits the font)
+- Use when: Where each row's shortfall is stuck, from closest to done to not started; A handful of rows in a narrow card
+- Avoid when: Dark interfaces; Long time series
+- Add: `npx kaaru add breakdown/graphite-rows`
+
 ## Waterfalls (`waterfall`)
 
 A start, the steps up and down, and the end.
@@ -3967,6 +4120,8 @@ export type VarianceRow = {
   value: number
   /** Optional context, e.g. the row's share of the total, shown as text. */
   detail?: string
+  /** The row's data is out of date; its bar is shown muted, never hidden. */
+  stale?: boolean
 }
 
 export type VarianceBarsProps = {
@@ -3979,25 +4134,98 @@ export type VarianceBarsProps = {
 }
 ```
 
-### variance-bars/graphite — Graphite
-
-Difference from plan as a dot on one line per row, plan drawn as a dashed ink line through every row and a thin stem from plan to the dot. Rows behind past the threshold turn red and stand in full ink; the rest stay blue and gray. The furthest behind leads as a 28px headline.
-
-- Tags: light, compact, flat, dot-plot, diverging
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Which teams, regions or lines are behind plan, and by how much; Light cards where the rows behind should be the only loud thing
-- Avoid when: Dark interfaces; Absolute values with no plan to compare against
-- Add: `npx kaaru add variance-bars/graphite`
-
 ### variance-bars/linen — Linen
 
-Bars from a center line on a thin gray track: ahead grows toward the end in solid blue, behind toward the start as a blue outline, behind past the threshold in fine hatching, and anything inside the soft gray on-plan band quieted. The two ends are named once above.
+Bars from a center line on a thin gray track and a fixed 10% scale: ahead grows toward the end in solid blue, behind toward the start as a blue outline, behind past the threshold in fine hatching, and a stale row muted. The two ends are named once above.
 
 - Tags: light, comfortable, flat, hairline, soft, diverging
 - Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Showing which teams, regions or lines are ahead of or behind plan, and by how much; Light, calm dashboards where a small tolerance counts as on plan
+- Use when: Showing which teams, regions or lines are ahead of or behind plan, and by how much; Light, calm dashboards where some rows come from stale feeds
 - Avoid when: Dark interfaces; Absolute values with no plan to compare against
 - Add: `npx kaaru add variance-bars/linen`
+
+## Target dots (`target-dots`)
+
+One dot per row on a shared scale, with a dashed target line; rows past target stand out.
+
+```ts
+export type TargetDotsRow = {
+  id: string
+  name: string
+  value: number
+  /** The value as written beside the row, like "3.4%". */
+  valueLabel: string
+}
+
+export type TargetDotsProps = {
+  title: string
+  subtitle: string
+  headline?: string
+  detail?: string
+  /** Where the headline links to. */
+  href?: string
+  rows: TargetDotsRow[]
+  target: number
+  /** The right end of the scale. Values past it sit at the end. */
+  max: number
+  /** The footnote that names the target, like "Dashed line: 2% target". */
+  targetLabel?: string
+  /** Rows past the target stand out. When false, rows under the target stand out instead. Defaults to true. */
+  higherIsWorse?: boolean
+}
+```
+
+### target-dots/graphite — Graphite
+
+One row per item: name and value on top, then a dot on a 0-to-max line with a thin stem from zero and a dashed ink target line through every row. Rows past the target turn red with the name and value in full ink; the rest stay blue and muted.
+
+- Tags: light, compact, flat, dot-plot, target
+- Typeface: SF Pro (load it in your app; the component inherits the font)
+- Use when: Rates against one shared target, like drop or denial rates; Light cards where only the rows past target should be loud
+- Avoid when: Dark interfaces; Values with no shared target
+- Add: `npx kaaru add target-dots/graphite`
+
+## Dot strips (`dot-strip`)
+
+Dots on one even axis, sized by volume, with the worst one called out.
+
+```ts
+export type StripDot = {
+  id: string
+  name: string
+  /** Where the dot sits on the axis, in the axis unit. */
+  value: number
+  /** Volume behind the dot. Bigger weight, bigger dot. */
+  weight?: number
+  /** The called-out dot. When no dot sets it, the one with the largest value is called out. */
+  focus?: boolean
+}
+
+export type DotStripProps = {
+  title: string
+  subtitle: string
+  headline?: string
+  /** A short note beside the headline, like "+31 s vs the fastest". */
+  aside?: string
+  detail?: string
+  /** Where the headline links to. */
+  href?: string
+  dots: StripDot[]
+  /** The value at the right end of the axis. The left end is 0. */
+  axisMax: number
+  ticks: { at: number; label: string }[]
+}
+```
+
+### dot-strip/graphite — Graphite
+
+The worst item as a 28px headline with a short note beside it, then every item as a dot on one even axis with plain tick labels. Dot size follows volume; only the worst dot is solid red, the rest pale blue with a blue ring.
+
+- Tags: light, compact, flat, dot-plot, hairline
+- Typeface: SF Pro (load it in your app; the component inherits the font)
+- Use when: Wait or answer times across sites, where a slow, busy site should stand out; Short cards with one headline figure
+- Avoid when: Dark interfaces; Many items close together, where dots overlap
+- Add: `npx kaaru add dot-strip/graphite`
 
 ## Donut charts (`chart-donut`)
 
@@ -4025,16 +4253,6 @@ Share of a whole drawn as one segmented bar of grainy pastel gradients (lime, pe
 - Use when: Dark dashboards splitting a total across two to six people, places or outcomes; When a ring would feel too technical
 - Avoid when: Light interfaces; When a true ring shape is required next to other donuts
 - Add: `npx kaaru add chart-donut/airtime`
-
-### chart-donut/graphite — Graphite
-
-Share of a whole as one row of twenty rounded squares instead of a ring, grouped by part, with each part's count and share written underneath. Parts step down by fill weight: solid blue, mid blue, pale blue, an outlined square, red hatching, then charcoal.
-
-- Tags: light, comfortable, flat, waffle, neutral
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Two to six parts of a total where the counts matter as much as the shares; Wide, short cards where a ring would waste space
-- Avoid when: Dark interfaces; Parts too small to earn a square of their own
-- Add: `npx kaaru add chart-donut/graphite`
 
 ### chart-donut/hookflash — Hookflash
 
@@ -4176,6 +4394,51 @@ A thin segmented ring on a midnight card, its parts split by small gaps in worki
 - Avoid when: More than six parts; Light-only pages where a midnight card would jar
 - Add: `npx kaaru add chart-donut/whisper`
 
+## Tallies (`tally`)
+
+One square per item, filled by status, with counts and one call to action.
+
+```ts
+export type TallyStatus = {
+  id: string
+  label: string
+  /** The count written under the squares. Counted from `items` when left out. */
+  count?: string
+  /** How the status fills its squares. Defaults by order: solid, outline, alert. */
+  style?: "solid" | "outline" | "alert"
+}
+
+export type TallyItem = {
+  id: string
+  /** The `id` of one of `statuses`. */
+  status: string
+  /** Shown when the square is hovered. */
+  title: string
+}
+
+export type TallyProps = {
+  title: string
+  subtitle: string
+  headline?: string
+  detail?: string
+  items: TallyItem[]
+  /** In the order the squares are grouped. */
+  statuses: TallyStatus[]
+  cta?: { label: string; href?: string }
+  onCta?: () => void
+}
+```
+
+### tally/graphite — Graphite
+
+Every item as one rounded square grouped by status: solid blue, outlined blue, then solid red. A 28px headline leads, the counts sit underneath with small swatches, and one underlined link points at the item that needs a new plan.
+
+- Tags: light, compact, flat, waffle, neutral
+- Typeface: SF Pro (load it in your app; the component inherits the font)
+- Use when: A log of fixes, actions or tickets where each item's outcome matters; Light cards where the one item that failed should be the only loud thing
+- Avoid when: Dark interfaces; More than about twenty items, where squares get too thin
+- Add: `npx kaaru add tally/graphite`
+
 ## Route maps (`route-map`)
 
 A hub and every route out of it, on a map that keeps distance and bearing true.
@@ -4234,9 +4497,26 @@ export type HeatmapProps = {
   /** values[row][column] */
   values: number[][]
   unit?: string
+  /** A figure that leads the card, like "8 hours". */
+  headline?: string
+  /** One line under the headline. */
+  detail?: string
+  /** Fixed bands instead of shares of the largest value: three ascending edges in the values' unit make four bands, each with a label. */
+  bands?: { edges: [number, number, number]; labels: [string, string, string, string] }
+  /** Cells under this value are problem cells and get a red outline. */
+  alertBelow?: number
+  /** Cells with no value, as [row, column] pairs. Drawn as a dashed outline. */
+  missing?: [number, number][]
+  /** What a missing cell means, like "Closed". */
+  missingLabel?: string
+  /** Links for the row names, in the order of `rows`. */
+  rowHrefs?: string[]
+  /** Full names for the columns, shown on hover. */
+  columnTitles?: string[]
 }
 
 const hours = ["8a", "9a", "10a", "11a", "12p", "1p", "2p", "3p", "4p", "5p", "6p"]
+const hourTitles = ["8 am", "9 am", "10 am", "11 am", "12 pm", "1 pm", "2 pm", "3 pm", "4 pm", "5 pm", "6 pm"]
 const shape = [0.3, 0.7, 0.95, 1, 0.8, 0.65, 0.85, 0.9, 0.75, 0.5, 0.25]
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 const dayScale = [0.9, 1, 0.95, 1.05, 0.8]
@@ -4244,11 +4524,11 @@ const dayScale = [0.9, 1, 0.95, 1.05, 0.8]
 
 ### heatmap/graphite — Graphite
 
-Small rounded cells in four blues by their share of the busiest cell, rows down the side and columns across, with the busiest cell outlined in red and leading as a 28px headline. The legend names each band's range.
+Small rounded cells in four blues, rows down the side and columns across. With fixed bands and an alert line, every cell under it is pale with a red outline so the gaps show as a pattern; otherwise the busiest cell is outlined in red and leads as a 28px headline. Missing cells are dashed and row names can link out.
 
 - Tags: light, compact, flat, heatmap, banded
 - Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Busy hours by day, or any grid where the peak is the story; Light dashboards with compact cards
+- Use when: Busy hours by day, or any grid where the gaps or the peak are the story; Light dashboards with compact cards
 - Avoid when: Dark interfaces; Grids where small differences between cells matter
 - Add: `npx kaaru add heatmap/graphite`
 
@@ -4300,6 +4580,12 @@ export type Lane = {
   leftAt?: number
   /** Until when a late join is still fine. */
   graceUntil?: number
+  /** Which side of the call the lane is; tells two kinds of lanes apart by color. */
+  tone?: "primary" | "secondary"
+  /** Free-text status shown in place of the status label, e.g. "Joined 12 min late". */
+  statusText?: string
+  /** Names this lane's grace period in the legend, e.g. "Carrier grace 10 min". */
+  graceLabel?: string
 }
 
 export type LaneTimelineProps = {
@@ -4312,28 +4598,95 @@ export type LaneTimelineProps = {
   now?: number
   lanes: Lane[]
   statusLabels: { on: string; late: string; missed: string; done: string }
+  /**
+   * Extra marks for variants that keep a plain look by default: the hatch for time owed past grace, the
+   * dot where a lane left, and the now line. Variants that always draw them ignore this.
+   */
+  marks?: { owed?: boolean; leave?: boolean; now?: boolean }
 }
 ```
 
-### lane-timeline/graphite — Graphite
-
-Lanes on one shared time axis, each with a small blue ring on the left that fills with time present and shows the minutes. The time present is a comet tail fading in from the join, with breadcrumbs at every tick it stayed through and a ringed head where it is now or where it left. An ink notch marks when the lane was due, a dashed bracket its grace period, and red hatching the lateness owed. Late and missing lanes stand in full ink and strong blue; the rest stay quiet.
-
-- Tags: light, comfortable, flat, hairline, timeline, comet
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: Who joined a call, shift or session and when, against when they were expected; A handful of lanes where the ones that need a look should stand out by weight, not color
-- Avoid when: Dark interfaces; Many lanes or long ranges, where a full Gantt chart fits better
-- Add: `npx kaaru add lane-timeline/graphite`
-
 ### lane-timeline/linen — Linen
 
-Lanes on one time axis over soft gray tracks: a dashed white band for each grace period, an ink tick where the lane was due, a blue bar for time present with a ringed dot at the join and a hollow dot where it left, fine hatching for time owed past grace, and a soft blue now playhead.
+Lanes on one time axis: a dashed white band for each grace period, an ink tick where the lane was expected, a solid bar for time present in blue or light blue by side with a ringed join dot, a free-text status per lane and a legend naming each grace period.
 
 - Tags: light, comfortable, flat, hairline, soft, timeline
 - Typeface: Geist (load it in your app; the component inherits the font)
 - Use when: Who joined a call, shift or session and when, against when they were expected; A handful of lanes on a light, calm dashboard
 - Avoid when: Dark interfaces; Many lanes or long ranges, where a full Gantt chart fits better
 - Add: `npx kaaru add lane-timeline/linen`
+
+## Trail boards (`trail-board`)
+
+One lane per row: the value against its target, a trail of past values, and an age ring.
+
+```ts
+export type TrailRow = {
+  id: string
+  name: string
+  href?: string
+  /** How far along the row is, like month 14 of 36. `label` sits inside the ring; `title` is read out and shown on hover. */
+  ring: { value: number; max: number; label: string; title?: string }
+  /** A short line under the name, like the main lever. `quiet` mutes it. */
+  sub?: { label: string; icon?: IconSvgElement; quiet?: boolean }
+  value: number
+  target: number
+  /** Past values, oldest first. */
+  trail: number[]
+  valueLabel: string
+  gapLabel: string
+  /** Rows that need attention get full color and a bold name. */
+  attention?: boolean
+}
+
+export type TrailBoardProps = {
+  title: string
+  subtitle: string
+  /** Scale labels; a faint grid line is drawn at each. */
+  axis: { value: number; label: string }[]
+  min: number
+  max: number
+  /** A note above the ring column, like "Ring: month of a 36-month ramp". */
+  ringHint?: string
+  /** The four-item key in the card header: trail, now, short of target, target. */
+  legend?: { trail: string; now: string; short: string; target: string }
+  rows: TrailRow[]
+}
+
+const pct = (v: number) => `${Math.round(v * 100)}%`
+const pts = (v: number) => `${v > 0.005 ? "+" : ""}${Math.round(v * 100)} pts`
+const row = (
+  id: string,
+  name: string,
+  month: number,
+  value: number,
+  target: number,
+  trail: number[],
+  sub: TrailRow["sub"],
+): TrailRow => ({
+  id,
+  name,
+  href: `#${id}`,
+  ring: { value: month, max: 36, label: String(month), title: `Month ${month} since launch` },
+  sub,
+  value,
+  target,
+  trail,
+  valueLabel: pct(value),
+  gapLabel: pts(value - target),
+  attention: value - target < -0.03,
+})
+```
+
+### trail-board/graphite — Graphite
+
+One lane per row on a shared scale: fading breadcrumbs and a soft tail for past values, a ringed head for now, an ink notch for the target and red hatching for what is still short. An age ring, the name and a lever with its icon lead each row; rows link out with a soft hover.
+
+- Tags: light, comfortable, flat, hairline, timeline, comet
+- Typeface: SF Pro (load it in your app; the component inherits the font)
+- Use when: Sites, markets or teams against a ramp or adoption target, furthest behind first; Wide cards where pace and gap should read together
+- Avoid when: Dark interfaces; More than about ten rows
+- Add: `npx kaaru add trail-board/graphite`
 
 ## Gauges (`gauge`)
 
@@ -4373,16 +4726,6 @@ Near-black card with a thick lime half-ring, a dotted outer scale that lights up
 - Use when: A dark band of money or quality cards at the foot of a light dashboard; One share or score that should feel like an instrument
 - Avoid when: All-light pages with no dark section; Scores with letters, since the dot numerals draw digits only
 - Add: `npx kaaru add gauge/busylamp`
-
-### gauge/graphite — Graphite
-
-One score as a thin pale blue ring that fills clockwise from the top in solid blue, the figure in the middle. A short ink notch crosses the ring where good starts, and when the score falls short the missing stretch is hatched in red. A caption and a small key sit beside it.
-
-- Tags: light, comfortable, flat, ring, hatched
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: One score against a good threshold; Light cards where the shortfall should show as a mark, not a color change
-- Avoid when: Dark interfaces; Scores without a meaningful maximum
-- Add: `npx kaaru add gauge/graphite`
 
 ### gauge/hookflash — Hookflash
 
@@ -4488,6 +4831,12 @@ export type MeterProps = {
   caption?: string
   /** Positions (in value units) of tick marks such as alert thresholds. */
   marks?: number[]
+  /** Where the plan says the value should be by now (in value units), drawn as a dashed marker. */
+  planned?: number
+  /** Names the planned marker, e.g. "Pace for today: 7,600 min". */
+  plannedLabel?: string
+  /** The value needs a look, e.g. it is off the planned pace. */
+  attention?: boolean
 }
 ```
 
@@ -4573,11 +4922,11 @@ A pill capacity bar whose warm gradient (yellow, orange, coral) runs hotter as i
 
 ### meter/linen — Linen
 
-A white tile with name and reading on one line, a thin blue bar on a gray track and each mark as a dashed ink line standing proud of it. Past a mark the fill turns deep blue.
+A white tile: the name over a firm reading, a thin blue bar on a gray track and a dashed ink marker where the plan says the value should be by now, named in a quiet line underneath.
 
 - Tags: light, comfortable, flat, hairline, soft, threshold
 - Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Allowances and limits on light, calm dashboards; When an alert threshold needs to be visible on the bar
+- Use when: Allowances and limits on light, calm dashboards; When progress needs to read against where the plan says it should be today
 - Avoid when: Dark interfaces; Many meters stacked tightly, where the tile frame adds noise
 - Add: `npx kaaru add meter/linen`
 
@@ -4735,16 +5084,6 @@ A tiny barcode of thin rounded gray bars that fills its container, the latest ba
 - Avoid when: Smooth continuous data where a line reads better; Dark surfaces
 - Add: `npx kaaru add sparkline/backhaul`
 
-### sparkline/graphite — Graphite
-
-A gray label over the latest figure in ink, then one light blue line from a hollow gray start dot to a solid dot for now, blue when the trend is good and red when it is not.
-
-- Tags: light, compact, flat, minimal
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: A trend next to a figure in a table cell, a tile or a list row
-- Avoid when: Dark interfaces; When the exact shape of the history matters
-- Add: `npx kaaru add sparkline/graphite`
-
 ### sparkline/hookflash — Hookflash
 
 A plain burnt-ink trend line with round joins, a thin figure beside it and a flame knob with an ink ring on the latest point.
@@ -4764,16 +5103,6 @@ A quiet gray hairline that ends in a solid black dot (red when the trend goes th
 - Use when: Light tiles and table rows that need a hint of trend; When the number should stay louder than the line
 - Avoid when: Dark interfaces; When readers need values or axes
 - Add: `npx kaaru add sparkline/keepalive`
-
-### sparkline/linen — Linen
-
-A white tile with caption and a firm latest value with a direction arrow, over a full-width blue trace ending in a dot and a faint dashed line at the first reading.
-
-- Tags: light, comfortable, flat, hairline, soft, trace
-- Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Light dashboards that pair a figure with its recent shape; Narrow cards, since the trace takes the container's width
-- Avoid when: Dark interfaces; When the exact values along the trace matter
-- Add: `npx kaaru add sparkline/linen`
 
 ### sparkline/multiplex — Multiplex
 
@@ -4895,16 +5224,6 @@ export type VerdictProps = {
 }
 ```
 
-### verdict/graphite — Graphite
-
-The verdict as a frameless page header: the answer as a 26px semibold title, the reason in one softer 15px line, and the one recommended action as a red button at the end with a quiet underlined text link beside it and a small muted eyebrow.
-
-- Tags: light, comfortable, flat, neutral, two-line
-- Typeface: SF Pro (load it in your app; the component inherits the font)
-- Use when: The top of a page that leads with its answer and one action; Pages where the verdict replaces the page title
-- Avoid when: Verdicts that must show their tone by color (tone is not shown); Placing the verdict inside a card grid
-- Add: `npx kaaru add verdict/graphite`
-
 ### verdict/linen — Linen
 
 The page's first card: a faint eyebrow, one firm 19px medium sentence, a gray line of why, and a deep blue pill with an underlined text link beside it; tone changes the surface (hatched blue, a light blue wash, an outline or plain white) instead of using red or green.
@@ -4914,38 +5233,6 @@ The page's first card: a faint eyebrow, one firm 19px medium sentence, a gray li
 - Use when: Stating the answer at the top of an operations page before any figure; Pages that have one recommended action and one quieter alternative
 - Avoid when: Dark interfaces; Alerts that must be read as errors with a strong color
 - Add: `npx kaaru add verdict/linen`
-
-## Dialogs (`dialog`)
-
-Confirm a decision before it happens.
-
-```ts
-export type DialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  title: string
-  description: string
-  confirmLabel: string
-  cancelLabel?: string
-  tone?: "default" | "critical"
-  onConfirm?: () => void
-  /**
-   * "modal" (default) uses the native <dialog> top layer.
-   * "inline" renders the panel in place, for previews and docs.
-   */
-  presentation?: "modal" | "inline"
-}
-```
-
-### dialog/linen — Linen
-
-A white hairline box with 16px corners set high over a soft ink scrim: the question and its consequence lead, and the footer pairs a ghost cancel with a deep blue pill, or an ink pill when the step can't be undone. No red anywhere.
-
-- Tags: light, comfortable, flat, hairline, neutral, pill
-- Typeface: Geist (load it in your app; the component inherits the font)
-- Use when: Confirming a decision in a light operations app before it happens; Products that show stakes by weight and fill instead of traffic-light colors
-- Avoid when: Dark interfaces; Confirmations that need a form; use a drawer instead
-- Add: `npx kaaru add dialog/linen`
 
 ## Empty states (`empty-state`)
 

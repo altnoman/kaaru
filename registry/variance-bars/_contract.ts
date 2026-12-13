@@ -5,6 +5,8 @@ export type VarianceRow = {
   value: number
   /** Optional context, e.g. the row's share of the total, shown as text. */
   detail?: string
+  /** The row's data is out of date; its bar is shown muted, never hidden. */
+  stale?: boolean
 }
 
 export type VarianceBarsProps = {
@@ -24,7 +26,7 @@ export const sample: VarianceBarsProps = {
     { label: "Support", value: 2.1, detail: "41% of calls" },
     { label: "Billing", value: -1.2, detail: "12% of calls" },
     { label: "Onboarding", value: 4.8, detail: "8% of calls" },
-    { label: "After hours", value: -3.5, detail: "5% of calls" },
+    { label: "After hours", value: -3.5, detail: "5% of calls · feed 3 h old", stale: true },
   ],
   labels: { behind: "Behind target", ahead: "Ahead of target" },
   threshold: 1.5,

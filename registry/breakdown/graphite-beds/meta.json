@@ -1,0 +1,32 @@
+{
+  "title": "Graphite progress",
+  "description": "Everything planned on one 12px bar: what is done as one solid block, then one outlined block per row for what is still to come, largest first and hatched in blue. The two totals sit under the ends.",
+  "useWhen": [
+    "Done against planned, with the rows still to come shown block by block",
+    "Short cards with a headline figure"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Rows that need their names visible without hovering"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "progress",
+      "outlined"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 172
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

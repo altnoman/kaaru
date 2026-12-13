@@ -1,0 +1,35 @@
+{
+  "title": "Linen",
+  "description": "A white card holding one line of evidence: white figure tiles with a firm value, faint unit and a quiet note or arrowed change, a fixed 132 by 40 blue trend with a dashed target line and caption, and hairline rules between groups.",
+  "useWhen": [
+    "A metric against its target, with its recent weeks and a few related figures beside it",
+    "Light, calm dashboards where figures sit as small white tiles"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "When the trend needs axes or exact values along it"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "soft",
+      "trace"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 334
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

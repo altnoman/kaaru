@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "The worst item as a 28px headline with a short note beside it, then every item as a dot on one even axis with plain tick labels. Dot size follows volume; only the worst dot is solid red, the rest pale blue with a blue ring.",
+  "useWhen": [
+    "Wait or answer times across sites, where a slow, busy site should stand out",
+    "Short cards with one headline figure"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Many items close together, where dots overlap"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "dot-plot",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 182
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

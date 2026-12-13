@@ -1,13 +1,13 @@
 {
   "title": "Graphite",
-  "description": "A plain feed on hairline rows: small gray context first with the figure in a pill at the end, then the item in full ink with its action as a small gray button, red when the row is critical. The pill carries state by fill weight alone: solid ink, outline or soft gray.",
+  "description": "A plain log on gray hairlines inside a white card with 14px corners: each row leads with small gray context and a status pill (solid ink when urgent, an outline to watch, soft gray otherwise), then the item in full ink and a second gray line for what changed.",
   "useWhen": [
-    "A short list of items that need a look, each with one figure",
-    "Light, gray interfaces that avoid green, amber and red badges"
+    "Logs of actions or incidents with a status and a before-to-after line",
+    "Light dashboards where state should read by fill weight, not color"
   ],
   "avoidWhen": [
     "Dark interfaces",
-    "Long tables with many columns"
+    "Lists where each row needs its own button or a figure on the end"
   ],
   "tags": {
     "theme": "light",
@@ -23,7 +23,7 @@
   ],
   "preview": {
     "width": 520,
-    "height": 442
+    "height": 535
   },
   "source": "client project",
   "fonts": [

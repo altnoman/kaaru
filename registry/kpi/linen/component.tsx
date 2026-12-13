@@ -4,30 +4,12 @@ import { ArrowDownRight01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-i
 
 import type { KpiProps } from "../_contract"
 
-/** History as a thin blue line that ends in a dot. */
-function Spark({ values, label }: { values: number[]; label: string }) {
-  if (values.length < 2) return null
-  const w = 84
-  const h = 24
-  const min = Math.min(...values)
-  const span = Math.max(...values) - min || 1
-  const pts = values.map((v, i) => [(i / (values.length - 1)) * (w - 4) + 2, h - 3 - ((v - min) / span) * (h - 6)])
-  const d = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ")
-  const last = pts[pts.length - 1]
-  return (
-    <svg role="img" aria-label={label} viewBox={`0 0 ${w} ${h}`} width={w} height={h} {...stylex.props(s.spark)}>
-      <path d={d} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" />
-      <circle cx={last[0]} cy={last[1]} r={2.4} fill="currentColor" />
-    </svg>
-  )
-}
-
 /**
  * A labelled figure on a white tile: caption on top, a firm number with its unit, then the change and
  * what it is measured against. Change is shown by arrow and weight, never by green or red: bad news is
  * set in medium ink, good news in regular ink.
  */
-export function Kpi({ label, value, unit, delta, upIsGood = true, comparison, trend }: KpiProps) {
+export function Kpi({ label, value, unit, delta, upIsGood = true, comparison }: KpiProps) {
   const flat = Math.abs(delta) < 0.05
   const up = delta > 0
   const good = flat ? null : up === upIsGood
@@ -36,7 +18,6 @@ export function Kpi({ label, value, unit, delta, upIsGood = true, comparison, tr
     <section {...stylex.props(s.tile)}>
       <div {...stylex.props(s.top)}>
         <h2 {...stylex.props(s.label)}>{label}</h2>
-        {trend?.length ? <Spark values={trend} label={`${label}, last ${trend.length} readings`} /> : null}
       </div>
       <p {...stylex.props(s.value)}>
         {value}
@@ -76,7 +57,6 @@ const s = stylex.create({
   },
   top: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, minWidth: 0 },
   label: { margin: 0, fontSize: 12.5, fontWeight: 500, color: "#5E6673", lineHeight: 1.3, minWidth: 0 },
-  spark: { display: "block", flexShrink: 0, color: "#3284F6", overflow: "visible" },
   value: {
     margin: 0,
     marginTop: 4,

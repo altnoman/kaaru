@@ -1,9 +1,9 @@
 {
   "title": "Linen",
-  "description": "A white tile with name and reading on one line, a thin blue bar on a gray track and each mark as a dashed ink line standing proud of it. Past a mark the fill turns deep blue.",
+  "description": "A white tile: the name over a firm reading, a thin blue bar on a gray track and a dashed ink marker where the plan says the value should be by now, named in a quiet line underneath.",
   "useWhen": [
     "Allowances and limits on light, calm dashboards",
-    "When an alert threshold needs to be visible on the bar"
+    "When progress needs to read against where the plan says it should be today"
   ],
   "avoidWhen": [
     "Dark interfaces",
@@ -23,8 +23,8 @@
     "@stylexjs/stylex"
   ],
   "preview": {
-    "width": 320,
-    "height": 142
+    "width": 300,
+    "height": 123
   },
   "source": "client project",
   "fonts": [

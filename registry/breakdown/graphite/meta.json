@@ -1,0 +1,32 @@
+{
+  "title": "Graphite",
+  "description": "One full-height 40px column per row, split into shares with the first part at the base and the last on top, red hatching for the part to watch. The called-out column stays in full color while the rest fade back. No column labels; a legend underneath.",
+  "useWhen": [
+    "Share of each row by two to four parts, where one row leaning on the top part is the story",
+    "Narrow cards with a headline figure"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Rows that need their names visible"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "columns",
+      "hatched"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 200
+  },
+  "source": "client project",
+  "fonts": [
+    "SF Pro"
+  ]
+}

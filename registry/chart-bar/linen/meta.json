@@ -1,8 +1,8 @@
 {
   "title": "Linen",
-  "description": "Horizontal share bars: name, a soft rounded gray track and the figure with its share of the total. The bar the story is about fills blue, the rest light blue; on phones each bar drops under its name.",
+  "description": "Horizontal bars on a soft rounded track: the name with a quiet line under it, a blue fill, a thin ink tick for the previous period, and the figure set firm at the end with its change. A small legend names the bar and the tick.",
   "useWhen": [
-    "Ranked categories on light, calm dashboards",
+    "Ranked categories against the previous period on light, calm dashboards",
     "Long labels that would not fit under vertical columns"
   ],
   "avoidWhen": [
@@ -23,8 +23,8 @@
     "@stylexjs/stylex"
   ],
   "preview": {
-    "width": 560,
-    "height": 458
+    "width": 520,
+    "height": 408
   },
   "source": "client project",
   "fonts": [

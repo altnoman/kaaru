@@ -1,9 +1,9 @@
 {
   "title": "Graphite",
-  "description": "A frosted white navigation bar with a gray pill button and the person's photo, over a bold 30px large title and one muted line, with no hairline under the bar.",
+  "description": "A frosted white phone bar with the app's mark at the start, the current workspace as a centered gray pill with an up-down glyph, and the person's photo at the end, over a bold 30px large title and one muted line.",
   "useWhen": [
-    "Phone screens of light operations apps",
-    "Screens with one quick action and the signed-in person up top"
+    "Phone screens of an app with several workspaces, where the pill opens a switcher",
+    "Light, calm iOS-style screens"
   ],
   "avoidWhen": [
     "Dark interfaces",

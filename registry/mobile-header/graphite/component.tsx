@@ -1,37 +1,48 @@
 "use client"
 
 import * as stylex from "@stylexjs/stylex"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { UnfoldMoreIcon } from "@hugeicons/core-free-icons"
 
 import type { MobileHeaderProps } from "../_contract"
 
 /**
- * A frosted white navigation bar with a gray pill button and the person's photo, over a bold 30px
- * large title and one muted line. No hairline under the bar; the blur carries it.
+ * A frosted white navigation bar: the app's mark at the start, the current workspace as a gray pill
+ * with an up-down glyph in the middle, the person's photo at the end. Under it a bold 30px large title
+ * and one muted line. No hairline under the bar; the blur carries it.
  */
-export function MobileHeader({ title, subtitle, user, action, onAction }: MobileHeaderProps) {
+export function MobileHeader({ title, subtitle, user, action, onAction, brand, switcher, onSwitch }: MobileHeaderProps) {
   return (
-    <header {...stylex.props(styles.root)}>
-      <div {...stylex.props(styles.bar)}>
-        {action ? (
-          <button type="button" onClick={onAction} {...stylex.props(styles.pill)}>
+    <header {...stylex.props(s.root)}>
+      <div {...stylex.props(s.phoneBar)}>
+        {brand?.logo ? (
+          <img src={brand.logo} alt={brand.name} width={28} height={28} {...stylex.props(s.mark)} />
+        ) : (
+          <span aria-hidden {...stylex.props(s.markSpace)} />
+        )}
+        {switcher ? (
+          <button type="button" onClick={onSwitch} aria-haspopup="dialog" {...stylex.props(s.phoneSwitch)}>
+            <span>{switcher.label}</span>
+            <HugeiconsIcon icon={UnfoldMoreIcon} size={14} aria-hidden />
+          </button>
+        ) : action ? (
+          <button type="button" onClick={onAction} {...stylex.props(s.phoneSwitch)}>
             {action}
           </button>
-        ) : (
-          <span />
-        )}
-        <img src={user.avatar} alt={user.name} width={30} height={30} {...stylex.props(styles.avatar)} />
+        ) : null}
+        <img src={user.avatar} alt={user.name} width={30} height={30} {...stylex.props(s.avatar)} />
       </div>
-      <div {...stylex.props(styles.titles)}>
-        <h1 {...stylex.props(styles.title)}>{title}</h1>
-        {subtitle ? <p {...stylex.props(styles.sub)}>{subtitle}</p> : null}
+      <div {...stylex.props(s.titles)}>
+        <h1 {...stylex.props(s.title)}>{title}</h1>
+        {subtitle ? <p {...stylex.props(s.sub)}>{subtitle}</p> : null}
       </div>
     </header>
   )
 }
 
-const styles = stylex.create({
+const s = stylex.create({
   root: { boxSizing: "border-box", width: "100%", backgroundColor: "#FFFFFF", color: "#1C1C1F", fontFamily: "inherit" },
-  bar: {
+  phoneBar: {
     position: "sticky",
     top: 0,
     zIndex: 1,
@@ -45,11 +56,15 @@ const styles = stylex.create({
     backgroundColor: "rgba(255, 255, 255, 0.88)",
     backdropFilter: "blur(16px)",
   },
-  pill: {
+  mark: { display: "block", width: 28, height: 28, borderRadius: 7, flexShrink: 0 },
+  markSpace: { width: 28, height: 28, flexShrink: 0 },
+  phoneSwitch: {
     display: "inline-flex",
     alignItems: "center",
     gap: 4,
+    minWidth: 0,
     height: 32,
+    margin: 0,
     paddingBlock: 0,
     paddingInline: 12,
     borderWidth: 0,
@@ -59,6 +74,7 @@ const styles = stylex.create({
     font: "inherit",
     fontSize: 14,
     fontWeight: 600,
+    whiteSpace: "nowrap",
     cursor: "pointer",
     outlineColor: "#1C1C1F",
     outlineOffset: 2,
