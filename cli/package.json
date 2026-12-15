@@ -1,6 +1,6 @@
 {
   "name": "kaaru",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Add Kaaru components to your project. A component library for AI agents: many looks per part, one set of props.",
   "author": "Rakibul Islam (https://rakibulism.space)",
   "license": "Apache-2.0",

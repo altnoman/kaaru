@@ -9,6 +9,8 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### Unreleased
 
+### 0.3.1 · 2026-12-15
+
 - The CLI and `kaaru mcp` read the catalog at https://kaaru.rakibulism.space, the catalog's new address.
 
 ### 0.3.0 · 2026-12-13
