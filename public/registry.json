@@ -1,7 +1,7 @@
 {
   "name": "kaaru",
   "version": "2026.12.15",
-  "variantCount": 448,
+  "variantCount": 454,
   "categoryCount": 60,
   "familyCount": 26,
   "license": "Apache-2.0",
@@ -45,7 +45,16 @@
     {
       "id": "hookflash",
       "title": "Hookflash",
-      "count": 19,
+      "count": 20,
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "id": "busylamp",
+      "title": "Busylamp",
+      "count": 18,
       "themes": [
         "dark",
         "light"
@@ -57,6 +66,14 @@
       "count": 18,
       "themes": [
         "dark",
+        "light"
+      ]
+    },
+    {
+      "id": "multiplex",
+      "title": "Multiplex",
+      "count": 18,
+      "themes": [
         "light"
       ]
     },
@@ -88,28 +105,11 @@
       ]
     },
     {
-      "id": "busylamp",
-      "title": "Busylamp",
-      "count": 17,
-      "themes": [
-        "dark",
-        "light"
-      ]
-    },
-    {
       "id": "huntgroup",
       "title": "Huntgroup",
       "count": 17,
       "themes": [
         "dark",
-        "light"
-      ]
-    },
-    {
-      "id": "multiplex",
-      "title": "Multiplex",
-      "count": 17,
-      "themes": [
         "light"
       ]
     },
@@ -157,17 +157,9 @@
       ]
     },
     {
-      "id": "backhaul",
-      "title": "Backhaul",
-      "count": 15,
-      "themes": [
-        "light"
-      ]
-    },
-    {
       "id": "crossbar",
       "title": "Crossbar",
-      "count": 15,
+      "count": 16,
       "themes": [
         "dark",
         "light"
@@ -176,6 +168,22 @@
     {
       "id": "dialtone",
       "title": "Dialtone",
+      "count": 16,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "backhaul",
+      "title": "Backhaul",
+      "count": 15,
+      "themes": [
+        "light"
+      ]
+    },
+    {
+      "id": "loopback",
+      "title": "Loopback",
       "count": 15,
       "themes": [
         "light"
@@ -194,14 +202,6 @@
       "id": "trunkcall",
       "title": "Trunkcall",
       "count": 15,
-      "themes": [
-        "light"
-      ]
-    },
-    {
-      "id": "loopback",
-      "title": "Loopback",
-      "count": 14,
       "themes": [
         "light"
       ]
@@ -13412,6 +13412,256 @@
       "description": "The card on file drawn as a real card: last four digits, expiry and network.",
       "props": "export type PaymentCardProps = {\n  /** The last four digits of the card number. */\n  last4: string\n  /** Expiry as printed on the card, e.g. \"12/26\". */\n  expires: string\n  /** The network name printed on the card. Defaults to \"VISA\". */\n  network?: string\n  /** The words above the expiry. Defaults to \"Valid thru\". */\n  expiresLabel?: string\n  /** Drawn width in px; the height follows the card's 1.586 ratio. Each variant has its own default. */\n  width?: number\n  /** Read out instead of the drawn text, e.g. \"Visa ending 4421, expires December 2026\". */\n  label?: string\n}",
       "variants": [
+        {
+          "id": "payment-card/busylamp",
+          "family": "busylamp",
+          "familyTitle": "Busylamp",
+          "title": "Busylamp",
+          "description": "The near-black money card as a card: a charcoal chip whose contacts are lime ticks, the amber lamp beside a gray contactless mark, the number and expiry in light dot-matrix numerals with masked digits as dim single lamps, and the network in heavy type. Draws at any width; below 100px only the last group of dots stays.",
+          "useWhen": [
+            "Showing the card on file in a dark band of billing cards on a light dashboard",
+            "Billing pages already using the dot-matrix balance card"
+          ],
+          "avoidWhen": [
+            "All-light pages with no dark section",
+            "Expiry formats with letters, since the dot numerals draw digits and the slash only"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "dot-matrix",
+              "lime-accent",
+              "card"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 460,
+            "height": 220
+          },
+          "source": "busylamp",
+          "fonts": [
+            "Urbanist"
+          ],
+          "accents": [
+            "#e4f24a",
+            "#f5a524"
+          ],
+          "add": "npx kaaru add payment-card/busylamp"
+        },
+        {
+          "id": "payment-card/crossbar",
+          "family": "crossbar",
+          "familyTitle": "Crossbar",
+          "title": "Crossbar",
+          "description": "Crossbar's hero gradient as card stock, electric blue through cyan to pale yellow: a frosted white chip, the contactless mark on a frosted disc, the masked number big and light in white, the expiry on a frosted white pill and the network name on a black pill. Draws at any width; below 100px only the last group of dots stays.",
+          "useWhen": [
+            "Showing the card on file as one loud object on an otherwise quiet dashboard",
+            "When a picture of the card says more than a 'Visa ending 4421' line"
+          ],
+          "avoidWhen": [
+            "Pages that already have a colorful hero",
+            "Card brands other than a printed network name; there is no logo slot"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "pill",
+              "gradient",
+              "rounded",
+              "card"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 320,
+            "height": 220
+          },
+          "source": "crossbar",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [
+            "#0135fd",
+            "#35cffa",
+            "#f2e58c"
+          ],
+          "add": "npx kaaru add payment-card/crossbar"
+        },
+        {
+          "id": "payment-card/dialtone",
+          "family": "dialtone",
+          "familyTitle": "Dialtone",
+          "title": "Dialtone",
+          "description": "A card in Dialtone's amber mesh gradient with its white line-art dial drawn across the top, a line-drawn chip, an ink contactless mark, the masked number in thin type, the expiry under its label and the network name in light, spaced capitals. Draws at any width; below 100px only the last group of dots stays.",
+          "useWhen": [
+            "Showing the card on file on a warm, light overview next to the Dialtone balance tile",
+            "When a picture of the card says more than a 'Visa ending 4421' line"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Card brands other than a printed network name; there is no logo slot"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "gradient",
+              "line-art",
+              "thin-type",
+              "card"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 320,
+            "height": 220
+          },
+          "source": "dialtone",
+          "fonts": [
+            "Urbanist"
+          ],
+          "accents": [
+            "#dda54f"
+          ],
+          "add": "npx kaaru add payment-card/dialtone"
+        },
+        {
+          "id": "payment-card/hookflash",
+          "family": "hookflash",
+          "familyTitle": "Hookflash",
+          "title": "Hookflash",
+          "description": "A frosted warm glass card: Hookflash's dotted dial arc hung from the top right corner around the contactless mark with the flame knob and its two dot eyes, a white chip and contactless mark drawn in burnt ink, the masked number big and thin, the expiry under its label and the network name in the heavy uppercase title type. Draws at any width; below 100px only the last group of dots stays.",
+          "useWhen": [
+            "Showing the card on file on a warm, gradient-backed dashboard next to the Hookflash balance card",
+            "When a picture of the card says more than a 'Visa ending 4421' line"
+          ],
+          "avoidWhen": [
+            "Dark or plain white pages, where the glass has nothing to frost",
+            "Card brands other than a printed network name; there is no logo slot"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "warm",
+              "glass",
+              "thin-type",
+              "playful",
+              "card"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 320,
+            "height": 220
+          },
+          "source": "hookflash",
+          "fonts": [
+            "Urbanist",
+            "Doto"
+          ],
+          "accents": [
+            "#ff8a5c",
+            "#ffc24b"
+          ],
+          "add": "npx kaaru add payment-card/hookflash"
+        },
+        {
+          "id": "payment-card/loopback",
+          "family": "loopback",
+          "familyTitle": "Loopback",
+          "title": "Loopback",
+          "description": "The one loud surface as a card: electric-blue stock with a hatched panel down the right edge topped by a lime cap, a lime chip with ink contacts, a white contactless mark, the number in light figures after pale dot groups, the expiry under a pale label and the network in white. Draws at any width; below 100px only the last group of dots stays.",
+          "useWhen": [
+            "Showing the card on file on an otherwise monochrome page that needs one focal object",
+            "Billing pages already using the electric-blue balance card"
+          ],
+          "avoidWhen": [
+            "Pages that already have a strong accent color",
+            "Long lists of cards, where a text row per card is easier to scan"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "electric-blue",
+              "hatched",
+              "card"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 460,
+            "height": 220
+          },
+          "source": "loopback",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [
+            "#e2ff4d",
+            "#012fff"
+          ],
+          "add": "npx kaaru add payment-card/loopback"
+        },
+        {
+          "id": "payment-card/multiplex",
+          "family": "multiplex",
+          "familyTitle": "Multiplex",
+          "title": "Multiplex",
+          "description": "The acid-yellow block as a card: an olive chip and contactless mark in ink hairlines, ink dot groups before big thin last four figures, a tick ruler with a tall tick each seventh, the expiry with a small raised year, and the network in a square ink tag. Draws at any width; below 100px only one dot group stays.",
+          "useWhen": [
+            "Showing the card on file on a warm, mostly white page that has room for one loud block",
+            "Billing pages already using the acid-yellow balance card"
+          ],
+          "avoidWhen": [
+            "Interfaces where yellow means warning",
+            "Pages that already have another loud yellow block"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "acid-yellow",
+              "card",
+              "hairline"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 460,
+            "height": 220
+          },
+          "source": "multiplex",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [
+            "#d2d51c"
+          ],
+          "add": "npx kaaru add payment-card/multiplex"
+        },
         {
           "id": "payment-card/tieline",
           "family": "tieline",

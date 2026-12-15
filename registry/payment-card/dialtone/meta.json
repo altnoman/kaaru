@@ -1,0 +1,17 @@
+{
+  "title": "Dialtone",
+  "description": "A card in Dialtone's amber mesh gradient with its white line-art dial drawn across the top, a line-drawn chip, an ink contactless mark, the masked number in thin type, the expiry under its label and the network name in light, spaced capitals. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing the card on file on a warm, light overview next to the Dialtone balance tile",
+    "When a picture of the card says more than a 'Visa ending 4421' line"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Card brands other than a printed network name; there is no logo slot"
+  ],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "gradient", "line-art", "thin-type", "card"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 320, "height": 220 },
+  "source": "dialtone",
+  "fonts": ["Urbanist"]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Hookflash",
+  "description": "A frosted warm glass card: Hookflash's dotted dial arc hung from the top right corner around the contactless mark with the flame knob and its two dot eyes, a white chip and contactless mark drawn in burnt ink, the masked number big and thin, the expiry under its label and the network name in the heavy uppercase title type. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing the card on file on a warm, gradient-backed dashboard next to the Hookflash balance card",
+    "When a picture of the card says more than a 'Visa ending 4421' line"
+  ],
+  "avoidWhen": [
+    "Dark or plain white pages, where the glass has nothing to frost",
+    "Card brands other than a printed network name; there is no logo slot"
+  ],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "warm", "glass", "thin-type", "playful", "card"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 320, "height": 220 },
+  "source": "hookflash",
+  "fonts": ["Urbanist", "Doto"]
+}

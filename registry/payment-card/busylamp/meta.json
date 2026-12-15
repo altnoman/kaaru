@@ -1,0 +1,17 @@
+{
+  "title": "Busylamp",
+  "description": "The near-black money card as a card: a charcoal chip whose contacts are lime ticks, the amber lamp beside a gray contactless mark, the number and expiry in light dot-matrix numerals with masked digits as dim single lamps, and the network in heavy type. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing the card on file in a dark band of billing cards on a light dashboard",
+    "Billing pages already using the dot-matrix balance card"
+  ],
+  "avoidWhen": [
+    "All-light pages with no dark section",
+    "Expiry formats with letters, since the dot numerals draw digits and the slash only"
+  ],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "dot-matrix", "lime-accent", "card"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 460, "height": 220 },
+  "source": "busylamp",
+  "fonts": ["Urbanist"]
+}

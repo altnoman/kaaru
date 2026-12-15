@@ -1,0 +1,17 @@
+{
+  "title": "Crossbar",
+  "description": "Crossbar's hero gradient as card stock, electric blue through cyan to pale yellow: a frosted white chip, the contactless mark on a frosted disc, the masked number big and light in white, the expiry on a frosted white pill and the network name on a black pill. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing the card on file as one loud object on an otherwise quiet dashboard",
+    "When a picture of the card says more than a 'Visa ending 4421' line"
+  ],
+  "avoidWhen": [
+    "Pages that already have a colorful hero",
+    "Card brands other than a printed network name; there is no logo slot"
+  ],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "gradient", "rounded", "card"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 320, "height": 220 },
+  "source": "crossbar",
+  "fonts": ["Outfit"]
+}
