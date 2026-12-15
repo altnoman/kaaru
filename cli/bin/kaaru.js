@@ -14,7 +14,7 @@ import { isAbsolute, join, resolve } from "node:path"
 import { addComponents } from "../lib/add.js"
 import { rank } from "../lib/tools.js"
 
-const DEFAULT_REGISTRY = "https://kaaru-components-lib.vercel.app"
+const DEFAULT_REGISTRY = "https://kaaru.rakibulism.space"
 
 const argv = process.argv.slice(2)
 const flags = {}

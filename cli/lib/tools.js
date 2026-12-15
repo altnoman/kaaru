@@ -6,7 +6,7 @@
 //   ctx.loadItem(id)          → r/<category>/<variant>.json
 //   ctx.addComponents(opts)   → writes files (local stdio server only; leave it out for read-only)
 
-export const SITE = "https://kaaru-components-lib.vercel.app"
+export const SITE = "https://kaaru.rakibulism.space"
 export const ID_PATTERN = /^[a-z0-9-]+\/[a-z0-9-]+$/
 
 // Same ranking as the catalog's search: every word must match somewhere, titles and word starts

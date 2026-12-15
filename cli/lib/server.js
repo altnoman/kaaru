@@ -9,7 +9,7 @@ import { INSTRUCTIONS, kaaruTools } from "./tools.js"
  */
 export function createKaaruServer(ctx, { version }) {
   const server = new McpServer(
-    { name: "kaaru", title: "Kaaru components", version, websiteUrl: "https://kaaru-components-lib.vercel.app" },
+    { name: "kaaru", title: "Kaaru components", version, websiteUrl: "https://kaaru.rakibulism.space" },
     { capabilities: { tools: {} }, instructions: INSTRUCTIONS },
   )
   for (const tool of kaaruTools(ctx)) {

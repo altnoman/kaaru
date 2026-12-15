@@ -17,7 +17,7 @@ export const fullBleed = new Set(["sidebar"])
 export const addCommand = (id: string) => `npx kaaru add ${id}`
 
 /** Remote and local ways for an agent to reach Kaaru over MCP. */
-export const MCP_URL = "https://kaaru-components-lib.vercel.app/mcp"
+export const MCP_URL = "https://kaaru.rakibulism.space/mcp"
 
 // The parts that say most about a look at a glance, in the order a mini preview shows them.
 const SHOWCASE = ["kpi", "chart-bar", "chart-line", "table", "list", "card", "stat-row", "chart-area", "gauge", "meter"]

@@ -13,7 +13,7 @@ const categoryList = JSON.parse(readFileSync(join(reg, "categories.json"), "utf8
 
 // Every file served for `npx kaaru add` keeps its attribution in the user's project.
 const LICENSE = "Apache-2.0"
-const SITE = "https://kaaru-components-lib.vercel.app"
+const SITE = "https://kaaru.rakibulism.space"
 // The library is versioned by the day it was built (YYYY.MM.DD, UTC). Components ship on every
 // deploy, so the date says when the catalog last changed. The CLI has its own semver.
 const LIBRARY_VERSION = new Date().toISOString().slice(0, 10).replaceAll("-", ".")
@@ -183,7 +183,7 @@ const llms = [
   "",
   "Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.",
   "",
-  "MCP: connect `https://kaaru-components-lib.vercel.app/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru-components-lib.vercel.app/connect",
+  "MCP: connect `https://kaaru.rakibulism.space/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru.rakibulism.space/connect",
   "",
   `Library version ${LIBRARY_VERSION}: ${variants.length} variants in ${categories.length} categories. The version is the build date; check it to see if the catalog changed.`,
   "",

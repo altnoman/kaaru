@@ -1,5 +1,5 @@
 // Kaaru's remote MCP endpoint (Streamable HTTP). Connect with:
-//   claude mcp add --transport http kaaru https://kaaru-components-lib.vercel.app/mcp
+//   claude mcp add --transport http kaaru https://kaaru.rakibulism.space/mcp
 import { mcpHandler } from "@/lib/mcp/server"
 
 export const dynamic = "force-dynamic"

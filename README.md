@@ -6,11 +6,11 @@ Components for AI agents.
 
 Every part (sidebar, table, line chart…) comes in many looks that share one set of props. An agent reads the manifest, picks the look that fits the brief, and adds it with one command. Because every variant in a category takes the same props, swapping one look for another never touches the data.
 
-Live catalog: **https://kaaru-components-lib.vercel.app** · CLI on npm: [`kaaru`](https://www.npmjs.com/package/kaaru) · GitHub Packages: [`@rakibulism/kaaru`](https://github.com/users/rakibulism/packages/npm/package/kaaru)
+Live catalog: **https://kaaru.rakibulism.space** · CLI on npm: [`kaaru`](https://www.npmjs.com/package/kaaru) · GitHub Packages: [`@rakibulism/kaaru`](https://github.com/users/rakibulism/packages/npm/package/kaaru)
 
 ## How an agent uses it
 
-1. Read [`/llms.txt`](https://kaaru-components-lib.vercel.app/llms.txt) (one page) or [`/registry.json`](https://kaaru-components-lib.vercel.app/registry.json) (machine-readable) on the catalog site.
+1. Read [`/llms.txt`](https://kaaru.rakibulism.space/llms.txt) (one page) or [`/registry.json`](https://kaaru.rakibulism.space/registry.json) (machine-readable) on the catalog site.
 2. Pick a variant by its tags (light or dark, density, style) and its "use when" notes.
 3. Add it:
 
@@ -25,14 +25,14 @@ That copies each component and its category's props into `components/kaaru/<cate
 Kaaru is also an MCP server, so an agent can search, read and add components as tools:
 
 ```bash
-claude mcp add --transport http kaaru https://kaaru-components-lib.vercel.app/mcp
+claude mcp add --transport http kaaru https://kaaru.rakibulism.space/mcp
 ```
 
 ```bash
 claude mcp add kaaru -- npx -y kaaru mcp
 ```
 
-The first is remote and read-only; the second runs locally and can write files. Setup for 21 agents, editors and apps (Grok Build/Cursor, VS Code, Devin Desktop/Windsurf, Zed, JetBrains, Codex, Gemini CLI, Cline, Claude Desktop, ChatGPT and more), with one-click installs, is at **https://kaaru-components-lib.vercel.app/connect**.
+The first is remote and read-only; the second runs locally and can write files. Setup for 21 agents, editors and apps (Grok Build/Cursor, VS Code, Devin Desktop/Windsurf, Zed, JetBrains, Codex, Gemini CLI, Cline, Claude Desktop, ChatGPT and more), with one-click installs, is at **https://kaaru.rakibulism.space/connect**.
 
 ## What's in the library
 

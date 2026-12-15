@@ -4,7 +4,7 @@ Add Kaaru components to your project with one command.
 
 Kaaru is a component library for AI agents. Each part of an interface (sidebar, top bar, KPI tile, table, gauge, heatmap and 18 more categories) comes in many looks that all take the same props. An agent, or you, picks the look that fits and copies it in. Swapping one look for another never touches your data.
 
-Browse every component: **https://kaaru-components-lib.vercel.app** · Source: [github.com/rakibulism/kaaru](https://github.com/rakibulism/kaaru)
+Browse every component: **https://kaaru.rakibulism.space** · Source: [github.com/rakibulism/kaaru](https://github.com/rakibulism/kaaru)
 
 ## Use
 
@@ -51,7 +51,7 @@ Agents that speak the Model Context Protocol can browse and add components direc
 With nothing to install, connect to the catalog's read-only endpoint:
 
 ```bash
-claude mcp add --transport http kaaru https://kaaru-components-lib.vercel.app/mcp
+claude mcp add --transport http kaaru https://kaaru.rakibulism.space/mcp
 ```
 
 Or run the server locally on stdio, which can also write components into your project:
@@ -65,14 +65,14 @@ claude mcp add kaaru -- npx -y kaaru mcp
 Most clients take this in their MCP config (`mcp.json`, `mcp_config.json`, settings):
 
 ```json
-{ "mcpServers": { "kaaru": { "url": "https://kaaru-components-lib.vercel.app/mcp" } } }
+{ "mcpServers": { "kaaru": { "url": "https://kaaru.rakibulism.space/mcp" } } }
 ```
 
 ```json
 { "mcpServers": { "kaaru": { "command": "npx", "args": ["-y", "kaaru", "mcp"] } } }
 ```
 
-Keys differ in a few tools: Gemini CLI uses `httpUrl`, Cline wants `"type": "streamableHttp"`, Roo Code `"type": "streamable-http"`, Zed `context_servers`, opencode `mcp.servers` and Codex TOML. The exact setup for 21 tools, including Grok Build (Cursor), VS Code, Devin Desktop (Windsurf), Zed, JetBrains, Codex, Gemini CLI, Copilot CLI, Cline, Claude Desktop, ChatGPT and LM Studio, with one-click installs where the tool has them, is at https://kaaru-components-lib.vercel.app/connect.
+Keys differ in a few tools: Gemini CLI uses `httpUrl`, Cline wants `"type": "streamableHttp"`, Roo Code `"type": "streamable-http"`, Zed `context_servers`, opencode `mcp.servers` and Codex TOML. The exact setup for 21 tools, including Grok Build (Cursor), VS Code, Devin Desktop (Windsurf), Zed, JetBrains, Codex, Gemini CLI, Copilot CLI, Cline, Claude Desktop, ChatGPT and LM Studio, with one-click installs where the tool has them, is at https://kaaru.rakibulism.space/connect.
 
 `kaaru mcp` takes `--registry` (or `KAARU_REGISTRY`) like the other commands, and `--dir` to change the default folder for `add_components`.
 
@@ -93,7 +93,7 @@ Keys differ in a few tools: Gemini CLI uses `httpUrl`, Cline wants `"type": "str
 
 ## For agents
 
-Read https://kaaru-components-lib.vercel.app/llms.txt for every category's props and every variant's look, tags and "use when" notes. The same data is in `/registry.json`, and the MCP server above serves it as tools.
+Read https://kaaru.rakibulism.space/llms.txt for every category's props and every variant's look, tags and "use when" notes. The same data is in `/registry.json`, and the MCP server above serves it as tools.
 
 ## License
 

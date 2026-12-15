@@ -5,7 +5,7 @@
   "categoryCount": 59,
   "familyCount": 26,
   "license": "Apache-2.0",
-  "homepage": "https://kaaru-components-lib.vercel.app",
+  "homepage": "https://kaaru.rakibulism.space",
   "description": "Components for AI agents: many styled variants per component, one set of props per category.",
   "add": "npx kaaru add <category>/<variant>",
   "families": [
