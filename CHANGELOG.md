@@ -9,6 +9,8 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### Unreleased
 
+- The CLI and `kaaru mcp` read the catalog at https://kaaru.rakibulism.space, the catalog's new address.
+
 ### 0.3.0 · 2026-12-13
 
 - New `kaaru mcp`: an MCP server on stdio for agents (`claude mcp add kaaru -- npx -y kaaru mcp`). Its tools list categories and looks, search with the same ranking as `kaaru search`, show a variant's details and props, return its code, and `add_components` writes variants into the project like `kaaru add` and returns the install command. The catalog serves the same tools, read-only, at https://kaaru-components-lib.vercel.app/mcp.
