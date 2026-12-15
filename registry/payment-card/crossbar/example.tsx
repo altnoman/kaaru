@@ -1,7 +1,24 @@
-import { sample } from "../_contract"
+import * as stylex from "@stylexjs/stylex"
+
+import { paymentCardBrands, sample } from "../_contract"
 import { PaymentCard } from "./component"
 
-/** The card at its own 280px. */
+/** Every brand, on the page as before. */
 export default function Example() {
-  return <PaymentCard {...sample} />
+  return (
+    <div {...stylex.props(styles.canvas)}>
+      {paymentCardBrands.map((brand) => (
+        <PaymentCard key={brand} {...sample} brand={brand} label={undefined} width={240} />
+      ))}
+    </div>
+  )
 }
+
+const styles = stylex.create({
+  canvas: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "flex-start",
+    gap: 16,
+  },
+})

@@ -1,0 +1,35 @@
+{
+  "title": "Patchbay",
+  "description": "Patchbay's deep violet tile as a card: an orchid glow in the lower corner, overlapping hairline spheres with faint meridians and a hot-pink dot where they meet, a hairline glass chip and contactless mark, the masked number in thin type and the brand in white: a thin VISA, an AMEX hairline capsule, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.",
+  "useWhen": [
+    "Showing the card on file on a light, glassy dashboard next to Patchbay's violet and teal tiles",
+    "Picking or confirming a payment method where the brand should read at a glance"
+  ],
+  "avoidWhen": [
+    "Dark interfaces, where the violet tile loses its edge",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "violet",
+      "hairline",
+      "thin-type",
+      "card"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 544,
+    "height": 533
+  },
+  "source": "patchbay",
+  "fonts": [
+    "Urbanist"
+  ]
+}

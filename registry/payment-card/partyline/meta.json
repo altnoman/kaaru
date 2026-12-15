@@ -1,0 +1,17 @@
+{
+  "title": "Partyline",
+  "description": "A near-black card that separates by value, not lines: a lighter diagonal band over the stock, a graphite chip, thin light numerals ending in Partyline's small green tick, and the brand in warm white: VISA in heavy italic, AMEX in an outlined tag, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing the card on file on a dark billing or payment-method screen",
+    "Dark dashboards that already use Partyline's raised tiles"
+  ],
+  "avoidWhen": [
+    "Light pages, where the near-black card reads as a hole",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "card", "thin-type", "green-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 540, "height": 520 },
+  "source": "partyline",
+  "fonts": ["Urbanist"]
+}

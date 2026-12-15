@@ -1,0 +1,17 @@
+{
+  "title": "Compass",
+  "description": "The hub-centered map as a card: white stock with a hairline, dashed distance rings and faint spokes spreading from a red diamond hub in the corner, a compass bezel's ticks along the bottom edge with N in red, a hairline chip, the contactless mark, and the number, expiry and brand mark in ink. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing the card on file in a light, precise operations or travel console",
+    "Next to a route map or other hairline, map-like UI"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "map", "card"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 540, "height": 530 },
+  "source": "client project",
+  "fonts": ["Geist"]
+}

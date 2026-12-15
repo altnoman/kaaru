@@ -1,0 +1,35 @@
+{
+  "title": "Keepalive",
+  "description": "A big-radius white card for Keepalive's soft gray canvas: the chip on a pale raised tile, bold ink numerals, a contactless mark, and the warm yellow-to-coral capacity bar along the bottom edge. Brands in ink: VISA in heavy italic, AMEX in the black count chip, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Light dashboards on a soft gray canvas",
+    "Billing pages that already use Keepalive's white tiles and warm meters"
+  ],
+  "avoidWhen": [
+    "White pages, where the white card loses its edge",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "card",
+      "rounded",
+      "warm-bar"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 540,
+    "height": 530
+  },
+  "source": "keepalive",
+  "fonts": [
+    "Urbanist"
+  ]
+}

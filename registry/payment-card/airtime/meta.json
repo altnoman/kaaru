@@ -1,0 +1,17 @@
+{
+  "title": "Airtime",
+  "description": "Airtime's lime-to-butter gradient as a card with squircle corners: a charcoal chip with lime contacts, the contactless mark in ink, masked digits as outlined usage dots, the last four and the expiry in dot-matrix figures, and the brand mark in ink, Amex in the ink-and-lime tag. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing the card on file in a consumer top-up or wallet screen",
+    "Dark pages that want one bright, friendly object"
+  ],
+  "avoidWhen": [
+    "Strict, neutral admin interfaces",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["gradient", "dot-matrix", "pastel", "squircle", "card"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 540, "height": 530 },
+  "source": "airtime",
+  "fonts": ["Outfit", "Doto"]
+}

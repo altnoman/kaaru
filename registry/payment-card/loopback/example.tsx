@@ -1,14 +1,15 @@
 import * as stylex from "@stylexjs/stylex"
 
-import { sample } from "../_contract"
+import { paymentCardBrands, sample } from "../_contract"
 import { PaymentCard } from "./component"
 
-/** The card on Loopback's pale gray page: at its own 280px and small, as it sits in a billing row. */
+/** Every brand on Loopback's pale gray page. */
 export default function Example() {
   return (
     <div {...stylex.props(styles.canvas)}>
-      <PaymentCard {...sample} />
-      <PaymentCard {...sample} width={96} />
+      {paymentCardBrands.map((brand) => (
+        <PaymentCard key={brand} {...sample} brand={brand} label={undefined} width={240} />
+      ))}
     </div>
   )
 }
@@ -17,7 +18,7 @@ const styles = stylex.create({
   canvas: {
     display: "flex",
     flexWrap: "wrap",
-    alignItems: "flex-end",
+    alignItems: "flex-start",
     gap: 16,
     padding: 20,
     borderRadius: 4,

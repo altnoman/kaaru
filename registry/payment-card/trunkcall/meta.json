@@ -1,0 +1,35 @@
+{
+  "title": "Trunkcall",
+  "description": "Trunkcall's soft lime wallet as a card: faint dashed gridlines over the lime stock, a cream chip drawn in deep olive ink, the masked number in thin type and a sage glass tray along the bottom holding the expiry and the brand in ink: a heavy italic VISA, an AMEX ink pill with lime letters, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.",
+  "useWhen": [
+    "Showing the card on file on a light Trunkcall dashboard, next to its balance or billing widgets",
+    "Picking or confirming a payment method where the brand should read at a glance"
+  ],
+  "avoidWhen": [
+    "Long lists of cards, where a text row per card is easier to scan",
+    "Brand-accurate checkout pages that must show each network's official colors"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "lime",
+      "card",
+      "tray",
+      "rounded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 544,
+    "height": 533
+  },
+  "source": "trunkcall",
+  "fonts": [
+    "Manrope"
+  ]
+}

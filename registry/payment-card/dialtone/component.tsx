@@ -1,5 +1,17 @@
 import * as stylex from "@stylexjs/stylex"
-import type { PaymentCardProps } from "../_contract"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { AppleIcon, GoogleIcon, PaypalIcon } from "@hugeicons/core-free-icons"
+import type { PaymentCardBrand, PaymentCardProps } from "../_contract"
+
+/** Read-out names for the aria-label. */
+const NAMES: Record<PaymentCardBrand, string> = {
+  visa: "Visa",
+  mastercard: "Mastercard",
+  amex: "American Express",
+  applepay: "Apple Pay",
+  googlepay: "Google Pay",
+  paypal: "PayPal",
+}
 
 /** The card's own drawing is 280px wide; every size below is that drawing's px, scaled by the width. */
 const BASE = 280
@@ -13,12 +25,13 @@ const LINE = "rgba(255,255,255,.85)"
 export function PaymentCard({
   last4,
   expires,
-  network = "VISA",
+  brand = "visa",
+  network,
   expiresLabel = "Valid thru",
   width = BASE,
   label,
 }: PaymentCardProps) {
-  const read = label ?? `${network} ending ${last4}, ${expiresLabel.toLowerCase()} ${expires}`
+  const read = label ?? `${network ?? NAMES[brand]} ending ${last4}, ${expiresLabel.toLowerCase()} ${expires}`
   return (
     <span role="img" aria-label={read} {...stylex.props(s.card, s.size(width))}>
       <svg viewBox="0 0 280 177" preserveAspectRatio="xMidYMid slice" aria-hidden="true" {...stylex.props(s.art)}>
@@ -56,7 +69,30 @@ export function PaymentCard({
           <span {...stylex.props(s.expLabel)}>{expiresLabel}</span>
           <span {...stylex.props(s.expValue)}>{expires}</span>
         </span>
-        <span {...stylex.props(s.network)}>{network}</span>
+        {network ? (
+          <span {...stylex.props(s.network)}>{network}</span>
+        ) : brand === "amex" ? (
+          <span {...stylex.props(s.network)}><span {...stylex.props(s.amex)}>AMEX</span></span>
+        ) : brand === "visa" ? (
+          <span {...stylex.props(s.network)}>VISA</span>
+        ) : brand === "mastercard" ? (
+          <span {...stylex.props(s.network)}>
+            <svg viewBox="0 0 32 20" width={(18.7 * 1.6 * width) / BASE} height={(18.7 * width) / BASE} fill="currentColor" style={{ display: "block" }}>
+              <circle cx="10" cy="10" r="10" />
+              <circle cx="22" cy="10" r="10" fillOpacity="0.55" />
+            </svg>
+          </span>
+        ) : (
+          <span {...stylex.props(s.network)}>
+            <HugeiconsIcon
+              icon={brand === "paypal" ? PaypalIcon : brand === "applepay" ? AppleIcon : GoogleIcon}
+              size={(19 * width) / BASE}
+              color="currentColor"
+              strokeWidth={1.2}
+            />
+            <span {...stylex.props(s.word)}>{brand === "paypal" ? "PayPal" : "Pay"}</span>
+          </span>
+        )}
       </span>
     </span>
   )
@@ -98,5 +134,7 @@ const s = stylex.create({
   exp: { display: "grid", gap: "calc(3 * var(--card-u))", lineHeight: 1 },
   expLabel: { fontSize: "calc(10 * var(--card-u))", fontWeight: 400, whiteSpace: "nowrap", color: "rgba(20,22,26,.72)" },
   expValue: { fontSize: "calc(15 * var(--card-u))", fontWeight: 300, letterSpacing: "0.02em", fontVariantNumeric: "tabular-nums" },
-  network: { fontSize: "calc(20 * var(--card-u))", fontWeight: 300, lineHeight: 1, letterSpacing: "0.08em" },
+  network: { display: "inline-flex", alignItems: "center", gap: "calc(4 * var(--card-u))", fontSize: "calc(20 * var(--card-u))", fontWeight: 300, lineHeight: 1, letterSpacing: "0.08em" },
+  word: { fontSize: "calc(17 * var(--card-u))", letterSpacing: "0.04em" },
+  amex: { display: "inline-flex", alignItems: "center", height: "calc(20 * var(--card-u))", paddingInline: "calc(6 * var(--card-u))", borderRadius: "calc(6 * var(--card-u))", borderWidth: "max(1px, calc(1 * var(--card-u)))", borderStyle: "solid", borderColor: "#14161a", fontSize: "calc(12 * var(--card-u))", fontWeight: 400, letterSpacing: "0.14em" },
 })

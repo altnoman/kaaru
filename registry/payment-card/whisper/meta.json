@@ -1,0 +1,36 @@
+{
+  "title": "Whisper",
+  "description": "A borderless white card for Whisper's mist canvas: a mist chip, quiet ink numerals, a row of Whisper's tiny stems beside the contactless mark with the peak in sky blue, and the brand in ink: VISA in heavy italic, AMEX in a soft gray pill, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Calm light dashboards on a mist canvas",
+    "Showing the card on file next to a billing summary"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "card",
+      "rounded",
+      "stems",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 540,
+    "height": 530
+  },
+  "source": "whisper",
+  "fonts": [
+    "Figtree"
+  ]
+}

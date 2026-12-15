@@ -312,13 +312,32 @@ import Ex_list_wallboard from "@/registry/list/wallboard/example"
 import Ex_list_wallboard_queues from "@/registry/list/wallboard-queues/example"
 import Ex_list_whisper from "@/registry/list/whisper/example"
 import Ex_credentials_tieline from "@/registry/credentials/tieline/example"
+import Ex_payment_card_airtime from "@/registry/payment-card/airtime/example"
+import Ex_payment_card_backhaul from "@/registry/payment-card/backhaul/example"
 import Ex_payment_card_busylamp from "@/registry/payment-card/busylamp/example"
+import Ex_payment_card_compass from "@/registry/payment-card/compass/example"
 import Ex_payment_card_crossbar from "@/registry/payment-card/crossbar/example"
 import Ex_payment_card_dialtone from "@/registry/payment-card/dialtone/example"
+import Ex_payment_card_graphite from "@/registry/payment-card/graphite/example"
 import Ex_payment_card_hookflash from "@/registry/payment-card/hookflash/example"
+import Ex_payment_card_huntgroup from "@/registry/payment-card/huntgroup/example"
+import Ex_payment_card_keepalive from "@/registry/payment-card/keepalive/example"
+import Ex_payment_card_linen from "@/registry/payment-card/linen/example"
 import Ex_payment_card_loopback from "@/registry/payment-card/loopback/example"
 import Ex_payment_card_multiplex from "@/registry/payment-card/multiplex/example"
+import Ex_payment_card_offhook from "@/registry/payment-card/offhook/example"
+import Ex_payment_card_partyline from "@/registry/payment-card/partyline/example"
+import Ex_payment_card_patchbay from "@/registry/payment-card/patchbay/example"
+import Ex_payment_card_pickup from "@/registry/payment-card/pickup/example"
+import Ex_payment_card_ratedeck from "@/registry/payment-card/ratedeck/example"
+import Ex_payment_card_ringback from "@/registry/payment-card/ringback/example"
+import Ex_payment_card_sidetone from "@/registry/payment-card/sidetone/example"
+import Ex_payment_card_switchboard from "@/registry/payment-card/switchboard/example"
+import Ex_payment_card_tandem from "@/registry/payment-card/tandem/example"
 import Ex_payment_card_tieline from "@/registry/payment-card/tieline/example"
+import Ex_payment_card_trunkcall from "@/registry/payment-card/trunkcall/example"
+import Ex_payment_card_wallboard from "@/registry/payment-card/wallboard/example"
+import Ex_payment_card_whisper from "@/registry/payment-card/whisper/example"
 import Ex_alert_board_tieline from "@/registry/alert-board/tieline/example"
 import Ex_action_queue_linen from "@/registry/action-queue/linen/example"
 import Ex_deadline_strip_linen from "@/registry/deadline-strip/linen/example"
@@ -548,7 +567,7 @@ export const families: Family[] = [
   {
     "id": "linen",
     "title": "Linen",
-    "count": 26,
+    "count": 27,
     "themes": [
       "light"
     ],
@@ -570,6 +589,7 @@ export const families: Family[] = [
       "kpi",
       "figure-strip",
       "table",
+      "payment-card",
       "action-queue",
       "deadline-strip",
       "step-progress",
@@ -588,7 +608,7 @@ export const families: Family[] = [
   {
     "id": "graphite",
     "title": "Graphite",
-    "count": 24,
+    "count": 25,
     "themes": [
       "light"
     ],
@@ -610,6 +630,7 @@ export const families: Family[] = [
       "stat-row",
       "table",
       "list",
+      "payment-card",
       "chart-line",
       "chart-bar",
       "breakdown",
@@ -624,7 +645,7 @@ export const families: Family[] = [
   {
     "id": "switchboard",
     "title": "Switchboard",
-    "count": 21,
+    "count": 22,
     "themes": [
       "dark"
     ],
@@ -648,6 +669,7 @@ export const families: Family[] = [
       "balance",
       "table",
       "list",
+      "payment-card",
       "chart-bar",
       "chart-stacked",
       "chart-donut",
@@ -694,6 +716,143 @@ export const families: Family[] = [
     ]
   },
   {
+    "id": "keepalive",
+    "title": "Keepalive",
+    "count": 19,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "filter-bar",
+      "quick-actions",
+      "kpi",
+      "balance",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "partyline",
+    "title": "Partyline",
+    "count": 19,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "heatmap",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "tandem",
+    "title": "Tandem",
+    "count": 19,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "payment-card",
+      "chart-line",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "wallboard",
+    "title": "Wallboard",
+    "count": 19,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "payment-card",
+      "chart-line",
+      "chart-bar",
+      "chart-donut",
+      "gauge",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
     "id": "busylamp",
     "title": "Busylamp",
     "count": 18,
@@ -728,8 +887,8 @@ export const families: Family[] = [
     ]
   },
   {
-    "id": "keepalive",
-    "title": "Keepalive",
+    "id": "huntgroup",
+    "title": "Huntgroup",
     "count": 18,
     "themes": [
       "dark",
@@ -737,7 +896,6 @@ export const families: Family[] = [
     ],
     "densities": [
       "comfortable",
-      "compact",
       "roomy"
     ],
     "categories": [
@@ -748,16 +906,15 @@ export const families: Family[] = [
       "mobile-header",
       "tab-bar",
       "tabs",
-      "filter-bar",
       "quick-actions",
       "kpi",
-      "balance",
+      "table",
       "list",
-      "chart-bar",
+      "payment-card",
       "chart-stacked",
       "chart-donut",
-      "meter",
-      "sparkline"
+      "gauge",
+      "meter"
     ]
   },
   {
@@ -794,139 +951,9 @@ export const families: Family[] = [
     ]
   },
   {
-    "id": "partyline",
-    "title": "Partyline",
-    "count": 18,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "balance",
-      "table",
-      "list",
-      "chart-bar",
-      "chart-stacked",
-      "heatmap",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "tandem",
-    "title": "Tandem",
-    "count": 18,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "live-now",
-      "table",
-      "list",
-      "chart-line",
-      "chart-bar",
-      "chart-stacked",
-      "chart-donut",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "wallboard",
-    "title": "Wallboard",
-    "count": 18,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "kpi",
-      "live-now",
-      "table",
-      "list",
-      "chart-line",
-      "chart-bar",
-      "chart-donut",
-      "gauge",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "huntgroup",
-    "title": "Huntgroup",
-    "count": 17,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "table",
-      "list",
-      "chart-stacked",
-      "chart-donut",
-      "gauge",
-      "meter"
-    ]
-  },
-  {
     "id": "offhook",
     "title": "Offhook",
-    "count": 17,
+    "count": 18,
     "themes": [
       "dark",
       "light"
@@ -949,6 +976,7 @@ export const families: Family[] = [
       "balance",
       "table",
       "list",
+      "payment-card",
       "chart-bar",
       "chart-stacked",
       "chart-donut",
@@ -958,7 +986,7 @@ export const families: Family[] = [
   {
     "id": "patchbay",
     "title": "Patchbay",
-    "count": 17,
+    "count": 18,
     "themes": [
       "light"
     ],
@@ -979,6 +1007,7 @@ export const families: Family[] = [
       "live-now",
       "table",
       "list",
+      "payment-card",
       "chart-stacked",
       "chart-donut",
       "gauge",
@@ -989,7 +1018,7 @@ export const families: Family[] = [
   {
     "id": "ringback",
     "title": "Ringback",
-    "count": 17,
+    "count": 18,
     "themes": [
       "dark",
       "light"
@@ -1011,6 +1040,7 @@ export const families: Family[] = [
       "balance",
       "table",
       "list",
+      "payment-card",
       "chart-bar",
       "chart-stacked",
       "heatmap",
@@ -1021,7 +1051,7 @@ export const families: Family[] = [
   {
     "id": "sidetone",
     "title": "Sidetone",
-    "count": 17,
+    "count": 18,
     "themes": [
       "dark"
     ],
@@ -1043,6 +1073,7 @@ export const families: Family[] = [
       "kpi",
       "table",
       "list",
+      "payment-card",
       "chart-bar",
       "chart-stacked",
       "gauge",
@@ -1053,7 +1084,7 @@ export const families: Family[] = [
   {
     "id": "whisper",
     "title": "Whisper",
-    "count": 17,
+    "count": 18,
     "themes": [
       "dark",
       "light"
@@ -1075,9 +1106,40 @@ export const families: Family[] = [
       "live-now",
       "table",
       "list",
+      "payment-card",
       "chart-bar",
       "chart-stacked",
       "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "backhaul",
+    "title": "Backhaul",
+    "count": 16,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact"
+    ],
+    "categories": [
+      "sidebar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "quick-actions",
+      "kpi",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "gauge",
       "meter",
       "sparkline"
     ]
@@ -1146,30 +1208,63 @@ export const families: Family[] = [
     ]
   },
   {
-    "id": "backhaul",
-    "title": "Backhaul",
-    "count": 15,
+    "id": "ratedeck",
+    "title": "Ratedeck",
+    "count": 16,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "trunkcall",
+    "title": "Trunkcall",
+    "count": 16,
     "themes": [
       "light"
     ],
     "densities": [
       "comfortable",
-      "compact"
+      "compact",
+      "roomy"
     ],
     "categories": [
-      "sidebar",
+      "top-bar",
       "header",
       "card",
       "drawer",
-      "mobile-header",
       "tab-bar",
-      "quick-actions",
+      "tabs",
       "kpi",
+      "balance",
       "table",
       "list",
-      "chart-bar",
+      "payment-card",
       "chart-stacked",
-      "gauge",
+      "chart-donut",
       "meter",
       "sparkline"
     ]
@@ -1205,69 +1300,9 @@ export const families: Family[] = [
     ]
   },
   {
-    "id": "ratedeck",
-    "title": "Ratedeck",
-    "count": 15,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "live-now",
-      "table",
-      "list",
-      "chart-bar",
-      "chart-stacked",
-      "chart-donut",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "trunkcall",
-    "title": "Trunkcall",
-    "count": 15,
-    "themes": [
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "tab-bar",
-      "tabs",
-      "kpi",
-      "balance",
-      "table",
-      "list",
-      "chart-stacked",
-      "chart-donut",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
     "id": "airtime",
     "title": "Airtime",
-    "count": 13,
+    "count": 14,
     "themes": [
       "dark"
     ],
@@ -1288,6 +1323,7 @@ export const families: Family[] = [
       "balance",
       "table",
       "list",
+      "payment-card",
       "chart-bar",
       "chart-donut"
     ]
@@ -1295,7 +1331,7 @@ export const families: Family[] = [
   {
     "id": "pickup",
     "title": "Pickup",
-    "count": 13,
+    "count": 14,
     "themes": [
       "dark",
       "light"
@@ -1316,6 +1352,7 @@ export const families: Family[] = [
       "kpi",
       "live-now",
       "list",
+      "payment-card",
       "chart-bar",
       "chart-donut",
       "gauge"
@@ -1324,7 +1361,7 @@ export const families: Family[] = [
   {
     "id": "compass",
     "title": "Compass",
-    "count": 1,
+    "count": 2,
     "themes": [
       "light"
     ],
@@ -1332,6 +1369,7 @@ export const families: Family[] = [
       "comfortable"
     ],
     "categories": [
+      "payment-card",
       "route-map"
     ]
   }
@@ -1915,15 +1953,34 @@ export const categories: Category[] = [
     "title": "Payment cards",
     "group": "Data",
     "description": "The card on file drawn as a real card: last four digits, expiry and network.",
-    "props": "export type PaymentCardProps = {\n  /** The last four digits of the card number. */\n  last4: string\n  /** Expiry as printed on the card, e.g. \"12/26\". */\n  expires: string\n  /** The network name printed on the card. Defaults to \"VISA\". */\n  network?: string\n  /** The words above the expiry. Defaults to \"Valid thru\". */\n  expiresLabel?: string\n  /** Drawn width in px; the height follows the card's 1.586 ratio. Each variant has its own default. */\n  width?: number\n  /** Read out instead of the drawn text, e.g. \"Visa ending 4421, expires December 2026\". */\n  label?: string\n}",
+    "props": "export type PaymentCardBrand = \"visa\" | \"mastercard\" | \"amex\" | \"applepay\" | \"googlepay\" | \"paypal\"\n\nexport type PaymentCardProps = {\n  /** Which brand mark to draw. Defaults to \"visa\". */\n  brand?: PaymentCardBrand\n  /** The last four digits of the card number. */\n  last4: string\n  /** Expiry as printed on the card, e.g. \"12/26\". */\n  expires: string\n  /** Printed instead of the brand mark when set, e.g. \"DISCOVER\" for a brand the list doesn't carry. */\n  network?: string\n  /** The words above the expiry. Defaults to \"Valid thru\". */\n  expiresLabel?: string\n  /** Drawn width in px; the height follows the card's 1.586 ratio. Each variant has its own default. */\n  width?: number\n  /** Read out instead of the drawn text, e.g. \"Visa ending 4421, expires December 2026\". */\n  label?: string\n}",
     "variants": [
+      "payment-card/airtime",
+      "payment-card/backhaul",
       "payment-card/busylamp",
+      "payment-card/compass",
       "payment-card/crossbar",
       "payment-card/dialtone",
+      "payment-card/graphite",
       "payment-card/hookflash",
+      "payment-card/huntgroup",
+      "payment-card/keepalive",
+      "payment-card/linen",
       "payment-card/loopback",
       "payment-card/multiplex",
-      "payment-card/tieline"
+      "payment-card/offhook",
+      "payment-card/partyline",
+      "payment-card/patchbay",
+      "payment-card/pickup",
+      "payment-card/ratedeck",
+      "payment-card/ringback",
+      "payment-card/sidetone",
+      "payment-card/switchboard",
+      "payment-card/tandem",
+      "payment-card/tieline",
+      "payment-card/trunkcall",
+      "payment-card/wallboard",
+      "payment-card/whisper"
     ]
   },
   {
@@ -15558,13 +15615,104 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "payment-card/airtime",
+    "category": "payment-card",
+    "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
+    "title": "Airtime",
+    "description": "Airtime's lime-to-butter gradient as a card with squircle corners: a charcoal chip with lime contacts, the contactless mark in ink, masked digits as outlined usage dots, the last four and the expiry in dot-matrix figures, and the brand mark in ink, Amex in the ink-and-lime tag. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing the card on file in a consumer top-up or wallet screen",
+      "Dark pages that want one bright, friendly object"
+    ],
+    "avoidWhen": [
+      "Strict, neutral admin interfaces",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "gradient",
+        "dot-matrix",
+        "pastel",
+        "squircle",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 540,
+      "height": 530
+    },
+    "source": "airtime",
+    "fonts": [
+      "Outfit",
+      "Doto"
+    ],
+    "accents": [
+      "#ddf247",
+      "#9fd86c",
+      "#f7d96b"
+    ]
+  },
+  {
+    "id": "payment-card/backhaul",
+    "category": "payment-card",
+    "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
+    "title": "Backhaul",
+    "description": "A white card with a 1px hairline and round corners: a hairline chip whose contacts are a barcode, a barcode spark ending in blue beside the contactless mark, the number in light figures, a tiny uppercase expiry label and the brand mark in ink. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing the card on file on a light, cool billing page",
+      "White or gray pages alike, thanks to the hairline"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "rounded",
+        "barcode",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 540,
+      "height": 530
+    },
+    "source": "backhaul",
+    "fonts": [
+      "Geist"
+    ],
+    "accents": [
+      "#1754ea"
+    ]
+  },
+  {
     "id": "payment-card/busylamp",
     "category": "payment-card",
     "slug": "busylamp",
     "family": "busylamp",
     "familyTitle": "Busylamp",
     "title": "Busylamp",
-    "description": "The near-black money card as a card: a charcoal chip whose contacts are lime ticks, the amber lamp beside a gray contactless mark, the number and expiry in light dot-matrix numerals with masked digits as dim single lamps, and the network in heavy type. Draws at any width; below 100px only the last group of dots stays.",
+    "description": "The near-black money card as a card: a charcoal chip whose contacts are lime ticks, the amber lamp beside a gray contactless mark, the number and expiry in light dot-matrix numerals with masked digits as dim single lamps, and the brand mark in heavy type. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
     "useWhen": [
       "Showing the card on file in a dark band of billing cards on a light dashboard",
       "Billing pages already using the dot-matrix balance card"
@@ -15584,11 +15732,13 @@ export const variants: Variant[] = [
       ]
     },
     "dependencies": [
-      "@stylexjs/stylex"
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
     ],
     "preview": {
-      "width": 460,
-      "height": 220
+      "width": 540,
+      "height": 530
     },
     "source": "busylamp",
     "fonts": [
@@ -15600,20 +15750,64 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "payment-card/compass",
+    "category": "payment-card",
+    "slug": "compass",
+    "family": "compass",
+    "familyTitle": "Compass",
+    "title": "Compass",
+    "description": "The hub-centered map as a card: white stock with a hairline, dashed distance rings and faint spokes spreading from a red diamond hub in the corner, a compass bezel's ticks along the bottom edge with N in red, a hairline chip, the contactless mark, and the number, expiry and brand mark in ink. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing the card on file in a light, precise operations or travel console",
+      "Next to a route map or other hairline, map-like UI"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "map",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 540,
+      "height": 530
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ],
+    "accents": [
+      "#d71920",
+      "#9a7433"
+    ]
+  },
+  {
     "id": "payment-card/crossbar",
     "category": "payment-card",
     "slug": "crossbar",
     "family": "crossbar",
     "familyTitle": "Crossbar",
     "title": "Crossbar",
-    "description": "Crossbar's hero gradient as card stock, electric blue through cyan to pale yellow: a frosted white chip, the contactless mark on a frosted disc, the masked number big and light in white, the expiry on a frosted white pill and the network name on a black pill. Draws at any width; below 100px only the last group of dots stays.",
+    "description": "Crossbar's hero gradient as card stock, electric blue through cyan to pale yellow: a frosted white chip, the contactless mark on a frosted disc, the masked number big and light in white, the expiry on a frosted white pill and the brand mark on a black pill. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
     "useWhen": [
       "Showing the card on file as one loud object on an otherwise quiet dashboard",
       "When a picture of the card says more than a 'Visa ending 4421' line"
     ],
     "avoidWhen": [
       "Pages that already have a colorful hero",
-      "Card brands other than a printed network name; there is no logo slot"
+      "Long lists of cards, where a text row per card is easier to scan"
     ],
     "tags": {
       "theme": "light",
@@ -15627,11 +15821,13 @@ export const variants: Variant[] = [
       ]
     },
     "dependencies": [
-      "@stylexjs/stylex"
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
     ],
     "preview": {
-      "width": 320,
-      "height": 220
+      "width": 500,
+      "height": 490
     },
     "source": "crossbar",
     "fonts": [
@@ -15650,14 +15846,14 @@ export const variants: Variant[] = [
     "family": "dialtone",
     "familyTitle": "Dialtone",
     "title": "Dialtone",
-    "description": "A card in Dialtone's amber mesh gradient with its white line-art dial drawn across the top, a line-drawn chip, an ink contactless mark, the masked number in thin type, the expiry under its label and the network name in light, spaced capitals. Draws at any width; below 100px only the last group of dots stays.",
+    "description": "A card in Dialtone's amber mesh gradient with its white line-art dial drawn across the top, a line-drawn chip, an ink contactless mark, the masked number in thin type, the expiry under its label and the brand mark in light, spaced capitals. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
     "useWhen": [
       "Showing the card on file on a warm, light overview next to the Dialtone balance tile",
       "When a picture of the card says more than a 'Visa ending 4421' line"
     ],
     "avoidWhen": [
       "Dark interfaces",
-      "Card brands other than a printed network name; there is no logo slot"
+      "Long lists of cards, where a text row per card is easier to scan"
     ],
     "tags": {
       "theme": "light",
@@ -15671,11 +15867,13 @@ export const variants: Variant[] = [
       ]
     },
     "dependencies": [
-      "@stylexjs/stylex"
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
     ],
     "preview": {
-      "width": 320,
-      "height": 220
+      "width": 500,
+      "height": 490
     },
     "source": "dialtone",
     "fonts": [
@@ -15686,20 +15884,64 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "payment-card/graphite",
+    "category": "payment-card",
+    "slug": "graphite",
+    "family": "graphite",
+    "familyTitle": "Graphite",
+    "title": "Graphite",
+    "description": "A white card on one gray hairline with Graphite's rounded heatmap cells in four blues in the corner: a soft gray chip with the contactless mark beside it, the masked number in a firm figure, a gray expiry label and the brand mark in ink. Every brand drawn monochrome: VISA wordmark, AMEX on a gray tag, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing which card is on file next to a billing alert, payment method or auto reload rule",
+      "When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line"
+    ],
+    "avoidWhen": [
+      "Long lists of cards, where a text row per card is easier to scan",
+      "Brands outside the six; pass network to print a name instead of a mark"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "heatmap",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 544,
+      "height": 533
+    },
+    "source": "graphite",
+    "fonts": [
+      "SF Pro"
+    ],
+    "accents": [
+      "#7cc3f2"
+    ]
+  },
+  {
     "id": "payment-card/hookflash",
     "category": "payment-card",
     "slug": "hookflash",
     "family": "hookflash",
     "familyTitle": "Hookflash",
     "title": "Hookflash",
-    "description": "A frosted warm glass card: Hookflash's dotted dial arc hung from the top right corner around the contactless mark with the flame knob and its two dot eyes, a white chip and contactless mark drawn in burnt ink, the masked number big and thin, the expiry under its label and the network name in the heavy uppercase title type. Draws at any width; below 100px only the last group of dots stays.",
+    "description": "A frosted warm glass card: Hookflash's dotted dial arc hung from the top right corner around the contactless mark with the flame knob and its two dot eyes, a white chip and contactless mark drawn in burnt ink, the masked number big and thin, the expiry under its label and the brand mark in the heavy uppercase title type. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
     "useWhen": [
       "Showing the card on file on a warm, gradient-backed dashboard next to the Hookflash balance card",
       "When a picture of the card says more than a 'Visa ending 4421' line"
     ],
     "avoidWhen": [
       "Dark or plain white pages, where the glass has nothing to frost",
-      "Card brands other than a printed network name; there is no logo slot"
+      "Long lists of cards, where a text row per card is easier to scan"
     ],
     "tags": {
       "theme": "light",
@@ -15714,11 +15956,13 @@ export const variants: Variant[] = [
       ]
     },
     "dependencies": [
-      "@stylexjs/stylex"
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
     ],
     "preview": {
-      "width": 320,
-      "height": 220
+      "width": 530,
+      "height": 520
     },
     "source": "hookflash",
     "fonts": [
@@ -15731,13 +15975,143 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "payment-card/huntgroup",
+    "category": "payment-card",
+    "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
+    "title": "Huntgroup",
+    "description": "Huntgroup's near-black band as a card: hairline rings and a ring of dot ticks off the top right corner with a white arc ending in the lime knob, a gray line-art chip with the contactless mark beside it, the masked number in light type and an expiry whose tail drops to half size. The brand is drawn in white: VISA, an AMEX white pill, two overlapping Mastercard circles, PayPal in two tones, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.",
+    "useWhen": [
+      "Showing the card on file on a light Huntgroup dashboard, next to its balance or billing widgets",
+      "Picking or confirming a payment method where the brand should read at a glance"
+    ],
+    "avoidWhen": [
+      "Long lists of cards, where a text row per card is easier to scan",
+      "Brand-accurate checkout pages that must show each network's official colors"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "dark",
+        "card",
+        "line-art",
+        "two-tone"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 544,
+      "height": 533
+    },
+    "source": "huntgroup",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#edf25c"
+    ]
+  },
+  {
+    "id": "payment-card/keepalive",
+    "category": "payment-card",
+    "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
+    "title": "Keepalive",
+    "description": "A big-radius white card for Keepalive's soft gray canvas: the chip on a pale raised tile, bold ink numerals, a contactless mark, and the warm yellow-to-coral capacity bar along the bottom edge. Brands in ink: VISA in heavy italic, AMEX in the black count chip, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Light dashboards on a soft gray canvas",
+      "Billing pages that already use Keepalive's white tiles and warm meters"
+    ],
+    "avoidWhen": [
+      "White pages, where the white card loses its edge",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "card",
+        "rounded",
+        "warm-bar"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 540,
+      "height": 530
+    },
+    "source": "keepalive",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#fdd63e",
+      "#e9675a"
+    ]
+  },
+  {
+    "id": "payment-card/linen",
+    "category": "payment-card",
+    "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
+    "title": "Linen",
+    "description": "Linen's ink as card stock with a fine woven texture: a pale linen chip with ink contacts, a thin contactless mark, the masked number in firm tabular figures, a dashed rule like Linen's plan marker, then the expiry and the brand mark in white. Every brand drawn monochrome: VISA wordmark, AMEX in an outlined tag, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing which card is on file next to a billing alert, payment method or auto reload rule",
+      "When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line"
+    ],
+    "avoidWhen": [
+      "Long lists of cards, where a text row per card is easier to scan",
+      "Brands outside the six; pass network to print a name instead of a mark"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "woven",
+        "dashed",
+        "ink",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 544,
+      "height": 533
+    },
+    "source": "linen",
+    "fonts": [
+      "Geist"
+    ],
+    "accents": []
+  },
+  {
     "id": "payment-card/loopback",
     "category": "payment-card",
     "slug": "loopback",
     "family": "loopback",
     "familyTitle": "Loopback",
     "title": "Loopback",
-    "description": "The one loud surface as a card: electric-blue stock with a hatched panel down the right edge topped by a lime cap, a lime chip with ink contacts, a white contactless mark, the number in light figures after pale dot groups, the expiry under a pale label and the network in white. Draws at any width; below 100px only the last group of dots stays.",
+    "description": "The one loud surface as a card: electric-blue stock with a hatched panel down the right edge topped by a lime cap, a lime chip with ink contacts, a white contactless mark, the number in light figures after pale dot groups, the expiry under a pale label and the brand mark in white. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
     "useWhen": [
       "Showing the card on file on an otherwise monochrome page that needs one focal object",
       "Billing pages already using the electric-blue balance card"
@@ -15757,11 +16131,13 @@ export const variants: Variant[] = [
       ]
     },
     "dependencies": [
-      "@stylexjs/stylex"
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
     ],
     "preview": {
-      "width": 460,
-      "height": 220
+      "width": 540,
+      "height": 530
     },
     "source": "loopback",
     "fonts": [
@@ -15779,7 +16155,7 @@ export const variants: Variant[] = [
     "family": "multiplex",
     "familyTitle": "Multiplex",
     "title": "Multiplex",
-    "description": "The acid-yellow block as a card: an olive chip and contactless mark in ink hairlines, ink dot groups before big thin last four figures, a tick ruler with a tall tick each seventh, the expiry with a small raised year, and the network in a square ink tag. Draws at any width; below 100px only one dot group stays.",
+    "description": "The acid-yellow block as a card: an olive chip and contactless mark in ink hairlines, ink dot groups before big thin last four figures, a tick ruler with a tall tick each seventh, the expiry with a small raised year, and the brand mark in a square ink tag. Draws at any width; below 100px only one dot group stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
     "useWhen": [
       "Showing the card on file on a warm, mostly white page that has room for one loud block",
       "Billing pages already using the acid-yellow balance card"
@@ -15799,11 +16175,13 @@ export const variants: Variant[] = [
       ]
     },
     "dependencies": [
-      "@stylexjs/stylex"
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
     ],
     "preview": {
-      "width": 460,
-      "height": 220
+      "width": 540,
+      "height": 530
     },
     "source": "multiplex",
     "fonts": [
@@ -15814,20 +16192,416 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "payment-card/offhook",
+    "category": "payment-card",
+    "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
+    "title": "Offhook",
+    "description": "Offhook's one dark card as a payment card: near-black ink stock with 26px corners, a warm graphite chip, the contactless mark with a small off-hook red lamp on its shoulder, the masked number in light type and Offhook's row of 24 pill dashes with the last four lit. The brand is drawn in white: a light VISA, an AMEX graphite pill, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.",
+    "useWhen": [
+      "Showing the card on file on a light Offhook dashboard, next to its balance or billing widgets",
+      "Picking or confirming a payment method where the brand should read at a glance"
+    ],
+    "avoidWhen": [
+      "Long lists of cards, where a text row per card is easier to scan",
+      "Brand-accurate checkout pages that must show each network's official colors"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "dark",
+        "card",
+        "pill-dashes",
+        "warm"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 544,
+      "height": 533
+    },
+    "source": "offhook",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#ff6247"
+    ]
+  },
+  {
+    "id": "payment-card/partyline",
+    "category": "payment-card",
+    "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
+    "title": "Partyline",
+    "description": "A near-black card that separates by value, not lines: a lighter diagonal band over the stock, a graphite chip, thin light numerals ending in Partyline's small green tick, and the brand in warm white: VISA in heavy italic, AMEX in an outlined tag, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing the card on file on a dark billing or payment-method screen",
+      "Dark dashboards that already use Partyline's raised tiles"
+    ],
+    "avoidWhen": [
+      "Light pages, where the near-black card reads as a hole",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "card",
+        "thin-type",
+        "green-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 540,
+      "height": 520
+    },
+    "source": "partyline",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#6ecc64"
+    ]
+  },
+  {
+    "id": "payment-card/patchbay",
+    "category": "payment-card",
+    "slug": "patchbay",
+    "family": "patchbay",
+    "familyTitle": "Patchbay",
+    "title": "Patchbay",
+    "description": "Patchbay's deep violet tile as a card: an orchid glow in the lower corner, overlapping hairline spheres with faint meridians and a hot-pink dot where they meet, a hairline glass chip and contactless mark, the masked number in thin type and the brand in white: a thin VISA, an AMEX hairline capsule, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.",
+    "useWhen": [
+      "Showing the card on file on a light, glassy dashboard next to Patchbay's violet and teal tiles",
+      "Picking or confirming a payment method where the brand should read at a glance"
+    ],
+    "avoidWhen": [
+      "Dark interfaces, where the violet tile loses its edge",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "violet",
+        "hairline",
+        "thin-type",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 544,
+      "height": 533
+    },
+    "source": "patchbay",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#8a47b3",
+      "#f24c92"
+    ]
+  },
+  {
+    "id": "payment-card/pickup",
+    "category": "payment-card",
+    "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
+    "title": "Pickup",
+    "description": "Pickup's sunset wash of orange and amber under a white frost, as a card: a frosted chip with a lit white edge, the contactless mark in ink, floating amber dashes on hairline guides with the latest in orange, the number in big light figures and the brand mark in ink. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing the card on file on a warm, personal home or billing page",
+      "When the card should carry the page's color"
+    ],
+    "avoidWhen": [
+      "Dark or strictly neutral interfaces",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "gradient",
+        "glass",
+        "warm",
+        "thin-type",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 540,
+      "height": 530
+    },
+    "source": "pickup",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#f6bf17",
+      "#ff7a28"
+    ]
+  },
+  {
+    "id": "payment-card/ratedeck",
+    "category": "payment-card",
+    "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
+    "title": "Ratedeck",
+    "description": "Ratedeck's deep teal hero as a card: a ruler of 48 hairline ticks along the top edge with one taller coral tick, a frosted glass chip, the masked number and the brand set in a frosted glass pill, drawn in white: VISA, an outlined AMEX box, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.",
+    "useWhen": [
+      "Showing the card on file on a light Ratedeck dashboard, next to its balance or billing widgets",
+      "Picking or confirming a payment method where the brand should read at a glance"
+    ],
+    "avoidWhen": [
+      "Long lists of cards, where a text row per card is easier to scan",
+      "Brand-accurate checkout pages that must show each network's official colors"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "teal",
+        "card",
+        "ticks",
+        "glass-pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 544,
+      "height": 533
+    },
+    "source": "ratedeck",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#0b5e78",
+      "#f04452"
+    ]
+  },
+  {
+    "id": "payment-card/ringback",
+    "category": "payment-card",
+    "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
+    "title": "Ringback",
+    "description": "Ringback's black credits card as a payment card: a cool silver chip, light white numerals, a row of pill dashes lit in lime like its spend meter, and the brand in white: VISA in heavy italic, AMEX in an outline pill, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Light dashboards on a cool canvas that hold one black billing card",
+      "Pages already using Ringback's credits card"
+    ],
+    "avoidWhen": [
+      "All-dark pages, where the black card has no edge",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "card",
+        "dashes",
+        "lime"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 540,
+      "height": 530
+    },
+    "source": "ringback",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#c3ff00"
+    ]
+  },
+  {
+    "id": "payment-card/sidetone",
+    "category": "payment-card",
+    "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
+    "title": "Sidetone",
+    "description": "A solid charcoal card for Sidetone's black canvas: an acid-lime chip with dark contacts, a hatched panel down the right like Sidetone's meter remainder, bold white numerals and the brand in white: VISA in heavy italic, AMEX in a charcoal pill, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Dark admin dashboards with an acid-lime accent",
+      "Showing the card on file on a billing or payment-method screen"
+    ],
+    "avoidWhen": [
+      "Light interfaces",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "card",
+        "hatched",
+        "lime"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 540,
+      "height": 530
+    },
+    "source": "sidetone",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#d7ff00"
+    ]
+  },
+  {
+    "id": "payment-card/switchboard",
+    "category": "payment-card",
+    "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
+    "title": "Switchboard",
+    "description": "Switchboard's tinted dark glass as card stock: a faint diagonal sheen, a hairline edge and the console's green trace along the bottom with its last point lit. A smoke-glass chip, the contactless mark on a gray disc, the number in thin figures and the brand mark in off-white. Every brand drawn monochrome: VISA wordmark, AMEX on a pill, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing which card is on file next to a billing alert, payment method or auto reload rule",
+      "When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line"
+    ],
+    "avoidWhen": [
+      "Long lists of cards, where a text row per card is easier to scan",
+      "Brands outside the six; pass network to print a name instead of a mark"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "compact",
+      "style": [
+        "glass",
+        "thin-type",
+        "console",
+        "trace",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 544,
+      "height": 533
+    },
+    "source": "switchboard",
+    "fonts": [
+      "Lexend"
+    ],
+    "accents": [
+      "#4fbf8f",
+      "#3ddc68"
+    ]
+  },
+  {
+    "id": "payment-card/tandem",
+    "category": "payment-card",
+    "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
+    "title": "Tandem",
+    "description": "Tandem's near-black with its two-pill mark blown up across the right edge, one violet and one outlined: a lime chip with ink contacts, a white contactless mark, the number in thin figures and the brand mark in white. Every brand drawn monochrome: VISA wordmark, AMEX in an outlined pill, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing which card is on file next to a billing alert, payment method or auto reload rule",
+      "When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line"
+    ],
+    "avoidWhen": [
+      "Long lists of cards, where a text row per card is easier to scan",
+      "Brands outside the six; pass network to print a name instead of a mark"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "pill",
+        "thin-type",
+        "lime",
+        "violet",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 544,
+      "height": 533
+    },
+    "source": "tandem",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#90ff00",
+      "#7000ff"
+    ]
+  },
+  {
     "id": "payment-card/tieline",
     "category": "payment-card",
     "slug": "tieline",
     "family": "tieline",
     "familyTitle": "Tieline",
     "title": "Tieline",
-    "description": "A real card in small: graphite stock with a soft diagonal light sweep and a faint violet corner, a pale metal EMV chip, the contactless mark, a masked number ending in the last four, a 'Valid thru' expiry and the network name in heavy italic. Draws at any width; below 100px only the last group of dots stays.",
+    "description": "A real card in small: graphite stock with a soft diagonal light sweep and a faint violet corner, a pale metal EMV chip, the contactless mark, a masked number ending in the last four, a 'Valid thru' expiry and the brand mark in heavy italic. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
     "useWhen": [
       "Showing which card is on file next to a billing alert, payment method or auto reload rule",
       "When a picture of the card says more than a 'Visa ending 4421' line"
     ],
     "avoidWhen": [
-      "Card brands other than a printed network name; there is no logo slot",
-      "Long lists of cards, where a text row per card is easier to scan"
+      "Long lists of cards, where a text row per card is easier to scan",
+      "Light pages with no dark or tinted band for the graphite card to sit in"
     ],
     "tags": {
       "theme": "dark",
@@ -15839,11 +16613,13 @@ export const variants: Variant[] = [
       ]
     },
     "dependencies": [
-      "@stylexjs/stylex"
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
     ],
     "preview": {
-      "width": 460,
-      "height": 200
+      "width": 570,
+      "height": 580
     },
     "source": "tieline",
     "fonts": [
@@ -15851,6 +16627,138 @@ export const variants: Variant[] = [
     ],
     "accents": [
       "#a673ee"
+    ]
+  },
+  {
+    "id": "payment-card/trunkcall",
+    "category": "payment-card",
+    "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
+    "title": "Trunkcall",
+    "description": "Trunkcall's soft lime wallet as a card: faint dashed gridlines over the lime stock, a cream chip drawn in deep olive ink, the masked number in thin type and a sage glass tray along the bottom holding the expiry and the brand in ink: a heavy italic VISA, an AMEX ink pill with lime letters, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.",
+    "useWhen": [
+      "Showing the card on file on a light Trunkcall dashboard, next to its balance or billing widgets",
+      "Picking or confirming a payment method where the brand should read at a glance"
+    ],
+    "avoidWhen": [
+      "Long lists of cards, where a text row per card is easier to scan",
+      "Brand-accurate checkout pages that must show each network's official colors"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "lime",
+        "card",
+        "tray",
+        "rounded"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 544,
+      "height": 533
+    },
+    "source": "trunkcall",
+    "fonts": [
+      "Manrope"
+    ],
+    "accents": [
+      "#dff3a6"
+    ]
+  },
+  {
+    "id": "payment-card/wallboard",
+    "category": "payment-card",
+    "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
+    "title": "Wallboard",
+    "description": "Wallboard's borderless white card with 22px corners: an orange dot-matrix trend in the corner over pale unlit dots, the orange rounded square as the chip, an ink contactless mark, the number in light figures and the brand mark in ink. Every brand drawn monochrome: VISA wordmark, AMEX in an outlined capsule, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing which card is on file next to a billing alert, payment method or auto reload rule",
+      "When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line"
+    ],
+    "avoidWhen": [
+      "Long lists of cards, where a text row per card is easier to scan",
+      "Brands outside the six; pass network to print a name instead of a mark"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "borderless",
+        "orange-accent",
+        "dot-matrix",
+        "thin-type",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 544,
+      "height": 533
+    },
+    "source": "wallboard",
+    "fonts": [
+      "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00"
+    ]
+  },
+  {
+    "id": "payment-card/whisper",
+    "category": "payment-card",
+    "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
+    "title": "Whisper",
+    "description": "A borderless white card for Whisper's mist canvas: a mist chip, quiet ink numerals, a row of Whisper's tiny stems beside the contactless mark with the peak in sky blue, and the brand in ink: VISA in heavy italic, AMEX in a soft gray pill, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Calm light dashboards on a mist canvas",
+      "Showing the card on file next to a billing summary"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "card",
+        "rounded",
+        "stems",
+        "cool"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 540,
+      "height": 530
+    },
+    "source": "whisper",
+    "fonts": [
+      "Figtree"
+    ],
+    "accents": [
+      "#2f7cf6"
     ]
   },
   {
@@ -21814,13 +22722,32 @@ export const examples: Record<string, ComponentType> = {
   "list/wallboard-queues": Ex_list_wallboard_queues,
   "list/whisper": Ex_list_whisper,
   "credentials/tieline": Ex_credentials_tieline,
+  "payment-card/airtime": Ex_payment_card_airtime,
+  "payment-card/backhaul": Ex_payment_card_backhaul,
   "payment-card/busylamp": Ex_payment_card_busylamp,
+  "payment-card/compass": Ex_payment_card_compass,
   "payment-card/crossbar": Ex_payment_card_crossbar,
   "payment-card/dialtone": Ex_payment_card_dialtone,
+  "payment-card/graphite": Ex_payment_card_graphite,
   "payment-card/hookflash": Ex_payment_card_hookflash,
+  "payment-card/huntgroup": Ex_payment_card_huntgroup,
+  "payment-card/keepalive": Ex_payment_card_keepalive,
+  "payment-card/linen": Ex_payment_card_linen,
   "payment-card/loopback": Ex_payment_card_loopback,
   "payment-card/multiplex": Ex_payment_card_multiplex,
+  "payment-card/offhook": Ex_payment_card_offhook,
+  "payment-card/partyline": Ex_payment_card_partyline,
+  "payment-card/patchbay": Ex_payment_card_patchbay,
+  "payment-card/pickup": Ex_payment_card_pickup,
+  "payment-card/ratedeck": Ex_payment_card_ratedeck,
+  "payment-card/ringback": Ex_payment_card_ringback,
+  "payment-card/sidetone": Ex_payment_card_sidetone,
+  "payment-card/switchboard": Ex_payment_card_switchboard,
+  "payment-card/tandem": Ex_payment_card_tandem,
   "payment-card/tieline": Ex_payment_card_tieline,
+  "payment-card/trunkcall": Ex_payment_card_trunkcall,
+  "payment-card/wallboard": Ex_payment_card_wallboard,
+  "payment-card/whisper": Ex_payment_card_whisper,
   "alert-board/tieline": Ex_alert_board_tieline,
   "action-queue/linen": Ex_action_queue_linen,
   "deadline-strip/linen": Ex_deadline_strip_linen,

@@ -1,0 +1,37 @@
+{
+  "title": "Tandem",
+  "description": "Tandem's near-black with its two-pill mark blown up across the right edge, one violet and one outlined: a lime chip with ink contacts, a white contactless mark, the number in thin figures and the brand mark in white. Every brand drawn monochrome: VISA wordmark, AMEX in an outlined pill, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing which card is on file next to a billing alert, payment method or auto reload rule",
+    "When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line"
+  ],
+  "avoidWhen": [
+    "Long lists of cards, where a text row per card is easier to scan",
+    "Brands outside the six; pass network to print a name instead of a mark"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "thin-type",
+      "lime",
+      "violet",
+      "card"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 544,
+    "height": 533
+  },
+  "source": "tandem",
+  "fonts": [
+    "Urbanist"
+  ]
+}

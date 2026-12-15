@@ -14,7 +14,7 @@ Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/
 
 MCP: connect `https://kaaru.rakibulism.space/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru.rakibulism.space/connect
 
-Library version 2026.12.15: 454 variants in 60 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.15: 473 variants in 60 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -30,31 +30,31 @@ License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-lin
 A look is a family of variants drawn in one style, named by the slug before the first "-" (`graphite-rows` belongs to `graphite`). Build a page from one look so every part agrees. Browse one at /looks/<look>.
 
 - `tieline` Tieline: 34 variants, dark and light, 32 categories
-- `linen` Linen: 26 variants, light, 26 categories
-- `graphite` Graphite: 24 variants, light, 22 categories
-- `switchboard` Switchboard: 21 variants, dark, 21 categories
+- `linen` Linen: 27 variants, light, 27 categories
+- `graphite` Graphite: 25 variants, light, 23 categories
+- `switchboard` Switchboard: 22 variants, dark, 22 categories
 - `hookflash` Hookflash: 20 variants, dark and light, 20 categories
+- `keepalive` Keepalive: 19 variants, dark and light, 18 categories
+- `partyline` Partyline: 19 variants, dark and light, 18 categories
+- `tandem` Tandem: 19 variants, dark and light, 19 categories
+- `wallboard` Wallboard: 19 variants, dark and light, 18 categories
 - `busylamp` Busylamp: 18 variants, dark and light, 18 categories
-- `keepalive` Keepalive: 18 variants, dark and light, 17 categories
+- `huntgroup` Huntgroup: 18 variants, dark and light, 16 categories
 - `multiplex` Multiplex: 18 variants, light, 18 categories
-- `partyline` Partyline: 18 variants, dark and light, 17 categories
-- `tandem` Tandem: 18 variants, dark and light, 18 categories
-- `wallboard` Wallboard: 18 variants, dark and light, 17 categories
-- `huntgroup` Huntgroup: 17 variants, dark and light, 15 categories
-- `offhook` Offhook: 17 variants, dark and light, 17 categories
-- `patchbay` Patchbay: 17 variants, light, 16 categories
-- `ringback` Ringback: 17 variants, dark and light, 17 categories
-- `sidetone` Sidetone: 17 variants, dark, 17 categories
-- `whisper` Whisper: 17 variants, dark and light, 17 categories
+- `offhook` Offhook: 18 variants, dark and light, 18 categories
+- `patchbay` Patchbay: 18 variants, light, 17 categories
+- `ringback` Ringback: 18 variants, dark and light, 18 categories
+- `sidetone` Sidetone: 18 variants, dark, 18 categories
+- `whisper` Whisper: 18 variants, dark and light, 18 categories
+- `backhaul` Backhaul: 16 variants, light, 16 categories
 - `crossbar` Crossbar: 16 variants, dark and light, 16 categories
 - `dialtone` Dialtone: 16 variants, light, 16 categories
-- `backhaul` Backhaul: 15 variants, light, 15 categories
+- `ratedeck` Ratedeck: 16 variants, dark and light, 16 categories
+- `trunkcall` Trunkcall: 16 variants, light, 15 categories
 - `loopback` Loopback: 15 variants, light, 15 categories
-- `ratedeck` Ratedeck: 15 variants, dark and light, 15 categories
-- `trunkcall` Trunkcall: 15 variants, light, 14 categories
-- `airtime` Airtime: 13 variants, dark, 13 categories
-- `pickup` Pickup: 13 variants, dark and light, 13 categories
-- `compass` Compass: 1 variant, light, 1 category
+- `airtime` Airtime: 14 variants, dark, 14 categories
+- `pickup` Pickup: 14 variants, dark and light, 14 categories
+- `compass` Compass: 2 variants, light, 2 categories
 
 ## Sidebars (`sidebar`)
 
@@ -4390,12 +4390,16 @@ Glass card of credential rows with hairlines between: the key in gray mono with 
 The card on file drawn as a real card: last four digits, expiry and network.
 
 ```ts
+export type PaymentCardBrand = "visa" | "mastercard" | "amex" | "applepay" | "googlepay" | "paypal"
+
 export type PaymentCardProps = {
+  /** Which brand mark to draw. Defaults to "visa". */
+  brand?: PaymentCardBrand
   /** The last four digits of the card number. */
   last4: string
   /** Expiry as printed on the card, e.g. "12/26". */
   expires: string
-  /** The network name printed on the card. Defaults to "VISA". */
+  /** Printed instead of the brand mark when set, e.g. "DISCOVER" for a brand the list doesn't carry. */
   network?: string
   /** The words above the expiry. Defaults to "Valid thru". */
   expiresLabel?: string
@@ -4406,9 +4410,31 @@ export type PaymentCardProps = {
 }
 ```
 
+### payment-card/airtime — Airtime
+
+Airtime's lime-to-butter gradient as a card with squircle corners: a charcoal chip with lime contacts, the contactless mark in ink, masked digits as outlined usage dots, the last four and the expiry in dot-matrix figures, and the brand mark in ink, Amex in the ink-and-lime tag. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.
+
+- Look: Airtime (`airtime`)
+- Tags: dark, comfortable, gradient, dot-matrix, pastel, squircle, card
+- Typeface: Outfit, Doto (load it in your app; the component inherits the font)
+- Use when: Showing the card on file in a consumer top-up or wallet screen; Dark pages that want one bright, friendly object
+- Avoid when: Strict, neutral admin interfaces; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/airtime`
+
+### payment-card/backhaul — Backhaul
+
+A white card with a 1px hairline and round corners: a hairline chip whose contacts are a barcode, a barcode spark ending in blue beside the contactless mark, the number in light figures, a tiny uppercase expiry label and the brand mark in ink. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.
+
+- Look: Backhaul (`backhaul`)
+- Tags: light, comfortable, flat, hairline, rounded, barcode, card
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Showing the card on file on a light, cool billing page; White or gray pages alike, thanks to the hairline
+- Avoid when: Dark interfaces; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/backhaul`
+
 ### payment-card/busylamp — Busylamp
 
-The near-black money card as a card: a charcoal chip whose contacts are lime ticks, the amber lamp beside a gray contactless mark, the number and expiry in light dot-matrix numerals with masked digits as dim single lamps, and the network in heavy type. Draws at any width; below 100px only the last group of dots stays.
+The near-black money card as a card: a charcoal chip whose contacts are lime ticks, the amber lamp beside a gray contactless mark, the number and expiry in light dot-matrix numerals with masked digits as dim single lamps, and the brand mark in heavy type. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.
 
 - Look: Busylamp (`busylamp`)
 - Tags: dark, comfortable, flat, dot-matrix, lime-accent, card
@@ -4417,42 +4443,97 @@ The near-black money card as a card: a charcoal chip whose contacts are lime tic
 - Avoid when: All-light pages with no dark section; Expiry formats with letters, since the dot numerals draw digits and the slash only
 - Add: `npx kaaru add payment-card/busylamp`
 
+### payment-card/compass — Compass
+
+The hub-centered map as a card: white stock with a hairline, dashed distance rings and faint spokes spreading from a red diamond hub in the corner, a compass bezel's ticks along the bottom edge with N in red, a hairline chip, the contactless mark, and the number, expiry and brand mark in ink. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.
+
+- Look: Compass (`compass`)
+- Tags: light, comfortable, flat, hairline, map, card
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Showing the card on file in a light, precise operations or travel console; Next to a route map or other hairline, map-like UI
+- Avoid when: Dark interfaces; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/compass`
+
 ### payment-card/crossbar — Crossbar
 
-Crossbar's hero gradient as card stock, electric blue through cyan to pale yellow: a frosted white chip, the contactless mark on a frosted disc, the masked number big and light in white, the expiry on a frosted white pill and the network name on a black pill. Draws at any width; below 100px only the last group of dots stays.
+Crossbar's hero gradient as card stock, electric blue through cyan to pale yellow: a frosted white chip, the contactless mark on a frosted disc, the masked number big and light in white, the expiry on a frosted white pill and the brand mark on a black pill. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.
 
 - Look: Crossbar (`crossbar`)
 - Tags: light, roomy, flat, pill, gradient, rounded, card
 - Typeface: Outfit (load it in your app; the component inherits the font)
 - Use when: Showing the card on file as one loud object on an otherwise quiet dashboard; When a picture of the card says more than a 'Visa ending 4421' line
-- Avoid when: Pages that already have a colorful hero; Card brands other than a printed network name; there is no logo slot
+- Avoid when: Pages that already have a colorful hero; Long lists of cards, where a text row per card is easier to scan
 - Add: `npx kaaru add payment-card/crossbar`
 
 ### payment-card/dialtone — Dialtone
 
-A card in Dialtone's amber mesh gradient with its white line-art dial drawn across the top, a line-drawn chip, an ink contactless mark, the masked number in thin type, the expiry under its label and the network name in light, spaced capitals. Draws at any width; below 100px only the last group of dots stays.
+A card in Dialtone's amber mesh gradient with its white line-art dial drawn across the top, a line-drawn chip, an ink contactless mark, the masked number in thin type, the expiry under its label and the brand mark in light, spaced capitals. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.
 
 - Look: Dialtone (`dialtone`)
 - Tags: light, roomy, flat, gradient, line-art, thin-type, card
 - Typeface: Urbanist (load it in your app; the component inherits the font)
 - Use when: Showing the card on file on a warm, light overview next to the Dialtone balance tile; When a picture of the card says more than a 'Visa ending 4421' line
-- Avoid when: Dark interfaces; Card brands other than a printed network name; there is no logo slot
+- Avoid when: Dark interfaces; Long lists of cards, where a text row per card is easier to scan
 - Add: `npx kaaru add payment-card/dialtone`
+
+### payment-card/graphite — Graphite
+
+A white card on one gray hairline with Graphite's rounded heatmap cells in four blues in the corner: a soft gray chip with the contactless mark beside it, the masked number in a firm figure, a gray expiry label and the brand mark in ink. Every brand drawn monochrome: VISA wordmark, AMEX on a gray tag, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Graphite (`graphite`)
+- Tags: light, comfortable, flat, hairline, neutral, heatmap, card
+- Typeface: SF Pro (load it in your app; the component inherits the font)
+- Use when: Showing which card is on file next to a billing alert, payment method or auto reload rule; When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line
+- Avoid when: Long lists of cards, where a text row per card is easier to scan; Brands outside the six; pass network to print a name instead of a mark
+- Add: `npx kaaru add payment-card/graphite`
 
 ### payment-card/hookflash — Hookflash
 
-A frosted warm glass card: Hookflash's dotted dial arc hung from the top right corner around the contactless mark with the flame knob and its two dot eyes, a white chip and contactless mark drawn in burnt ink, the masked number big and thin, the expiry under its label and the network name in the heavy uppercase title type. Draws at any width; below 100px only the last group of dots stays.
+A frosted warm glass card: Hookflash's dotted dial arc hung from the top right corner around the contactless mark with the flame knob and its two dot eyes, a white chip and contactless mark drawn in burnt ink, the masked number big and thin, the expiry under its label and the brand mark in the heavy uppercase title type. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.
 
 - Look: Hookflash (`hookflash`)
 - Tags: light, roomy, flat, warm, glass, thin-type, playful, card
 - Typeface: Urbanist, Doto (load it in your app; the component inherits the font)
 - Use when: Showing the card on file on a warm, gradient-backed dashboard next to the Hookflash balance card; When a picture of the card says more than a 'Visa ending 4421' line
-- Avoid when: Dark or plain white pages, where the glass has nothing to frost; Card brands other than a printed network name; there is no logo slot
+- Avoid when: Dark or plain white pages, where the glass has nothing to frost; Long lists of cards, where a text row per card is easier to scan
 - Add: `npx kaaru add payment-card/hookflash`
+
+### payment-card/huntgroup — Huntgroup
+
+Huntgroup's near-black band as a card: hairline rings and a ring of dot ticks off the top right corner with a white arc ending in the lime knob, a gray line-art chip with the contactless mark beside it, the masked number in light type and an expiry whose tail drops to half size. The brand is drawn in white: VISA, an AMEX white pill, two overlapping Mastercard circles, PayPal in two tones, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.
+
+- Look: Huntgroup (`huntgroup`)
+- Tags: light, comfortable, dark, card, line-art, two-tone
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Showing the card on file on a light Huntgroup dashboard, next to its balance or billing widgets; Picking or confirming a payment method where the brand should read at a glance
+- Avoid when: Long lists of cards, where a text row per card is easier to scan; Brand-accurate checkout pages that must show each network's official colors
+- Add: `npx kaaru add payment-card/huntgroup`
+
+### payment-card/keepalive — Keepalive
+
+A big-radius white card for Keepalive's soft gray canvas: the chip on a pale raised tile, bold ink numerals, a contactless mark, and the warm yellow-to-coral capacity bar along the bottom edge. Brands in ink: VISA in heavy italic, AMEX in the black count chip, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Keepalive (`keepalive`)
+- Tags: light, roomy, flat, card, rounded, warm-bar
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Light dashboards on a soft gray canvas; Billing pages that already use Keepalive's white tiles and warm meters
+- Avoid when: White pages, where the white card loses its edge; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/keepalive`
+
+### payment-card/linen — Linen
+
+Linen's ink as card stock with a fine woven texture: a pale linen chip with ink contacts, a thin contactless mark, the masked number in firm tabular figures, a dashed rule like Linen's plan marker, then the expiry and the brand mark in white. Every brand drawn monochrome: VISA wordmark, AMEX in an outlined tag, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Linen (`linen`)
+- Tags: light, comfortable, flat, hairline, woven, dashed, ink, card
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Showing which card is on file next to a billing alert, payment method or auto reload rule; When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line
+- Avoid when: Long lists of cards, where a text row per card is easier to scan; Brands outside the six; pass network to print a name instead of a mark
+- Add: `npx kaaru add payment-card/linen`
 
 ### payment-card/loopback — Loopback
 
-The one loud surface as a card: electric-blue stock with a hatched panel down the right edge topped by a lime cap, a lime chip with ink contacts, a white contactless mark, the number in light figures after pale dot groups, the expiry under a pale label and the network in white. Draws at any width; below 100px only the last group of dots stays.
+The one loud surface as a card: electric-blue stock with a hatched panel down the right edge topped by a lime cap, a lime chip with ink contacts, a white contactless mark, the number in light figures after pale dot groups, the expiry under a pale label and the brand mark in white. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.
 
 - Look: Loopback (`loopback`)
 - Tags: light, comfortable, flat, electric-blue, hatched, card
@@ -4463,7 +4544,7 @@ The one loud surface as a card: electric-blue stock with a hatched panel down th
 
 ### payment-card/multiplex — Multiplex
 
-The acid-yellow block as a card: an olive chip and contactless mark in ink hairlines, ink dot groups before big thin last four figures, a tick ruler with a tall tick each seventh, the expiry with a small raised year, and the network in a square ink tag. Draws at any width; below 100px only one dot group stays.
+The acid-yellow block as a card: an olive chip and contactless mark in ink hairlines, ink dot groups before big thin last four figures, a tick ruler with a tall tick each seventh, the expiry with a small raised year, and the brand mark in a square ink tag. Draws at any width; below 100px only one dot group stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.
 
 - Look: Multiplex (`multiplex`)
 - Tags: light, comfortable, flat, acid-yellow, card, hairline
@@ -4472,16 +4553,148 @@ The acid-yellow block as a card: an olive chip and contactless mark in ink hairl
 - Avoid when: Interfaces where yellow means warning; Pages that already have another loud yellow block
 - Add: `npx kaaru add payment-card/multiplex`
 
+### payment-card/offhook — Offhook
+
+Offhook's one dark card as a payment card: near-black ink stock with 26px corners, a warm graphite chip, the contactless mark with a small off-hook red lamp on its shoulder, the masked number in light type and Offhook's row of 24 pill dashes with the last four lit. The brand is drawn in white: a light VISA, an AMEX graphite pill, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.
+
+- Look: Offhook (`offhook`)
+- Tags: light, roomy, dark, card, pill-dashes, warm
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Showing the card on file on a light Offhook dashboard, next to its balance or billing widgets; Picking or confirming a payment method where the brand should read at a glance
+- Avoid when: Long lists of cards, where a text row per card is easier to scan; Brand-accurate checkout pages that must show each network's official colors
+- Add: `npx kaaru add payment-card/offhook`
+
+### payment-card/partyline — Partyline
+
+A near-black card that separates by value, not lines: a lighter diagonal band over the stock, a graphite chip, thin light numerals ending in Partyline's small green tick, and the brand in warm white: VISA in heavy italic, AMEX in an outlined tag, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Partyline (`partyline`)
+- Tags: dark, roomy, flat, card, thin-type, green-accent
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Showing the card on file on a dark billing or payment-method screen; Dark dashboards that already use Partyline's raised tiles
+- Avoid when: Light pages, where the near-black card reads as a hole; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/partyline`
+
+### payment-card/patchbay — Patchbay
+
+Patchbay's deep violet tile as a card: an orchid glow in the lower corner, overlapping hairline spheres with faint meridians and a hot-pink dot where they meet, a hairline glass chip and contactless mark, the masked number in thin type and the brand in white: a thin VISA, an AMEX hairline capsule, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.
+
+- Look: Patchbay (`patchbay`)
+- Tags: light, roomy, violet, hairline, thin-type, card
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Showing the card on file on a light, glassy dashboard next to Patchbay's violet and teal tiles; Picking or confirming a payment method where the brand should read at a glance
+- Avoid when: Dark interfaces, where the violet tile loses its edge; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/patchbay`
+
+### payment-card/pickup — Pickup
+
+Pickup's sunset wash of orange and amber under a white frost, as a card: a frosted chip with a lit white edge, the contactless mark in ink, floating amber dashes on hairline guides with the latest in orange, the number in big light figures and the brand mark in ink. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.
+
+- Look: Pickup (`pickup`)
+- Tags: light, comfortable, gradient, glass, warm, thin-type, card
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Showing the card on file on a warm, personal home or billing page; When the card should carry the page's color
+- Avoid when: Dark or strictly neutral interfaces; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/pickup`
+
+### payment-card/ratedeck — Ratedeck
+
+Ratedeck's deep teal hero as a card: a ruler of 48 hairline ticks along the top edge with one taller coral tick, a frosted glass chip, the masked number and the brand set in a frosted glass pill, drawn in white: VISA, an outlined AMEX box, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.
+
+- Look: Ratedeck (`ratedeck`)
+- Tags: light, comfortable, teal, card, ticks, glass-pill
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Showing the card on file on a light Ratedeck dashboard, next to its balance or billing widgets; Picking or confirming a payment method where the brand should read at a glance
+- Avoid when: Long lists of cards, where a text row per card is easier to scan; Brand-accurate checkout pages that must show each network's official colors
+- Add: `npx kaaru add payment-card/ratedeck`
+
+### payment-card/ringback — Ringback
+
+Ringback's black credits card as a payment card: a cool silver chip, light white numerals, a row of pill dashes lit in lime like its spend meter, and the brand in white: VISA in heavy italic, AMEX in an outline pill, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Ringback (`ringback`)
+- Tags: dark, roomy, flat, card, dashes, lime
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light dashboards on a cool canvas that hold one black billing card; Pages already using Ringback's credits card
+- Avoid when: All-dark pages, where the black card has no edge; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/ringback`
+
+### payment-card/sidetone — Sidetone
+
+A solid charcoal card for Sidetone's black canvas: an acid-lime chip with dark contacts, a hatched panel down the right like Sidetone's meter remainder, bold white numerals and the brand in white: VISA in heavy italic, AMEX in a charcoal pill, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Sidetone (`sidetone`)
+- Tags: dark, roomy, flat, card, hatched, lime
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Dark admin dashboards with an acid-lime accent; Showing the card on file on a billing or payment-method screen
+- Avoid when: Light interfaces; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/sidetone`
+
+### payment-card/switchboard — Switchboard
+
+Switchboard's tinted dark glass as card stock: a faint diagonal sheen, a hairline edge and the console's green trace along the bottom with its last point lit. A smoke-glass chip, the contactless mark on a gray disc, the number in thin figures and the brand mark in off-white. Every brand drawn monochrome: VISA wordmark, AMEX on a pill, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Switchboard (`switchboard`)
+- Tags: dark, compact, glass, thin-type, console, trace, card
+- Typeface: Lexend (load it in your app; the component inherits the font)
+- Use when: Showing which card is on file next to a billing alert, payment method or auto reload rule; When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line
+- Avoid when: Long lists of cards, where a text row per card is easier to scan; Brands outside the six; pass network to print a name instead of a mark
+- Add: `npx kaaru add payment-card/switchboard`
+
+### payment-card/tandem — Tandem
+
+Tandem's near-black with its two-pill mark blown up across the right edge, one violet and one outlined: a lime chip with ink contacts, a white contactless mark, the number in thin figures and the brand mark in white. Every brand drawn monochrome: VISA wordmark, AMEX in an outlined pill, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Tandem (`tandem`)
+- Tags: dark, comfortable, flat, pill, thin-type, lime, violet, card
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Showing which card is on file next to a billing alert, payment method or auto reload rule; When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line
+- Avoid when: Long lists of cards, where a text row per card is easier to scan; Brands outside the six; pass network to print a name instead of a mark
+- Add: `npx kaaru add payment-card/tandem`
+
 ### payment-card/tieline — Tieline
 
-A real card in small: graphite stock with a soft diagonal light sweep and a faint violet corner, a pale metal EMV chip, the contactless mark, a masked number ending in the last four, a 'Valid thru' expiry and the network name in heavy italic. Draws at any width; below 100px only the last group of dots stays.
+A real card in small: graphite stock with a soft diagonal light sweep and a faint violet corner, a pale metal EMV chip, the contactless mark, a masked number ending in the last four, a 'Valid thru' expiry and the brand mark in heavy italic. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.
 
 - Look: Tieline (`tieline`)
 - Tags: dark, compact, graphite, card, skeuomorphic
 - Typeface: Outfit (load it in your app; the component inherits the font)
 - Use when: Showing which card is on file next to a billing alert, payment method or auto reload rule; When a picture of the card says more than a 'Visa ending 4421' line
-- Avoid when: Card brands other than a printed network name; there is no logo slot; Long lists of cards, where a text row per card is easier to scan
+- Avoid when: Long lists of cards, where a text row per card is easier to scan; Light pages with no dark or tinted band for the graphite card to sit in
 - Add: `npx kaaru add payment-card/tieline`
+
+### payment-card/trunkcall — Trunkcall
+
+Trunkcall's soft lime wallet as a card: faint dashed gridlines over the lime stock, a cream chip drawn in deep olive ink, the masked number in thin type and a sage glass tray along the bottom holding the expiry and the brand in ink: a heavy italic VISA, an AMEX ink pill with lime letters, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.
+
+- Look: Trunkcall (`trunkcall`)
+- Tags: light, comfortable, lime, card, tray, rounded
+- Typeface: Manrope (load it in your app; the component inherits the font)
+- Use when: Showing the card on file on a light Trunkcall dashboard, next to its balance or billing widgets; Picking or confirming a payment method where the brand should read at a glance
+- Avoid when: Long lists of cards, where a text row per card is easier to scan; Brand-accurate checkout pages that must show each network's official colors
+- Add: `npx kaaru add payment-card/trunkcall`
+
+### payment-card/wallboard — Wallboard
+
+Wallboard's borderless white card with 22px corners: an orange dot-matrix trend in the corner over pale unlit dots, the orange rounded square as the chip, an ink contactless mark, the number in light figures and the brand mark in ink. Every brand drawn monochrome: VISA wordmark, AMEX in an outlined capsule, Mastercard as two overlapping rings, PayPal, Apple Pay and Google Pay as icon lockups. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Wallboard (`wallboard`)
+- Tags: light, comfortable, flat, borderless, orange-accent, dot-matrix, thin-type, card
+- Typeface: Inter Tight (load it in your app; the component inherits the font)
+- Use when: Showing which card is on file next to a billing alert, payment method or auto reload rule; When a picture of the card, in any of the six brands, says more than a 'Visa ending 4421' line
+- Avoid when: Long lists of cards, where a text row per card is easier to scan; Brands outside the six; pass network to print a name instead of a mark
+- Add: `npx kaaru add payment-card/wallboard`
+
+### payment-card/whisper — Whisper
+
+A borderless white card for Whisper's mist canvas: a mist chip, quiet ink numerals, a row of Whisper's tiny stems beside the contactless mark with the peak in sky blue, and the brand in ink: VISA in heavy italic, AMEX in a soft gray pill, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Whisper (`whisper`)
+- Tags: light, roomy, flat, card, rounded, stems, cool
+- Typeface: Figtree (load it in your app; the component inherits the font)
+- Use when: Calm light dashboards on a mist canvas; Showing the card on file next to a billing summary
+- Avoid when: Dark interfaces; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/whisper`
 
 ## Alert boards (`alert-board`)
 

@@ -1,0 +1,17 @@
+{
+  "title": "Backhaul",
+  "description": "A white card with a 1px hairline and round corners: a hairline chip whose contacts are a barcode, a barcode spark ending in blue beside the contactless mark, the number in light figures, a tiny uppercase expiry label and the brand mark in ink. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing the card on file on a light, cool billing page",
+    "White or gray pages alike, thanks to the hairline"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "rounded", "barcode", "card"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 540, "height": 530 },
+  "source": "backhaul",
+  "fonts": ["Geist"]
+}

@@ -1,18 +1,17 @@
 import * as stylex from "@stylexjs/stylex"
 
-import { sample } from "../_contract"
+import { paymentCardBrands, sample } from "../_contract"
 import { PaymentCard } from "./component"
 
-/** The card in Tieline's gray "card expires" capsule, inside its lighter frosted band: at its own 108px and enlarged. */
+/** Every brand in Tieline's gray "card expires" capsule, each inside its lighter frosted band. */
 export default function Example() {
   return (
     <div {...stylex.props(styles.capsule)}>
-      <div {...stylex.props(styles.band)}>
-        <PaymentCard {...sample} />
-      </div>
-      <div {...stylex.props(styles.band)}>
-        <PaymentCard {...sample} width={260} />
-      </div>
+      {paymentCardBrands.map((brand) => (
+        <div key={brand} {...stylex.props(styles.band)}>
+          <PaymentCard {...sample} brand={brand} label={undefined} width={240} />
+        </div>
+      ))}
     </div>
   )
 }

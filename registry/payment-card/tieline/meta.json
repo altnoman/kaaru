@@ -1,17 +1,34 @@
 {
   "title": "Tieline",
-  "description": "A real card in small: graphite stock with a soft diagonal light sweep and a faint violet corner, a pale metal EMV chip, the contactless mark, a masked number ending in the last four, a 'Valid thru' expiry and the network name in heavy italic. Draws at any width; below 100px only the last group of dots stays.",
+  "description": "A real card in small: graphite stock with a soft diagonal light sweep and a faint violet corner, a pale metal EMV chip, the contactless mark, a masked number ending in the last four, a 'Valid thru' expiry and the brand mark in heavy italic. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
   "useWhen": [
     "Showing which card is on file next to a billing alert, payment method or auto reload rule",
     "When a picture of the card says more than a 'Visa ending 4421' line"
   ],
   "avoidWhen": [
-    "Card brands other than a printed network name; there is no logo slot",
-    "Long lists of cards, where a text row per card is easier to scan"
+    "Long lists of cards, where a text row per card is easier to scan",
+    "Light pages with no dark or tinted band for the graphite card to sit in"
   ],
-  "tags": { "theme": "dark", "density": "compact", "style": ["graphite", "card", "skeuomorphic"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 460, "height": 200 },
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "graphite",
+      "card",
+      "skeuomorphic"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 570,
+    "height": 580
+  },
   "source": "tieline",
-  "fonts": ["Outfit"]
+  "fonts": [
+    "Outfit"
+  ]
 }

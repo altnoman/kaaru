@@ -1,6 +1,6 @@
 {
   "title": "Loopback",
-  "description": "The one loud surface as a card: electric-blue stock with a hatched panel down the right edge topped by a lime cap, a lime chip with ink contacts, a white contactless mark, the number in light figures after pale dot groups, the expiry under a pale label and the network in white. Draws at any width; below 100px only the last group of dots stays.",
+  "description": "The one loud surface as a card: electric-blue stock with a hatched panel down the right edge topped by a lime cap, a lime chip with ink contacts, a white contactless mark, the number in light figures after pale dot groups, the expiry under a pale label and the brand mark in white. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
   "useWhen": [
     "Showing the card on file on an otherwise monochrome page that needs one focal object",
     "Billing pages already using the electric-blue balance card"
@@ -9,9 +9,27 @@
     "Pages that already have a strong accent color",
     "Long lists of cards, where a text row per card is easier to scan"
   ],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "electric-blue", "hatched", "card"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 460, "height": 220 },
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "electric-blue",
+      "hatched",
+      "card"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 540,
+    "height": 530
+  },
   "source": "loopback",
-  "fonts": ["Outfit"]
+  "fonts": [
+    "Outfit"
+  ]
 }

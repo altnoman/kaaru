@@ -1,0 +1,35 @@
+{
+  "title": "Offhook",
+  "description": "Offhook's one dark card as a payment card: near-black ink stock with 26px corners, a warm graphite chip, the contactless mark with a small off-hook red lamp on its shoulder, the masked number in light type and Offhook's row of 24 pill dashes with the last four lit. The brand is drawn in white: a light VISA, an AMEX graphite pill, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.",
+  "useWhen": [
+    "Showing the card on file on a light Offhook dashboard, next to its balance or billing widgets",
+    "Picking or confirming a payment method where the brand should read at a glance"
+  ],
+  "avoidWhen": [
+    "Long lists of cards, where a text row per card is easier to scan",
+    "Brand-accurate checkout pages that must show each network's official colors"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "dark",
+      "card",
+      "pill-dashes",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 544,
+    "height": 533
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

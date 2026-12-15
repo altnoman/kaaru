@@ -1,0 +1,35 @@
+{
+  "title": "Huntgroup",
+  "description": "Huntgroup's near-black band as a card: hairline rings and a ring of dot ticks off the top right corner with a white arc ending in the lime knob, a gray line-art chip with the contactless mark beside it, the masked number in light type and an expiry whose tail drops to half size. The brand is drawn in white: VISA, an AMEX white pill, two overlapping Mastercard circles, PayPal in two tones, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.",
+  "useWhen": [
+    "Showing the card on file on a light Huntgroup dashboard, next to its balance or billing widgets",
+    "Picking or confirming a payment method where the brand should read at a glance"
+  ],
+  "avoidWhen": [
+    "Long lists of cards, where a text row per card is easier to scan",
+    "Brand-accurate checkout pages that must show each network's official colors"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "dark",
+      "card",
+      "line-art",
+      "two-tone"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 544,
+    "height": 533
+  },
+  "source": "huntgroup",
+  "fonts": [
+    "Urbanist"
+  ]
+}

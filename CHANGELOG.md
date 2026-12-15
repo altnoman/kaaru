@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-15
 
+- Payment cards in every look: 19 more (linen, graphite, switchboard, wallboard, tandem, partyline, keepalive, whisper, sidetone, ringback, patchbay, offhook, huntgroup, trunkcall, ratedeck, backhaul, pickup, airtime, compass), 26 in all. The contract gains an optional `brand` (Visa, Mastercard, Amex, Apple Pay, Google Pay, PayPal); every card draws all six in its own ink, and `network` now prints any other name.
 - Six more payment cards, each designed in an existing look so it swaps with the rest of that look: **Multiplex** (acid yellow with a tick ruler), **Loopback** (electric blue with a lime hatched edge), **Busylamp** (near-black with dot-matrix numerals and the amber lamp), **Dialtone** (amber mesh with the line-art dial), **Hookflash** (warm frosted glass with the flame knob) and **Crossbar** (blue to cyan to yellow with frosted pills).
 - New category: payment cards, the card on file drawn as a real card. **Tieline** is its first variant: the graphite card from the card expiry alert, with its chip, contactless mark, masked number, expiry and network, drawn at any width.
 - The catalog, MCP server, llms.txt, registry and CLI now point at https://kaaru.rakibulism.space. Connect agents to https://kaaru.rakibulism.space/mcp: the old vercel.app address redirects with a 301, which drops MCP requests.

@@ -1,17 +1,36 @@
 {
   "title": "Dialtone",
-  "description": "A card in Dialtone's amber mesh gradient with its white line-art dial drawn across the top, a line-drawn chip, an ink contactless mark, the masked number in thin type, the expiry under its label and the network name in light, spaced capitals. Draws at any width; below 100px only the last group of dots stays.",
+  "description": "A card in Dialtone's amber mesh gradient with its white line-art dial drawn across the top, a line-drawn chip, an ink contactless mark, the masked number in thin type, the expiry under its label and the brand mark in light, spaced capitals. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
   "useWhen": [
     "Showing the card on file on a warm, light overview next to the Dialtone balance tile",
     "When a picture of the card says more than a 'Visa ending 4421' line"
   ],
   "avoidWhen": [
     "Dark interfaces",
-    "Card brands other than a printed network name; there is no logo slot"
+    "Long lists of cards, where a text row per card is easier to scan"
   ],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "gradient", "line-art", "thin-type", "card"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 320, "height": 220 },
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "gradient",
+      "line-art",
+      "thin-type",
+      "card"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 500,
+    "height": 490
+  },
   "source": "dialtone",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

@@ -1,0 +1,35 @@
+{
+  "title": "Ratedeck",
+  "description": "Ratedeck's deep teal hero as a card: a ruler of 48 hairline ticks along the top edge with one taller coral tick, a frosted glass chip, the masked number and the brand set in a frosted glass pill, drawn in white: VISA, an outlined AMEX box, two overlapping Mastercard circles, the PayPal mark and word, or an Apple or Google Pay wallet lockup. Draws at any width; below 100px only the last group stays.",
+  "useWhen": [
+    "Showing the card on file on a light Ratedeck dashboard, next to its balance or billing widgets",
+    "Picking or confirming a payment method where the brand should read at a glance"
+  ],
+  "avoidWhen": [
+    "Long lists of cards, where a text row per card is easier to scan",
+    "Brand-accurate checkout pages that must show each network's official colors"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "teal",
+      "card",
+      "ticks",
+      "glass-pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 544,
+    "height": 533
+  },
+  "source": "ratedeck",
+  "fonts": [
+    "Urbanist"
+  ]
+}

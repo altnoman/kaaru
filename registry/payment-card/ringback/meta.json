@@ -1,0 +1,35 @@
+{
+  "title": "Ringback",
+  "description": "Ringback's black credits card as a payment card: a cool silver chip, light white numerals, a row of pill dashes lit in lime like its spend meter, and the brand in white: VISA in heavy italic, AMEX in an outline pill, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Light dashboards on a cool canvas that hold one black billing card",
+    "Pages already using Ringback's credits card"
+  ],
+  "avoidWhen": [
+    "All-dark pages, where the black card has no edge",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "card",
+      "dashes",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 540,
+    "height": 530
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "title": "Multiplex",
-  "description": "The acid-yellow block as a card: an olive chip and contactless mark in ink hairlines, ink dot groups before big thin last four figures, a tick ruler with a tall tick each seventh, the expiry with a small raised year, and the network in a square ink tag. Draws at any width; below 100px only one dot group stays.",
+  "description": "The acid-yellow block as a card: an olive chip and contactless mark in ink hairlines, ink dot groups before big thin last four figures, a tick ruler with a tall tick each seventh, the expiry with a small raised year, and the brand mark in a square ink tag. Draws at any width; below 100px only one dot group stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.",
   "useWhen": [
     "Showing the card on file on a warm, mostly white page that has room for one loud block",
     "Billing pages already using the acid-yellow balance card"
@@ -9,9 +9,27 @@
     "Interfaces where yellow means warning",
     "Pages that already have another loud yellow block"
   ],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "acid-yellow", "card", "hairline"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 460, "height": 220 },
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "acid-yellow",
+      "card",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 540,
+    "height": 530
+  },
   "source": "multiplex",
-  "fonts": ["Outfit"]
+  "fonts": [
+    "Outfit"
+  ]
 }

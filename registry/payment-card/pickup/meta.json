@@ -1,0 +1,17 @@
+{
+  "title": "Pickup",
+  "description": "Pickup's sunset wash of orange and amber under a white frost, as a card: a frosted chip with a lit white edge, the contactless mark in ink, floating amber dashes on hairline guides with the latest in orange, the number in big light figures and the brand mark in ink. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing the card on file on a warm, personal home or billing page",
+    "When the card should carry the page's color"
+  ],
+  "avoidWhen": [
+    "Dark or strictly neutral interfaces",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["gradient", "glass", "warm", "thin-type", "card"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 540, "height": 530 },
+  "source": "pickup",
+  "fonts": ["Outfit"]
+}

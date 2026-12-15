@@ -1,21 +1,25 @@
 import * as stylex from "@stylexjs/stylex"
 
-import { sample } from "../_contract"
+import { paymentCardBrands, sample } from "../_contract"
 import { PaymentCard } from "./component"
 
-/** The card at its own 280px on Hookflash's warm aura. */
+/** Every brand on Hookflash's warm aura. */
 export default function Example() {
   return (
-    <div {...stylex.props(styles.aura)}>
-      <PaymentCard {...sample} />
+    <div {...stylex.props(styles.canvas)}>
+      {paymentCardBrands.map((brand) => (
+        <PaymentCard key={brand} {...sample} brand={brand} label={undefined} width={240} />
+      ))}
     </div>
   )
 }
 
 const styles = stylex.create({
-  aura: {
-    display: "grid",
-    justifyItems: "start",
+  canvas: {
+    display: "flex",
+    flexWrap: "wrap",
+    alignItems: "flex-start",
+    gap: 16,
     padding: 16,
     borderRadius: 28,
     backgroundColor: "#F4EAE5",

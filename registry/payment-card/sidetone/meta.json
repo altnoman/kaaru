@@ -1,0 +1,35 @@
+{
+  "title": "Sidetone",
+  "description": "A solid charcoal card for Sidetone's black canvas: an acid-lime chip with dark contacts, a hatched panel down the right like Sidetone's meter remainder, bold white numerals and the brand in white: VISA in heavy italic, AMEX in a charcoal pill, two overlapping Mastercard circles, the PayPal mark, or an Apple Pay / Google Pay wallet card. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Dark admin dashboards with an acid-lime accent",
+    "Showing the card on file on a billing or payment-method screen"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "card",
+      "hatched",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 540,
+    "height": 530
+  },
+  "source": "sidetone",
+  "fonts": [
+    "Urbanist"
+  ]
+}
