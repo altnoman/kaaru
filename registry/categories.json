@@ -75,13 +75,37 @@
     "id": "command-palette",
     "title": "Command palettes",
     "group": "Navigation",
-    "description": "\u2318K search over pages, records and actions."
+    "description": "⌘K search over pages, records and actions."
   },
   {
     "id": "menu",
     "title": "Menus",
     "group": "Navigation",
     "description": "A short list of choices that drops from a button on desktop and rises as a sheet on phones, with a detail line, an icon or a check."
+  },
+  {
+    "id": "button",
+    "title": "Buttons",
+    "group": "Navigation",
+    "description": "The main action on a page or card, with its label and an optional icon."
+  },
+  {
+    "id": "icon-button",
+    "title": "Icon buttons",
+    "group": "Navigation",
+    "description": "A round button with one icon, for small actions like open, copy or more."
+  },
+  {
+    "id": "switch",
+    "title": "Switches",
+    "group": "Navigation",
+    "description": "Turns one setting on or off right away."
+  },
+  {
+    "id": "range-slider",
+    "title": "Range sliders",
+    "group": "Navigation",
+    "description": "Picks a stretch of a series by dragging two knobs over a strip of its values."
   },
   {
     "id": "kpi",
@@ -322,5 +346,17 @@
     "title": "Notifications",
     "group": "Feedback",
     "description": "A panel of updates grouped by when, with unread markers."
+  },
+  {
+    "id": "tag",
+    "title": "Tags",
+    "group": "Feedback",
+    "description": "A short label on top of content: a status, a change, or a callout like a peak."
+  },
+  {
+    "id": "tooltip",
+    "title": "Tooltips",
+    "group": "Feedback",
+    "description": "A small label that names a control on hover or focus."
   }
 ]

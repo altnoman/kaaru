@@ -1,0 +1,34 @@
+{
+  "title": "Tieline",
+  "description": "Three small pills: an ink status badge, a gray change chip with an arrow that turns pink for good news, and a near-white callout pinned over a chart mark.",
+  "useWhen": [
+    "A status on a row (Rotate soon)",
+    "Period-over-period change under a KPI",
+    "A peak or marker label over a chart"
+  ],
+  "avoidWhen": [
+    "Long labels or several tags per row"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "pill",
+      "flat",
+      "compact"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 120
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

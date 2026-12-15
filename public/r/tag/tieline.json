@@ -1,0 +1,20 @@
+{
+  "id": "tag/tieline",
+  "title": "Tieline",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "files": [
+    {
+      "path": "tag/_contract.ts",
+      "content": "// tag props from Kaaru (https://kaaru-components-lib.vercel.app). Apache-2.0, Copyright 2026 Rakibul Islam.\n/**\n * Every tag variant takes these props: a short label on top of content.\n * `kind`: \"status\" for a state badge (\"Rotate soon\"), \"change\" for a period-over-period chip\n * with an up or down arrow (\"6.1%\"), \"callout\" for a label pinned to a mark (\"Peak 38.5K\").\n */\nexport type TagProps = {\n  label: string\n  kind?: \"status\" | \"change\" | \"callout\"\n  /** For \"change\": which way the figure moved. Defaults to \"up\". */\n  direction?: \"up\" | \"down\"\n  /** For \"change\": whether the move is good news, bad news or neither. Good news is marked. */\n  tone?: \"good\" | \"bad\" | \"neutral\"\n}\n\nexport const sample = {\n  label: \"Rotate soon\",\n  kind: \"status\",\n} satisfies TagProps\n\nexport const samples = [\n  { label: \"Rotate soon\", kind: \"status\" },\n  { label: \"6.1%\", kind: \"change\", direction: \"up\", tone: \"good\" },\n  { label: \"2.4%\", kind: \"change\", direction: \"down\", tone: \"bad\" },\n  { label: \"Peak 38.5K\", kind: \"callout\" },\n] satisfies TagProps[]\n"
+    },
+    {
+      "path": "tag/tieline.tsx",
+      "content": "// tag/tieline from Kaaru (https://kaaru-components-lib.vercel.app). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport * as stylex from \"@stylexjs/stylex\"\nimport { HugeiconsIcon } from \"@hugeicons/react\"\nimport { ArrowDown01Icon, ArrowUp01Icon } from \"@hugeicons/core-free-icons\"\n\nimport type { TagProps } from \"./_contract\"\n\n/**\n * Tieline's tags. \"status\": a small ink pill (\"Rotate soon\"). \"change\": a gray chip with an arrow,\n * tinted pink when the move is good news. \"callout\": a near-white label pinned over a chart mark\n * (\"Peak 38.5K\"); the parent places it.\n */\nexport function Tag({ label, kind = \"status\", direction = \"up\", tone = \"neutral\" }: TagProps) {\n  if (kind === \"change\")\n    return (\n      <span {...stylex.props(s.delta, tone === \"good\" && s.good)}>\n        <HugeiconsIcon icon={direction === \"down\" ? ArrowDown01Icon : ArrowUp01Icon} size={12} strokeWidth={2} aria-hidden />\n        {direction === \"down\" && <span {...stylex.props(s.sr)}>down </span>}\n        {label}\n        {tone !== \"neutral\" && <span {...stylex.props(s.sr)}>{tone === \"good\" ? \", better\" : \", worse\"}</span>}\n      </span>\n    )\n  if (kind === \"callout\") return <span {...stylex.props(s.peak)}>{label}</span>\n  return <span {...stylex.props(s.tag)}>{label}</span>\n}\n\nconst s = stylex.create({\n  tag: {\n    display: \"inline-block\",\n    height: 20,\n    paddingInline: 8,\n    borderRadius: 999,\n    backgroundColor: \"#0E0E0C\",\n    color: \"#FFFFFF\",\n    fontSize: 11,\n    fontWeight: 500,\n    lineHeight: \"20px\",\n    whiteSpace: \"nowrap\",\n  },\n  delta: {\n    boxSizing: \"border-box\",\n    display: \"inline-flex\",\n    alignItems: \"center\",\n    gap: 3,\n    height: 22,\n    paddingInline: 8,\n    borderRadius: 999,\n    backgroundColor: \"#F0EFEA\",\n    color: \"#0E0E0C\",\n    fontSize: 12,\n    fontWeight: 500,\n    lineHeight: 1.45,\n    whiteSpace: \"nowrap\",\n    fontFeatureSettings: \"'tnum' 1\",\n  },\n  good: { backgroundColor: \"#FBE0F0\" },\n  peak: {\n    display: \"inline-block\",\n    paddingBlock: 2,\n    paddingInline: 8,\n    borderRadius: 999,\n    backgroundColor: \"rgba(255, 255, 255, 0.9)\",\n    fontSize: 11,\n    lineHeight: 1.45,\n    color: \"#0E0E0C\",\n    whiteSpace: \"nowrap\",\n    fontFeatureSettings: \"'tnum' 1\",\n  },\n  sr: { position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\", whiteSpace: \"nowrap\" },\n})\n"
+    }
+  ]
+}

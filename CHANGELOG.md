@@ -33,6 +33,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 ### 2026-12-15
 
 - **Tieline**, 22 variants ported line for line from the tieline project: warm canvas with a sky-and-lilac wash, white glass cards with a light rim, ink pills, pink-to-orchid accents and dot-matrix figures. Top bar with grouped icon nav and an account scope switch, phone header and tab bar, page header with date ranges, card, two tab styles, KPI tile, drawer, Key numbers band, balance runway, Needs attention board, traffic explorer, delivery rate table, spend share bar, fraud period bars, two lists (numbers renewing, platform status), API credentials, quick actions, menu and an Add funds form.
+- **Tieline parts**, 11 more variants harvested from inside the Tieline cards: button, icon button, switch, tag (status badge, change chip, peak callout), tooltip, range slider, LED dot-matrix area chart, sparkline, rate-comb meter, success-square tally and a SIM step rail. New categories: buttons, icon buttons, switches, range sliders, tags and tooltips. Step progress gains optional `heldCount` and `heldUnit`.
 - 10 new categories for shapes no existing contract could carry: menus, top-up forms, KPI bands, runways, share bars, period bars, alert boards, series explorers, rate tables and credentials. Top bar, tab bar, header, drawer, list and quick actions gain optional props.
 
 ### 2026-12-13

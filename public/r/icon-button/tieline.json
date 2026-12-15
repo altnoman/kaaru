@@ -1,0 +1,20 @@
+{
+  "id": "icon-button/tieline",
+  "title": "Tieline",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "files": [
+    {
+      "path": "icon-button/_contract.ts",
+      "content": "// icon-button props from Kaaru (https://kaaru-components-lib.vercel.app). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport type { Ref } from \"react\"\nimport type { IconSvgElement } from \"@hugeicons/react\"\nimport { ArrowUpRight01Icon } from \"@hugeicons/core-free-icons\"\n\n/**\n * Every icon-button variant takes these props: a round button with one icon and an accessible name.\n * `tone`: \"ghost\" on cards, \"solid\" for a strong ink action, \"accent\" for the brand action,\n * \"glass\" when it sits on a page wash or glass card.\n */\nexport type IconButtonProps = {\n  icon: IconSvgElement\n  /** Accessible name, also the native title. */\n  label: string\n  tone?: \"ghost\" | \"solid\" | \"accent\" | \"glass\"\n  onClick?: () => void\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n}\n\nexport const sample = {\n  icon: ArrowUpRight01Icon,\n  label: \"Payment history\",\n  tone: \"ghost\",\n} satisfies IconButtonProps\n"
+    },
+    {
+      "path": "icon-button/tieline.tsx",
+      "content": "// icon-button/tieline from Kaaru (https://kaaru-components-lib.vercel.app). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport * as stylex from \"@stylexjs/stylex\"\nimport { HugeiconsIcon } from \"@hugeicons/react\"\n\nimport type { IconButtonProps } from \"./_contract\"\n\nconst PHONE = \"@media (max-width: 860px)\"\n\n/**\n * Tieline's round button (the corner arrow on every card): 40 px with a hairline on desktop,\n * 44 px on phones. \"glass\" frosts over a page wash; \"solid\" is ink; \"accent\" is the pink.\n */\nexport function IconButton({ icon, label, tone = \"ghost\", onClick, disabled, ref, hasPopup, expanded, controls }: IconButtonProps) {\n  return (\n    <button\n      ref={ref}\n      type=\"button\"\n      aria-label={label}\n      title={label}\n      disabled={disabled}\n      onClick={onClick}\n      aria-haspopup={hasPopup}\n      aria-expanded={expanded}\n      aria-controls={controls}\n      {...stylex.props(s.round, tone === \"solid\" && s.solid, tone === \"accent\" && s.accent, tone === \"glass\" && s.glass)}\n    >\n      <HugeiconsIcon icon={icon} size={18} strokeWidth={1.6} aria-hidden />\n    </button>\n  )\n}\n\nconst s = stylex.create({\n  round: {\n    boxSizing: \"border-box\",\n    flexShrink: 0,\n    width: { default: 40, [PHONE]: 44 },\n    height: { default: 40, [PHONE]: 44 },\n    padding: 0,\n    display: \"inline-grid\",\n    placeItems: \"center\",\n    borderRadius: 999,\n    borderWidth: 1,\n    borderStyle: \"solid\",\n    borderColor: \"#E8E7E1\",\n    backgroundColor: { default: \"transparent\", \":hover\": \"#F0EFEA\" },\n    color: \"#0E0E0C\",\n    cursor: \"pointer\",\n    transitionProperty: \"background-color, transform\",\n    transitionDuration: \"160ms\",\n    transform: { default: null, \":active\": \"scale(0.97)\" },\n    outline: { default: \"none\", \":focus-visible\": \"2px solid #A673EE\" },\n    outlineOffset: 2,\n    opacity: { default: 1, \":disabled\": 0.5 },\n  },\n  solid: { backgroundColor: { default: \"#0E0E0C\", \":hover\": \"#2B2B27\" }, borderColor: \"#0E0E0C\", color: \"#FFFFFF\" },\n  accent: { backgroundColor: { default: \"#F48ACB\", \":hover\": \"#DC8BE6\" }, borderColor: \"transparent\", color: \"#0E0E0C\" },\n  glass: {\n    backgroundColor: { default: \"rgba(252, 252, 250, 0.72)\", \":hover\": \"#FCFCFA\" },\n    borderColor: \"rgba(255,255,255,0.7)\",\n    backdropFilter: \"blur(14px)\",\n    WebkitBackdropFilter: \"blur(14px)\",\n  },\n})\n"
+    }
+  ]
+}

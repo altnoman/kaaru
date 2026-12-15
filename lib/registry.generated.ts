@@ -198,6 +198,10 @@ import Ex_quick_actions_tieline from "@/registry/quick-actions/tieline/example"
 import Ex_quick_actions_whisper from "@/registry/quick-actions/whisper/example"
 import Ex_command_palette_linen from "@/registry/command-palette/linen/example"
 import Ex_menu_tieline from "@/registry/menu/tieline/example"
+import Ex_button_tieline from "@/registry/button/tieline/example"
+import Ex_icon_button_tieline from "@/registry/icon-button/tieline/example"
+import Ex_switch_tieline from "@/registry/switch/tieline/example"
+import Ex_range_slider_tieline from "@/registry/range-slider/tieline/example"
 import Ex_kpi_airtime from "@/registry/kpi/airtime/example"
 import Ex_kpi_backhaul from "@/registry/kpi/backhaul/example"
 import Ex_kpi_busylamp from "@/registry/kpi/busylamp/example"
@@ -312,11 +316,13 @@ import Ex_alert_board_tieline from "@/registry/alert-board/tieline/example"
 import Ex_action_queue_linen from "@/registry/action-queue/linen/example"
 import Ex_deadline_strip_linen from "@/registry/deadline-strip/linen/example"
 import Ex_step_progress_linen from "@/registry/step-progress/linen/example"
+import Ex_step_progress_tieline from "@/registry/step-progress/tieline/example"
 import Ex_chart_line_dialtone from "@/registry/chart-line/dialtone/example"
 import Ex_chart_line_graphite from "@/registry/chart-line/graphite/example"
 import Ex_chart_line_linen from "@/registry/chart-line/linen/example"
 import Ex_chart_line_tandem from "@/registry/chart-line/tandem/example"
 import Ex_chart_line_wallboard from "@/registry/chart-line/wallboard/example"
+import Ex_chart_area_tieline from "@/registry/chart-area/tieline/example"
 import Ex_series_explorer_tieline from "@/registry/series-explorer/tieline/example"
 import Ex_chart_bar_airtime from "@/registry/chart-bar/airtime/example"
 import Ex_chart_bar_backhaul from "@/registry/chart-bar/backhaul/example"
@@ -380,6 +386,7 @@ import Ex_chart_donut_trunkcall from "@/registry/chart-donut/trunkcall/example"
 import Ex_chart_donut_wallboard from "@/registry/chart-donut/wallboard/example"
 import Ex_chart_donut_whisper from "@/registry/chart-donut/whisper/example"
 import Ex_tally_graphite from "@/registry/tally/graphite/example"
+import Ex_tally_tieline from "@/registry/tally/tieline/example"
 import Ex_route_map_compass from "@/registry/route-map/compass/example"
 import Ex_heatmap_graphite from "@/registry/heatmap/graphite/example"
 import Ex_heatmap_partyline from "@/registry/heatmap/partyline/example"
@@ -417,6 +424,7 @@ import Ex_meter_ringback from "@/registry/meter/ringback/example"
 import Ex_meter_sidetone from "@/registry/meter/sidetone/example"
 import Ex_meter_switchboard from "@/registry/meter/switchboard/example"
 import Ex_meter_tandem from "@/registry/meter/tandem/example"
+import Ex_meter_tieline from "@/registry/meter/tieline/example"
 import Ex_meter_trunkcall from "@/registry/meter/trunkcall/example"
 import Ex_meter_wallboard from "@/registry/meter/wallboard/example"
 import Ex_meter_whisper from "@/registry/meter/whisper/example"
@@ -430,6 +438,7 @@ import Ex_sparkline_ratedeck from "@/registry/sparkline/ratedeck/example"
 import Ex_sparkline_ringback from "@/registry/sparkline/ringback/example"
 import Ex_sparkline_switchboard from "@/registry/sparkline/switchboard/example"
 import Ex_sparkline_tandem from "@/registry/sparkline/tandem/example"
+import Ex_sparkline_tieline from "@/registry/sparkline/tieline/example"
 import Ex_sparkline_trunkcall from "@/registry/sparkline/trunkcall/example"
 import Ex_sparkline_wallboard from "@/registry/sparkline/wallboard/example"
 import Ex_sparkline_whisper from "@/registry/sparkline/whisper/example"
@@ -437,6 +446,8 @@ import Ex_verdict_linen from "@/registry/verdict/linen/example"
 import Ex_empty_state_linen from "@/registry/empty-state/linen/example"
 import Ex_empty_state_sidetone from "@/registry/empty-state/sidetone/example"
 import Ex_notifications_linen from "@/registry/notifications/linen/example"
+import Ex_tag_tieline from "@/registry/tag/tieline/example"
+import Ex_tooltip_tieline from "@/registry/tooltip/tieline/example"
 
 export type VariantTags = { theme: "light" | "dark"; density: string; style?: string[] }
 
@@ -479,6 +490,53 @@ export type Family = {
 }
 
 export const families: Family[] = [
+  {
+    "id": "tieline",
+    "title": "Tieline",
+    "count": 33,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "top-up",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "menu",
+      "button",
+      "icon-button",
+      "switch",
+      "range-slider",
+      "kpi",
+      "kpi-band",
+      "runway",
+      "rate-table",
+      "list",
+      "credentials",
+      "alert-board",
+      "step-progress",
+      "chart-area",
+      "series-explorer",
+      "period-bars",
+      "share-bar",
+      "tally",
+      "meter",
+      "sparkline",
+      "tag",
+      "tooltip"
+    ]
+  },
   {
     "id": "linen",
     "title": "Linen",
@@ -553,42 +611,6 @@ export const families: Family[] = [
       "heatmap",
       "trail-board",
       "meter"
-    ]
-  },
-  {
-    "id": "tieline",
-    "title": "Tieline",
-    "count": 22,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "top-up",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "quick-actions",
-      "menu",
-      "kpi",
-      "kpi-band",
-      "runway",
-      "rate-table",
-      "list",
-      "credentials",
-      "alert-board",
-      "series-explorer",
-      "period-bars",
-      "share-bar"
     ]
   },
   {
@@ -1626,6 +1648,46 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "button",
+    "title": "Buttons",
+    "group": "Navigation",
+    "description": "The main action on a page or card, with its label and an optional icon.",
+    "props": "export type ButtonProps = {\n  label: string\n  /** Leading icon. */\n  icon?: IconSvgElement\n  /** Trailing icon, e.g. a chevron on a button that opens a menu. */\n  trailingIcon?: IconSvgElement\n  /** Defaults to the variant's own main look. */\n  tone?: \"accent\" | \"ink\" | \"quiet\"\n  onClick?: () => void\n  type?: \"button\" | \"submit\"\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  /** Set when the button opens a menu. */\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n}",
+    "variants": [
+      "button/tieline"
+    ]
+  },
+  {
+    "id": "icon-button",
+    "title": "Icon buttons",
+    "group": "Navigation",
+    "description": "A round button with one icon, for small actions like open, copy or more.",
+    "props": "export type IconButtonProps = {\n  icon: IconSvgElement\n  /** Accessible name, also the native title. */\n  label: string\n  tone?: \"ghost\" | \"solid\" | \"accent\" | \"glass\"\n  onClick?: () => void\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n}",
+    "variants": [
+      "icon-button/tieline"
+    ]
+  },
+  {
+    "id": "switch",
+    "title": "Switches",
+    "group": "Navigation",
+    "description": "Turns one setting on or off right away.",
+    "props": "export type SwitchProps = {\n  checked: boolean\n  onChange: (checked: boolean) => void\n  /** Accessible name, e.g. \"Auto top-up\". */\n  label: string\n  disabled?: boolean\n}",
+    "variants": [
+      "switch/tieline"
+    ]
+  },
+  {
+    "id": "range-slider",
+    "title": "Range sliders",
+    "group": "Navigation",
+    "description": "Picks a stretch of a series by dragging two knobs over a strip of its values.",
+    "props": "export type RangeSliderProps = {\n  /** One value per bucket, oldest first. The strip draws them to scale. */\n  values: number[]\n  /** One label per bucket, e.g. \"Dec 14\". Read out as each knob moves. */\n  labels?: string[]\n  /** Index of the first bucket in the window. Leave `from` and `to` out to let the slider keep its own window, starting with every bucket. */\n  from?: number\n  /** Index of the last bucket in the window. */\n  to?: number\n  /** Called with the new first and last index whenever a knob moves. The window always spans at least two buckets. */\n  onChange?: (from: number, to: number) => void\n  /** Accessible names for the two knobs. Default \"Window start\" and \"Window end\". */\n  startLabel?: string\n  endLabel?: string\n}",
+    "variants": [
+      "range-slider/tieline"
+    ]
+  },
+  {
     "id": "kpi",
     "title": "KPI tiles",
     "group": "Data",
@@ -1869,9 +1931,10 @@ export const categories: Category[] = [
     "title": "Step progress",
     "group": "Data",
     "description": "Named stages on a line, with the current one marked and a held state.",
-    "props": "export type StepProgressProps = {\n  steps: { id: string; label: string }[]\n  /** Index of the current step. Steps before it are done. */\n  current: number\n  /** The current step is waiting on someone. */\n  held?: boolean\n  heldLabel?: string\n  caption?: string\n}",
+    "props": "export type StepProgressProps = {\n  steps: { id: string; label: string }[]\n  /** Index of the current step. Steps before it are done. */\n  current: number\n  /** The current step is waiting on someone. */\n  held?: boolean\n  heldLabel?: string\n  caption?: string\n  /** How many items wait at the current step, e.g. 3 numbers held. Variants that draw items as tokens use it. */\n  heldCount?: number\n  /** What `heldCount` counts, e.g. \"numbers held\". */\n  heldUnit?: string\n}",
     "variants": [
-      "step-progress/linen"
+      "step-progress/linen",
+      "step-progress/tieline"
     ]
   },
   {
@@ -1886,6 +1949,16 @@ export const categories: Category[] = [
       "chart-line/linen",
       "chart-line/tandem",
       "chart-line/wallboard"
+    ]
+  },
+  {
+    "id": "chart-area",
+    "title": "Area charts",
+    "group": "Charts",
+    "description": "Volume over time, one or two series.",
+    "props": "export type AreaSeries = { id: string; label: string; values: number[] }\n\nexport type AreaChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: AreaSeries[]\n  unit?: string\n  total?: string\n}",
+    "variants": [
+      "chart-area/tieline"
     ]
   },
   {
@@ -2056,7 +2129,8 @@ export const categories: Category[] = [
     "description": "One square per item, filled by status, with counts and one call to action.",
     "props": "export type TallyStatus = {\n  id: string\n  label: string\n  /** The count written under the squares. Counted from `items` when left out. */\n  count?: string\n  /** How the status fills its squares. Defaults by order: solid, outline, alert. */\n  style?: \"solid\" | \"outline\" | \"alert\"\n}\n\nexport type TallyItem = {\n  id: string\n  /** The `id` of one of `statuses`. */\n  status: string\n  /** Shown when the square is hovered. */\n  title: string\n}\n\nexport type TallyProps = {\n  title: string\n  subtitle: string\n  headline?: string\n  detail?: string\n  items: TallyItem[]\n  /** In the order the squares are grouped. */\n  statuses: TallyStatus[]\n  cta?: { label: string; href?: string }\n  onCta?: () => void\n}",
     "variants": [
-      "tally/graphite"
+      "tally/graphite",
+      "tally/tieline"
     ]
   },
   {
@@ -2148,6 +2222,7 @@ export const categories: Category[] = [
       "meter/sidetone",
       "meter/switchboard",
       "meter/tandem",
+      "meter/tieline",
       "meter/trunkcall",
       "meter/wallboard",
       "meter/whisper"
@@ -2170,6 +2245,7 @@ export const categories: Category[] = [
       "sparkline/ringback",
       "sparkline/switchboard",
       "sparkline/tandem",
+      "sparkline/tieline",
       "sparkline/trunkcall",
       "sparkline/wallboard",
       "sparkline/whisper"
@@ -2204,6 +2280,26 @@ export const categories: Category[] = [
     "props": "export type NotificationItem = {\n  id: string\n  text: string\n  /** What it is about, e.g. a number, an order or a queue. */\n  subject?: string\n  time: string\n  unread?: boolean\n  person?: { name: string; avatar: string }\n}\n\nexport type NotificationsProps = {\n  title: string\n  groups: { label: string; items: NotificationItem[] }[]\n  markAllLabel?: string\n  emptyLabel: string\n  onOpen?: (id: string) => void\n  onMarkAllRead?: () => void\n}",
     "variants": [
       "notifications/linen"
+    ]
+  },
+  {
+    "id": "tag",
+    "title": "Tags",
+    "group": "Feedback",
+    "description": "A short label on top of content: a status, a change, or a callout like a peak.",
+    "props": "export type TagProps = {\n  label: string\n  kind?: \"status\" | \"change\" | \"callout\"\n  /** For \"change\": which way the figure moved. Defaults to \"up\". */\n  direction?: \"up\" | \"down\"\n  /** For \"change\": whether the move is good news, bad news or neither. Good news is marked. */\n  tone?: \"good\" | \"bad\" | \"neutral\"\n}",
+    "variants": [
+      "tag/tieline"
+    ]
+  },
+  {
+    "id": "tooltip",
+    "title": "Tooltips",
+    "group": "Feedback",
+    "description": "A small label that names a control on hover or focus.",
+    "props": "export type TooltipProps = {\n  label: string\n  /** A quieter second part, e.g. the nav group: \"Numbers · Build\". */\n  detail?: string\n  children: ReactNode\n  /** Where the label sits. Defaults to \"bottom\". */\n  placement?: \"bottom\" | \"top\"\n  /** Keep it shown, e.g. for a walkthrough. */\n  open?: boolean\n}",
+    "variants": [
+      "tooltip/tieline"
     ]
   }
 ]
@@ -10531,6 +10627,175 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "button/tieline",
+    "category": "button",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A pink-into-orchid pill with a light glass rim and the icon in a glass bead for the page's one action; an ink pill and a near-white hairline pill cover the rest.",
+    "useWhen": [
+      "The one header action on a page with a soft gradient wash",
+      "A sheet's main action (ink) or toolbar chips that open menus (quiet)"
+    ],
+    "avoidWhen": [
+      "Dense tables or forms full of buttons",
+      "Dark pages, where the light rim and bead disappear"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 560,
+      "height": 120
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#f48acb",
+      "#a673ee",
+      "#dc8be6"
+    ]
+  },
+  {
+    "id": "icon-button/tieline",
+    "category": "icon-button",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A 40 px round button with a hairline (44 px on phones), in ghost, frosted glass, ink and pink tones.",
+    "useWhen": [
+      "The corner action on a card",
+      "A row's more menu, or a sheet's close button"
+    ],
+    "avoidWhen": [
+      "Actions that need a visible label"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "round",
+        "hairline",
+        "glass"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 420,
+      "height": 110
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee",
+      "#f48acb",
+      "#dc8be6"
+    ]
+  },
+  {
+    "id": "switch/tieline",
+    "category": "switch",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "An iOS-style switch: a soft gray track that turns orchid when on, a near-white knob that glides over, and a 44 px hit area.",
+    "useWhen": [
+      "A setting that applies right away, such as auto top-up or alerts"
+    ],
+    "avoidWhen": [
+      "Choices that need a Save step"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "ios",
+        "pill",
+        "flat"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 260,
+      "height": 100
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
+    "id": "range-slider/tieline",
+    "category": "range-slider",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A waveform trim bar: one hairline tick per bucket drawn to its value with finer ticks easing between, the kept stretch as a pink-to-orchid track between two white knobs with orchid centers, dragged or moved with the arrow keys.",
+    "useWhen": [
+      "Trimming a chart's period to a stretch of days or hours",
+      "Showing the shape of the whole series while a window of it is picked",
+      "Light, pastel dashboards on a warm or tinted page"
+    ],
+    "avoidWhen": [
+      "Picking a single value; it always keeps a window of two buckets or more",
+      "Fewer than three buckets, where it renders nothing",
+      "Dark pages, where the pale ticks and white knobs disappear"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "waveform",
+        "pastel",
+        "flat",
+        "hairline"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 515,
+      "height": 140
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee",
+      "#f48acb"
+    ]
+  },
+  {
     "id": "kpi/airtime",
     "category": "kpi",
     "slug": "airtime",
@@ -15438,6 +15703,46 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "step-progress/tieline",
+    "category": "step-progress",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A dashed gray rail: a soft gray dot for each step done, the waiting items drawn as small nano SIM cards parked on the current step, a closed gray gate for each step ahead, 10px step names underneath and an optional dot-matrix count above.",
+    "useWhen": [
+      "Numbers, SIMs or other items waiting on an approval or review step",
+      "Short tracks of three to five steps on a light, glassy tile"
+    ],
+    "avoidWhen": [
+      "Dark pages",
+      "Long tracks with long step names, which run into each other on a phone"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "glass",
+        "skeuomorphic",
+        "dashed",
+        "dot-matrix"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 328,
+      "height": 140
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit",
+      "Doto"
+    ],
+    "accents": []
+  },
+  {
     "id": "chart-line/dialtone",
     "category": "chart-line",
     "slug": "dialtone",
@@ -15647,6 +15952,51 @@ export const variants: Variant[] = [
       "#ff6a00",
       "#4fb8a1",
       "#8484f0"
+    ]
+  },
+  {
+    "id": "chart-area/tieline",
+    "category": "chart-area",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "An LED matrix on a clear card with a white wash from the top left: one column of soft gray lights per bucket lit to its volume, an orchid top light tracing the trend, a dot-matrix readout of the total and per-bucket average, a peak tag and a pink scrubbed column.",
+    "useWhen": [
+      "Daily or hourly volume for one series, where the trend and the peak matter",
+      "Readers who scrub to one bucket and compare it with the average",
+      "Light, pastel dashboards on a tinted page"
+    ],
+    "avoidWhen": [
+      "Comparing two series; the matrix lights only the first, the second is in the data table",
+      "Fewer than about five buckets, where the matrix reads as a few tall blocks",
+      "Dark pages, where the white wash and readout box disappear"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "dot-matrix",
+        "pastel",
+        "flat",
+        "glass"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 515,
+      "height": 464
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit",
+      "Doto"
+    ],
+    "accents": [
+      "#a673ee",
+      "#f48acb"
     ]
   },
   {
@@ -18272,6 +18622,50 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "tally/tieline",
+    "category": "tally",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A compact frosted glass tile: a dot-matrix headline with a muted note, one tiny rounded square per item in rows of 25 (soft gray, orchid outline, pale gray), and the title over a subtitle beside a quiet round arrow button.",
+    "useWhen": [
+      "Showing a share out of a hundred (or every item) on a small light, glassy tile",
+      "When the item that slipped should stand out by outline, not by a warning color"
+    ],
+    "avoidWhen": [
+      "Dark pages, where the white glass reads as a hole",
+      "When people need the counts per status written out; this tile leaves them to the square tooltips"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "glass",
+        "frosted",
+        "dot-matrix",
+        "pastel"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 328,
+      "height": 216
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit",
+      "Doto"
+    ],
+    "accents": [
+      "#b98af7"
+    ]
+  },
+  {
     "id": "route-map/compass",
     "category": "route-map",
     "slug": "compass",
@@ -19797,6 +20191,47 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "meter/tieline",
+    "category": "meter",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A 50-tick comb: thin rounded ticks filled in soft gray up to the value over a faint ink tint, with the planned point as a taller pink bar cut out by a white halo. Label and reading above, caption below.",
+    "useWhen": [
+      "A rate or allowance on a light, glassy tile where the reading matters more than the bar",
+      "Showing where the value is against a planned or last-period point"
+    ],
+    "avoidWhen": [
+      "Dark pages",
+      "Values that need alert thresholds drawn on the bar, which this comb doesn't draw"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "glass",
+        "pastel",
+        "ticks",
+        "flat"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 300,
+      "height": 120
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#f48acb"
+    ]
+  },
+  {
     "id": "meter/trunkcall",
     "category": "meter",
     "slug": "trunkcall",
@@ -20328,6 +20763,48 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "sparkline/tieline",
+    "category": "sparkline",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A 14px label, a light 36px figure with a muted unit, and the trend as an orchid-into-pink line over a soft pink fade that fades in from the left and ends in a pink dot with a white halo.",
+    "useWhen": [
+      "A headline number on a light, glassy tile that needs its recent trend as a small picture",
+      "Pastel dashboards where the line should read as an accent, not ink"
+    ],
+    "avoidWhen": [
+      "Dark pages, where the pale fade disappears",
+      "Trends people must read exact values from"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "pastel",
+        "thin-type",
+        "gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 260,
+      "height": 130
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#f48acb",
+      "#b98af7"
+    ]
+  },
+  {
     "id": "sparkline/trunkcall",
     "category": "sparkline",
     "slug": "trunkcall",
@@ -20618,6 +21095,84 @@ export const variants: Variant[] = [
     "accents": [
       "#3284f6"
     ]
+  },
+  {
+    "id": "tag/tieline",
+    "category": "tag",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Three small pills: an ink status badge, a gray change chip with an arrow that turns pink for good news, and a near-white callout pinned over a chart mark.",
+    "useWhen": [
+      "A status on a row (Rotate soon)",
+      "Period-over-period change under a KPI",
+      "A peak or marker label over a chart"
+    ],
+    "avoidWhen": [
+      "Long labels or several tags per row"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "pill",
+        "flat",
+        "compact"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 420,
+      "height": 120
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "tooltip/tieline",
+    "category": "tooltip",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "An ink pill 8 px below its trigger with the group in a quieter white after a middle dot, faded in on hover and keyboard focus.",
+    "useWhen": [
+      "Icon-only nav items in a top bar",
+      "Small icon controls that need their name shown"
+    ],
+    "avoidWhen": [
+      "Touch-first screens, where hover never happens",
+      "Long help text"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "ink",
+        "pill",
+        "flat"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 320,
+      "height": 140
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
   }
 ]
 
@@ -20819,6 +21374,10 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/whisper": Ex_quick_actions_whisper,
   "command-palette/linen": Ex_command_palette_linen,
   "menu/tieline": Ex_menu_tieline,
+  "button/tieline": Ex_button_tieline,
+  "icon-button/tieline": Ex_icon_button_tieline,
+  "switch/tieline": Ex_switch_tieline,
+  "range-slider/tieline": Ex_range_slider_tieline,
   "kpi/airtime": Ex_kpi_airtime,
   "kpi/backhaul": Ex_kpi_backhaul,
   "kpi/busylamp": Ex_kpi_busylamp,
@@ -20933,11 +21492,13 @@ export const examples: Record<string, ComponentType> = {
   "action-queue/linen": Ex_action_queue_linen,
   "deadline-strip/linen": Ex_deadline_strip_linen,
   "step-progress/linen": Ex_step_progress_linen,
+  "step-progress/tieline": Ex_step_progress_tieline,
   "chart-line/dialtone": Ex_chart_line_dialtone,
   "chart-line/graphite": Ex_chart_line_graphite,
   "chart-line/linen": Ex_chart_line_linen,
   "chart-line/tandem": Ex_chart_line_tandem,
   "chart-line/wallboard": Ex_chart_line_wallboard,
+  "chart-area/tieline": Ex_chart_area_tieline,
   "series-explorer/tieline": Ex_series_explorer_tieline,
   "chart-bar/airtime": Ex_chart_bar_airtime,
   "chart-bar/backhaul": Ex_chart_bar_backhaul,
@@ -21001,6 +21562,7 @@ export const examples: Record<string, ComponentType> = {
   "chart-donut/wallboard": Ex_chart_donut_wallboard,
   "chart-donut/whisper": Ex_chart_donut_whisper,
   "tally/graphite": Ex_tally_graphite,
+  "tally/tieline": Ex_tally_tieline,
   "route-map/compass": Ex_route_map_compass,
   "heatmap/graphite": Ex_heatmap_graphite,
   "heatmap/partyline": Ex_heatmap_partyline,
@@ -21038,6 +21600,7 @@ export const examples: Record<string, ComponentType> = {
   "meter/sidetone": Ex_meter_sidetone,
   "meter/switchboard": Ex_meter_switchboard,
   "meter/tandem": Ex_meter_tandem,
+  "meter/tieline": Ex_meter_tieline,
   "meter/trunkcall": Ex_meter_trunkcall,
   "meter/wallboard": Ex_meter_wallboard,
   "meter/whisper": Ex_meter_whisper,
@@ -21051,6 +21614,7 @@ export const examples: Record<string, ComponentType> = {
   "sparkline/ringback": Ex_sparkline_ringback,
   "sparkline/switchboard": Ex_sparkline_switchboard,
   "sparkline/tandem": Ex_sparkline_tandem,
+  "sparkline/tieline": Ex_sparkline_tieline,
   "sparkline/trunkcall": Ex_sparkline_trunkcall,
   "sparkline/wallboard": Ex_sparkline_wallboard,
   "sparkline/whisper": Ex_sparkline_whisper,
@@ -21058,4 +21622,6 @@ export const examples: Record<string, ComponentType> = {
   "empty-state/linen": Ex_empty_state_linen,
   "empty-state/sidetone": Ex_empty_state_sidetone,
   "notifications/linen": Ex_notifications_linen,
+  "tag/tieline": Ex_tag_tieline,
+  "tooltip/tieline": Ex_tooltip_tieline,
 }

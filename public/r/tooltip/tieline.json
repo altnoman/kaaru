@@ -1,0 +1,18 @@
+{
+  "id": "tooltip/tieline",
+  "title": "Tieline",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "files": [
+    {
+      "path": "tooltip/_contract.ts",
+      "content": "// tooltip props from Kaaru (https://kaaru-components-lib.vercel.app). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport type { ReactNode } from \"react\"\n\n/**\n * Every tooltip variant takes these props: a small label that names its trigger on hover and\n * keyboard focus. The trigger is the children; it keeps its own accessible name.\n */\nexport type TooltipProps = {\n  label: string\n  /** A quieter second part, e.g. the nav group: \"Numbers · Build\". */\n  detail?: string\n  children: ReactNode\n  /** Where the label sits. Defaults to \"bottom\". */\n  placement?: \"bottom\" | \"top\"\n  /** Keep it shown, e.g. for a walkthrough. */\n  open?: boolean\n}\n\nexport const sample = {\n  label: \"Numbers\",\n  detail: \"Build\",\n}\n"
+    },
+    {
+      "path": "tooltip/tieline.tsx",
+      "content": "// tooltip/tieline from Kaaru (https://kaaru-components-lib.vercel.app). Apache-2.0, Copyright 2026 Rakibul Islam.\n\"use client\"\n\nimport { useState } from \"react\"\nimport * as stylex from \"@stylexjs/stylex\"\n\nimport type { TooltipProps } from \"./_contract\"\n\n/**\n * Tieline's nav tooltip: an ink pill 8 px below (or above) its trigger, centered, the group in a\n * quieter white after a middle dot. Shown on hover and keyboard focus, faded in over 160 ms.\n */\nexport function Tooltip({ label, detail, children, placement = \"bottom\", open }: TooltipProps) {\n  const [hover, setHover] = useState(false)\n  const [focus, setFocus] = useState(false)\n  const shown = open ?? (hover || focus)\n  return (\n    <span\n      onPointerEnter={() => setHover(true)}\n      onPointerLeave={() => setHover(false)}\n      onFocus={() => setFocus(true)}\n      onBlur={() => setFocus(false)}\n      {...stylex.props(s.wrap)}\n    >\n      {children}\n      <span aria-hidden {...stylex.props(s.tip, placement === \"top\" && s.top, shown && s.shown)}>\n        {label}\n        {detail && <span {...stylex.props(s.group)}> · {detail}</span>}\n      </span>\n    </span>\n  )\n}\n\nconst s = stylex.create({\n  wrap: { position: \"relative\", display: \"inline-flex\" },\n  tip: {\n    position: \"absolute\",\n    top: \"calc(100% + 8px)\",\n    left: \"50%\",\n    transform: \"translateX(-50%)\",\n    paddingBlock: 7,\n    paddingInline: 12,\n    borderRadius: 999,\n    backgroundColor: \"#0E0E0C\",\n    color: \"#FFFFFF\",\n    fontSize: 12,\n    lineHeight: 1.45,\n    fontWeight: 400,\n    whiteSpace: \"nowrap\",\n    pointerEvents: \"none\",\n    opacity: 0,\n    zIndex: 30,\n    transitionProperty: \"opacity\",\n    transitionDuration: \"160ms\",\n  },\n  top: { top: \"auto\", bottom: \"calc(100% + 8px)\" },\n  shown: { opacity: 1 },\n  group: { color: \"rgba(252, 252, 250, 0.55)\" },\n})\n"
+    }
+  ]
+}

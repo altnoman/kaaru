@@ -1,0 +1,18 @@
+{
+  "id": "switch/tieline",
+  "title": "Tieline",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "files": [
+    {
+      "path": "switch/_contract.ts",
+      "content": "// switch props from Kaaru (https://kaaru-components-lib.vercel.app). Apache-2.0, Copyright 2026 Rakibul Islam.\n/** Every switch variant takes these props: one setting turned on or off right away. Controlled. */\nexport type SwitchProps = {\n  checked: boolean\n  onChange: (checked: boolean) => void\n  /** Accessible name, e.g. \"Auto top-up\". */\n  label: string\n  disabled?: boolean\n}\n\nexport const sample = {\n  label: \"Auto top-up when balance falls below $50\",\n  checked: true,\n} satisfies Omit<SwitchProps, \"onChange\">\n"
+    },
+    {
+      "path": "switch/tieline.tsx",
+      "content": "// switch/tieline from Kaaru (https://kaaru-components-lib.vercel.app). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport * as stylex from \"@stylexjs/stylex\"\n\nimport type { SwitchProps } from \"./_contract\"\n\n/** Tieline's iOS-style switch: a soft gray track that turns orchid when on, with a 44 px hit area. */\nexport function Switch({ checked, onChange, label, disabled }: SwitchProps) {\n  return (\n    <button\n      type=\"button\"\n      role=\"switch\"\n      aria-checked={checked}\n      aria-label={label}\n      disabled={disabled}\n      onClick={() => onChange(!checked)}\n      {...stylex.props(s.sw, checked && s.swOn)}\n    >\n      <span {...stylex.props(s.knob, checked && s.knobOn)} />\n    </button>\n  )\n}\n\nconst s = stylex.create({\n  sw: {\n    flexShrink: 0,\n    position: \"relative\",\n    width: 46,\n    height: 28,\n    padding: 0,\n    borderRadius: 999,\n    borderWidth: 0,\n    backgroundColor: \"#C9C8C0\",\n    cursor: { default: \"pointer\", \":disabled\": \"not-allowed\" },\n    opacity: { default: 1, \":disabled\": 0.5 },\n    transitionProperty: \"background-color\",\n    transitionDuration: \"160ms\",\n    touchAction: \"manipulation\",\n    outline: { default: \"none\", \":focus-visible\": \"2px solid #A673EE\" },\n    outlineOffset: 2,\n    // A 44 px hit area around the 28 px track.\n    \"::before\": { content: '\"\"', position: \"absolute\", inset: -8 },\n  },\n  swOn: { backgroundColor: \"#A673EE\" },\n  knob: {\n    position: \"absolute\",\n    top: 3,\n    left: 3,\n    width: 22,\n    height: 22,\n    borderRadius: 999,\n    backgroundColor: \"#FCFCFA\",\n    transitionProperty: \"transform\",\n    transitionDuration: \"240ms\",\n    transitionTimingFunction: \"cubic-bezier(.32,.72,0,1)\",\n  },\n  knobOn: { transform: \"translateX(18px)\" },\n})\n"
+    }
+  ]
+}

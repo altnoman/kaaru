@@ -1,0 +1,32 @@
+{
+  "title": "Tieline",
+  "description": "An ink pill 8 px below its trigger with the group in a quieter white after a middle dot, faded in on hover and keyboard focus.",
+  "useWhen": [
+    "Icon-only nav items in a top bar",
+    "Small icon controls that need their name shown"
+  ],
+  "avoidWhen": [
+    "Touch-first screens, where hover never happens",
+    "Long help text"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "ink",
+      "pill",
+      "flat"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 320,
+    "height": 140
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

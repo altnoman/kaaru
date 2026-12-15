@@ -14,7 +14,7 @@ Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/
 
 MCP: connect `https://kaaru-components-lib.vercel.app/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru-components-lib.vercel.app/connect
 
-Library version 2026.12.15: 436 variants in 52 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.15: 447 variants in 59 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -29,9 +29,9 @@ License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-lin
 
 A look is a family of variants drawn in one style, named by the slug before the first "-" (`graphite-rows` belongs to `graphite`). Build a page from one look so every part agrees. Browse one at /looks/<look>.
 
+- `tieline` Tieline: 33 variants, dark and light, 31 categories
 - `linen` Linen: 26 variants, light, 26 categories
 - `graphite` Graphite: 24 variants, light, 22 categories
-- `tieline` Tieline: 22 variants, dark and light, 20 categories
 - `switchboard` Switchboard: 21 variants, dark, 21 categories
 - `hookflash` Hookflash: 19 variants, dark and light, 19 categories
 - `keepalive` Keepalive: 18 variants, dark and light, 17 categories
@@ -2694,6 +2694,129 @@ A near-white panel with one hairline and 14px corners that pops 6px under its tr
 - Avoid when: Long lists that need search: use a command palette; Dark interfaces
 - Add: `npx kaaru add menu/tieline`
 
+## Buttons (`button`)
+
+The main action on a page or card, with its label and an optional icon.
+
+```ts
+export type ButtonProps = {
+  label: string
+  /** Leading icon. */
+  icon?: IconSvgElement
+  /** Trailing icon, e.g. a chevron on a button that opens a menu. */
+  trailingIcon?: IconSvgElement
+  /** Defaults to the variant's own main look. */
+  tone?: "accent" | "ink" | "quiet"
+  onClick?: () => void
+  type?: "button" | "submit"
+  disabled?: boolean
+  ref?: Ref<HTMLButtonElement>
+  /** Set when the button opens a menu. */
+  hasPopup?: "menu" | "dialog"
+  expanded?: boolean
+  controls?: string
+}
+```
+
+### button/tieline — Tieline
+
+A pink-into-orchid pill with a light glass rim and the icon in a glass bead for the page's one action; an ink pill and a near-white hairline pill cover the rest.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, gradient, pill
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: The one header action on a page with a soft gradient wash; A sheet's main action (ink) or toolbar chips that open menus (quiet)
+- Avoid when: Dense tables or forms full of buttons; Dark pages, where the light rim and bead disappear
+- Add: `npx kaaru add button/tieline`
+
+## Icon buttons (`icon-button`)
+
+A round button with one icon, for small actions like open, copy or more.
+
+```ts
+export type IconButtonProps = {
+  icon: IconSvgElement
+  /** Accessible name, also the native title. */
+  label: string
+  tone?: "ghost" | "solid" | "accent" | "glass"
+  onClick?: () => void
+  disabled?: boolean
+  ref?: Ref<HTMLButtonElement>
+  hasPopup?: "menu" | "dialog"
+  expanded?: boolean
+  controls?: string
+}
+```
+
+### icon-button/tieline — Tieline
+
+A 40 px round button with a hairline (44 px on phones), in ghost, frosted glass, ink and pink tones.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, round, hairline, glass
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: The corner action on a card; A row's more menu, or a sheet's close button
+- Avoid when: Actions that need a visible label
+- Add: `npx kaaru add icon-button/tieline`
+
+## Switches (`switch`)
+
+Turns one setting on or off right away.
+
+```ts
+export type SwitchProps = {
+  checked: boolean
+  onChange: (checked: boolean) => void
+  /** Accessible name, e.g. "Auto top-up". */
+  label: string
+  disabled?: boolean
+}
+```
+
+### switch/tieline — Tieline
+
+An iOS-style switch: a soft gray track that turns orchid when on, a near-white knob that glides over, and a 44 px hit area.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, ios, pill, flat
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A setting that applies right away, such as auto top-up or alerts
+- Avoid when: Choices that need a Save step
+- Add: `npx kaaru add switch/tieline`
+
+## Range sliders (`range-slider`)
+
+Picks a stretch of a series by dragging two knobs over a strip of its values.
+
+```ts
+export type RangeSliderProps = {
+  /** One value per bucket, oldest first. The strip draws them to scale. */
+  values: number[]
+  /** One label per bucket, e.g. "Dec 14". Read out as each knob moves. */
+  labels?: string[]
+  /** Index of the first bucket in the window. Leave `from` and `to` out to let the slider keep its own window, starting with every bucket. */
+  from?: number
+  /** Index of the last bucket in the window. */
+  to?: number
+  /** Called with the new first and last index whenever a knob moves. The window always spans at least two buckets. */
+  onChange?: (from: number, to: number) => void
+  /** Accessible names for the two knobs. Default "Window start" and "Window end". */
+  startLabel?: string
+  endLabel?: string
+}
+```
+
+### range-slider/tieline — Tieline
+
+A waveform trim bar: one hairline tick per bucket drawn to its value with finer ticks easing between, the kept stretch as a pink-to-orchid track between two white knobs with orchid centers, dragged or moved with the arrow keys.
+
+- Look: Tieline (`tieline`)
+- Tags: light, compact, waveform, pastel, flat, hairline
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Trimming a chart's period to a stretch of days or hours; Showing the shape of the whole series while a window of it is picked; Light, pastel dashboards on a warm or tinted page
+- Avoid when: Picking a single value; it always keeps a window of two buckets or more; Fewer than three buckets, where it renders nothing; Dark pages, where the pale ticks and white knobs disappear
+- Add: `npx kaaru add range-slider/tieline`
+
 ## KPI tiles (`kpi`)
 
 One headline number with its change and a hint of history.
@@ -4448,6 +4571,10 @@ export type StepProgressProps = {
   held?: boolean
   heldLabel?: string
   caption?: string
+  /** How many items wait at the current step, e.g. 3 numbers held. Variants that draw items as tokens use it. */
+  heldCount?: number
+  /** What `heldCount` counts, e.g. "numbers held". */
+  heldUnit?: string
 }
 ```
 
@@ -4461,6 +4588,17 @@ Stage names as small words over a thin 3px blue line: done stages gray, the curr
 - Use when: Showing where an order, a port-in or an invoice stands inside a row or a card; Light operations apps that track short linear processes
 - Avoid when: Dark interfaces; Processes with more than about six stages or branching paths
 - Add: `npx kaaru add step-progress/linen`
+
+### step-progress/tieline — Tieline
+
+A dashed gray rail: a soft gray dot for each step done, the waiting items drawn as small nano SIM cards parked on the current step, a closed gray gate for each step ahead, 10px step names underneath and an optional dot-matrix count above.
+
+- Look: Tieline (`tieline`)
+- Tags: light, compact, glass, skeuomorphic, dashed, dot-matrix
+- Typeface: Outfit, Doto (load it in your app; the component inherits the font)
+- Use when: Numbers, SIMs or other items waiting on an approval or review step; Short tracks of three to five steps on a light, glassy tile
+- Avoid when: Dark pages; Long tracks with long step names, which run into each other on a phone
+- Add: `npx kaaru add step-progress/tieline`
 
 ## Line charts (`chart-line`)
 
@@ -4544,6 +4682,34 @@ Near-black chart card: a white line with orange peaks above its average, and the
 - Use when: A primary series plus one supporting series on a light page that needs one dark block; Volume over time where peaks matter more than exact values
 - Avoid when: Three series that need equal weight; Precise comparisons between two lines
 - Add: `npx kaaru add chart-line/wallboard`
+
+## Area charts (`chart-area`)
+
+Volume over time, one or two series.
+
+```ts
+export type AreaSeries = { id: string; label: string; values: number[] }
+
+export type AreaChartProps = {
+  title: string
+  subtitle: string
+  labels: string[]
+  series: AreaSeries[]
+  unit?: string
+  total?: string
+}
+```
+
+### chart-area/tieline — Tieline
+
+An LED matrix on a clear card with a white wash from the top left: one column of soft gray lights per bucket lit to its volume, an orchid top light tracing the trend, a dot-matrix readout of the total and per-bucket average, a peak tag and a pink scrubbed column.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, dot-matrix, pastel, flat, glass
+- Typeface: Outfit, Doto (load it in your app; the component inherits the font)
+- Use when: Daily or hourly volume for one series, where the trend and the peak matter; Readers who scrub to one bucket and compare it with the average; Light, pastel dashboards on a tinted page
+- Avoid when: Comparing two series; the matrix lights only the first, the second is in the data table; Fewer than about five buckets, where the matrix reads as a few tall blocks; Dark pages, where the white wash and readout box disappear
+- Add: `npx kaaru add chart-area/tieline`
 
 ## Series explorers (`series-explorer`)
 
@@ -5614,6 +5780,17 @@ Every item as one rounded square grouped by status: solid blue, outlined blue, t
 - Avoid when: Dark interfaces; More than about twenty items, where squares get too thin
 - Add: `npx kaaru add tally/graphite`
 
+### tally/tieline — Tieline
+
+A compact frosted glass tile: a dot-matrix headline with a muted note, one tiny rounded square per item in rows of 25 (soft gray, orchid outline, pale gray), and the title over a subtitle beside a quiet round arrow button.
+
+- Look: Tieline (`tieline`)
+- Tags: light, compact, glass, frosted, dot-matrix, pastel
+- Typeface: Outfit, Doto (load it in your app; the component inherits the font)
+- Use when: Showing a share out of a hundred (or every item) on a small light, glassy tile; When the item that slipped should stand out by outline, not by a warning color
+- Avoid when: Dark pages, where the white glass reads as a hole; When people need the counts per status written out; this tile leaves them to the square tooltips
+- Add: `npx kaaru add tally/tieline`
+
 ## Route maps (`route-map`)
 
 A hub and every route out of it, on a map that keeps distance and bearing true.
@@ -6242,6 +6419,17 @@ Bold name and muted reading over a thin round ink bar on a gray track, with thre
 - Avoid when: Dark interfaces; A single hero number that needs a dial
 - Add: `npx kaaru add meter/tandem`
 
+### meter/tieline — Tieline
+
+A 50-tick comb: thin rounded ticks filled in soft gray up to the value over a faint ink tint, with the planned point as a taller pink bar cut out by a white halo. Label and reading above, caption below.
+
+- Look: Tieline (`tieline`)
+- Tags: light, compact, glass, pastel, ticks, flat
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A rate or allowance on a light, glassy tile where the reading matters more than the bar; Showing where the value is against a planned or last-period point
+- Avoid when: Dark pages; Values that need alert thresholds drawn on the bar, which this comb doesn't draw
+- Add: `npx kaaru add meter/tieline`
+
 ### meter/trunkcall — Trunkcall
 
 Sage glass tile with a slim 6px ink bar, cream threshold notches, and the reading in big thin type under it.
@@ -6399,6 +6587,17 @@ Muted label over a thin 26px figure, with a small ink trace ending in a lime dot
 - Avoid when: Dark interfaces; Trends where the axis values matter
 - Add: `npx kaaru add sparkline/tandem`
 
+### sparkline/tieline — Tieline
+
+A 14px label, a light 36px figure with a muted unit, and the trend as an orchid-into-pink line over a soft pink fade that fades in from the left and ends in a pink dot with a white halo.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, pastel, thin-type, gradient
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A headline number on a light, glassy tile that needs its recent trend as a small picture; Pastel dashboards where the line should read as an accent, not ink
+- Avoid when: Dark pages, where the pale fade disappears; Trends people must read exact values from
+- Add: `npx kaaru add sparkline/tieline`
+
 ### sparkline/trunkcall — Trunkcall
 
 Medium label over a big thin figure in deep olive, with a slim teal trace that turns burnt orange when the trend is bad.
@@ -6536,3 +6735,57 @@ A white panel with 12px corners on one hairline: the title and a quiet mark-all-
 - Use when: A bell popover or sheet in a light operations app; Feeds that mix updates from people with updates from the system
 - Avoid when: Dark interfaces; Notification centers that need filters, tabs or inline actions per row
 - Add: `npx kaaru add notifications/linen`
+
+## Tags (`tag`)
+
+A short label on top of content: a status, a change, or a callout like a peak.
+
+```ts
+export type TagProps = {
+  label: string
+  kind?: "status" | "change" | "callout"
+  /** For "change": which way the figure moved. Defaults to "up". */
+  direction?: "up" | "down"
+  /** For "change": whether the move is good news, bad news or neither. Good news is marked. */
+  tone?: "good" | "bad" | "neutral"
+}
+```
+
+### tag/tieline — Tieline
+
+Three small pills: an ink status badge, a gray change chip with an arrow that turns pink for good news, and a near-white callout pinned over a chart mark.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, pill, flat, compact
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A status on a row (Rotate soon); Period-over-period change under a KPI; A peak or marker label over a chart
+- Avoid when: Long labels or several tags per row
+- Add: `npx kaaru add tag/tieline`
+
+## Tooltips (`tooltip`)
+
+A small label that names a control on hover or focus.
+
+```ts
+export type TooltipProps = {
+  label: string
+  /** A quieter second part, e.g. the nav group: "Numbers · Build". */
+  detail?: string
+  children: ReactNode
+  /** Where the label sits. Defaults to "bottom". */
+  placement?: "bottom" | "top"
+  /** Keep it shown, e.g. for a walkthrough. */
+  open?: boolean
+}
+```
+
+### tooltip/tieline — Tieline
+
+An ink pill 8 px below its trigger with the group in a quieter white after a middle dot, faded in on hover and keyboard focus.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, ink, pill, flat
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Icon-only nav items in a top bar; Small icon controls that need their name shown
+- Avoid when: Touch-first screens, where hover never happens; Long help text
+- Add: `npx kaaru add tooltip/tieline`

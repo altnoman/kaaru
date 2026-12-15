@@ -1,0 +1,23 @@
+{
+  "title": "Tieline",
+  "description": "A waveform trim bar: one hairline tick per bucket drawn to its value with finer ticks easing between, the kept stretch as a pink-to-orchid track between two white knobs with orchid centers, dragged or moved with the arrow keys.",
+  "useWhen": [
+    "Trimming a chart's period to a stretch of days or hours",
+    "Showing the shape of the whole series while a window of it is picked",
+    "Light, pastel dashboards on a warm or tinted page"
+  ],
+  "avoidWhen": [
+    "Picking a single value; it always keeps a window of two buckets or more",
+    "Fewer than three buckets, where it renders nothing",
+    "Dark pages, where the pale ticks and white knobs disappear"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": ["waveform", "pastel", "flat", "hairline"]
+  },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 515, "height": 140 },
+  "source": "tieline",
+  "fonts": ["Outfit"]
+}

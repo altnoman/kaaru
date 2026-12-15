@@ -1,0 +1,17 @@
+{
+  "title": "Tieline",
+  "description": "A 14px label, a light 36px figure with a muted unit, and the trend as an orchid-into-pink line over a soft pink fade that fades in from the left and ends in a pink dot with a white halo.",
+  "useWhen": [
+    "A headline number on a light, glassy tile that needs its recent trend as a small picture",
+    "Pastel dashboards where the line should read as an accent, not ink"
+  ],
+  "avoidWhen": [
+    "Dark pages, where the pale fade disappears",
+    "Trends people must read exact values from"
+  ],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "pastel", "thin-type", "gradient"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 260, "height": 130 },
+  "source": "tieline",
+  "fonts": ["Outfit"]
+}

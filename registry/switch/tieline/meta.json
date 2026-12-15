@@ -1,0 +1,30 @@
+{
+  "title": "Tieline",
+  "description": "An iOS-style switch: a soft gray track that turns orchid when on, a near-white knob that glides over, and a 44 px hit area.",
+  "useWhen": [
+    "A setting that applies right away, such as auto top-up or alerts"
+  ],
+  "avoidWhen": [
+    "Choices that need a Save step"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "ios",
+      "pill",
+      "flat"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 260,
+    "height": 100
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

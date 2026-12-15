@@ -1,0 +1,33 @@
+{
+  "title": "Tieline",
+  "description": "A 40 px round button with a hairline (44 px on phones), in ghost, frosted glass, ink and pink tones.",
+  "useWhen": [
+    "The corner action on a card",
+    "A row's more menu, or a sheet's close button"
+  ],
+  "avoidWhen": [
+    "Actions that need a visible label"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "round",
+      "hairline",
+      "glass"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 110
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

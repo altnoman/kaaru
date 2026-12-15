@@ -7,6 +7,10 @@ export type StepProgressProps = {
   held?: boolean
   heldLabel?: string
   caption?: string
+  /** How many items wait at the current step, e.g. 3 numbers held. Variants that draw items as tokens use it. */
+  heldCount?: number
+  /** What `heldCount` counts, e.g. "numbers held". */
+  heldUnit?: string
 }
 
 export const sample: StepProgressProps = {

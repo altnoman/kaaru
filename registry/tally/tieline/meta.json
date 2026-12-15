@@ -1,0 +1,17 @@
+{
+  "title": "Tieline",
+  "description": "A compact frosted glass tile: a dot-matrix headline with a muted note, one tiny rounded square per item in rows of 25 (soft gray, orchid outline, pale gray), and the title over a subtitle beside a quiet round arrow button.",
+  "useWhen": [
+    "Showing a share out of a hundred (or every item) on a small light, glassy tile",
+    "When the item that slipped should stand out by outline, not by a warning color"
+  ],
+  "avoidWhen": [
+    "Dark pages, where the white glass reads as a hole",
+    "When people need the counts per status written out; this tile leaves them to the square tooltips"
+  ],
+  "tags": { "theme": "light", "density": "compact", "style": ["glass", "frosted", "dot-matrix", "pastel"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 328, "height": 216 },
+  "source": "tieline",
+  "fonts": ["Outfit", "Doto"]
+}

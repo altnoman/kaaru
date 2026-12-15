@@ -1,14 +1,23 @@
 {
   "name": "kaaru",
   "version": "2026.12.15",
-  "variantCount": 436,
-  "categoryCount": 52,
+  "variantCount": 447,
+  "categoryCount": 59,
   "familyCount": 26,
   "license": "Apache-2.0",
   "homepage": "https://kaaru-components-lib.vercel.app",
   "description": "Components for AI agents: many styled variants per component, one set of props per category.",
   "add": "npx kaaru add <category>/<variant>",
   "families": [
+    {
+      "id": "tieline",
+      "title": "Tieline",
+      "count": 33,
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
     {
       "id": "linen",
       "title": "Linen",
@@ -22,15 +31,6 @@
       "title": "Graphite",
       "count": 24,
       "themes": [
-        "light"
-      ]
-    },
-    {
-      "id": "tieline",
-      "title": "Tieline",
-      "count": 22,
-      "themes": [
-        "dark",
         "light"
       ]
     },
@@ -8484,6 +8484,207 @@
       ]
     },
     {
+      "id": "button",
+      "title": "Buttons",
+      "group": "Navigation",
+      "description": "The main action on a page or card, with its label and an optional icon.",
+      "props": "export type ButtonProps = {\n  label: string\n  /** Leading icon. */\n  icon?: IconSvgElement\n  /** Trailing icon, e.g. a chevron on a button that opens a menu. */\n  trailingIcon?: IconSvgElement\n  /** Defaults to the variant's own main look. */\n  tone?: \"accent\" | \"ink\" | \"quiet\"\n  onClick?: () => void\n  type?: \"button\" | \"submit\"\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  /** Set when the button opens a menu. */\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n}",
+      "variants": [
+        {
+          "id": "button/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "A pink-into-orchid pill with a light glass rim and the icon in a glass bead for the page's one action; an ink pill and a near-white hairline pill cover the rest.",
+          "useWhen": [
+            "The one header action on a page with a soft gradient wash",
+            "A sheet's main action (ink) or toolbar chips that open menus (quiet)"
+          ],
+          "avoidWhen": [
+            "Dense tables or forms full of buttons",
+            "Dark pages, where the light rim and bead disappear"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "glass",
+              "gradient",
+              "pill"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 120
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [
+            "#f48acb",
+            "#a673ee",
+            "#dc8be6"
+          ],
+          "add": "npx kaaru add button/tieline"
+        }
+      ]
+    },
+    {
+      "id": "icon-button",
+      "title": "Icon buttons",
+      "group": "Navigation",
+      "description": "A round button with one icon, for small actions like open, copy or more.",
+      "props": "export type IconButtonProps = {\n  icon: IconSvgElement\n  /** Accessible name, also the native title. */\n  label: string\n  tone?: \"ghost\" | \"solid\" | \"accent\" | \"glass\"\n  onClick?: () => void\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n}",
+      "variants": [
+        {
+          "id": "icon-button/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "A 40 px round button with a hairline (44 px on phones), in ghost, frosted glass, ink and pink tones.",
+          "useWhen": [
+            "The corner action on a card",
+            "A row's more menu, or a sheet's close button"
+          ],
+          "avoidWhen": [
+            "Actions that need a visible label"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "round",
+              "hairline",
+              "glass"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 420,
+            "height": 110
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [
+            "#a673ee",
+            "#f48acb",
+            "#dc8be6"
+          ],
+          "add": "npx kaaru add icon-button/tieline"
+        }
+      ]
+    },
+    {
+      "id": "switch",
+      "title": "Switches",
+      "group": "Navigation",
+      "description": "Turns one setting on or off right away.",
+      "props": "export type SwitchProps = {\n  checked: boolean\n  onChange: (checked: boolean) => void\n  /** Accessible name, e.g. \"Auto top-up\". */\n  label: string\n  disabled?: boolean\n}",
+      "variants": [
+        {
+          "id": "switch/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "An iOS-style switch: a soft gray track that turns orchid when on, a near-white knob that glides over, and a 44 px hit area.",
+          "useWhen": [
+            "A setting that applies right away, such as auto top-up or alerts"
+          ],
+          "avoidWhen": [
+            "Choices that need a Save step"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "ios",
+              "pill",
+              "flat"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 260,
+            "height": 100
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [
+            "#a673ee"
+          ],
+          "add": "npx kaaru add switch/tieline"
+        }
+      ]
+    },
+    {
+      "id": "range-slider",
+      "title": "Range sliders",
+      "group": "Navigation",
+      "description": "Picks a stretch of a series by dragging two knobs over a strip of its values.",
+      "props": "export type RangeSliderProps = {\n  /** One value per bucket, oldest first. The strip draws them to scale. */\n  values: number[]\n  /** One label per bucket, e.g. \"Dec 14\". Read out as each knob moves. */\n  labels?: string[]\n  /** Index of the first bucket in the window. Leave `from` and `to` out to let the slider keep its own window, starting with every bucket. */\n  from?: number\n  /** Index of the last bucket in the window. */\n  to?: number\n  /** Called with the new first and last index whenever a knob moves. The window always spans at least two buckets. */\n  onChange?: (from: number, to: number) => void\n  /** Accessible names for the two knobs. Default \"Window start\" and \"Window end\". */\n  startLabel?: string\n  endLabel?: string\n}",
+      "variants": [
+        {
+          "id": "range-slider/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "A waveform trim bar: one hairline tick per bucket drawn to its value with finer ticks easing between, the kept stretch as a pink-to-orchid track between two white knobs with orchid centers, dragged or moved with the arrow keys.",
+          "useWhen": [
+            "Trimming a chart's period to a stretch of days or hours",
+            "Showing the shape of the whole series while a window of it is picked",
+            "Light, pastel dashboards on a warm or tinted page"
+          ],
+          "avoidWhen": [
+            "Picking a single value; it always keeps a window of two buckets or more",
+            "Fewer than three buckets, where it renders nothing",
+            "Dark pages, where the pale ticks and white knobs disappear"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "waveform",
+              "pastel",
+              "flat",
+              "hairline"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 515,
+            "height": 140
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [
+            "#a673ee",
+            "#f48acb"
+          ],
+          "add": "npx kaaru add range-slider/tieline"
+        }
+      ]
+    },
+    {
       "id": "kpi",
       "title": "KPI tiles",
       "group": "Data",
@@ -13367,7 +13568,7 @@
       "title": "Step progress",
       "group": "Data",
       "description": "Named stages on a line, with the current one marked and a held state.",
-      "props": "export type StepProgressProps = {\n  steps: { id: string; label: string }[]\n  /** Index of the current step. Steps before it are done. */\n  current: number\n  /** The current step is waiting on someone. */\n  held?: boolean\n  heldLabel?: string\n  caption?: string\n}",
+      "props": "export type StepProgressProps = {\n  steps: { id: string; label: string }[]\n  /** Index of the current step. Steps before it are done. */\n  current: number\n  /** The current step is waiting on someone. */\n  held?: boolean\n  heldLabel?: string\n  caption?: string\n  /** How many items wait at the current step, e.g. 3 numbers held. Variants that draw items as tokens use it. */\n  heldCount?: number\n  /** What `heldCount` counts, e.g. \"numbers held\". */\n  heldUnit?: string\n}",
       "variants": [
         {
           "id": "step-progress/linen",
@@ -13408,6 +13609,45 @@
             "#3284f6"
           ],
           "add": "npx kaaru add step-progress/linen"
+        },
+        {
+          "id": "step-progress/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "A dashed gray rail: a soft gray dot for each step done, the waiting items drawn as small nano SIM cards parked on the current step, a closed gray gate for each step ahead, 10px step names underneath and an optional dot-matrix count above.",
+          "useWhen": [
+            "Numbers, SIMs or other items waiting on an approval or review step",
+            "Short tracks of three to five steps on a light, glassy tile"
+          ],
+          "avoidWhen": [
+            "Dark pages",
+            "Long tracks with long step names, which run into each other on a phone"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "glass",
+              "skeuomorphic",
+              "dashed",
+              "dot-matrix"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 328,
+            "height": 140
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit",
+            "Doto"
+          ],
+          "accents": [],
+          "add": "npx kaaru add step-progress/tieline"
         }
       ]
     },
@@ -13624,6 +13864,59 @@
             "#8484f0"
           ],
           "add": "npx kaaru add chart-line/wallboard"
+        }
+      ]
+    },
+    {
+      "id": "chart-area",
+      "title": "Area charts",
+      "group": "Charts",
+      "description": "Volume over time, one or two series.",
+      "props": "export type AreaSeries = { id: string; label: string; values: number[] }\n\nexport type AreaChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: AreaSeries[]\n  unit?: string\n  total?: string\n}",
+      "variants": [
+        {
+          "id": "chart-area/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "An LED matrix on a clear card with a white wash from the top left: one column of soft gray lights per bucket lit to its volume, an orchid top light tracing the trend, a dot-matrix readout of the total and per-bucket average, a peak tag and a pink scrubbed column.",
+          "useWhen": [
+            "Daily or hourly volume for one series, where the trend and the peak matter",
+            "Readers who scrub to one bucket and compare it with the average",
+            "Light, pastel dashboards on a tinted page"
+          ],
+          "avoidWhen": [
+            "Comparing two series; the matrix lights only the first, the second is in the data table",
+            "Fewer than about five buckets, where the matrix reads as a few tall blocks",
+            "Dark pages, where the white wash and readout box disappear"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "dot-matrix",
+              "pastel",
+              "flat",
+              "glass"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 515,
+            "height": 464
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit",
+            "Doto"
+          ],
+          "accents": [
+            "#a673ee",
+            "#f48acb"
+          ],
+          "add": "npx kaaru add chart-area/tieline"
         }
       ]
     },
@@ -16291,6 +16584,49 @@
             "#e3202e"
           ],
           "add": "npx kaaru add tally/graphite"
+        },
+        {
+          "id": "tally/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "A compact frosted glass tile: a dot-matrix headline with a muted note, one tiny rounded square per item in rows of 25 (soft gray, orchid outline, pale gray), and the title over a subtitle beside a quiet round arrow button.",
+          "useWhen": [
+            "Showing a share out of a hundred (or every item) on a small light, glassy tile",
+            "When the item that slipped should stand out by outline, not by a warning color"
+          ],
+          "avoidWhen": [
+            "Dark pages, where the white glass reads as a hole",
+            "When people need the counts per status written out; this tile leaves them to the square tooltips"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "glass",
+              "frosted",
+              "dot-matrix",
+              "pastel"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 328,
+            "height": 216
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit",
+            "Doto"
+          ],
+          "accents": [
+            "#b98af7"
+          ],
+          "add": "npx kaaru add tally/tieline"
         }
       ]
     },
@@ -17835,6 +18171,46 @@
           "add": "npx kaaru add meter/tandem"
         },
         {
+          "id": "meter/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "A 50-tick comb: thin rounded ticks filled in soft gray up to the value over a faint ink tint, with the planned point as a taller pink bar cut out by a white halo. Label and reading above, caption below.",
+          "useWhen": [
+            "A rate or allowance on a light, glassy tile where the reading matters more than the bar",
+            "Showing where the value is against a planned or last-period point"
+          ],
+          "avoidWhen": [
+            "Dark pages",
+            "Values that need alert thresholds drawn on the bar, which this comb doesn't draw"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "glass",
+              "pastel",
+              "ticks",
+              "flat"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 300,
+            "height": 120
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [
+            "#f48acb"
+          ],
+          "add": "npx kaaru add meter/tieline"
+        },
+        {
           "id": "meter/trunkcall",
           "family": "trunkcall",
           "familyTitle": "Trunkcall",
@@ -18362,6 +18738,47 @@
           "add": "npx kaaru add sparkline/tandem"
         },
         {
+          "id": "sparkline/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "A 14px label, a light 36px figure with a muted unit, and the trend as an orchid-into-pink line over a soft pink fade that fades in from the left and ends in a pink dot with a white halo.",
+          "useWhen": [
+            "A headline number on a light, glassy tile that needs its recent trend as a small picture",
+            "Pastel dashboards where the line should read as an accent, not ink"
+          ],
+          "avoidWhen": [
+            "Dark pages, where the pale fade disappears",
+            "Trends people must read exact values from"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "glass",
+              "pastel",
+              "thin-type",
+              "gradient"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 260,
+            "height": 130
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [
+            "#f48acb",
+            "#b98af7"
+          ],
+          "add": "npx kaaru add sparkline/tieline"
+        },
+        {
           "id": "sparkline/trunkcall",
           "family": "trunkcall",
           "familyTitle": "Trunkcall",
@@ -18672,6 +19089,100 @@
             "#3284f6"
           ],
           "add": "npx kaaru add notifications/linen"
+        }
+      ]
+    },
+    {
+      "id": "tag",
+      "title": "Tags",
+      "group": "Feedback",
+      "description": "A short label on top of content: a status, a change, or a callout like a peak.",
+      "props": "export type TagProps = {\n  label: string\n  kind?: \"status\" | \"change\" | \"callout\"\n  /** For \"change\": which way the figure moved. Defaults to \"up\". */\n  direction?: \"up\" | \"down\"\n  /** For \"change\": whether the move is good news, bad news or neither. Good news is marked. */\n  tone?: \"good\" | \"bad\" | \"neutral\"\n}",
+      "variants": [
+        {
+          "id": "tag/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "Three small pills: an ink status badge, a gray change chip with an arrow that turns pink for good news, and a near-white callout pinned over a chart mark.",
+          "useWhen": [
+            "A status on a row (Rotate soon)",
+            "Period-over-period change under a KPI",
+            "A peak or marker label over a chart"
+          ],
+          "avoidWhen": [
+            "Long labels or several tags per row"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "pill",
+              "flat",
+              "compact"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 420,
+            "height": 120
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [],
+          "add": "npx kaaru add tag/tieline"
+        }
+      ]
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltips",
+      "group": "Feedback",
+      "description": "A small label that names a control on hover or focus.",
+      "props": "export type TooltipProps = {\n  label: string\n  /** A quieter second part, e.g. the nav group: \"Numbers · Build\". */\n  detail?: string\n  children: ReactNode\n  /** Where the label sits. Defaults to \"bottom\". */\n  placement?: \"bottom\" | \"top\"\n  /** Keep it shown, e.g. for a walkthrough. */\n  open?: boolean\n}",
+      "variants": [
+        {
+          "id": "tooltip/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "An ink pill 8 px below its trigger with the group in a quieter white after a middle dot, faded in on hover and keyboard focus.",
+          "useWhen": [
+            "Icon-only nav items in a top bar",
+            "Small icon controls that need their name shown"
+          ],
+          "avoidWhen": [
+            "Touch-first screens, where hover never happens",
+            "Long help text"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "ink",
+              "pill",
+              "flat"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 320,
+            "height": 140
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [],
+          "add": "npx kaaru add tooltip/tieline"
         }
       ]
     }

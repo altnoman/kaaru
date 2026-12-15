@@ -1,0 +1,17 @@
+{
+  "title": "Tieline",
+  "description": "A 50-tick comb: thin rounded ticks filled in soft gray up to the value over a faint ink tint, with the planned point as a taller pink bar cut out by a white halo. Label and reading above, caption below.",
+  "useWhen": [
+    "A rate or allowance on a light, glassy tile where the reading matters more than the bar",
+    "Showing where the value is against a planned or last-period point"
+  ],
+  "avoidWhen": [
+    "Dark pages",
+    "Values that need alert thresholds drawn on the bar, which this comb doesn't draw"
+  ],
+  "tags": { "theme": "light", "density": "compact", "style": ["glass", "pastel", "ticks", "flat"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 300, "height": 120 },
+  "source": "tieline",
+  "fonts": ["Outfit"]
+}

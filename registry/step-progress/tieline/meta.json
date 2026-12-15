@@ -1,0 +1,17 @@
+{
+  "title": "Tieline",
+  "description": "A dashed gray rail: a soft gray dot for each step done, the waiting items drawn as small nano SIM cards parked on the current step, a closed gray gate for each step ahead, 10px step names underneath and an optional dot-matrix count above.",
+  "useWhen": [
+    "Numbers, SIMs or other items waiting on an approval or review step",
+    "Short tracks of three to five steps on a light, glassy tile"
+  ],
+  "avoidWhen": [
+    "Dark pages",
+    "Long tracks with long step names, which run into each other on a phone"
+  ],
+  "tags": { "theme": "light", "density": "compact", "style": ["glass", "skeuomorphic", "dashed", "dot-matrix"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 328, "height": 140 },
+  "source": "tieline",
+  "fonts": ["Outfit", "Doto"]
+}
