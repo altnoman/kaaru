@@ -1,0 +1,23 @@
+{
+  "title": "Tieline",
+  "description": "Frameless alert board: urgent items as deep pink and graphite glass capsules with a frosted band (message pills drifting into a shield wall, a graphite card beside its day cells), the rest as white glass tiles with a dot-matrix figure over a waffle, SIM cards on a review rail or a month ring with an overdue lap.",
+  "useWhen": [
+    "Two or three urgent alerts that each need one action, with a short tail of lesser ones",
+    "Light, glassy dashboards where each alert can be told by a small picture instead of a sentence",
+    "Telecom and API consoles: blocked traffic, an expiring payment card, delivery rates, approvals, key age"
+  ],
+  "avoidWhen": [
+    "Long alert feeds or anything that needs sorting and filtering",
+    "Dark interfaces",
+    "Strict, text-only admin screens"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": ["glass", "frosted", "gradient", "pill", "dot-matrix"]
+  },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 614, "height": 542 },
+  "source": "tieline",
+  "fonts": ["Outfit", "Doto"]
+}

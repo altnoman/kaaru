@@ -1,0 +1,37 @@
+{
+  "title": "Tieline",
+  "description": "Big light 42px title with a glass date-range switch and a pink-into-orchid primary pill whose icon sits in a glass bead on the same line, then the verdict as a muted subtitle.",
+  "useWhen": [
+    "Overview pages where one date range drives every widget",
+    "Light dashboards on a sky and lilac gradient wash",
+    "Pages with one primary action; on phones pair it with tabs/tieline-glass for the range and tab-bar/tieline for the action, since both hide below 861px"
+  ],
+  "avoidWhen": [
+    "Pages that need a breadcrumb, back link, search or user photo in the header (they are not drawn)",
+    "Phone-only layouts where the range switch and actions must stay in the header",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "glass",
+      "gradient",
+      "pill",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 124
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

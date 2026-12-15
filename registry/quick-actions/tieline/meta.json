@@ -1,0 +1,37 @@
+{
+  "title": "Tieline",
+  "description": "Glass card with a two-column grid of hairline shortcut buttons, each a gray icon tile beside its label and a one-line detail; on phones the frame drops away and the shortcuts become a sideways row of round frosted buttons.",
+  "useWhen": [
+    "Four to eight shortcuts to the pages people open most",
+    "Phone layouts where shortcuts sit under a hero, like a wallet app",
+    "Light dashboards on a tinted or gradient-washed canvas"
+  ],
+  "avoidWhen": [
+    "Shortcuts that need long descriptions (the detail is cut to one line and hidden on phones)",
+    "Plain white pages or dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "gradient-rim",
+      "hairline",
+      "frosted",
+      "round"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 746,
+    "height": 328
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

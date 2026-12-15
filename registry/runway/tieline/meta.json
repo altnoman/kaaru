@@ -1,0 +1,36 @@
+{
+  "title": "Tieline",
+  "description": "A clear card with a white wash from the top right: the balance in big dot-matrix figures, a gray day-by-day runway line that dips to the reload level and jumps on a pink-to-orchid bar with its amount chip, dashed and dotted rule levels, and both rules written as sentences with an orchid switch.",
+  "useWhen": [
+    "Prepaid wallets where the question is how many days the money lasts and when auto reload steps in",
+    "A narrow column of a light, glassy billing or usage dashboard"
+  ],
+  "avoidWhen": [
+    "Postpaid accounts with no balance to burn down",
+    "Dark pages, where the white wash and gray line disappear"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "dot-matrix",
+      "pastel",
+      "hairline",
+      "flat"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 399,
+    "height": 565
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit",
+    "Doto"
+  ]
+}

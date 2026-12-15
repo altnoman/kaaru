@@ -1,5 +1,17 @@
+import type { IconSvgElement } from "@hugeicons/react"
+import { PlusSignIcon } from "@hugeicons/core-free-icons"
+
 /** Every page-header variant takes these props. */
-export type HeaderAction = { id: string; label: string; primary?: boolean }
+export type HeaderAction = {
+  id: string
+  label: string
+  primary?: boolean
+  /** A glyph for variants that draw one on the button. */
+  icon?: IconSvgElement
+}
+
+/** One choice in the header's range switch, e.g. "30 days". */
+export type HeaderRange = { id: string; label: string }
 
 export type HeaderProps = {
   title: string
@@ -16,6 +28,12 @@ export type HeaderProps = {
   onBack?: () => void
   /** One verdict sentence; variants that support it show it as the line under the title in place of the subtitle. */
   verdict?: string
+  /** A one-of-few switch beside the actions, e.g. the date range every widget on the page follows. */
+  ranges?: HeaderRange[]
+  rangeId?: string
+  onRangeChange?: (id: string) => void
+  /** Accessible name for the range switch. Defaults to "Date range". */
+  rangesLabel?: string
 }
 
 export const sample: HeaderProps = {
@@ -24,11 +42,18 @@ export const sample: HeaderProps = {
   breadcrumb: ["Halden Voice", "Overview"],
   actions: [
     { id: "export", label: "Export" },
-    { id: "number", label: "Buy a number", primary: true },
+    { id: "number", label: "Buy a number", primary: true, icon: PlusSignIcon },
   ],
   searchPlaceholder: "Search numbers, users, calls…",
   user: { name: "Faisal Rahman", avatar: "/avatars/faisal.svg" },
   meta: "As of Nov 25, 4:42 pm",
   back: { label: "All queues" },
   verdict: "Answer rate is on target, but the sales queue is missing 1 in 5 calls since 4 pm.",
+  ranges: [
+    { id: "today", label: "Today" },
+    { id: "7d", label: "7 days" },
+    { id: "30d", label: "30 days" },
+    { id: "mtd", label: "Month to date" },
+  ],
+  rangeId: "30d",
 }

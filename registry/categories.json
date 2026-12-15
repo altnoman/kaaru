@@ -30,6 +30,12 @@
     "description": "A side panel or bottom sheet that opens with the details behind a number."
   },
   {
+    "id": "top-up",
+    "title": "Top-up panels",
+    "group": "Layout",
+    "description": "The add-funds panel behind a wallet: an amount, how to pay, the auto reload rule and a low balance alert, with one confirm button."
+  },
+  {
     "id": "mobile-header",
     "title": "Mobile headers",
     "group": "Mobile",
@@ -72,10 +78,22 @@
     "description": "\u2318K search over pages, records and actions."
   },
   {
+    "id": "menu",
+    "title": "Menus",
+    "group": "Navigation",
+    "description": "A short list of choices that drops from a button on desktop and rises as a sheet on phones, with a detail line, an icon or a check."
+  },
+  {
     "id": "kpi",
     "title": "KPI tiles",
     "group": "Data",
     "description": "One headline number with its change and a hint of history."
+  },
+  {
+    "id": "kpi-band",
+    "title": "KPI bands",
+    "group": "Data",
+    "description": "Several headline numbers in one card, each with its change, what it was, and a small trend, rate or split."
   },
   {
     "id": "stat-row",
@@ -102,16 +120,40 @@
     "description": "Prepaid credit or wallet, what it lasts, and the top-up rules."
   },
   {
+    "id": "runway",
+    "title": "Runways",
+    "group": "Data",
+    "description": "A prepaid balance projected day by day at the current burn, with the top-up and alert levels drawn and written out."
+  },
+  {
     "id": "table",
     "title": "Tables",
     "group": "Data",
     "description": "Rows of records with text, numbers and status."
   },
   {
+    "id": "rate-table",
+    "title": "Rate tables",
+    "group": "Data",
+    "description": "Rows ranked by a success rate, each with its bar and the weak ones marked, with sorting and a one-column filter."
+  },
+  {
     "id": "list",
     "title": "Lists",
     "group": "Data",
     "description": "A short, scannable feed of items that need a look."
+  },
+  {
+    "id": "credentials",
+    "title": "Credentials",
+    "group": "Data",
+    "description": "API keys and secrets: copy a key, reveal or rotate a secret, and a badge when one is due."
+  },
+  {
+    "id": "alert-board",
+    "title": "Alert boards",
+    "group": "Data",
+    "description": "Open alerts told by small pictures instead of sentences: urgent ones as wide bands, the rest as tiles, each with one action."
   },
   {
     "id": "action-queue",
@@ -144,10 +186,22 @@
     "description": "Volume over time, one or two series."
   },
   {
+    "id": "series-explorer",
+    "title": "Series explorers",
+    "group": "Charts",
+    "description": "One of several series over time, picked by tabs, with a readout that follows the pointer, the peak called out and a brush to trim the window."
+  },
+  {
     "id": "chart-bar",
     "title": "Bar charts",
     "group": "Charts",
     "description": "Compare a handful of categories, with one bar called out."
+  },
+  {
+    "id": "period-bars",
+    "title": "Period bars",
+    "group": "Charts",
+    "description": "A few figures, each with this period's bar over the previous period's, on its own scale."
   },
   {
     "id": "chart-stacked",
@@ -160,6 +214,12 @@
     "title": "Breakdowns",
     "group": "Charts",
     "description": "Rows or columns split into named parts, as shares or as counts, with one part called out."
+  },
+  {
+    "id": "share-bar",
+    "title": "Share bars",
+    "group": "Charts",
+    "description": "One total split into parts on a single bar, a row per part with its value and share, and a switch between cuts."
   },
   {
     "id": "waterfall",

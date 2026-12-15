@@ -1,0 +1,38 @@
+{
+  "title": "Tieline status",
+  "description": "Glass card of service rows: a gray check disc for what's working and an ink disc with an alert glyph for an incident, the name over its state line, a ghost View pill on incidents and a quiet pill with a bell in the corner.",
+  "useWhen": [
+    "Platform or service status, a handful of rows",
+    "Lists where only the exceptions carry an action",
+    "Light dashboards on a tinted or gradient-washed canvas"
+  ],
+  "avoidWhen": [
+    "States that need more than working or not",
+    "Long feeds with times (use notifications)",
+    "Plain white pages or dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "gradient-rim",
+      "hairline",
+      "round",
+      "monochrome"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 515,
+    "height": 466
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

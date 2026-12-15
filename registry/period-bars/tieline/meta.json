@@ -1,0 +1,36 @@
+{
+  "title": "Tieline",
+  "description": "A frosted white glass card with a light-catching rim: each figure in light digits over this period's bar in pink and violet stripes and the previous period's gray bar in a soft well, each on its own scale, with a round ghost ↗ in the corner.",
+  "useWhen": [
+    "A short this-period-versus-last card on a glass dashboard over a soft color wash",
+    "Two or three figures whose scales differ, such as a count and an amount saved"
+  ],
+  "avoidWhen": [
+    "Plain white pages, where the glass sheen has nothing to blur",
+    "More than three figures, or comparisons across more than two periods"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "frosted",
+      "pill",
+      "thin-type",
+      "stripes"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 515,
+    "height": 450
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Tieline",
+  "description": "A near-white panel with one hairline and 14px corners that pops 6px under its trigger, rows with an optional glyph well, a muted detail line and a check on the pick; under 861px it rises as a bottom action sheet over a dim scrim, titled by the menu's label.",
+  "useWhen": [
+    "Pick-one filters and scope switches (every item checked or not), or a row's ⋯ actions (items with glyphs)",
+    "Light consoles where a menu should become a native-feeling action sheet on phones",
+    "Controlled use (open/onOpenChange, no trigger) from a phone header pill; on desktop render it next to its opener"
+  ],
+  "avoidWhen": [
+    "Long lists that need search: use a command palette",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "pill",
+      "sheet"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 320,
+    "height": 356
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

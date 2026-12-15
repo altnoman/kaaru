@@ -1,0 +1,37 @@
+{
+  "title": "Tieline",
+  "description": "Glass card of inset rows with hairlines between: a number over its gray details, the price over its date on the right, a round ghost ⋯ that drops a menu (an action sheet on phones), and a quiet footnote with an underlined link at the foot.",
+  "useWhen": [
+    "Things due soon with a price and a date each, such as renewals or bills",
+    "Rows that each need the same small set of actions behind a ⋯",
+    "Light dashboards on a tinted or gradient-washed canvas, where the glass has color to blur"
+  ],
+  "avoidWhen": [
+    "Rows that need a state color or a progress mark",
+    "Long lists that need sorting or columns (use a table)",
+    "Plain white pages or dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "gradient-rim",
+      "hairline",
+      "round"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 515,
+    "height": 487
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

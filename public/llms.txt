@@ -14,7 +14,7 @@ Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/
 
 MCP: connect `https://kaaru-components-lib.vercel.app/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru-components-lib.vercel.app/connect
 
-Library version 2026.12.13: 414 variants in 42 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.15: 436 variants in 52 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -31,6 +31,7 @@ A look is a family of variants drawn in one style, named by the slug before the 
 
 - `linen` Linen: 26 variants, light, 26 categories
 - `graphite` Graphite: 24 variants, light, 22 categories
+- `tieline` Tieline: 22 variants, dark and light, 20 categories
 - `switchboard` Switchboard: 21 variants, dark, 21 categories
 - `hookflash` Hookflash: 19 variants, dark and light, 19 categories
 - `keepalive` Keepalive: 18 variants, dark and light, 17 categories
@@ -257,7 +258,25 @@ The strip above the page: workspace, search, alerts and the signed-in person.
 ```ts
 export type TopBarAction = { id: string; label: string; icon: IconSvgElement; badge?: number }
 
-export type TopBarNavItem = { id: string; label: string }
+export type TopBarNavItem = {
+  id: string
+  label: string
+  /** A glyph, for bars that draw nav as icon tiles (the label becomes the tooltip). */
+  icon?: IconSvgElement
+  /** Bars that cluster nav put consecutive items of one group in one track; items without a group stand alone. */
+  group?: string
+}
+
+export type TopBarScope = {
+  id: string
+  label: string
+  /** A muted second line in the scope menu, e.g. an account id. */
+  detail?: string
+  /** This scope's part of the whole, 0 to 1, for bars that draw each part's slice. Leave out on the scope that means everything. */
+  share?: number
+  /** A short note under the switch while this scope is picked, e.g. "5 accounts" or "28% of spend". */
+  caption?: string
+}
 
 export type TopBarProps = {
   /** Workspace or account name, often with a switcher. */
@@ -270,6 +289,18 @@ export type TopBarProps = {
   nav?: TopBarNavItem[]
   activeNavId?: string
   onNavigate?: (id: string) => void
+  /** The product's mark and name, for bars that lead with it. */
+  brand?: { name: string; logo?: string }
+  /** The current page's name, for bars that show it, e.g. a phone bar's compact title once the page scrolls. */
+  title?: string
+  /** Opens search, for bars whose search is a button. */
+  onSearch?: () => void
+  /** Scopes for bars with a scope switch; the picked one sets every widget on the page. */
+  scopes?: TopBarScope[]
+  scopeId?: string
+  onScopeChange?: (id: string) => void
+  /** Names the scope switch and its menu, e.g. "Account scope". */
+  scopeLabel?: string
 }
 ```
 
@@ -493,6 +524,17 @@ Pill-shaped top strip on a pale lavender canvas: workspace in a gray capsule, ro
 - Avoid when: Dark interfaces; Bars that need a hard bottom edge or many text links
 - Add: `npx kaaru add top-bar/tandem`
 
+### top-bar/tieline — Tieline
+
+No strip at all: a lockup, nav as round icon tiles clustered into frosted glass tracks with the current page an ink pill, a glass search tile, and a glass account dock whose scope switch is a line split by each account's share. On phones it becomes a glass scope pill and a ringed photo that frost and fold into a compact title on scroll.
+
+- Look: Tieline (`tieline`)
+- Tags: light, roomy, glass, pill, capsule, gradient, frosted
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light consoles over a soft color wash, where the top of the page should stay airy and glassy; Products whose nav is many sections in a few named groups, each section with a glyph; Pages scoped to an account or subaccount: pass scopes with each part's share and a caption; On phones this bar draws the phone nav bar itself (pinned, frosted on scroll); don't also stack mobile-header/tieline, which carries the same bar
+- Avoid when: Plain white or dark pages, where the glass loses its edge; Nav without icons: the look expects a glyph per section and falls back to text tiles; Bars that need a typed search field; search here is a round button
+- Add: `npx kaaru add top-bar/tieline`
+
 ### top-bar/trunkcall — Trunkcall
 
 Two floating sage pills: the workspace on the left, a rounded search field, round icon buttons and a photo on the right.
@@ -531,7 +573,15 @@ Frosted white pills straight on a mist canvas: workspace switcher, a search pill
 Title, context and actions at the top of a page.
 
 ```ts
-export type HeaderAction = { id: string; label: string; primary?: boolean }
+export type HeaderAction = {
+  id: string
+  label: string
+  primary?: boolean
+  /** A glyph for variants that draw one on the button. */
+  icon?: IconSvgElement
+}
+
+export type HeaderRange = { id: string; label: string }
 
 export type HeaderProps = {
   title: string
@@ -548,6 +598,12 @@ export type HeaderProps = {
   onBack?: () => void
   /** One verdict sentence; variants that support it show it as the line under the title in place of the subtitle. */
   verdict?: string
+  /** A one-of-few switch beside the actions, e.g. the date range every widget on the page follows. */
+  ranges?: HeaderRange[]
+  rangeId?: string
+  onRangeChange?: (id: string) => void
+  /** Accessible name for the range switch. Defaults to "Date range". */
+  rangesLabel?: string
 }
 ```
 
@@ -781,6 +837,17 @@ Big 52px thin display title with a muted meta line, and round pill buttons (ink 
 - Use when: Light overview pages that open with a confident, editorial title; Headers with two or three page-wide actions
 - Avoid when: Dark interfaces; Dense tool screens where vertical space is tight
 - Add: `npx kaaru add header/tandem`
+
+### header/tieline — Tieline
+
+Big light 42px title with a glass date-range switch and a pink-into-orchid primary pill whose icon sits in a glass bead on the same line, then the verdict as a muted subtitle.
+
+- Look: Tieline (`tieline`)
+- Tags: light, roomy, glass, gradient, pill, thin-type
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Overview pages where one date range drives every widget; Light dashboards on a sky and lilac gradient wash; Pages with one primary action; on phones pair it with tabs/tieline-glass for the range and tab-bar/tieline for the action, since both hide below 861px
+- Avoid when: Pages that need a breadcrumb, back link, search or user photo in the header (they are not drawn); Phone-only layouts where the range switch and actions must stay in the header; Dark interfaces
+- Add: `npx kaaru add header/tieline`
 
 ### header/trunkcall — Trunkcall
 
@@ -1061,6 +1128,17 @@ Soft gray tile with 16px corners on a pale lavender canvas, thin 18px title and 
 - Avoid when: Dark interfaces; Dense data screens that need hard borders between blocks
 - Add: `npx kaaru add card/tandem`
 
+### card/tieline — Tieline
+
+Frosted glass card with 22px corners: a white sheen over the blurred page, a light-catching gradient rim instead of a border, a 15px title over a muted subtitle and a round ghost ↗ in the corner.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, gradient-rim, round, pastel
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light dashboards on a tinted or gradient-washed canvas, where the glass has color to blur; Cards whose one corner action opens a detail page or sheet
+- Avoid when: Plain white pages, where the glass reads as a flat gray panel; Corner actions that need a visible text label (the label becomes the button's name and tooltip); Dark interfaces
+- Add: `npx kaaru add card/tieline`
+
 ### card/trunkcall — Trunkcall
 
 Soft sage glass card with a 24px radius, a medium 15px title over a muted lede, and a quiet pill action.
@@ -1099,7 +1177,22 @@ Borderless white card with big 26px corners on a mist canvas: light 18px title, 
 A side panel or bottom sheet that opens with the details behind a number.
 
 ```ts
-export type DrawerRow = { id: string; label: string; value: string; tone?: "positive" | "warning" | "critical" | "neutral" }
+export type DrawerRow = {
+  id: string
+  label: string
+  /** The figure at the row's end. Pass "" on rows that end in an action or a current chip. */
+  value: string
+  tone?: "positive" | "warning" | "critical" | "neutral"
+  /** A muted second line under the label. */
+  detail?: string
+  /** A small button at the row's end, e.g. "Receipt" or "Choose"; it calls onRowAction. */
+  action?: string
+  actionIcon?: IconSvgElement
+  /** Marks the row as the one in use; variants draw this label as a chip in place of the action, e.g. "Active". */
+  current?: string
+}
+
+export type DrawerStat = { id: string; label: string; value: string }
 
 export type DrawerProps = {
   open: boolean
@@ -1118,6 +1211,18 @@ export type DrawerProps = {
    * "inline" renders the panel in place, for previews and docs.
    */
   presentation?: "modal" | "inline"
+  /** Two or three headline figures in tiles above the rows. */
+  stats?: DrawerStat[]
+  /** One part of a whole as a bar, e.g. delivered of submitted; tone "warning" or "critical" marks it as weak. */
+  meter?: { label: string; value: number; max: number; tone?: DrawerRow["tone"] }
+  /** A boxed note above the rows, e.g. the most recent alert. */
+  callout?: { eyebrow: string; title: string; body: string }
+  /** A small heading over the rows, e.g. "Plans". */
+  rowsLabel?: string
+  /** Called with the row id when a row's own action is pressed. */
+  onRowAction?: (id: string) => void
+  /** A glyph on the primary button. */
+  primaryActionIcon?: IconSvgElement
 }
 ```
 
@@ -1330,6 +1435,17 @@ Near-white side sheet with a large thin title, a two-column list of figures in l
 - Avoid when: Dark interfaces; Long forms or many sections of content
 - Add: `npx kaaru add drawer/tandem`
 
+### drawer/tieline — Tieline
+
+Warm off-white panel with one hairline and 22px corners, inset 12px from the right edge on desktop and an iOS bottom sheet with a grabber and two detents on phones: light 36px figure tiles, a striped delivered bar, a gray boxed note, inset hairline rows that end in a figure, a quiet pill or a pink Active chip, and a black pill footer.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, flat, hairline, pill, grouped-list, soft
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light dashboards where a row, alert or card opens its details beside the page; Detail panels that mix headline figures, a part-of-whole bar and a short list of facts; Choosing one option from a short list, with the current one marked Active
+- Avoid when: Dark interfaces; Rows that need a colored status per line: tones are not colored here; Long forms, which need a full page
+- Add: `npx kaaru add drawer/tieline`
+
 ### drawer/trunkcall — Trunkcall
 
 Cream side sheet that floats 12px in from the edge with a 24px radius, a light 22px title, hairline fact rows and ink and ghost pill buttons.
@@ -1362,6 +1478,79 @@ A soft lavender-white side sheet with 28px corners and a midnight close circle; 
 - Use when: Opening the detail behind a number on a light dashboard; A handful of headline stats plus one or two actions
 - Avoid when: Dark interfaces; Long forms or tables, which need a full page
 - Add: `npx kaaru add drawer/whisper`
+
+## Top-up panels (`top-up`)
+
+The add-funds panel behind a wallet: an amount, how to pay, the auto reload rule and a low balance alert, with one confirm button.
+
+```ts
+export type TopUpPreset = {
+  id: string
+  /** The choice as written, e.g. "€2,000". */
+  label: string
+  /** The same amount in currency units. */
+  amount: number
+}
+
+export type TopUpMethod = { id: string; label: string }
+
+export type TopUpValues = {
+  amount: number
+  methodId: string
+  /** Present when the panel shows the auto reload rule. */
+  autoReload?: { on: boolean; threshold: number; amount: number }
+  /** Present when the panel shows the low balance alert. */
+  alertBelow?: number
+}
+
+export type TopUpProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  /** One line under the title, e.g. the balance now and who shares it. */
+  subtitle: string
+  /** ISO 4217 code the amounts are in, e.g. "EUR". Field labels and the confirm button use its symbol. */
+  currency: string
+  presets: TopUpPreset[]
+  /** The preset picked when the panel opens. Defaults to the first. */
+  defaultPresetId?: string
+  /** Adds a "Custom" choice that shows an amount field. */
+  allowCustom?: boolean
+  /** Ways to pay, e.g. the card on file. */
+  methods: TopUpMethod[]
+  /** The method picked when the panel opens. Defaults to the first. */
+  defaultMethodId?: string
+  /**
+   * The automatic reload: below `threshold`, add `amount`. Leave out to hide its switch and fields.
+   * The switch starts at `on` and follows the prop when the page changes it.
+   */
+  autoReload?: { on: boolean; threshold: number; amount: number; note?: string }
+  /** Called as the auto reload switch flips. */
+  onAutoReloadChange?: (on: boolean) => void
+  /** The low balance alert: an email below `threshold`. Leave out to hide it. */
+  lowBalanceAlert?: { threshold: number; note?: string }
+  /** A closing line under the form. */
+  note?: string
+  /** Called with what was chosen when the confirm button is pressed; the panel then closes. */
+  onConfirm?: (values: TopUpValues) => void
+  /**
+   * "modal" (default) opens over the page.
+   * "inline" renders the panel in place, for previews and docs.
+   */
+  presentation?: "modal" | "inline"
+}
+```
+
+### top-up/tieline — Tieline
+
+Warm off-white add-funds panel with one hairline and 22px corners, a right drawer on desktop and an iOS bottom sheet with a grabber and two detents on phones: segmented amount and payment pills on a gray track, a violet iOS switch for auto reload with its two fields on a gray well, the low balance alert field, and a black pill that names the amount.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, flat, hairline, pill, segmented, soft
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light dashboards whose wallet or balance card has an Add funds button; Prepaid accounts with an automatic reload rule and a low balance email; Picking an amount from a few presets, with a custom amount as the fallback
+- Avoid when: Dark interfaces; Checkouts that take the card details themselves: this panel only picks a saved method
+- Add: `npx kaaru add top-up/tieline`
 
 ## Mobile headers (`mobile-header`)
 
@@ -1562,6 +1751,17 @@ iOS-style phone header on a pale lavender canvas: two-pill mark, gray capsule ac
 - Avoid when: Dark phone apps; Screens that need a back button and centered compact title
 - Add: `npx kaaru add mobile-header/tandem`
 
+### mobile-header/tieline — Tieline
+
+A transparent bar over a lilac and sky wash: a glass scope pill with a lock disc and a ringed photo, over a 34px large title and a muted verdict line. Once the page scrolls the bar frosts, the pill folds to its lock disc and the title rises into the middle.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, frosted, ios, pill, large-title
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Phone screens of a light, glassy console scoped to an account or workspace; Pair the pill's onSwitch with menu/tieline in controlled mode (open/onOpenChange) to rise the scope sheet; Use either this or top-bar/tieline on phones, not both: they draw the same bar
+- Avoid when: Dark interfaces or plain white pages, where the glass pill loses its edge; Screens that need a trailing text action or icon buttons in the bar: action, actions and brand aren't drawn
+- Add: `npx kaaru add mobile-header/tieline`
+
 ### mobile-header/wallboard — Wallboard
 
 iOS large-title header on a light gray frame: a black round mark, a white capsule action and a round photo.
@@ -1595,6 +1795,9 @@ export type TabBarProps = {
   items: TabBarItem[]
   activeId: string
   onSelect?: (id: string) => void
+  /** A round action beside the tabs, e.g. "Add funds" or "New call". Bars with no place for it ignore it. */
+  action?: { label: string; icon: IconSvgElement }
+  onAction?: () => void
 }
 ```
 
@@ -1795,6 +1998,17 @@ Floating frosted capsule tab bar with a hairline edge; the current tab's icon si
 - Use when: Light phone apps with four or five tabs; Apps that float the tab bar over content
 - Avoid when: Dark phone apps; More than five tabs
 - Add: `npx kaaru add tab-bar/tandem`
+
+### tab-bar/tieline — Tieline
+
+A round glass bead in pink-into-orchid for the main action beside a frosted gray capsule of tabs; each tab is a glyph over a 10px label and the current one is a near-white pill that takes a little more room.
+
+- Look: Tieline (`tieline`)
+- Tags: light, roomy, glass, capsule, pill, gradient, frosted
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Phone screens of a light, glassy console with one main action such as Add funds or New call; Four or five tabs, the last often More; Pin it in the app shell: position fixed, 12px from each side, calc(10px + env(safe-area-inset-bottom)) from the bottom, z-index 50
+- Avoid when: Dark interfaces; Tabs that need a visible count badge: badges are read out, not drawn; More than five tabs
+- Add: `npx kaaru add tab-bar/tieline`
 
 ### tab-bar/trunkcall — Trunkcall
 
@@ -2048,6 +2262,28 @@ Segmented capsule with a hairline outline; the selected choice is a solid ink pi
 - Use when: Light dashboards that switch a period, a metric or a side; Pages that already use round pill buttons
 - Avoid when: Dark interfaces; More than six choices, or long labels
 - Add: `npx kaaru add tabs/tandem`
+
+### tabs/tieline — Tieline
+
+Segmented pills on a warm light well: muted 13px labels, the picked option a near-white pill in ink; the row scrolls sideways when the options outgrow it.
+
+- Look: Tieline (`tieline`)
+- Tags: light, compact, flat, pill, segmented
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Switching a chart or list view inside a light card; Short sets of two to six options
+- Avoid when: Tabs that need counts (counts are only read out, not drawn); Sitting straight on a gradient page; use tabs/tieline-glass there; Dark interfaces
+- Add: `npx kaaru add tabs/tieline`
+
+### tabs/tieline-glass — Tieline glass
+
+Segmented pills on a frosted glass track with a light-catching gradient rim, made to sit on a page wash; the picked option is a near-white pill, and the row scrolls sideways when the options outgrow it.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, gradient-rim, pill, segmented
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A date-range or view switch sitting on a gradient-washed page, beside a title; The phone row that takes over a header's range switch
+- Avoid when: Inside white or glass cards; use tabs/tieline there; Tabs that need counts (counts are only read out, not drawn); Plain white pages, where the glass has nothing to frost
+- Add: `npx kaaru add tabs/tieline-glass`
 
 ### tabs/trunkcall — Trunkcall
 
@@ -2325,6 +2561,17 @@ A heading over a row of soft gray tile buttons, each with a rounded icon square,
 - Avoid when: Dark interfaces; Many small shortcuts that should be icons only
 - Add: `npx kaaru add quick-actions/tandem`
 
+### quick-actions/tieline — Tieline
+
+Glass card with a two-column grid of hairline shortcut buttons, each a gray icon tile beside its label and a one-line detail; on phones the frame drops away and the shortcuts become a sideways row of round frosted buttons.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, gradient-rim, hairline, frosted, round
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Four to eight shortcuts to the pages people open most; Phone layouts where shortcuts sit under a hero, like a wallet app; Light dashboards on a tinted or gradient-washed canvas
+- Avoid when: Shortcuts that need long descriptions (the detail is cut to one line and hidden on phones); Plain white pages or dark interfaces
+- Add: `npx kaaru add quick-actions/tieline`
+
 ### quick-actions/whisper — Whisper
 
 Soft gray 22px-rounded tiles on a white card: the icon in a white circle, label and detail, and a midnight arrow circle that slides and turns sky blue on hover.
@@ -2377,6 +2624,75 @@ A white search panel with 16px corners on one hairline: a 48px field with an esc
 - Use when: Jumping to pages, records and settings in a light operations app; Apps where people look things up by a code or a number
 - Avoid when: Dark interfaces; Search that needs filters, previews or long result descriptions
 - Add: `npx kaaru add command-palette/linen`
+
+## Menus (`menu`)
+
+A short list of choices that drops from a button on desktop and rises as a sheet on phones, with a detail line, an icon or a check.
+
+```ts
+export type MenuItem = {
+  id: string
+  label: string
+  /** A quiet second line, e.g. an account id, a file type or "Owner only". */
+  detail?: string
+  icon?: IconSvgElement
+  /**
+   * Set on every item to make a pick-one menu; true marks the current pick. The caller updates it
+   * (and `triggerLabel`) after onPick. Leave out on every item for a menu of actions.
+   */
+  checked?: boolean
+}
+
+export type MenuTriggerProps = {
+  open: boolean
+  toggle: () => void
+  ref: RefObject<HTMLButtonElement | null>
+  /** The panel's id, for aria-controls while open. */
+  id: string
+}
+
+export type MenuProps = {
+  /** Names the menu for screen readers; phones show it as the sheet's title, e.g. "Account scope". */
+  label: string
+  items: MenuItem[]
+  /** Called after the menu closes and focus is back on the trigger. */
+  onPick?: (id: string) => void
+  /** Which edge of the trigger the desktop panel lines up with. Defaults to "end". */
+  align?: "start" | "end"
+  /**
+   * The text of the variant's own trigger, e.g. "All countries" or the current pick. An icon-only
+   * trigger reads it as its name. Leave out when `renderTrigger` draws the button, or when the menu
+   * opens only through `open`.
+   */
+  triggerLabel?: string
+  /** A glyph before the trigger's text, or the whole trigger when `iconOnly`. */
+  triggerIcon?: IconSvgElement
+  /** A round, icon-only trigger, e.g. a row's ⋯. */
+  iconOnly?: boolean
+  /** A down chevron after the trigger's text. */
+  chevron?: boolean
+  /** Draws a custom trigger in place of the variant's own, e.g. a scope switch with a share bar. */
+  renderTrigger?: (t: MenuTriggerProps) => ReactNode
+  /**
+   * Controlled open state, e.g. for a phone header pill that opens the sheet with no trigger inside the
+   * menu. Without a trigger, focus goes back on close to whatever had it when the menu opened, and a
+   * press on that element does not count as a press outside.
+   */
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+}
+```
+
+### menu/tieline — Tieline
+
+A near-white panel with one hairline and 14px corners that pops 6px under its trigger, rows with an optional glyph well, a muted detail line and a check on the pick; under 861px it rises as a bottom action sheet over a dim scrim, titled by the menu's label.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, flat, hairline, pill, sheet
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Pick-one filters and scope switches (every item checked or not), or a row's ⋯ actions (items with glyphs); Light consoles where a menu should become a native-feeling action sheet on phones; Controlled use (open/onOpenChange, no trigger) from a phone header pill; on desktop render it next to its opener
+- Avoid when: Long lists that need search: use a command palette; Dark interfaces
+- Add: `npx kaaru add menu/tieline`
 
 ## KPI tiles (`kpi`)
 
@@ -2628,6 +2944,17 @@ Translucent slate tile on a dark ground: big thin figure with a lime (better) or
 - Avoid when: Light pages without a dark hero block; A single KPI that should stand alone
 - Add: `npx kaaru add kpi/tandem`
 
+### kpi/tieline — Tieline
+
+Soft frosted tile with a 14px label, a light 36px figure whose unit is muted at 0.6 size, an orchid-into-pink sparkline ending in a pink dot, and a change pill that turns pink when the move is good; a full glass card on phones.
+
+- Look: Tieline (`tieline`)
+- Tags: light, compact, glass, pastel, thin-type, sparkline
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Bands of four to six headline numbers inside a glass card on a gradient-washed page; Numbers with a short trend and a previous-period comparison
+- Avoid when: Plain white pages, where the frosted tile has no edge; Bad moves that must read as alarming (a worse move only turns the pill gray); Dark interfaces
+- Add: `npx kaaru add kpi/tieline`
+
 ### kpi/trunkcall — Trunkcall
 
 Sage glass tile with a big thin 34px figure, a small teal trace beside it, and an arrowed olive or rust change.
@@ -2660,6 +2987,53 @@ White 26px-rounded tile with a light 44px figure over a row of tiny ink stems wh
 - Use when: Rows of three or four headline numbers on a light dashboard; When the shape of the period matters more than exact points
 - Avoid when: Dark interfaces; Trends that need axes or exact values
 - Add: `npx kaaru add kpi/whisper`
+
+## KPI bands (`kpi-band`)
+
+Several headline numbers in one card, each with its change, what it was, and a small trend, rate or split.
+
+```ts
+export type BandPicture =
+  /** Recent values, oldest first, drawn as a small trend that ends in a dot. */
+  | { kind: "trend"; values: number[] }
+  /** A rate now and where the previous period ended, both from 0 to 100, on a 0-to-100 scale. */
+  | { kind: "rate"; value: number; previous: number }
+  /** What the number is made of, largest first, drawn as one bar split into parts. */
+  | { kind: "parts"; parts: { label: string; value: number }[] }
+
+export type BandItem = {
+  id: string
+  label: string
+  /** One quiet line under the label, e.g. "Delivered ÷ submitted". */
+  note?: string
+  /** The figure, formatted. A leading currency sign or a trailing unit is set smaller: "€16,240", "95.9%", "1.3M". */
+  value: string
+  /** Change against the previous period, in percent. Positive is up. */
+  delta: number
+  /** Whether "up" is good for this number (false for spend or failures). Defaults to true. */
+  upIsGood?: boolean
+  /** What the change is measured against, e.g. "was €15,310". */
+  comparison: string
+  picture?: BandPicture
+}
+
+export type KpiBandProps = {
+  title: string
+  subtitle: string
+  items: BandItem[]
+}
+```
+
+### kpi-band/tieline — Tieline
+
+Six frosted tiles in one light glass card: light 36px figures with a muted unit, a pink-to-orchid trend ending in a dot, a 50-tick rate comb with last period's pink mark, or a gray parts pill, and a soft change pill with what it was. On the phone the tiles turn into a sideways snap carousel of glass cards.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, frosted, thin-type, pastel
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A row of four to six headline numbers at the top of a light, glassy dashboard; Numbers that each need a small picture of what they are: a trend, a rate against last period, or the parts it is made of
+- Avoid when: Dark pages, where the white glass reads as a hole; More than six numbers, which wrap into a second row of tiles
+- Add: `npx kaaru add kpi-band/tieline`
 
 ## Stat rows (`stat-row`)
 
@@ -3091,6 +3465,58 @@ Soft lime wallet card with a huge thin balance and raised currency sign, an ink 
 - Avoid when: Dark interfaces; Pages that already have a loud accent card
 - Add: `npx kaaru add balance/trunkcall`
 
+## Runways (`runway`)
+
+A prepaid balance projected day by day at the current burn, with the top-up and alert levels drawn and written out.
+
+```ts
+export type RunwayProps = {
+  title: string
+  subtitle: string
+  /** ISO 4217 code every amount is in, e.g. "EUR". */
+  currency: string
+  /** Balance now, in currency units. */
+  balance: number
+  /** Average spend a day: the rate the projection burns at. */
+  burnPerDay: number
+  /** The window the burn is averaged over, e.g. "last 7 days". */
+  burnWindow?: string
+  /** Days the balance lasts at that burn. Defaults to balance ÷ burn, rounded. */
+  runwayDays?: number
+  /** The first day of the projection, as YYYY-MM-DD. */
+  today: string
+  /** Days drawn, today included. Defaults to 14 (two weeks). */
+  horizon?: number
+  /**
+   * Below `threshold`, add `amount`, paid from `method`. The switch starts at `enabled`; leave the rule
+   * out to hide its row, its level and any reload on the picture.
+   */
+  autoTopUp?: { enabled: boolean; threshold: number; amount: number; method?: string }
+  /** Below `threshold`, send an email to `sendTo`. Leave out to hide its row and its level. */
+  lowBalanceAlert?: { threshold: number; sendTo: string }
+  /** A footnote under the rules, e.g. who shares the wallet. */
+  note?: string
+  /** Label of the round corner button, e.g. "Payment history". */
+  action?: string
+  onAction?: () => void
+  /** Called when the auto top-up switch flips. */
+  onAutoTopUpChange?: (enabled: boolean) => void
+  /** Called from the low-balance rule's Edit. */
+  onEditAlert?: () => void
+}
+```
+
+### runway/tieline — Tieline
+
+A clear card with a white wash from the top right: the balance in big dot-matrix figures, a gray day-by-day runway line that dips to the reload level and jumps on a pink-to-orchid bar with its amount chip, dashed and dotted rule levels, and both rules written as sentences with an orchid switch.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, dot-matrix, pastel, hairline, flat
+- Typeface: Outfit, Doto (load it in your app; the component inherits the font)
+- Use when: Prepaid wallets where the question is how many days the money lasts and when auto reload steps in; A narrow column of a light, glassy billing or usage dashboard
+- Avoid when: Postpaid accounts with no balance to burn down; Dark pages, where the white wash and gray line disappear
+- Add: `npx kaaru add runway/tieline`
+
 ## Tables (`table`)
 
 Rows of records with text, numbers and status.
@@ -3358,6 +3784,57 @@ Every row is a soft gray pill floating on a white card, split by 6px of air inst
 - Avoid when: Dark interfaces; Large data grids with many columns or sorting
 - Add: `npx kaaru add table/whisper`
 
+## Rate tables (`rate-table`)
+
+Rows ranked by a success rate, each with its bar and the weak ones marked, with sorting and a one-column filter.
+
+```ts
+export type RateTableColumn = {
+  key: string
+  label: string
+  /** How a number cell reads: "int" → 18,420, "pct" → 71.0%. Formatted columns align right. Plain text when left out. */
+  format?: "int" | "pct"
+}
+
+export type RateTableRow = Record<string, string | number> & { id: string }
+
+export type RateTableProps = {
+  title: string
+  subtitle: string
+  /** The first column names the row, e.g. the network. */
+  columns: RateTableColumn[]
+  rows: RateTableRow[]
+  /** The percent column (0–100) drawn with a bar, e.g. "success". */
+  rateKey: string
+  /** Rates under this need a look and take the weak fill. Defaults to 90. */
+  weakBelow?: number
+  /** Plural noun after the row count, e.g. "networks". Defaults to "rows". */
+  countNoun?: string
+  /** One column to filter by: its key, the menu's name, its "all" choice and an optional glyph. */
+  filter?: { key: string; label: string; allLabel: string; icon?: IconSvgElement }
+  /** Where sorting starts. Defaults to the rate column, lowest first. */
+  sort?: { key: string; dir: "asc" | "desc" }
+  /**
+   * What follows the row's name in compact rows and in its open label. "Egypt · 18,420 submitted" is
+   * the `key` column, then `volumeKey` in its column's format, then `volumeLabel`.
+   */
+  rowMeta?: { key: string; volumeKey?: string; volumeLabel?: string }
+  /** Opens one row, e.g. its delivery logs. */
+  onOpen?: (id: string) => void
+}
+```
+
+### rate-table/tieline — Tieline
+
+A frosted glass card with a pill toolbar (a light row count and a country menu) over a sortable hairline table: each rate drawn as a short rounded bar, flat gray when healthy and gray stripes under the weak line, with a round open button ending every row; on the phone, one tap per row with the rate over its bar and a Sort menu.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, gradient-rim, hairline, pill, stripes
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Delivery, answer or success rates per carrier, route or trunk, worst first; Tables where a reader filters by one column and opens a row for detail; Light, glassy dashboards on a tinted page
+- Avoid when: Tables without a rate to rank by; More than a few hundred rows, since it neither pages nor virtualizes; Dark pages, where the glass reads as a gray panel
+- Add: `npx kaaru add rate-table/tieline`
+
 ## Lists (`list`)
 
 A short, scannable feed of items that need a look.
@@ -3368,6 +3845,8 @@ export type ListItem = {
   title: string
   meta: string
   value?: string
+  /** A second gray line under the value, e.g. the date it renews. */
+  valueDetail?: string
   tone?: "positive" | "warning" | "critical" | "neutral"
   /** A second gray line under the title, e.g. what changed or by how much. */
   detail?: string
@@ -3375,14 +3854,24 @@ export type ListItem = {
   action?: string
 }
 
+export type ListMenuOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }
+
 export type ListProps = {
   title: string
   subtitle: string
   items: ListItem[]
   action?: string
   onAction?: () => void
+  /** Icon drawn before the action's label, e.g. a bell on "Subscribe". */
+  actionIcon?: IconSvgElement
   /** Called with the item id when a row's own action is pressed. */
   onItemAction?: (id: string) => void
+  /** A quiet line at the foot of the list, beside the action, e.g. "Next bill dates, in order". */
+  footnote?: string
+  /** Options in every row's ⋯ menu, e.g. Manage and Cancel renewal. No ⋯ when left out. */
+  itemMenu?: ListMenuOption[]
+  /** Called with the item id and the option id when a row's menu option is picked. */
+  onItemMenu?: (id: string, optionId: string) => void
 }
 ```
 
@@ -3650,6 +4139,28 @@ Gray tile of rows with rounded icon squares (violet for urgent), a small meta li
 - Avoid when: Dark interfaces; Long feeds where every row needs its own button
 - Add: `npx kaaru add list/tandem`
 
+### list/tieline — Tieline
+
+Glass card of inset rows with hairlines between: a number over its gray details, the price over its date on the right, a round ghost ⋯ that drops a menu (an action sheet on phones), and a quiet footnote with an underlined link at the foot.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, gradient-rim, hairline, round
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Things due soon with a price and a date each, such as renewals or bills; Rows that each need the same small set of actions behind a ⋯; Light dashboards on a tinted or gradient-washed canvas, where the glass has color to blur
+- Avoid when: Rows that need a state color or a progress mark; Long lists that need sorting or columns (use a table); Plain white pages or dark interfaces
+- Add: `npx kaaru add list/tieline`
+
+### list/tieline-status — Tieline status
+
+Glass card of service rows: a gray check disc for what's working and an ink disc with an alert glyph for an incident, the name over its state line, a ghost View pill on incidents and a quiet pill with a bell in the corner.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, gradient-rim, hairline, round, monochrome
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Platform or service status, a handful of rows; Lists where only the exceptions carry an action; Light dashboards on a tinted or gradient-washed canvas
+- Avoid when: States that need more than working or not; Long feeds with times (use notifications); Plain white pages or dark interfaces
+- Add: `npx kaaru add list/tieline-status`
+
 ### list/trunkcall — Trunkcall
 
 Needs-attention items as soft olive tiles in a wrapping grid, each with an apricot, lime or cream chip icon and a plain-words explanation.
@@ -3704,6 +4215,125 @@ A quiet feed on a white card: hairlines between items, a small glyph circle and 
 - Use when: A needs-attention feed on a light dashboard; Mixed alerts where only one or two are urgent
 - Avoid when: Dark interfaces; Long logs that need sorting or paging
 - Add: `npx kaaru add list/whisper`
+
+## Credentials (`credentials`)
+
+API keys and secrets: copy a key, reveal or rotate a secret, and a badge when one is due.
+
+```ts
+export type CredentialKind = "key" | "secret" | "setting"
+
+export type Credential = {
+  id: string
+  label: string
+  /** key: shown in full and copyable. secret: masked, with a menu. setting: plain text, no action. */
+  kind: CredentialKind
+  /** The key, the mask (e.g. "••••••••••••") or the setting's value. */
+  value: string
+  /** A plain note after the value, e.g. "created Oct 2, 2025". */
+  note?: string
+  /** A short badge after the label when it is due, e.g. "Rotate soon". */
+  badge?: string
+}
+
+export type CredentialOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }
+
+export type CredentialsProps = {
+  title: string
+  subtitle: string
+  items: Credential[]
+  /** The options in each secret's menu, e.g. Reveal and copy, Rotate. Secrets get no menu when left out. */
+  secretOptions?: CredentialOption[]
+  /** Called after a key's value is copied to the clipboard. */
+  onCopy?: (id: string) => void
+  /** Called with the secret's id and the option picked. */
+  onSecretOption?: (id: string, optionId: string) => void
+}
+```
+
+### credentials/tieline — Tieline
+
+Glass card of credential rows with hairlines between: the key in gray mono with a round copy button, each secret as a masked line with its date behind a round ⋯ menu, an ink badge when one is due, and plain settings.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, gradient-rim, hairline, round, mono
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: API keys, secrets and the settings an app signs in with; Developer or admin dashboards where a key is copied and a secret rotated; Light dashboards on a tinted or gradient-washed canvas
+- Avoid when: Long lists of keys that need search or sorting (use a table); Plain white pages or dark interfaces
+- Add: `npx kaaru add credentials/tieline`
+
+## Alert boards (`alert-board`)
+
+Open alerts told by small pictures instead of sentences: urgent ones as wide bands, the rest as tiles, each with one action.
+
+```ts
+export type AlertFact = { label: string; value: string }
+
+export type AlertPicture =
+  /** Blocked traffic per time slot since the pattern started, one lane per blocked range (e.g. "+880"). */
+  | { kind: "hourly"; values: number[]; lanes: string[] }
+  /**
+   * Days from today to what fails: the payment card involved and the stops on the way. `day` counts from
+   * today (0). The card's `network` defaults to "VISA".
+   */
+  | {
+      kind: "timeline"
+      card: { last4: string; expires: string; network?: string }
+      stops: { date: string; label: string; day: number; state: "now" | "ok" | "end" | "fail" }[]
+    }
+  /** A rate out of 100 that fell from one value to another. */
+  | { kind: "drop"; from: number; to: number; fromLabel: string }
+  /** Items held at one step of an approval track; `current` is the index of the step they wait at. */
+  | { kind: "steps"; count: number; unit: string; steps: string[]; current: number }
+  /**
+   * An age against the age it should be renewed at. `overdueLabel` defaults to
+   * "<value − limit> months overdue".
+   */
+  | { kind: "age"; value: number; limit: number; unit: string; limitLabel: string; overdueLabel?: string }
+
+export type AlertBoardItem = {
+  id: string
+  title: string
+  /** The full sentence: read out with the title and shown wherever the item opens. */
+  detail: string
+  /** The one action, e.g. "Review block". */
+  action: string
+  /** High items lead as wide bands; the rest sit in a row of small tiles. */
+  level: "high" | "normal"
+  /** A short name for a small tile, where the full title would not fit. Defaults to the title. */
+  short?: string
+  /** Two figures that carry the item at a glance, beside a wide band's picture where the variant draws them. */
+  facts?: [AlertFact, AlertFact]
+  picture?: AlertPicture
+}
+
+export type AlertBoardProps = {
+  title: string
+  subtitle: string
+  /** Word after the live count at the end of the subtitle, e.g. "open" gives "· 5 open". Leave out to show the subtitle alone. */
+  countLabel?: string
+  items: AlertBoardItem[]
+  /** Accessible name for the row of tiles; the count is added, e.g. "Also open" gives "Also open: 3". Defaults to "Also open". */
+  tilesLabel?: string
+  /** Shown when there are no items. Defaults to "Nothing needs you right now." */
+  emptyLabel?: string
+  /** Called with the item id when the item itself is pressed. */
+  onOpen?: (id: string) => void
+  /** Called with the item id when its action is pressed. */
+  onAction?: (id: string) => void
+}
+```
+
+### alert-board/tieline — Tieline
+
+Frameless alert board: urgent items as deep pink and graphite glass capsules with a frosted band (message pills drifting into a shield wall, a graphite card beside its day cells), the rest as white glass tiles with a dot-matrix figure over a waffle, SIM cards on a review rail or a month ring with an overdue lap.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, frosted, gradient, pill, dot-matrix
+- Typeface: Outfit, Doto (load it in your app; the component inherits the font)
+- Use when: Two or three urgent alerts that each need one action, with a short tail of lesser ones; Light, glassy dashboards where each alert can be told by a small picture instead of a sentence; Telecom and API consoles: blocked traffic, an expiring payment card, delivery rates, approvals, key age
+- Avoid when: Long alert feeds or anything that needs sorting and filtering; Dark interfaces; Strict, text-only admin screens
+- Add: `npx kaaru add alert-board/tieline`
 
 ## Action queues (`action-queue`)
 
@@ -3914,6 +4544,66 @@ Near-black chart card: a white line with orange peaks above its average, and the
 - Use when: A primary series plus one supporting series on a light page that needs one dark block; Volume over time where peaks matter more than exact values
 - Avoid when: Three series that need equal weight; Precise comparisons between two lines
 - Add: `npx kaaru add chart-line/wallboard`
+
+## Series explorers (`series-explorer`)
+
+One of several series over time, picked by tabs, with a readout that follows the pointer, the peak called out and a brush to trim the window.
+
+```ts
+export type ExplorerSeries = {
+  id: string
+  /** Full name, used in the readout and read out, e.g. "Verify requests". */
+  label: string
+  /** A shorter tab label, e.g. "Verify". Defaults to `label`. */
+  tab?: string
+}
+
+export type ExplorerPoint = {
+  /** Bucket label, e.g. "Dec 14" or "09:00". */
+  label: string
+  /** One value per series, in the order of `series`. */
+  values: number[]
+}
+
+export type SeriesExplorerProps = {
+  title: string
+  subtitle: string
+  /** The period the points cover, e.g. "30 days". Added after the subtitle and to the data table's caption. */
+  rangeLabel?: string
+  series: ExplorerSeries[]
+  /**
+   * The buckets for the chosen period. The brush window resets to all of them when their number, or their
+   * first or last label, changes; switching series or changing values alone keeps the window.
+   */
+  points: ExplorerPoint[]
+  /** Id of the series shown. Leave out to let the component keep its own choice, starting with the first. */
+  value?: string
+  onChange?: (id: string) => void
+  /** Accessible name for the series tabs. Defaults to "Series". */
+  tabsLabel?: string
+  /** Interface words, for other languages. Each defaults to the English shown in the sample. */
+  labels?: {
+    perBucket?: string
+    vsAverage?: string
+    peak?: string
+    windowStart?: string
+    windowEnd?: string
+    /** Read after the chart's name, e.g. "Use the arrow keys to read each value." */
+    keysHint?: string
+  }
+}
+```
+
+### series-explorer/tieline — Tieline
+
+An LED matrix on a clear card with a white wash from the top left: one column of soft gray lights per bucket with an orchid top light tracing the trend, a dot-matrix readout of the window total and per-bucket average, a peak tag, segmented series pills and a waveform trim bar with a pink-to-orchid kept span between two knobs.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, dot-matrix, pastel, flat, glass
+- Typeface: Outfit, Doto (load it in your app; the component inherits the font)
+- Use when: Usage over time for one of several APIs or products, switched by tabs; Readers who scrub to one day and trim the period to a stretch of it; Light, glassy dashboards on a tinted page
+- Avoid when: Comparing several series at once; it shows one at a time; Fewer than about five buckets, where the matrix reads as a few tall blocks; Dark pages, where the white wash and readout box disappear
+- Add: `npx kaaru add series-explorer/tieline`
 
 ## Bar charts (`chart-bar`)
 
@@ -4142,6 +4832,48 @@ Bars drawn as thin ink stems with round heads over a faint comb; the highlighted
 - Use when: Comparing a handful of categories on a light, airy dashboard; When one category is the story
 - Avoid when: Dark interfaces; Many categories with long labels
 - Add: `npx kaaru add chart-bar/whisper`
+
+## Period bars (`period-bars`)
+
+A few figures, each with this period's bar over the previous period's, on its own scale.
+
+```ts
+export type PeriodMetric = {
+  id: string
+  label: string
+  /** This period's figure, formatted. A leading currency sign or a trailing unit is set smaller, e.g. "€1,183". */
+  value: string
+  /** The previous period's figure, formatted the same way, e.g. "€476". */
+  previousValue: string
+  /** This period and the previous one, in the same unit. Both bars are scaled to the larger of the two. */
+  now: number
+  previous: number
+}
+
+export type PeriodBarsProps = {
+  title: string
+  subtitle: string
+  /** This period's name, written over its bar and read out with it, e.g. "30 days". */
+  period: string
+  /** The word written before the previous figure over the second bar. Defaults to "Before". */
+  previousLabel?: string
+  metrics: PeriodMetric[]
+  /** Label of the round corner button, e.g. "Recent alerts and plans". */
+  action?: string
+  onAction?: () => void
+}
+```
+
+### period-bars/tieline — Tieline
+
+A frosted white glass card with a light-catching rim: each figure in light digits over this period's bar in pink and violet stripes and the previous period's gray bar in a soft well, each on its own scale, with a round ghost ↗ in the corner.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, frosted, pill, thin-type, stripes
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A short this-period-versus-last card on a glass dashboard over a soft color wash; Two or three figures whose scales differ, such as a count and an amount saved
+- Avoid when: Plain white pages, where the glass sheen has nothing to blur; More than three figures, or comparisons across more than two periods
+- Add: `npx kaaru add period-bars/tieline`
 
 ## Stacked charts (`chart-stacked`)
 
@@ -4447,6 +5179,60 @@ One thin segmented bar per row, its name and figure on the line above. Bar lengt
 - Use when: Where each row's shortfall is stuck, from closest to done to not started; A handful of rows in a narrow card
 - Avoid when: Dark interfaces; Long time series
 - Add: `npx kaaru add breakdown/graphite-rows`
+
+## Share bars (`share-bar`)
+
+One total split into parts on a single bar, a row per part with its value and share, and a switch between cuts.
+
+```ts
+export type SharePart = {
+  label: string
+  value: number
+  /** The value as written in the row, e.g. "€3,410". */
+  display: string
+  /** One quiet line under the label. */
+  note?: string
+}
+
+export type ShareView = {
+  id: string
+  /** Switch label, e.g. "By API". */
+  label: string
+  /** The view's total, formatted. A leading currency sign is set smaller, e.g. "€7,520". */
+  total: string
+  /** In order. The first part takes the accent. */
+  parts: SharePart[]
+}
+
+export type ShareMenuItem = { id: string; label: string; detail?: string; icon?: IconSvgElement }
+
+export type ShareBarProps = {
+  title: string
+  subtitle: string
+  /** One or more cuts of the same total. With two or more, a switch picks between them; the first shows first. */
+  views: ShareView[]
+  /** Accessible name for the switch, e.g. "Cut spend". */
+  viewsLabel?: string
+  /** Entries for the ⋯ menu in the corner. No menu when left out. */
+  menu?: ShareMenuItem[]
+  /** Names the menu, e.g. "Spend"; its button reads "Spend options". */
+  menuLabel?: string
+  onMenu?: (id: string) => void
+  /** A part's row was picked, e.g. to filter the page to it. */
+  onPick?: (viewId: string, label: string) => void
+}
+```
+
+### share-bar/tieline — Tieline
+
+A deep night-violet glass plate with a light total, a pink-led segmented bar that steps down in whites and stripes, a row per part with its note, value and share, a white-pill switch between cuts and a glass ⋯ menu that rises as a sheet on phones.
+
+- Look: Tieline (`tieline`)
+- Tags: dark, comfortable, glass, gradient, pill, thin-type, segmented
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: The one highlight card on a light glass dashboard, such as the month's spend; One total split into up to six parts, with notes and two or more cuts of the same total
+- Avoid when: Dark pages, where the plate no longer stands out; More than six parts, where the white steps start to repeat
+- Add: `npx kaaru add share-bar/tieline`
 
 ## Waterfalls (`waterfall`)
 

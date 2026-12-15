@@ -30,6 +30,11 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ## Library
 
+### 2026-12-15
+
+- **Tieline**, 22 variants ported line for line from the tieline project: warm canvas with a sky-and-lilac wash, white glass cards with a light rim, ink pills, pink-to-orchid accents and dot-matrix figures. Top bar with grouped icon nav and an account scope switch, phone header and tab bar, page header with date ranges, card, two tab styles, KPI tile, drawer, Key numbers band, balance runway, Needs attention board, traffic explorer, delivery rate table, spend share bar, fraud period bars, two lists (numbers renewing, platform status), API credentials, quick actions, menu and an Add funds form.
+- 10 new categories for shapes no existing contract could carry: menus, top-up forms, KPI bands, runways, share bars, period bars, alert boards, series explorers, rate tables and credentials. Top bar, tab bar, header, drawer, list and quick actions gain optional props.
+
 ### 2026-12-13
 
 - Catalog: browse by look (25 looks, each with its own page) and filter by look, type, theme and density. Restyled with a centered search, a per-row toggle and big previews. Agent links (MCP server, llms.txt, registry.json) moved to the right of the top bar.

@@ -1,0 +1,23 @@
+{
+  "title": "Tieline",
+  "description": "A frosted glass card with a pill toolbar (a light row count and a country menu) over a sortable hairline table: each rate drawn as a short rounded bar, flat gray when healthy and gray stripes under the weak line, with a round open button ending every row; on the phone, one tap per row with the rate over its bar and a Sort menu.",
+  "useWhen": [
+    "Delivery, answer or success rates per carrier, route or trunk, worst first",
+    "Tables where a reader filters by one column and opens a row for detail",
+    "Light, glassy dashboards on a tinted page"
+  ],
+  "avoidWhen": [
+    "Tables without a rate to rank by",
+    "More than a few hundred rows, since it neither pages nor virtualizes",
+    "Dark pages, where the glass reads as a gray panel"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": ["glass", "gradient-rim", "hairline", "pill", "stripes"]
+  },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 977, "height": 595 },
+  "source": "tieline",
+  "fonts": ["Outfit"]
+}

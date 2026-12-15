@@ -1,0 +1,37 @@
+{
+  "title": "Tieline",
+  "description": "A transparent bar over a lilac and sky wash: a glass scope pill with a lock disc and a ringed photo, over a 34px large title and a muted verdict line. Once the page scrolls the bar frosts, the pill folds to its lock disc and the title rises into the middle.",
+  "useWhen": [
+    "Phone screens of a light, glassy console scoped to an account or workspace",
+    "Pair the pill's onSwitch with menu/tieline in controlled mode (open/onOpenChange) to rise the scope sheet",
+    "Use either this or top-bar/tieline on phones, not both: they draw the same bar"
+  ],
+  "avoidWhen": [
+    "Dark interfaces or plain white pages, where the glass pill loses its edge",
+    "Screens that need a trailing text action or icon buttons in the bar: action, actions and brand aren't drawn"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "frosted",
+      "ios",
+      "pill",
+      "large-title"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 168
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

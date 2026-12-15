@@ -1,0 +1,22 @@
+{
+  "title": "Tieline",
+  "description": "Warm off-white add-funds panel with one hairline and 22px corners, a right drawer on desktop and an iOS bottom sheet with a grabber and two detents on phones: segmented amount and payment pills on a gray track, a violet iOS switch for auto reload with its two fields on a gray well, the low balance alert field, and a black pill that names the amount.",
+  "useWhen": [
+    "Light dashboards whose wallet or balance card has an Add funds button",
+    "Prepaid accounts with an automatic reload rule and a low balance email",
+    "Picking an amount from a few presets, with a custom amount as the fallback"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Checkouts that take the card details themselves: this panel only picks a saved method"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": ["flat", "hairline", "pill", "segmented", "soft"]
+  },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 464, "height": 760 },
+  "source": "tieline",
+  "fonts": ["Outfit"]
+}

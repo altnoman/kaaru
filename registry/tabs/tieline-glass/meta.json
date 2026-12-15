@@ -1,0 +1,34 @@
+{
+  "title": "Tieline glass",
+  "description": "Segmented pills on a frosted glass track with a light-catching gradient rim, made to sit on a page wash; the picked option is a near-white pill, and the row scrolls sideways when the options outgrow it.",
+  "useWhen": [
+    "A date-range or view switch sitting on a gradient-washed page, beside a title",
+    "The phone row that takes over a header's range switch"
+  ],
+  "avoidWhen": [
+    "Inside white or glass cards; use tabs/tieline there",
+    "Tabs that need counts (counts are only read out, not drawn)",
+    "Plain white pages, where the glass has nothing to frost"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "gradient-rim",
+      "pill",
+      "segmented"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 96
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

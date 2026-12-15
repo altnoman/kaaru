@@ -1,0 +1,23 @@
+{
+  "title": "Tieline",
+  "description": "Warm off-white panel with one hairline and 22px corners, inset 12px from the right edge on desktop and an iOS bottom sheet with a grabber and two detents on phones: light 36px figure tiles, a striped delivered bar, a gray boxed note, inset hairline rows that end in a figure, a quiet pill or a pink Active chip, and a black pill footer.",
+  "useWhen": [
+    "Light dashboards where a row, alert or card opens its details beside the page",
+    "Detail panels that mix headline figures, a part-of-whole bar and a short list of facts",
+    "Choosing one option from a short list, with the current one marked Active"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Rows that need a colored status per line: tones are not colored here",
+    "Long forms, which need a full page"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": ["flat", "hairline", "pill", "grouped-list", "soft"]
+  },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 464, "height": 760 },
+  "source": "tieline",
+  "fonts": ["Outfit"]
+}

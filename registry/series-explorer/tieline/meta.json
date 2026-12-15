@@ -1,0 +1,23 @@
+{
+  "title": "Tieline",
+  "description": "An LED matrix on a clear card with a white wash from the top left: one column of soft gray lights per bucket with an orchid top light tracing the trend, a dot-matrix readout of the window total and per-bucket average, a peak tag, segmented series pills and a waveform trim bar with a pink-to-orchid kept span between two knobs.",
+  "useWhen": [
+    "Usage over time for one of several APIs or products, switched by tabs",
+    "Readers who scrub to one day and trim the period to a stretch of it",
+    "Light, glassy dashboards on a tinted page"
+  ],
+  "avoidWhen": [
+    "Comparing several series at once; it shows one at a time",
+    "Fewer than about five buckets, where the matrix reads as a few tall blocks",
+    "Dark pages, where the white wash and readout box disappear"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": ["dot-matrix", "pastel", "flat", "glass"]
+  },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 515, "height": 541 },
+  "source": "tieline",
+  "fonts": ["Outfit", "Doto"]
+}

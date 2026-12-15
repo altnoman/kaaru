@@ -1,0 +1,39 @@
+{
+  "title": "Tieline",
+  "description": "No strip at all: a lockup, nav as round icon tiles clustered into frosted glass tracks with the current page an ink pill, a glass search tile, and a glass account dock whose scope switch is a line split by each account's share. On phones it becomes a glass scope pill and a ringed photo that frost and fold into a compact title on scroll.",
+  "useWhen": [
+    "Light consoles over a soft color wash, where the top of the page should stay airy and glassy",
+    "Products whose nav is many sections in a few named groups, each section with a glyph",
+    "Pages scoped to an account or subaccount: pass scopes with each part's share and a caption",
+    "On phones this bar draws the phone nav bar itself (pinned, frosted on scroll); don't also stack mobile-header/tieline, which carries the same bar"
+  ],
+  "avoidWhen": [
+    "Plain white or dark pages, where the glass loses its edge",
+    "Nav without icons: the look expects a glyph per section and falls back to text tiles",
+    "Bars that need a typed search field; search here is a round button"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "glass",
+      "pill",
+      "capsule",
+      "gradient",
+      "frosted"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1440,
+    "height": 80
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

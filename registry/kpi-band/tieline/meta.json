@@ -1,0 +1,35 @@
+{
+  "title": "Tieline",
+  "description": "Six frosted tiles in one light glass card: light 36px figures with a muted unit, a pink-to-orchid trend ending in a dot, a 50-tick rate comb with last period's pink mark, or a gray parts pill, and a soft change pill with what it was. On the phone the tiles turn into a sideways snap carousel of glass cards.",
+  "useWhen": [
+    "A row of four to six headline numbers at the top of a light, glassy dashboard",
+    "Numbers that each need a small picture of what they are: a trend, a rate against last period, or the parts it is made of"
+  ],
+  "avoidWhen": [
+    "Dark pages, where the white glass reads as a hole",
+    "More than six numbers, which wrap into a second row of tiles"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "frosted",
+      "thin-type",
+      "pastel"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1392,
+    "height": 285
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

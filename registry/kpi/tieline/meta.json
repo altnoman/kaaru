@@ -1,0 +1,36 @@
+{
+  "title": "Tieline",
+  "description": "Soft frosted tile with a 14px label, a light 36px figure whose unit is muted at 0.6 size, an orchid-into-pink sparkline ending in a pink dot, and a change pill that turns pink when the move is good; a full glass card on phones.",
+  "useWhen": [
+    "Bands of four to six headline numbers inside a glass card on a gradient-washed page",
+    "Numbers with a short trend and a previous-period comparison"
+  ],
+  "avoidWhen": [
+    "Plain white pages, where the frosted tile has no edge",
+    "Bad moves that must read as alarming (a worse move only turns the pill gray)",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "glass",
+      "pastel",
+      "thin-type",
+      "sparkline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 302,
+    "height": 208
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

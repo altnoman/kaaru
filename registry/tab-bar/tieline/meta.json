@@ -1,0 +1,37 @@
+{
+  "title": "Tieline",
+  "description": "A round glass bead in pink-into-orchid for the main action beside a frosted gray capsule of tabs; each tab is a glyph over a 10px label and the current one is a near-white pill that takes a little more room.",
+  "useWhen": [
+    "Phone screens of a light, glassy console with one main action such as Add funds or New call",
+    "Four or five tabs, the last often More",
+    "Pin it in the app shell: position fixed, 12px from each side, calc(10px + env(safe-area-inset-bottom)) from the bottom, z-index 50"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Tabs that need a visible count badge: badges are read out, not drawn",
+    "More than five tabs"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "glass",
+      "capsule",
+      "pill",
+      "gradient",
+      "frosted"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 84
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

@@ -1,6 +1,7 @@
 import type { IconSvgElement } from "@hugeicons/react"
 import {
   Analytics01Icon,
+  CallAddIcon,
   CallIcon,
   DashboardSquare01Icon,
   Settings01Icon,
@@ -14,6 +15,9 @@ export type TabBarProps = {
   items: TabBarItem[]
   activeId: string
   onSelect?: (id: string) => void
+  /** A round action beside the tabs, e.g. "Add funds" or "New call". Bars with no place for it ignore it. */
+  action?: { label: string; icon: IconSvgElement }
+  onAction?: () => void
 }
 
 export const sample: TabBarProps = {
@@ -25,4 +29,5 @@ export const sample: TabBarProps = {
     { id: "settings", label: "Settings", icon: Settings01Icon },
   ],
   activeId: "overview",
+  action: { label: "New call", icon: CallAddIcon },
 }

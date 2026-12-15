@@ -1,0 +1,36 @@
+{
+  "title": "Tieline",
+  "description": "A deep night-violet glass plate with a light total, a pink-led segmented bar that steps down in whites and stripes, a row per part with its note, value and share, a white-pill switch between cuts and a glass ⋯ menu that rises as a sheet on phones.",
+  "useWhen": [
+    "The one highlight card on a light glass dashboard, such as the month's spend",
+    "One total split into up to six parts, with notes and two or more cuts of the same total"
+  ],
+  "avoidWhen": [
+    "Dark pages, where the plate no longer stands out",
+    "More than six parts, where the white steps start to repeat"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "gradient",
+      "pill",
+      "thin-type",
+      "segmented"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 515,
+    "height": 588
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

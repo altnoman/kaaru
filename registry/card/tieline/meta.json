@@ -1,0 +1,36 @@
+{
+  "title": "Tieline",
+  "description": "Frosted glass card with 22px corners: a white sheen over the blurred page, a light-catching gradient rim instead of a border, a 15px title over a muted subtitle and a round ghost ↗ in the corner.",
+  "useWhen": [
+    "Light dashboards on a tinted or gradient-washed canvas, where the glass has color to blur",
+    "Cards whose one corner action opens a detail page or sheet"
+  ],
+  "avoidWhen": [
+    "Plain white pages, where the glass reads as a flat gray panel",
+    "Corner actions that need a visible text label (the label becomes the button's name and tooltip)",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "gradient-rim",
+      "round",
+      "pastel"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 200
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

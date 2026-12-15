@@ -36,6 +36,7 @@ import Ex_top_bar_ringback from "@/registry/top-bar/ringback/example"
 import Ex_top_bar_sidetone from "@/registry/top-bar/sidetone/example"
 import Ex_top_bar_switchboard from "@/registry/top-bar/switchboard/example"
 import Ex_top_bar_tandem from "@/registry/top-bar/tandem/example"
+import Ex_top_bar_tieline from "@/registry/top-bar/tieline/example"
 import Ex_top_bar_trunkcall from "@/registry/top-bar/trunkcall/example"
 import Ex_top_bar_wallboard from "@/registry/top-bar/wallboard/example"
 import Ex_top_bar_whisper from "@/registry/top-bar/whisper/example"
@@ -60,6 +61,7 @@ import Ex_header_ringback from "@/registry/header/ringback/example"
 import Ex_header_sidetone from "@/registry/header/sidetone/example"
 import Ex_header_switchboard from "@/registry/header/switchboard/example"
 import Ex_header_tandem from "@/registry/header/tandem/example"
+import Ex_header_tieline from "@/registry/header/tieline/example"
 import Ex_header_trunkcall from "@/registry/header/trunkcall/example"
 import Ex_header_wallboard from "@/registry/header/wallboard/example"
 import Ex_header_whisper from "@/registry/header/whisper/example"
@@ -84,6 +86,7 @@ import Ex_card_ringback from "@/registry/card/ringback/example"
 import Ex_card_sidetone from "@/registry/card/sidetone/example"
 import Ex_card_switchboard from "@/registry/card/switchboard/example"
 import Ex_card_tandem from "@/registry/card/tandem/example"
+import Ex_card_tieline from "@/registry/card/tieline/example"
 import Ex_card_trunkcall from "@/registry/card/trunkcall/example"
 import Ex_card_wallboard from "@/registry/card/wallboard/example"
 import Ex_card_whisper from "@/registry/card/whisper/example"
@@ -106,9 +109,11 @@ import Ex_drawer_ringback from "@/registry/drawer/ringback/example"
 import Ex_drawer_sidetone from "@/registry/drawer/sidetone/example"
 import Ex_drawer_switchboard from "@/registry/drawer/switchboard/example"
 import Ex_drawer_tandem from "@/registry/drawer/tandem/example"
+import Ex_drawer_tieline from "@/registry/drawer/tieline/example"
 import Ex_drawer_trunkcall from "@/registry/drawer/trunkcall/example"
 import Ex_drawer_wallboard from "@/registry/drawer/wallboard/example"
 import Ex_drawer_whisper from "@/registry/drawer/whisper/example"
+import Ex_top_up_tieline from "@/registry/top-up/tieline/example"
 import Ex_mobile_header_airtime from "@/registry/mobile-header/airtime/example"
 import Ex_mobile_header_backhaul from "@/registry/mobile-header/backhaul/example"
 import Ex_mobile_header_busylamp from "@/registry/mobile-header/busylamp/example"
@@ -125,6 +130,7 @@ import Ex_mobile_header_patchbay from "@/registry/mobile-header/patchbay/example
 import Ex_mobile_header_sidetone from "@/registry/mobile-header/sidetone/example"
 import Ex_mobile_header_switchboard from "@/registry/mobile-header/switchboard/example"
 import Ex_mobile_header_tandem from "@/registry/mobile-header/tandem/example"
+import Ex_mobile_header_tieline from "@/registry/mobile-header/tieline/example"
 import Ex_mobile_header_wallboard from "@/registry/mobile-header/wallboard/example"
 import Ex_mobile_header_whisper from "@/registry/mobile-header/whisper/example"
 import Ex_tab_bar_airtime from "@/registry/tab-bar/airtime/example"
@@ -145,6 +151,7 @@ import Ex_tab_bar_ringback from "@/registry/tab-bar/ringback/example"
 import Ex_tab_bar_sidetone from "@/registry/tab-bar/sidetone/example"
 import Ex_tab_bar_switchboard from "@/registry/tab-bar/switchboard/example"
 import Ex_tab_bar_tandem from "@/registry/tab-bar/tandem/example"
+import Ex_tab_bar_tieline from "@/registry/tab-bar/tieline/example"
 import Ex_tab_bar_trunkcall from "@/registry/tab-bar/trunkcall/example"
 import Ex_tab_bar_wallboard from "@/registry/tab-bar/wallboard/example"
 import Ex_tab_bar_whisper from "@/registry/tab-bar/whisper/example"
@@ -163,6 +170,8 @@ import Ex_tabs_ringback from "@/registry/tabs/ringback/example"
 import Ex_tabs_sidetone from "@/registry/tabs/sidetone/example"
 import Ex_tabs_switchboard from "@/registry/tabs/switchboard/example"
 import Ex_tabs_tandem from "@/registry/tabs/tandem/example"
+import Ex_tabs_tieline from "@/registry/tabs/tieline/example"
+import Ex_tabs_tieline_glass from "@/registry/tabs/tieline-glass/example"
 import Ex_tabs_trunkcall from "@/registry/tabs/trunkcall/example"
 import Ex_tabs_wallboard from "@/registry/tabs/wallboard/example"
 import Ex_filter_bar_keepalive from "@/registry/filter-bar/keepalive/example"
@@ -185,8 +194,10 @@ import Ex_quick_actions_ratedeck from "@/registry/quick-actions/ratedeck/example
 import Ex_quick_actions_sidetone from "@/registry/quick-actions/sidetone/example"
 import Ex_quick_actions_switchboard from "@/registry/quick-actions/switchboard/example"
 import Ex_quick_actions_tandem from "@/registry/quick-actions/tandem/example"
+import Ex_quick_actions_tieline from "@/registry/quick-actions/tieline/example"
 import Ex_quick_actions_whisper from "@/registry/quick-actions/whisper/example"
 import Ex_command_palette_linen from "@/registry/command-palette/linen/example"
+import Ex_menu_tieline from "@/registry/menu/tieline/example"
 import Ex_kpi_airtime from "@/registry/kpi/airtime/example"
 import Ex_kpi_backhaul from "@/registry/kpi/backhaul/example"
 import Ex_kpi_busylamp from "@/registry/kpi/busylamp/example"
@@ -208,9 +219,11 @@ import Ex_kpi_ringback from "@/registry/kpi/ringback/example"
 import Ex_kpi_sidetone from "@/registry/kpi/sidetone/example"
 import Ex_kpi_switchboard from "@/registry/kpi/switchboard/example"
 import Ex_kpi_tandem from "@/registry/kpi/tandem/example"
+import Ex_kpi_tieline from "@/registry/kpi/tieline/example"
 import Ex_kpi_trunkcall from "@/registry/kpi/trunkcall/example"
 import Ex_kpi_wallboard from "@/registry/kpi/wallboard/example"
 import Ex_kpi_whisper from "@/registry/kpi/whisper/example"
+import Ex_kpi_band_tieline from "@/registry/kpi-band/tieline/example"
 import Ex_stat_row_graphite from "@/registry/stat-row/graphite/example"
 import Ex_figure_strip_linen from "@/registry/figure-strip/linen/example"
 import Ex_live_now_busylamp from "@/registry/live-now/busylamp/example"
@@ -239,6 +252,7 @@ import Ex_balance_partyline from "@/registry/balance/partyline/example"
 import Ex_balance_ringback from "@/registry/balance/ringback/example"
 import Ex_balance_switchboard from "@/registry/balance/switchboard/example"
 import Ex_balance_trunkcall from "@/registry/balance/trunkcall/example"
+import Ex_runway_tieline from "@/registry/runway/tieline/example"
 import Ex_table_airtime from "@/registry/table/airtime/example"
 import Ex_table_backhaul from "@/registry/table/backhaul/example"
 import Ex_table_busylamp from "@/registry/table/busylamp/example"
@@ -261,6 +275,7 @@ import Ex_table_tandem from "@/registry/table/tandem/example"
 import Ex_table_trunkcall from "@/registry/table/trunkcall/example"
 import Ex_table_wallboard from "@/registry/table/wallboard/example"
 import Ex_table_whisper from "@/registry/table/whisper/example"
+import Ex_rate_table_tieline from "@/registry/rate-table/tieline/example"
 import Ex_list_airtime from "@/registry/list/airtime/example"
 import Ex_list_backhaul from "@/registry/list/backhaul/example"
 import Ex_list_busylamp from "@/registry/list/busylamp/example"
@@ -285,11 +300,15 @@ import Ex_list_ringback from "@/registry/list/ringback/example"
 import Ex_list_sidetone from "@/registry/list/sidetone/example"
 import Ex_list_switchboard from "@/registry/list/switchboard/example"
 import Ex_list_tandem from "@/registry/list/tandem/example"
+import Ex_list_tieline from "@/registry/list/tieline/example"
+import Ex_list_tieline_status from "@/registry/list/tieline-status/example"
 import Ex_list_trunkcall from "@/registry/list/trunkcall/example"
 import Ex_list_trunkcall_activity from "@/registry/list/trunkcall-activity/example"
 import Ex_list_wallboard from "@/registry/list/wallboard/example"
 import Ex_list_wallboard_queues from "@/registry/list/wallboard-queues/example"
 import Ex_list_whisper from "@/registry/list/whisper/example"
+import Ex_credentials_tieline from "@/registry/credentials/tieline/example"
+import Ex_alert_board_tieline from "@/registry/alert-board/tieline/example"
 import Ex_action_queue_linen from "@/registry/action-queue/linen/example"
 import Ex_deadline_strip_linen from "@/registry/deadline-strip/linen/example"
 import Ex_step_progress_linen from "@/registry/step-progress/linen/example"
@@ -298,6 +317,7 @@ import Ex_chart_line_graphite from "@/registry/chart-line/graphite/example"
 import Ex_chart_line_linen from "@/registry/chart-line/linen/example"
 import Ex_chart_line_tandem from "@/registry/chart-line/tandem/example"
 import Ex_chart_line_wallboard from "@/registry/chart-line/wallboard/example"
+import Ex_series_explorer_tieline from "@/registry/series-explorer/tieline/example"
 import Ex_chart_bar_airtime from "@/registry/chart-bar/airtime/example"
 import Ex_chart_bar_backhaul from "@/registry/chart-bar/backhaul/example"
 import Ex_chart_bar_busylamp from "@/registry/chart-bar/busylamp/example"
@@ -316,6 +336,7 @@ import Ex_chart_bar_switchboard from "@/registry/chart-bar/switchboard/example"
 import Ex_chart_bar_tandem from "@/registry/chart-bar/tandem/example"
 import Ex_chart_bar_wallboard from "@/registry/chart-bar/wallboard/example"
 import Ex_chart_bar_whisper from "@/registry/chart-bar/whisper/example"
+import Ex_period_bars_tieline from "@/registry/period-bars/tieline/example"
 import Ex_chart_stacked_backhaul from "@/registry/chart-stacked/backhaul/example"
 import Ex_chart_stacked_busylamp from "@/registry/chart-stacked/busylamp/example"
 import Ex_chart_stacked_crossbar from "@/registry/chart-stacked/crossbar/example"
@@ -338,6 +359,7 @@ import Ex_chart_stacked_whisper from "@/registry/chart-stacked/whisper/example"
 import Ex_breakdown_graphite from "@/registry/breakdown/graphite/example"
 import Ex_breakdown_graphite_beds from "@/registry/breakdown/graphite-beds/example"
 import Ex_breakdown_graphite_rows from "@/registry/breakdown/graphite-rows/example"
+import Ex_share_bar_tieline from "@/registry/share-bar/tieline/example"
 import Ex_waterfall_linen from "@/registry/waterfall/linen/example"
 import Ex_variance_bars_linen from "@/registry/variance-bars/linen/example"
 import Ex_target_dots_graphite from "@/registry/target-dots/graphite/example"
@@ -531,6 +553,42 @@ export const families: Family[] = [
       "heatmap",
       "trail-board",
       "meter"
+    ]
+  },
+  {
+    "id": "tieline",
+    "title": "Tieline",
+    "count": 22,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "top-up",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "menu",
+      "kpi",
+      "kpi-band",
+      "runway",
+      "rate-table",
+      "list",
+      "credentials",
+      "alert-board",
+      "series-explorer",
+      "period-bars",
+      "share-bar"
     ]
   },
   {
@@ -1273,7 +1331,7 @@ export const categories: Category[] = [
     "title": "Top bars",
     "group": "Layout",
     "description": "The strip above the page: workspace, search, alerts and the signed-in person.",
-    "props": "export type TopBarAction = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type TopBarNavItem = { id: string; label: string }\n\nexport type TopBarProps = {\n  /** Workspace or account name, often with a switcher. */\n  workspace: string\n  searchPlaceholder: string\n  actions: TopBarAction[]\n  user: { name: string; role: string; avatar: string }\n  onAction?: (id: string) => void\n  /** Optional section links. Variants with in-bar nav show them; others ignore them. */\n  nav?: TopBarNavItem[]\n  activeNavId?: string\n  onNavigate?: (id: string) => void\n}",
+    "props": "export type TopBarAction = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type TopBarNavItem = {\n  id: string\n  label: string\n  /** A glyph, for bars that draw nav as icon tiles (the label becomes the tooltip). */\n  icon?: IconSvgElement\n  /** Bars that cluster nav put consecutive items of one group in one track; items without a group stand alone. */\n  group?: string\n}\n\nexport type TopBarScope = {\n  id: string\n  label: string\n  /** A muted second line in the scope menu, e.g. an account id. */\n  detail?: string\n  /** This scope's part of the whole, 0 to 1, for bars that draw each part's slice. Leave out on the scope that means everything. */\n  share?: number\n  /** A short note under the switch while this scope is picked, e.g. \"5 accounts\" or \"28% of spend\". */\n  caption?: string\n}\n\nexport type TopBarProps = {\n  /** Workspace or account name, often with a switcher. */\n  workspace: string\n  searchPlaceholder: string\n  actions: TopBarAction[]\n  user: { name: string; role: string; avatar: string }\n  onAction?: (id: string) => void\n  /** Optional section links. Variants with in-bar nav show them; others ignore them. */\n  nav?: TopBarNavItem[]\n  activeNavId?: string\n  onNavigate?: (id: string) => void\n  /** The product's mark and name, for bars that lead with it. */\n  brand?: { name: string; logo?: string }\n  /** The current page's name, for bars that show it, e.g. a phone bar's compact title once the page scrolls. */\n  title?: string\n  /** Opens search, for bars whose search is a button. */\n  onSearch?: () => void\n  /** Scopes for bars with a scope switch; the picked one sets every widget on the page. */\n  scopes?: TopBarScope[]\n  scopeId?: string\n  onScopeChange?: (id: string) => void\n  /** Names the scope switch and its menu, e.g. \"Account scope\". */\n  scopeLabel?: string\n}",
     "variants": [
       "top-bar/airtime",
       "top-bar/busylamp",
@@ -1295,6 +1353,7 @@ export const categories: Category[] = [
       "top-bar/sidetone",
       "top-bar/switchboard",
       "top-bar/tandem",
+      "top-bar/tieline",
       "top-bar/trunkcall",
       "top-bar/wallboard",
       "top-bar/whisper"
@@ -1305,7 +1364,7 @@ export const categories: Category[] = [
     "title": "Page headers",
     "group": "Layout",
     "description": "Title, context and actions at the top of a page.",
-    "props": "export type HeaderAction = { id: string; label: string; primary?: boolean }\n\nexport type HeaderProps = {\n  title: string\n  subtitle?: string\n  breadcrumb?: string[]\n  actions?: HeaderAction[]\n  searchPlaceholder?: string\n  user?: { name: string; avatar: string }\n  onAction?: (id: string) => void\n  /** A short as-of or freshness note that sits beside the action, e.g. \"As of 10:42 am\". */\n  meta?: string\n  /** A link back to the parent page, drawn with a leading arrow above the title. */\n  back?: { label: string }\n  onBack?: () => void\n  /** One verdict sentence; variants that support it show it as the line under the title in place of the subtitle. */\n  verdict?: string\n}",
+    "props": "export type HeaderAction = {\n  id: string\n  label: string\n  primary?: boolean\n  /** A glyph for variants that draw one on the button. */\n  icon?: IconSvgElement\n}\n\nexport type HeaderRange = { id: string; label: string }\n\nexport type HeaderProps = {\n  title: string\n  subtitle?: string\n  breadcrumb?: string[]\n  actions?: HeaderAction[]\n  searchPlaceholder?: string\n  user?: { name: string; avatar: string }\n  onAction?: (id: string) => void\n  /** A short as-of or freshness note that sits beside the action, e.g. \"As of 10:42 am\". */\n  meta?: string\n  /** A link back to the parent page, drawn with a leading arrow above the title. */\n  back?: { label: string }\n  onBack?: () => void\n  /** One verdict sentence; variants that support it show it as the line under the title in place of the subtitle. */\n  verdict?: string\n  /** A one-of-few switch beside the actions, e.g. the date range every widget on the page follows. */\n  ranges?: HeaderRange[]\n  rangeId?: string\n  onRangeChange?: (id: string) => void\n  /** Accessible name for the range switch. Defaults to \"Date range\". */\n  rangesLabel?: string\n}",
     "variants": [
       "header/airtime",
       "header/backhaul",
@@ -1328,6 +1387,7 @@ export const categories: Category[] = [
       "header/sidetone",
       "header/switchboard",
       "header/tandem",
+      "header/tieline",
       "header/trunkcall",
       "header/wallboard",
       "header/whisper"
@@ -1361,6 +1421,7 @@ export const categories: Category[] = [
       "card/sidetone",
       "card/switchboard",
       "card/tandem",
+      "card/tieline",
       "card/trunkcall",
       "card/wallboard",
       "card/whisper"
@@ -1371,7 +1432,7 @@ export const categories: Category[] = [
     "title": "Drawers",
     "group": "Layout",
     "description": "A side panel or bottom sheet that opens with the details behind a number.",
-    "props": "export type DrawerRow = { id: string; label: string; value: string; tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\" }\n\nexport type DrawerProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  subtitle: string\n  /** A short paragraph that leads the panel. */\n  lede?: string\n  rows: DrawerRow[]\n  primaryAction?: string\n  secondaryAction?: string\n  onPrimaryAction?: () => void\n  onSecondaryAction?: () => void\n  /**\n   * \"modal\" (default) opens over the page with the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
+    "props": "export type DrawerRow = {\n  id: string\n  label: string\n  /** The figure at the row's end. Pass \"\" on rows that end in an action or a current chip. */\n  value: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A muted second line under the label. */\n  detail?: string\n  /** A small button at the row's end, e.g. \"Receipt\" or \"Choose\"; it calls onRowAction. */\n  action?: string\n  actionIcon?: IconSvgElement\n  /** Marks the row as the one in use; variants draw this label as a chip in place of the action, e.g. \"Active\". */\n  current?: string\n}\n\nexport type DrawerStat = { id: string; label: string; value: string }\n\nexport type DrawerProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  subtitle: string\n  /** A short paragraph that leads the panel. */\n  lede?: string\n  rows: DrawerRow[]\n  primaryAction?: string\n  secondaryAction?: string\n  onPrimaryAction?: () => void\n  onSecondaryAction?: () => void\n  /**\n   * \"modal\" (default) opens over the page with the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n  /** Two or three headline figures in tiles above the rows. */\n  stats?: DrawerStat[]\n  /** One part of a whole as a bar, e.g. delivered of submitted; tone \"warning\" or \"critical\" marks it as weak. */\n  meter?: { label: string; value: number; max: number; tone?: DrawerRow[\"tone\"] }\n  /** A boxed note above the rows, e.g. the most recent alert. */\n  callout?: { eyebrow: string; title: string; body: string }\n  /** A small heading over the rows, e.g. \"Plans\". */\n  rowsLabel?: string\n  /** Called with the row id when a row's own action is pressed. */\n  onRowAction?: (id: string) => void\n  /** A glyph on the primary button. */\n  primaryActionIcon?: IconSvgElement\n}",
     "variants": [
       "drawer/airtime",
       "drawer/backhaul",
@@ -1392,9 +1453,20 @@ export const categories: Category[] = [
       "drawer/sidetone",
       "drawer/switchboard",
       "drawer/tandem",
+      "drawer/tieline",
       "drawer/trunkcall",
       "drawer/wallboard",
       "drawer/whisper"
+    ]
+  },
+  {
+    "id": "top-up",
+    "title": "Top-up panels",
+    "group": "Layout",
+    "description": "The add-funds panel behind a wallet: an amount, how to pay, the auto reload rule and a low balance alert, with one confirm button.",
+    "props": "export type TopUpPreset = {\n  id: string\n  /** The choice as written, e.g. \"€2,000\". */\n  label: string\n  /** The same amount in currency units. */\n  amount: number\n}\n\nexport type TopUpMethod = { id: string; label: string }\n\nexport type TopUpValues = {\n  amount: number\n  methodId: string\n  /** Present when the panel shows the auto reload rule. */\n  autoReload?: { on: boolean; threshold: number; amount: number }\n  /** Present when the panel shows the low balance alert. */\n  alertBelow?: number\n}\n\nexport type TopUpProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  /** One line under the title, e.g. the balance now and who shares it. */\n  subtitle: string\n  /** ISO 4217 code the amounts are in, e.g. \"EUR\". Field labels and the confirm button use its symbol. */\n  currency: string\n  presets: TopUpPreset[]\n  /** The preset picked when the panel opens. Defaults to the first. */\n  defaultPresetId?: string\n  /** Adds a \"Custom\" choice that shows an amount field. */\n  allowCustom?: boolean\n  /** Ways to pay, e.g. the card on file. */\n  methods: TopUpMethod[]\n  /** The method picked when the panel opens. Defaults to the first. */\n  defaultMethodId?: string\n  /**\n   * The automatic reload: below `threshold`, add `amount`. Leave out to hide its switch and fields.\n   * The switch starts at `on` and follows the prop when the page changes it.\n   */\n  autoReload?: { on: boolean; threshold: number; amount: number; note?: string }\n  /** Called as the auto reload switch flips. */\n  onAutoReloadChange?: (on: boolean) => void\n  /** The low balance alert: an email below `threshold`. Leave out to hide it. */\n  lowBalanceAlert?: { threshold: number; note?: string }\n  /** A closing line under the form. */\n  note?: string\n  /** Called with what was chosen when the confirm button is pressed; the panel then closes. */\n  onConfirm?: (values: TopUpValues) => void\n  /**\n   * \"modal\" (default) opens over the page.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
+    "variants": [
+      "top-up/tieline"
     ]
   },
   {
@@ -1420,6 +1492,7 @@ export const categories: Category[] = [
       "mobile-header/sidetone",
       "mobile-header/switchboard",
       "mobile-header/tandem",
+      "mobile-header/tieline",
       "mobile-header/wallboard",
       "mobile-header/whisper"
     ]
@@ -1429,7 +1502,7 @@ export const categories: Category[] = [
     "title": "Tab bars",
     "group": "Mobile",
     "description": "The bottom tab bar of a phone app.",
-    "props": "export type TabBarItem = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type TabBarProps = {\n  items: TabBarItem[]\n  activeId: string\n  onSelect?: (id: string) => void\n}",
+    "props": "export type TabBarItem = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type TabBarProps = {\n  items: TabBarItem[]\n  activeId: string\n  onSelect?: (id: string) => void\n  /** A round action beside the tabs, e.g. \"Add funds\" or \"New call\". Bars with no place for it ignore it. */\n  action?: { label: string; icon: IconSvgElement }\n  onAction?: () => void\n}",
     "variants": [
       "tab-bar/airtime",
       "tab-bar/backhaul",
@@ -1449,6 +1522,7 @@ export const categories: Category[] = [
       "tab-bar/sidetone",
       "tab-bar/switchboard",
       "tab-bar/tandem",
+      "tab-bar/tieline",
       "tab-bar/trunkcall",
       "tab-bar/wallboard",
       "tab-bar/whisper"
@@ -1485,6 +1559,8 @@ export const categories: Category[] = [
       "tabs/sidetone",
       "tabs/switchboard",
       "tabs/tandem",
+      "tabs/tieline",
+      "tabs/tieline-glass",
       "tabs/trunkcall",
       "tabs/wallboard"
     ]
@@ -1525,6 +1601,7 @@ export const categories: Category[] = [
       "quick-actions/sidetone",
       "quick-actions/switchboard",
       "quick-actions/tandem",
+      "quick-actions/tieline",
       "quick-actions/whisper"
     ]
   },
@@ -1536,6 +1613,16 @@ export const categories: Category[] = [
     "props": "export type CommandItem = {\n  id: string\n  label: string\n  /** Heading the item is listed under, e.g. \"Pages\" or \"Numbers\". */\n  group: string\n  /** A short code or key shown in mono, e.g. a number or an id. */\n  code?: string\n  detail?: string\n  icon?: IconSvgElement\n}\n\nexport type CommandPaletteProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  placeholder: string\n  items: CommandItem[]\n  onSelect?: (id: string) => void\n  emptyLabel: string\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
     "variants": [
       "command-palette/linen"
+    ]
+  },
+  {
+    "id": "menu",
+    "title": "Menus",
+    "group": "Navigation",
+    "description": "A short list of choices that drops from a button on desktop and rises as a sheet on phones, with a detail line, an icon or a check.",
+    "props": "export type MenuItem = {\n  id: string\n  label: string\n  /** A quiet second line, e.g. an account id, a file type or \"Owner only\". */\n  detail?: string\n  icon?: IconSvgElement\n  /**\n   * Set on every item to make a pick-one menu; true marks the current pick. The caller updates it\n   * (and `triggerLabel`) after onPick. Leave out on every item for a menu of actions.\n   */\n  checked?: boolean\n}\n\nexport type MenuTriggerProps = {\n  open: boolean\n  toggle: () => void\n  ref: RefObject<HTMLButtonElement | null>\n  /** The panel's id, for aria-controls while open. */\n  id: string\n}\n\nexport type MenuProps = {\n  /** Names the menu for screen readers; phones show it as the sheet's title, e.g. \"Account scope\". */\n  label: string\n  items: MenuItem[]\n  /** Called after the menu closes and focus is back on the trigger. */\n  onPick?: (id: string) => void\n  /** Which edge of the trigger the desktop panel lines up with. Defaults to \"end\". */\n  align?: \"start\" | \"end\"\n  /**\n   * The text of the variant's own trigger, e.g. \"All countries\" or the current pick. An icon-only\n   * trigger reads it as its name. Leave out when `renderTrigger` draws the button, or when the menu\n   * opens only through `open`.\n   */\n  triggerLabel?: string\n  /** A glyph before the trigger's text, or the whole trigger when `iconOnly`. */\n  triggerIcon?: IconSvgElement\n  /** A round, icon-only trigger, e.g. a row's ⋯. */\n  iconOnly?: boolean\n  /** A down chevron after the trigger's text. */\n  chevron?: boolean\n  /** Draws a custom trigger in place of the variant's own, e.g. a scope switch with a share bar. */\n  renderTrigger?: (t: MenuTriggerProps) => ReactNode\n  /**\n   * Controlled open state, e.g. for a phone header pill that opens the sheet with no trigger inside the\n   * menu. Without a trigger, focus goes back on close to whatever had it when the menu opened, and a\n   * press on that element does not count as a press outside.\n   */\n  open?: boolean\n  onOpenChange?: (open: boolean) => void\n}",
+    "variants": [
+      "menu/tieline"
     ]
   },
   {
@@ -1566,9 +1653,20 @@ export const categories: Category[] = [
       "kpi/sidetone",
       "kpi/switchboard",
       "kpi/tandem",
+      "kpi/tieline",
       "kpi/trunkcall",
       "kpi/wallboard",
       "kpi/whisper"
+    ]
+  },
+  {
+    "id": "kpi-band",
+    "title": "KPI bands",
+    "group": "Data",
+    "description": "Several headline numbers in one card, each with its change, what it was, and a small trend, rate or split.",
+    "props": "export type BandPicture =\n  /** Recent values, oldest first, drawn as a small trend that ends in a dot. */\n  | { kind: \"trend\"; values: number[] }\n  /** A rate now and where the previous period ended, both from 0 to 100, on a 0-to-100 scale. */\n  | { kind: \"rate\"; value: number; previous: number }\n  /** What the number is made of, largest first, drawn as one bar split into parts. */\n  | { kind: \"parts\"; parts: { label: string; value: number }[] }\n\nexport type BandItem = {\n  id: string\n  label: string\n  /** One quiet line under the label, e.g. \"Delivered ÷ submitted\". */\n  note?: string\n  /** The figure, formatted. A leading currency sign or a trailing unit is set smaller: \"€16,240\", \"95.9%\", \"1.3M\". */\n  value: string\n  /** Change against the previous period, in percent. Positive is up. */\n  delta: number\n  /** Whether \"up\" is good for this number (false for spend or failures). Defaults to true. */\n  upIsGood?: boolean\n  /** What the change is measured against, e.g. \"was €15,310\". */\n  comparison: string\n  picture?: BandPicture\n}\n\nexport type KpiBandProps = {\n  title: string\n  subtitle: string\n  items: BandItem[]\n}",
+    "variants": [
+      "kpi-band/tieline"
     ]
   },
   {
@@ -1636,6 +1734,16 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "runway",
+    "title": "Runways",
+    "group": "Data",
+    "description": "A prepaid balance projected day by day at the current burn, with the top-up and alert levels drawn and written out.",
+    "props": "export type RunwayProps = {\n  title: string\n  subtitle: string\n  /** ISO 4217 code every amount is in, e.g. \"EUR\". */\n  currency: string\n  /** Balance now, in currency units. */\n  balance: number\n  /** Average spend a day: the rate the projection burns at. */\n  burnPerDay: number\n  /** The window the burn is averaged over, e.g. \"last 7 days\". */\n  burnWindow?: string\n  /** Days the balance lasts at that burn. Defaults to balance ÷ burn, rounded. */\n  runwayDays?: number\n  /** The first day of the projection, as YYYY-MM-DD. */\n  today: string\n  /** Days drawn, today included. Defaults to 14 (two weeks). */\n  horizon?: number\n  /**\n   * Below `threshold`, add `amount`, paid from `method`. The switch starts at `enabled`; leave the rule\n   * out to hide its row, its level and any reload on the picture.\n   */\n  autoTopUp?: { enabled: boolean; threshold: number; amount: number; method?: string }\n  /** Below `threshold`, send an email to `sendTo`. Leave out to hide its row and its level. */\n  lowBalanceAlert?: { threshold: number; sendTo: string }\n  /** A footnote under the rules, e.g. who shares the wallet. */\n  note?: string\n  /** Label of the round corner button, e.g. \"Payment history\". */\n  action?: string\n  onAction?: () => void\n  /** Called when the auto top-up switch flips. */\n  onAutoTopUpChange?: (enabled: boolean) => void\n  /** Called from the low-balance rule's Edit. */\n  onEditAlert?: () => void\n}",
+    "variants": [
+      "runway/tieline"
+    ]
+  },
+  {
     "id": "table",
     "title": "Tables",
     "group": "Data",
@@ -1667,11 +1775,21 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "rate-table",
+    "title": "Rate tables",
+    "group": "Data",
+    "description": "Rows ranked by a success rate, each with its bar and the weak ones marked, with sorting and a one-column filter.",
+    "props": "export type RateTableColumn = {\n  key: string\n  label: string\n  /** How a number cell reads: \"int\" → 18,420, \"pct\" → 71.0%. Formatted columns align right. Plain text when left out. */\n  format?: \"int\" | \"pct\"\n}\n\nexport type RateTableRow = Record<string, string | number> & { id: string }\n\nexport type RateTableProps = {\n  title: string\n  subtitle: string\n  /** The first column names the row, e.g. the network. */\n  columns: RateTableColumn[]\n  rows: RateTableRow[]\n  /** The percent column (0–100) drawn with a bar, e.g. \"success\". */\n  rateKey: string\n  /** Rates under this need a look and take the weak fill. Defaults to 90. */\n  weakBelow?: number\n  /** Plural noun after the row count, e.g. \"networks\". Defaults to \"rows\". */\n  countNoun?: string\n  /** One column to filter by: its key, the menu's name, its \"all\" choice and an optional glyph. */\n  filter?: { key: string; label: string; allLabel: string; icon?: IconSvgElement }\n  /** Where sorting starts. Defaults to the rate column, lowest first. */\n  sort?: { key: string; dir: \"asc\" | \"desc\" }\n  /**\n   * What follows the row's name in compact rows and in its open label. \"Egypt · 18,420 submitted\" is\n   * the `key` column, then `volumeKey` in its column's format, then `volumeLabel`.\n   */\n  rowMeta?: { key: string; volumeKey?: string; volumeLabel?: string }\n  /** Opens one row, e.g. its delivery logs. */\n  onOpen?: (id: string) => void\n}",
+    "variants": [
+      "rate-table/tieline"
+    ]
+  },
+  {
     "id": "list",
     "title": "Lists",
     "group": "Data",
     "description": "A short, scannable feed of items that need a look.",
-    "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A second gray line under the title, e.g. what changed or by how much. */\n  detail?: string\n  /** A short button label for this row, e.g. \"Call back\" or \"Fix\". */\n  action?: string\n}\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n  /** Called with the item id when a row's own action is pressed. */\n  onItemAction?: (id: string) => void\n}",
+    "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  /** A second gray line under the value, e.g. the date it renews. */\n  valueDetail?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A second gray line under the title, e.g. what changed or by how much. */\n  detail?: string\n  /** A short button label for this row, e.g. \"Call back\" or \"Fix\". */\n  action?: string\n}\n\nexport type ListMenuOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n  /** Icon drawn before the action's label, e.g. a bell on \"Subscribe\". */\n  actionIcon?: IconSvgElement\n  /** Called with the item id when a row's own action is pressed. */\n  onItemAction?: (id: string) => void\n  /** A quiet line at the foot of the list, beside the action, e.g. \"Next bill dates, in order\". */\n  footnote?: string\n  /** Options in every row's ⋯ menu, e.g. Manage and Cancel renewal. No ⋯ when left out. */\n  itemMenu?: ListMenuOption[]\n  /** Called with the item id and the option id when a row's menu option is picked. */\n  onItemMenu?: (id: string, optionId: string) => void\n}",
     "variants": [
       "list/airtime",
       "list/backhaul",
@@ -1697,11 +1815,33 @@ export const categories: Category[] = [
       "list/sidetone",
       "list/switchboard",
       "list/tandem",
+      "list/tieline",
+      "list/tieline-status",
       "list/trunkcall",
       "list/trunkcall-activity",
       "list/wallboard",
       "list/wallboard-queues",
       "list/whisper"
+    ]
+  },
+  {
+    "id": "credentials",
+    "title": "Credentials",
+    "group": "Data",
+    "description": "API keys and secrets: copy a key, reveal or rotate a secret, and a badge when one is due.",
+    "props": "export type CredentialKind = \"key\" | \"secret\" | \"setting\"\n\nexport type Credential = {\n  id: string\n  label: string\n  /** key: shown in full and copyable. secret: masked, with a menu. setting: plain text, no action. */\n  kind: CredentialKind\n  /** The key, the mask (e.g. \"••••••••••••\") or the setting's value. */\n  value: string\n  /** A plain note after the value, e.g. \"created Oct 2, 2025\". */\n  note?: string\n  /** A short badge after the label when it is due, e.g. \"Rotate soon\". */\n  badge?: string\n}\n\nexport type CredentialOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type CredentialsProps = {\n  title: string\n  subtitle: string\n  items: Credential[]\n  /** The options in each secret's menu, e.g. Reveal and copy, Rotate. Secrets get no menu when left out. */\n  secretOptions?: CredentialOption[]\n  /** Called after a key's value is copied to the clipboard. */\n  onCopy?: (id: string) => void\n  /** Called with the secret's id and the option picked. */\n  onSecretOption?: (id: string, optionId: string) => void\n}",
+    "variants": [
+      "credentials/tieline"
+    ]
+  },
+  {
+    "id": "alert-board",
+    "title": "Alert boards",
+    "group": "Data",
+    "description": "Open alerts told by small pictures instead of sentences: urgent ones as wide bands, the rest as tiles, each with one action.",
+    "props": "export type AlertFact = { label: string; value: string }\n\nexport type AlertPicture =\n  /** Blocked traffic per time slot since the pattern started, one lane per blocked range (e.g. \"+880\"). */\n  | { kind: \"hourly\"; values: number[]; lanes: string[] }\n  /**\n   * Days from today to what fails: the payment card involved and the stops on the way. `day` counts from\n   * today (0). The card's `network` defaults to \"VISA\".\n   */\n  | {\n      kind: \"timeline\"\n      card: { last4: string; expires: string; network?: string }\n      stops: { date: string; label: string; day: number; state: \"now\" | \"ok\" | \"end\" | \"fail\" }[]\n    }\n  /** A rate out of 100 that fell from one value to another. */\n  | { kind: \"drop\"; from: number; to: number; fromLabel: string }\n  /** Items held at one step of an approval track; `current` is the index of the step they wait at. */\n  | { kind: \"steps\"; count: number; unit: string; steps: string[]; current: number }\n  /**\n   * An age against the age it should be renewed at. `overdueLabel` defaults to\n   * \"<value − limit> months overdue\".\n   */\n  | { kind: \"age\"; value: number; limit: number; unit: string; limitLabel: string; overdueLabel?: string }\n\nexport type AlertBoardItem = {\n  id: string\n  title: string\n  /** The full sentence: read out with the title and shown wherever the item opens. */\n  detail: string\n  /** The one action, e.g. \"Review block\". */\n  action: string\n  /** High items lead as wide bands; the rest sit in a row of small tiles. */\n  level: \"high\" | \"normal\"\n  /** A short name for a small tile, where the full title would not fit. Defaults to the title. */\n  short?: string\n  /** Two figures that carry the item at a glance, beside a wide band's picture where the variant draws them. */\n  facts?: [AlertFact, AlertFact]\n  picture?: AlertPicture\n}\n\nexport type AlertBoardProps = {\n  title: string\n  subtitle: string\n  /** Word after the live count at the end of the subtitle, e.g. \"open\" gives \"· 5 open\". Leave out to show the subtitle alone. */\n  countLabel?: string\n  items: AlertBoardItem[]\n  /** Accessible name for the row of tiles; the count is added, e.g. \"Also open\" gives \"Also open: 3\". Defaults to \"Also open\". */\n  tilesLabel?: string\n  /** Shown when there are no items. Defaults to \"Nothing needs you right now.\" */\n  emptyLabel?: string\n  /** Called with the item id when the item itself is pressed. */\n  onOpen?: (id: string) => void\n  /** Called with the item id when its action is pressed. */\n  onAction?: (id: string) => void\n}",
+    "variants": [
+      "alert-board/tieline"
     ]
   },
   {
@@ -1749,6 +1889,16 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "series-explorer",
+    "title": "Series explorers",
+    "group": "Charts",
+    "description": "One of several series over time, picked by tabs, with a readout that follows the pointer, the peak called out and a brush to trim the window.",
+    "props": "export type ExplorerSeries = {\n  id: string\n  /** Full name, used in the readout and read out, e.g. \"Verify requests\". */\n  label: string\n  /** A shorter tab label, e.g. \"Verify\". Defaults to `label`. */\n  tab?: string\n}\n\nexport type ExplorerPoint = {\n  /** Bucket label, e.g. \"Dec 14\" or \"09:00\". */\n  label: string\n  /** One value per series, in the order of `series`. */\n  values: number[]\n}\n\nexport type SeriesExplorerProps = {\n  title: string\n  subtitle: string\n  /** The period the points cover, e.g. \"30 days\". Added after the subtitle and to the data table's caption. */\n  rangeLabel?: string\n  series: ExplorerSeries[]\n  /**\n   * The buckets for the chosen period. The brush window resets to all of them when their number, or their\n   * first or last label, changes; switching series or changing values alone keeps the window.\n   */\n  points: ExplorerPoint[]\n  /** Id of the series shown. Leave out to let the component keep its own choice, starting with the first. */\n  value?: string\n  onChange?: (id: string) => void\n  /** Accessible name for the series tabs. Defaults to \"Series\". */\n  tabsLabel?: string\n  /** Interface words, for other languages. Each defaults to the English shown in the sample. */\n  labels?: {\n    perBucket?: string\n    vsAverage?: string\n    peak?: string\n    windowStart?: string\n    windowEnd?: string\n    /** Read after the chart's name, e.g. \"Use the arrow keys to read each value.\" */\n    keysHint?: string\n  }\n}",
+    "variants": [
+      "series-explorer/tieline"
+    ]
+  },
+  {
     "id": "chart-bar",
     "title": "Bar charts",
     "group": "Charts",
@@ -1773,6 +1923,16 @@ export const categories: Category[] = [
       "chart-bar/tandem",
       "chart-bar/wallboard",
       "chart-bar/whisper"
+    ]
+  },
+  {
+    "id": "period-bars",
+    "title": "Period bars",
+    "group": "Charts",
+    "description": "A few figures, each with this period's bar over the previous period's, on its own scale.",
+    "props": "export type PeriodMetric = {\n  id: string\n  label: string\n  /** This period's figure, formatted. A leading currency sign or a trailing unit is set smaller, e.g. \"€1,183\". */\n  value: string\n  /** The previous period's figure, formatted the same way, e.g. \"€476\". */\n  previousValue: string\n  /** This period and the previous one, in the same unit. Both bars are scaled to the larger of the two. */\n  now: number\n  previous: number\n}\n\nexport type PeriodBarsProps = {\n  title: string\n  subtitle: string\n  /** This period's name, written over its bar and read out with it, e.g. \"30 days\". */\n  period: string\n  /** The word written before the previous figure over the second bar. Defaults to \"Before\". */\n  previousLabel?: string\n  metrics: PeriodMetric[]\n  /** Label of the round corner button, e.g. \"Recent alerts and plans\". */\n  action?: string\n  onAction?: () => void\n}",
+    "variants": [
+      "period-bars/tieline"
     ]
   },
   {
@@ -1813,6 +1973,16 @@ export const categories: Category[] = [
       "breakdown/graphite",
       "breakdown/graphite-beds",
       "breakdown/graphite-rows"
+    ]
+  },
+  {
+    "id": "share-bar",
+    "title": "Share bars",
+    "group": "Charts",
+    "description": "One total split into parts on a single bar, a row per part with its value and share, and a switch between cuts.",
+    "props": "export type SharePart = {\n  label: string\n  value: number\n  /** The value as written in the row, e.g. \"€3,410\". */\n  display: string\n  /** One quiet line under the label. */\n  note?: string\n}\n\nexport type ShareView = {\n  id: string\n  /** Switch label, e.g. \"By API\". */\n  label: string\n  /** The view's total, formatted. A leading currency sign is set smaller, e.g. \"€7,520\". */\n  total: string\n  /** In order. The first part takes the accent. */\n  parts: SharePart[]\n}\n\nexport type ShareMenuItem = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type ShareBarProps = {\n  title: string\n  subtitle: string\n  /** One or more cuts of the same total. With two or more, a switch picks between them; the first shows first. */\n  views: ShareView[]\n  /** Accessible name for the switch, e.g. \"Cut spend\". */\n  viewsLabel?: string\n  /** Entries for the ⋯ menu in the corner. No menu when left out. */\n  menu?: ShareMenuItem[]\n  /** Names the menu, e.g. \"Spend\"; its button reads \"Spend options\". */\n  menuLabel?: string\n  onMenu?: (id: string) => void\n  /** A part's row was picked, e.g. to filter the page to it. */\n  onPick?: (viewId: string, label: string) => void\n}",
+    "variants": [
+      "share-bar/tieline"
     ]
   },
   {
@@ -3550,6 +3720,53 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "top-bar/tieline",
+    "category": "top-bar",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "No strip at all: a lockup, nav as round icon tiles clustered into frosted glass tracks with the current page an ink pill, a glass search tile, and a glass account dock whose scope switch is a line split by each account's share. On phones it becomes a glass scope pill and a ringed photo that frost and fold into a compact title on scroll.",
+    "useWhen": [
+      "Light consoles over a soft color wash, where the top of the page should stay airy and glassy",
+      "Products whose nav is many sections in a few named groups, each section with a glyph",
+      "Pages scoped to an account or subaccount: pass scopes with each part's share and a caption",
+      "On phones this bar draws the phone nav bar itself (pinned, frosted on scroll); don't also stack mobile-header/tieline, which carries the same bar"
+    ],
+    "avoidWhen": [
+      "Plain white or dark pages, where the glass loses its edge",
+      "Nav without icons: the look expects a glyph per section and falls back to text tiles",
+      "Bars that need a typed search field; search here is a round button"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "glass",
+        "pill",
+        "capsule",
+        "gradient",
+        "frosted"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1440,
+      "height": 80
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
     "id": "top-bar/trunkcall",
     "category": "top-bar",
     "slug": "trunkcall",
@@ -4552,6 +4769,53 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "header/tieline",
+    "category": "header",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Big light 42px title with a glass date-range switch and a pink-into-orchid primary pill whose icon sits in a glass bead on the same line, then the verdict as a muted subtitle.",
+    "useWhen": [
+      "Overview pages where one date range drives every widget",
+      "Light dashboards on a sky and lilac gradient wash",
+      "Pages with one primary action; on phones pair it with tabs/tieline-glass for the range and tab-bar/tieline for the action, since both hide below 861px"
+    ],
+    "avoidWhen": [
+      "Pages that need a breadcrumb, back link, search or user photo in the header (they are not drawn)",
+      "Phone-only layouts where the range switch and actions must stay in the header",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "glass",
+        "gradient",
+        "pill",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1200,
+      "height": 124
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee",
+      "#f48acb",
+      "#dc8be6"
+    ]
+  },
+  {
     "id": "header/trunkcall",
     "category": "header",
     "slug": "trunkcall",
@@ -5518,6 +5782,50 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "card/tieline",
+    "category": "card",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Frosted glass card with 22px corners: a white sheen over the blurred page, a light-catching gradient rim instead of a border, a 15px title over a muted subtitle and a round ghost ↗ in the corner.",
+    "useWhen": [
+      "Light dashboards on a tinted or gradient-washed canvas, where the glass has color to blur",
+      "Cards whose one corner action opens a detail page or sheet"
+    ],
+    "avoidWhen": [
+      "Plain white pages, where the glass reads as a flat gray panel",
+      "Corner actions that need a visible text label (the label becomes the button's name and tooltip)",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient-rim",
+        "round",
+        "pastel"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 520,
+      "height": 200
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
     "id": "card/trunkcall",
     "category": "card",
     "slug": "trunkcall",
@@ -6481,6 +6789,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "drawer/tieline",
+    "category": "drawer",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Warm off-white panel with one hairline and 22px corners, inset 12px from the right edge on desktop and an iOS bottom sheet with a grabber and two detents on phones: light 36px figure tiles, a striped delivered bar, a gray boxed note, inset hairline rows that end in a figure, a quiet pill or a pink Active chip, and a black pill footer.",
+    "useWhen": [
+      "Light dashboards where a row, alert or card opens its details beside the page",
+      "Detail panels that mix headline figures, a part-of-whole bar and a short list of facts",
+      "Choosing one option from a short list, with the current one marked Active"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Rows that need a colored status per line: tones are not colored here",
+      "Long forms, which need a full page"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "pill",
+        "grouped-list",
+        "soft"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 464,
+      "height": 760
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
     "id": "drawer/trunkcall",
     "category": "drawer",
     "slug": "trunkcall",
@@ -6613,6 +6967,51 @@ export const variants: Variant[] = [
       "#1e63e0",
       "#33a065",
       "#e5a23a"
+    ]
+  },
+  {
+    "id": "top-up/tieline",
+    "category": "top-up",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Warm off-white add-funds panel with one hairline and 22px corners, a right drawer on desktop and an iOS bottom sheet with a grabber and two detents on phones: segmented amount and payment pills on a gray track, a violet iOS switch for auto reload with its two fields on a gray well, the low balance alert field, and a black pill that names the amount.",
+    "useWhen": [
+      "Light dashboards whose wallet or balance card has an Add funds button",
+      "Prepaid accounts with an automatic reload rule and a low balance email",
+      "Picking an amount from a few presets, with a custom amount as the fallback"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Checkouts that take the card details themselves: this panel only picks a saved method"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "pill",
+        "segmented",
+        "soft"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 464,
+      "height": 760
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
     ]
   },
   {
@@ -7286,6 +7685,51 @@ export const variants: Variant[] = [
     "accents": [
       "#7000ff",
       "#90ff00"
+    ]
+  },
+  {
+    "id": "mobile-header/tieline",
+    "category": "mobile-header",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A transparent bar over a lilac and sky wash: a glass scope pill with a lock disc and a ringed photo, over a 34px large title and a muted verdict line. Once the page scrolls the bar frosts, the pill folds to its lock disc and the title rises into the middle.",
+    "useWhen": [
+      "Phone screens of a light, glassy console scoped to an account or workspace",
+      "Pair the pill's onSwitch with menu/tieline in controlled mode (open/onOpenChange) to rise the scope sheet",
+      "Use either this or top-bar/tieline on phones, not both: they draw the same bar"
+    ],
+    "avoidWhen": [
+      "Dark interfaces or plain white pages, where the glass pill loses its edge",
+      "Screens that need a trailing text action or icon buttons in the bar: action, actions and brand aren't drawn"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "frosted",
+        "ios",
+        "pill",
+        "large-title"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 168
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
     ]
   },
   {
@@ -8140,6 +8584,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "tab-bar/tieline",
+    "category": "tab-bar",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A round glass bead in pink-into-orchid for the main action beside a frosted gray capsule of tabs; each tab is a glyph over a 10px label and the current one is a near-white pill that takes a little more room.",
+    "useWhen": [
+      "Phone screens of a light, glassy console with one main action such as Add funds or New call",
+      "Four or five tabs, the last often More",
+      "Pin it in the app shell: position fixed, 12px from each side, calc(10px + env(safe-area-inset-bottom)) from the bottom, z-index 50"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Tabs that need a visible count badge: badges are read out, not drawn",
+      "More than five tabs"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "glass",
+        "capsule",
+        "pill",
+        "gradient",
+        "frosted"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 84
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee",
+      "#f48acb"
+    ]
+  },
+  {
     "id": "tab-bar/trunkcall",
     "category": "tab-bar",
     "slug": "trunkcall",
@@ -8865,6 +9355,89 @@ export const variants: Variant[] = [
     ],
     "accents": [
       "#7000ff"
+    ]
+  },
+  {
+    "id": "tabs/tieline",
+    "category": "tabs",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Segmented pills on a warm light well: muted 13px labels, the picked option a near-white pill in ink; the row scrolls sideways when the options outgrow it.",
+    "useWhen": [
+      "Switching a chart or list view inside a light card",
+      "Short sets of two to six options"
+    ],
+    "avoidWhen": [
+      "Tabs that need counts (counts are only read out, not drawn)",
+      "Sitting straight on a gradient page; use tabs/tieline-glass there",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "pill",
+        "segmented"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 126
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
+    "id": "tabs/tieline-glass",
+    "category": "tabs",
+    "slug": "tieline-glass",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline glass",
+    "description": "Segmented pills on a frosted glass track with a light-catching gradient rim, made to sit on a page wash; the picked option is a near-white pill, and the row scrolls sideways when the options outgrow it.",
+    "useWhen": [
+      "A date-range or view switch sitting on a gradient-washed page, beside a title",
+      "The phone row that takes over a header's range switch"
+    ],
+    "avoidWhen": [
+      "Inside white or glass cards; use tabs/tieline there",
+      "Tabs that need counts (counts are only read out, not drawn)",
+      "Plain white pages, where the glass has nothing to frost"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient-rim",
+        "pill",
+        "segmented"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 96
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
     ]
   },
   {
@@ -9785,6 +10358,51 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "quick-actions/tieline",
+    "category": "quick-actions",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Glass card with a two-column grid of hairline shortcut buttons, each a gray icon tile beside its label and a one-line detail; on phones the frame drops away and the shortcuts become a sideways row of round frosted buttons.",
+    "useWhen": [
+      "Four to eight shortcuts to the pages people open most",
+      "Phone layouts where shortcuts sit under a hero, like a wallet app",
+      "Light dashboards on a tinted or gradient-washed canvas"
+    ],
+    "avoidWhen": [
+      "Shortcuts that need long descriptions (the detail is cut to one line and hidden on phones)",
+      "Plain white pages or dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient-rim",
+        "hairline",
+        "frosted",
+        "round"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 746,
+      "height": 328
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
     "id": "quick-actions/whisper",
     "category": "quick-actions",
     "slug": "whisper",
@@ -9867,6 +10485,50 @@ export const variants: Variant[] = [
       "Geist"
     ],
     "accents": []
+  },
+  {
+    "id": "menu/tieline",
+    "category": "menu",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A near-white panel with one hairline and 14px corners that pops 6px under its trigger, rows with an optional glyph well, a muted detail line and a check on the pick; under 861px it rises as a bottom action sheet over a dim scrim, titled by the menu's label.",
+    "useWhen": [
+      "Pick-one filters and scope switches (every item checked or not), or a row's ⋯ actions (items with glyphs)",
+      "Light consoles where a menu should become a native-feeling action sheet on phones",
+      "Controlled use (open/onOpenChange, no trigger) from a phone header pill; on desktop render it next to its opener"
+    ],
+    "avoidWhen": [
+      "Long lists that need search: use a command palette",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "pill",
+        "sheet"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 320,
+      "height": 356
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
   },
   {
     "id": "kpi/airtime",
@@ -10752,6 +11414,51 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "kpi/tieline",
+    "category": "kpi",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Soft frosted tile with a 14px label, a light 36px figure whose unit is muted at 0.6 size, an orchid-into-pink sparkline ending in a pink dot, and a change pill that turns pink when the move is good; a full glass card on phones.",
+    "useWhen": [
+      "Bands of four to six headline numbers inside a glass card on a gradient-washed page",
+      "Numbers with a short trend and a previous-period comparison"
+    ],
+    "avoidWhen": [
+      "Plain white pages, where the frosted tile has no edge",
+      "Bad moves that must read as alarming (a worse move only turns the pill gray)",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "glass",
+        "pastel",
+        "thin-type",
+        "sparkline"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 302,
+      "height": 208
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#f48acb",
+      "#b98af7"
+    ]
+  },
+  {
     "id": "kpi/trunkcall",
     "category": "kpi",
     "slug": "trunkcall",
@@ -10876,6 +11583,50 @@ export const variants: Variant[] = [
     "accents": [
       "#2f7cf6",
       "#2b7a4b"
+    ]
+  },
+  {
+    "id": "kpi-band/tieline",
+    "category": "kpi-band",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Six frosted tiles in one light glass card: light 36px figures with a muted unit, a pink-to-orchid trend ending in a dot, a 50-tick rate comb with last period's pink mark, or a gray parts pill, and a soft change pill with what it was. On the phone the tiles turn into a sideways snap carousel of glass cards.",
+    "useWhen": [
+      "A row of four to six headline numbers at the top of a light, glassy dashboard",
+      "Numbers that each need a small picture of what they are: a trend, a rate against last period, or the parts it is made of"
+    ],
+    "avoidWhen": [
+      "Dark pages, where the white glass reads as a hole",
+      "More than six numbers, which wrap into a second row of tiles"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "frosted",
+        "thin-type",
+        "pastel"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1392,
+      "height": 285
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#f48acb",
+      "#b98af7"
     ]
   },
   {
@@ -12085,6 +12836,51 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "runway/tieline",
+    "category": "runway",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A clear card with a white wash from the top right: the balance in big dot-matrix figures, a gray day-by-day runway line that dips to the reload level and jumps on a pink-to-orchid bar with its amount chip, dashed and dotted rule levels, and both rules written as sentences with an orchid switch.",
+    "useWhen": [
+      "Prepaid wallets where the question is how many days the money lasts and when auto reload steps in",
+      "A narrow column of a light, glassy billing or usage dashboard"
+    ],
+    "avoidWhen": [
+      "Postpaid accounts with no balance to burn down",
+      "Dark pages, where the white wash and gray line disappear"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "dot-matrix",
+        "pastel",
+        "hairline",
+        "flat"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 399,
+      "height": 565
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit",
+      "Doto"
+    ],
+    "accents": [
+      "#a673ee",
+      "#f48acb"
+    ]
+  },
+  {
     "id": "table/airtime",
     "category": "table",
     "slug": "airtime",
@@ -13010,6 +13806,52 @@ export const variants: Variant[] = [
       "#2b7a4b",
       "#8f5e00",
       "#1d5fd0"
+    ]
+  },
+  {
+    "id": "rate-table/tieline",
+    "category": "rate-table",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A frosted glass card with a pill toolbar (a light row count and a country menu) over a sortable hairline table: each rate drawn as a short rounded bar, flat gray when healthy and gray stripes under the weak line, with a round open button ending every row; on the phone, one tap per row with the rate over its bar and a Sort menu.",
+    "useWhen": [
+      "Delivery, answer or success rates per carrier, route or trunk, worst first",
+      "Tables where a reader filters by one column and opens a row for detail",
+      "Light, glassy dashboards on a tinted page"
+    ],
+    "avoidWhen": [
+      "Tables without a rate to rank by",
+      "More than a few hundred rows, since it neither pages nor virtualizes",
+      "Dark pages, where the glass reads as a gray panel"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient-rim",
+        "hairline",
+        "pill",
+        "stripes"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 977,
+      "height": 595
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
     ]
   },
   {
@@ -14065,6 +14907,97 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "list/tieline",
+    "category": "list",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Glass card of inset rows with hairlines between: a number over its gray details, the price over its date on the right, a round ghost ⋯ that drops a menu (an action sheet on phones), and a quiet footnote with an underlined link at the foot.",
+    "useWhen": [
+      "Things due soon with a price and a date each, such as renewals or bills",
+      "Rows that each need the same small set of actions behind a ⋯",
+      "Light dashboards on a tinted or gradient-washed canvas, where the glass has color to blur"
+    ],
+    "avoidWhen": [
+      "Rows that need a state color or a progress mark",
+      "Long lists that need sorting or columns (use a table)",
+      "Plain white pages or dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient-rim",
+        "hairline",
+        "round"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 515,
+      "height": 487
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
+    "id": "list/tieline-status",
+    "category": "list",
+    "slug": "tieline-status",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline status",
+    "description": "Glass card of service rows: a gray check disc for what's working and an ink disc with an alert glyph for an incident, the name over its state line, a ghost View pill on incidents and a quiet pill with a bell in the corner.",
+    "useWhen": [
+      "Platform or service status, a handful of rows",
+      "Lists where only the exceptions carry an action",
+      "Light dashboards on a tinted or gradient-washed canvas"
+    ],
+    "avoidWhen": [
+      "States that need more than working or not",
+      "Long feeds with times (use notifications)",
+      "Plain white pages or dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient-rim",
+        "hairline",
+        "round",
+        "monochrome"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 515,
+      "height": 466
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
     "id": "list/trunkcall",
     "category": "list",
     "slug": "trunkcall",
@@ -14282,6 +15215,100 @@ export const variants: Variant[] = [
     "accents": [
       "#1e63e0",
       "#2b7a4b"
+    ]
+  },
+  {
+    "id": "credentials/tieline",
+    "category": "credentials",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Glass card of credential rows with hairlines between: the key in gray mono with a round copy button, each secret as a masked line with its date behind a round ⋯ menu, an ink badge when one is due, and plain settings.",
+    "useWhen": [
+      "API keys, secrets and the settings an app signs in with",
+      "Developer or admin dashboards where a key is copied and a secret rotated",
+      "Light dashboards on a tinted or gradient-washed canvas"
+    ],
+    "avoidWhen": [
+      "Long lists of keys that need search or sorting (use a table)",
+      "Plain white pages or dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient-rim",
+        "hairline",
+        "round",
+        "mono"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 746,
+      "height": 347
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
+    "id": "alert-board/tieline",
+    "category": "alert-board",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Frameless alert board: urgent items as deep pink and graphite glass capsules with a frosted band (message pills drifting into a shield wall, a graphite card beside its day cells), the rest as white glass tiles with a dot-matrix figure over a waffle, SIM cards on a review rail or a month ring with an overdue lap.",
+    "useWhen": [
+      "Two or three urgent alerts that each need one action, with a short tail of lesser ones",
+      "Light, glassy dashboards where each alert can be told by a small picture instead of a sentence",
+      "Telecom and API consoles: blocked traffic, an expiring payment card, delivery rates, approvals, key age"
+    ],
+    "avoidWhen": [
+      "Long alert feeds or anything that needs sorting and filtering",
+      "Dark interfaces",
+      "Strict, text-only admin screens"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "frosted",
+        "gradient",
+        "pill",
+        "dot-matrix"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 614,
+      "height": 542
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit",
+      "Doto"
+    ],
+    "accents": [
+      "#a673ee",
+      "#a3387f",
+      "#dc8be6"
     ]
   },
   {
@@ -14620,6 +15647,51 @@ export const variants: Variant[] = [
       "#ff6a00",
       "#4fb8a1",
       "#8484f0"
+    ]
+  },
+  {
+    "id": "series-explorer/tieline",
+    "category": "series-explorer",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "An LED matrix on a clear card with a white wash from the top left: one column of soft gray lights per bucket with an orchid top light tracing the trend, a dot-matrix readout of the window total and per-bucket average, a peak tag, segmented series pills and a waveform trim bar with a pink-to-orchid kept span between two knobs.",
+    "useWhen": [
+      "Usage over time for one of several APIs or products, switched by tabs",
+      "Readers who scrub to one day and trim the period to a stretch of it",
+      "Light, glassy dashboards on a tinted page"
+    ],
+    "avoidWhen": [
+      "Comparing several series at once; it shows one at a time",
+      "Fewer than about five buckets, where the matrix reads as a few tall blocks",
+      "Dark pages, where the white wash and readout box disappear"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "dot-matrix",
+        "pastel",
+        "flat",
+        "glass"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 515,
+      "height": 541
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit",
+      "Doto"
+    ],
+    "accents": [
+      "#a673ee",
+      "#f48acb"
     ]
   },
   {
@@ -15353,6 +16425,51 @@ export const variants: Variant[] = [
     "source": "whisper",
     "accents": [
       "#1e63e0"
+    ]
+  },
+  {
+    "id": "period-bars/tieline",
+    "category": "period-bars",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A frosted white glass card with a light-catching rim: each figure in light digits over this period's bar in pink and violet stripes and the previous period's gray bar in a soft well, each on its own scale, with a round ghost ↗ in the corner.",
+    "useWhen": [
+      "A short this-period-versus-last card on a glass dashboard over a soft color wash",
+      "Two or three figures whose scales differ, such as a count and an amount saved"
+    ],
+    "avoidWhen": [
+      "Plain white pages, where the glass sheen has nothing to blur",
+      "More than three figures, or comparisons across more than two periods"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "frosted",
+        "pill",
+        "thin-type",
+        "stripes"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 515,
+      "height": 450
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee",
+      "#f48acb"
     ]
   },
   {
@@ -16271,6 +17388,51 @@ export const variants: Variant[] = [
     "accents": [
       "#e3202e",
       "#1a8fdb"
+    ]
+  },
+  {
+    "id": "share-bar/tieline",
+    "category": "share-bar",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A deep night-violet glass plate with a light total, a pink-led segmented bar that steps down in whites and stripes, a row per part with its note, value and share, a white-pill switch between cuts and a glass ⋯ menu that rises as a sheet on phones.",
+    "useWhen": [
+      "The one highlight card on a light glass dashboard, such as the month's spend",
+      "One total split into up to six parts, with notes and two or more cuts of the same total"
+    ],
+    "avoidWhen": [
+      "Dark pages, where the plate no longer stands out",
+      "More than six parts, where the white steps start to repeat"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient",
+        "pill",
+        "thin-type",
+        "segmented"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 515,
+      "height": 588
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee",
+      "#f48acb"
     ]
   },
   {
@@ -19495,6 +20657,7 @@ export const examples: Record<string, ComponentType> = {
   "top-bar/sidetone": Ex_top_bar_sidetone,
   "top-bar/switchboard": Ex_top_bar_switchboard,
   "top-bar/tandem": Ex_top_bar_tandem,
+  "top-bar/tieline": Ex_top_bar_tieline,
   "top-bar/trunkcall": Ex_top_bar_trunkcall,
   "top-bar/wallboard": Ex_top_bar_wallboard,
   "top-bar/whisper": Ex_top_bar_whisper,
@@ -19519,6 +20682,7 @@ export const examples: Record<string, ComponentType> = {
   "header/sidetone": Ex_header_sidetone,
   "header/switchboard": Ex_header_switchboard,
   "header/tandem": Ex_header_tandem,
+  "header/tieline": Ex_header_tieline,
   "header/trunkcall": Ex_header_trunkcall,
   "header/wallboard": Ex_header_wallboard,
   "header/whisper": Ex_header_whisper,
@@ -19543,6 +20707,7 @@ export const examples: Record<string, ComponentType> = {
   "card/sidetone": Ex_card_sidetone,
   "card/switchboard": Ex_card_switchboard,
   "card/tandem": Ex_card_tandem,
+  "card/tieline": Ex_card_tieline,
   "card/trunkcall": Ex_card_trunkcall,
   "card/wallboard": Ex_card_wallboard,
   "card/whisper": Ex_card_whisper,
@@ -19565,9 +20730,11 @@ export const examples: Record<string, ComponentType> = {
   "drawer/sidetone": Ex_drawer_sidetone,
   "drawer/switchboard": Ex_drawer_switchboard,
   "drawer/tandem": Ex_drawer_tandem,
+  "drawer/tieline": Ex_drawer_tieline,
   "drawer/trunkcall": Ex_drawer_trunkcall,
   "drawer/wallboard": Ex_drawer_wallboard,
   "drawer/whisper": Ex_drawer_whisper,
+  "top-up/tieline": Ex_top_up_tieline,
   "mobile-header/airtime": Ex_mobile_header_airtime,
   "mobile-header/backhaul": Ex_mobile_header_backhaul,
   "mobile-header/busylamp": Ex_mobile_header_busylamp,
@@ -19584,6 +20751,7 @@ export const examples: Record<string, ComponentType> = {
   "mobile-header/sidetone": Ex_mobile_header_sidetone,
   "mobile-header/switchboard": Ex_mobile_header_switchboard,
   "mobile-header/tandem": Ex_mobile_header_tandem,
+  "mobile-header/tieline": Ex_mobile_header_tieline,
   "mobile-header/wallboard": Ex_mobile_header_wallboard,
   "mobile-header/whisper": Ex_mobile_header_whisper,
   "tab-bar/airtime": Ex_tab_bar_airtime,
@@ -19604,6 +20772,7 @@ export const examples: Record<string, ComponentType> = {
   "tab-bar/sidetone": Ex_tab_bar_sidetone,
   "tab-bar/switchboard": Ex_tab_bar_switchboard,
   "tab-bar/tandem": Ex_tab_bar_tandem,
+  "tab-bar/tieline": Ex_tab_bar_tieline,
   "tab-bar/trunkcall": Ex_tab_bar_trunkcall,
   "tab-bar/wallboard": Ex_tab_bar_wallboard,
   "tab-bar/whisper": Ex_tab_bar_whisper,
@@ -19622,6 +20791,8 @@ export const examples: Record<string, ComponentType> = {
   "tabs/sidetone": Ex_tabs_sidetone,
   "tabs/switchboard": Ex_tabs_switchboard,
   "tabs/tandem": Ex_tabs_tandem,
+  "tabs/tieline": Ex_tabs_tieline,
+  "tabs/tieline-glass": Ex_tabs_tieline_glass,
   "tabs/trunkcall": Ex_tabs_trunkcall,
   "tabs/wallboard": Ex_tabs_wallboard,
   "filter-bar/keepalive": Ex_filter_bar_keepalive,
@@ -19644,8 +20815,10 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/sidetone": Ex_quick_actions_sidetone,
   "quick-actions/switchboard": Ex_quick_actions_switchboard,
   "quick-actions/tandem": Ex_quick_actions_tandem,
+  "quick-actions/tieline": Ex_quick_actions_tieline,
   "quick-actions/whisper": Ex_quick_actions_whisper,
   "command-palette/linen": Ex_command_palette_linen,
+  "menu/tieline": Ex_menu_tieline,
   "kpi/airtime": Ex_kpi_airtime,
   "kpi/backhaul": Ex_kpi_backhaul,
   "kpi/busylamp": Ex_kpi_busylamp,
@@ -19667,9 +20840,11 @@ export const examples: Record<string, ComponentType> = {
   "kpi/sidetone": Ex_kpi_sidetone,
   "kpi/switchboard": Ex_kpi_switchboard,
   "kpi/tandem": Ex_kpi_tandem,
+  "kpi/tieline": Ex_kpi_tieline,
   "kpi/trunkcall": Ex_kpi_trunkcall,
   "kpi/wallboard": Ex_kpi_wallboard,
   "kpi/whisper": Ex_kpi_whisper,
+  "kpi-band/tieline": Ex_kpi_band_tieline,
   "stat-row/graphite": Ex_stat_row_graphite,
   "figure-strip/linen": Ex_figure_strip_linen,
   "live-now/busylamp": Ex_live_now_busylamp,
@@ -19698,6 +20873,7 @@ export const examples: Record<string, ComponentType> = {
   "balance/ringback": Ex_balance_ringback,
   "balance/switchboard": Ex_balance_switchboard,
   "balance/trunkcall": Ex_balance_trunkcall,
+  "runway/tieline": Ex_runway_tieline,
   "table/airtime": Ex_table_airtime,
   "table/backhaul": Ex_table_backhaul,
   "table/busylamp": Ex_table_busylamp,
@@ -19720,6 +20896,7 @@ export const examples: Record<string, ComponentType> = {
   "table/trunkcall": Ex_table_trunkcall,
   "table/wallboard": Ex_table_wallboard,
   "table/whisper": Ex_table_whisper,
+  "rate-table/tieline": Ex_rate_table_tieline,
   "list/airtime": Ex_list_airtime,
   "list/backhaul": Ex_list_backhaul,
   "list/busylamp": Ex_list_busylamp,
@@ -19744,11 +20921,15 @@ export const examples: Record<string, ComponentType> = {
   "list/sidetone": Ex_list_sidetone,
   "list/switchboard": Ex_list_switchboard,
   "list/tandem": Ex_list_tandem,
+  "list/tieline": Ex_list_tieline,
+  "list/tieline-status": Ex_list_tieline_status,
   "list/trunkcall": Ex_list_trunkcall,
   "list/trunkcall-activity": Ex_list_trunkcall_activity,
   "list/wallboard": Ex_list_wallboard,
   "list/wallboard-queues": Ex_list_wallboard_queues,
   "list/whisper": Ex_list_whisper,
+  "credentials/tieline": Ex_credentials_tieline,
+  "alert-board/tieline": Ex_alert_board_tieline,
   "action-queue/linen": Ex_action_queue_linen,
   "deadline-strip/linen": Ex_deadline_strip_linen,
   "step-progress/linen": Ex_step_progress_linen,
@@ -19757,6 +20938,7 @@ export const examples: Record<string, ComponentType> = {
   "chart-line/linen": Ex_chart_line_linen,
   "chart-line/tandem": Ex_chart_line_tandem,
   "chart-line/wallboard": Ex_chart_line_wallboard,
+  "series-explorer/tieline": Ex_series_explorer_tieline,
   "chart-bar/airtime": Ex_chart_bar_airtime,
   "chart-bar/backhaul": Ex_chart_bar_backhaul,
   "chart-bar/busylamp": Ex_chart_bar_busylamp,
@@ -19775,6 +20957,7 @@ export const examples: Record<string, ComponentType> = {
   "chart-bar/tandem": Ex_chart_bar_tandem,
   "chart-bar/wallboard": Ex_chart_bar_wallboard,
   "chart-bar/whisper": Ex_chart_bar_whisper,
+  "period-bars/tieline": Ex_period_bars_tieline,
   "chart-stacked/backhaul": Ex_chart_stacked_backhaul,
   "chart-stacked/busylamp": Ex_chart_stacked_busylamp,
   "chart-stacked/crossbar": Ex_chart_stacked_crossbar,
@@ -19797,6 +20980,7 @@ export const examples: Record<string, ComponentType> = {
   "breakdown/graphite": Ex_breakdown_graphite,
   "breakdown/graphite-beds": Ex_breakdown_graphite_beds,
   "breakdown/graphite-rows": Ex_breakdown_graphite_rows,
+  "share-bar/tieline": Ex_share_bar_tieline,
   "waterfall/linen": Ex_waterfall_linen,
   "variance-bars/linen": Ex_variance_bars_linen,
   "target-dots/graphite": Ex_target_dots_graphite,

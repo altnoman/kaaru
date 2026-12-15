@@ -1,0 +1,33 @@
+{
+  "title": "Tieline",
+  "description": "Segmented pills on a warm light well: muted 13px labels, the picked option a near-white pill in ink; the row scrolls sideways when the options outgrow it.",
+  "useWhen": [
+    "Switching a chart or list view inside a light card",
+    "Short sets of two to six options"
+  ],
+  "avoidWhen": [
+    "Tabs that need counts (counts are only read out, not drawn)",
+    "Sitting straight on a gradient page; use tabs/tieline-glass there",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "segmented"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 126
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}
