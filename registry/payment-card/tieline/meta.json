@@ -1,0 +1,17 @@
+{
+  "title": "Tieline",
+  "description": "A real card in small: graphite stock with a soft diagonal light sweep and a faint violet corner, a pale metal EMV chip, the contactless mark, a masked number ending in the last four, a 'Valid thru' expiry and the network name in heavy italic. Draws at any width; below 100px only the last group of dots stays.",
+  "useWhen": [
+    "Showing which card is on file next to a billing alert, payment method or auto reload rule",
+    "When a picture of the card says more than a 'Visa ending 4421' line"
+  ],
+  "avoidWhen": [
+    "Card brands other than a printed network name; there is no logo slot",
+    "Long lists of cards, where a text row per card is easier to scan"
+  ],
+  "tags": { "theme": "dark", "density": "compact", "style": ["graphite", "card", "skeuomorphic"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 460, "height": 200 },
+  "source": "tieline",
+  "fonts": ["Outfit"]
+}

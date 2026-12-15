@@ -1,8 +1,8 @@
 {
   "name": "kaaru",
   "version": "2026.12.15",
-  "variantCount": 447,
-  "categoryCount": 59,
+  "variantCount": 448,
+  "categoryCount": 60,
   "familyCount": 26,
   "license": "Apache-2.0",
   "homepage": "https://kaaru.rakibulism.space",
@@ -12,7 +12,7 @@
     {
       "id": "tieline",
       "title": "Tieline",
-      "count": 33,
+      "count": 34,
       "themes": [
         "dark",
         "light"
@@ -13402,6 +13402,54 @@
             "#a673ee"
           ],
           "add": "npx kaaru add credentials/tieline"
+        }
+      ]
+    },
+    {
+      "id": "payment-card",
+      "title": "Payment cards",
+      "group": "Data",
+      "description": "The card on file drawn as a real card: last four digits, expiry and network.",
+      "props": "export type PaymentCardProps = {\n  /** The last four digits of the card number. */\n  last4: string\n  /** Expiry as printed on the card, e.g. \"12/26\". */\n  expires: string\n  /** The network name printed on the card. Defaults to \"VISA\". */\n  network?: string\n  /** The words above the expiry. Defaults to \"Valid thru\". */\n  expiresLabel?: string\n  /** Drawn width in px; the height follows the card's 1.586 ratio. Each variant has its own default. */\n  width?: number\n  /** Read out instead of the drawn text, e.g. \"Visa ending 4421, expires December 2026\". */\n  label?: string\n}",
+      "variants": [
+        {
+          "id": "payment-card/tieline",
+          "family": "tieline",
+          "familyTitle": "Tieline",
+          "title": "Tieline",
+          "description": "A real card in small: graphite stock with a soft diagonal light sweep and a faint violet corner, a pale metal EMV chip, the contactless mark, a masked number ending in the last four, a 'Valid thru' expiry and the network name in heavy italic. Draws at any width; below 100px only the last group of dots stays.",
+          "useWhen": [
+            "Showing which card is on file next to a billing alert, payment method or auto reload rule",
+            "When a picture of the card says more than a 'Visa ending 4421' line"
+          ],
+          "avoidWhen": [
+            "Card brands other than a printed network name; there is no logo slot",
+            "Long lists of cards, where a text row per card is easier to scan"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "compact",
+            "style": [
+              "graphite",
+              "card",
+              "skeuomorphic"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 460,
+            "height": 200
+          },
+          "source": "tieline",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [
+            "#a673ee"
+          ],
+          "add": "npx kaaru add payment-card/tieline"
         }
       ]
     },

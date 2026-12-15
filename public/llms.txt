@@ -14,7 +14,7 @@ Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/
 
 MCP: connect `https://kaaru.rakibulism.space/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru.rakibulism.space/connect
 
-Library version 2026.12.15: 447 variants in 59 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.15: 448 variants in 60 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -29,7 +29,7 @@ License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-lin
 
 A look is a family of variants drawn in one style, named by the slug before the first "-" (`graphite-rows` belongs to `graphite`). Build a page from one look so every part agrees. Browse one at /looks/<look>.
 
-- `tieline` Tieline: 33 variants, dark and light, 31 categories
+- `tieline` Tieline: 34 variants, dark and light, 32 categories
 - `linen` Linen: 26 variants, light, 26 categories
 - `graphite` Graphite: 24 variants, light, 22 categories
 - `switchboard` Switchboard: 21 variants, dark, 21 categories
@@ -4384,6 +4384,38 @@ Glass card of credential rows with hairlines between: the key in gray mono with 
 - Use when: API keys, secrets and the settings an app signs in with; Developer or admin dashboards where a key is copied and a secret rotated; Light dashboards on a tinted or gradient-washed canvas
 - Avoid when: Long lists of keys that need search or sorting (use a table); Plain white pages or dark interfaces
 - Add: `npx kaaru add credentials/tieline`
+
+## Payment cards (`payment-card`)
+
+The card on file drawn as a real card: last four digits, expiry and network.
+
+```ts
+export type PaymentCardProps = {
+  /** The last four digits of the card number. */
+  last4: string
+  /** Expiry as printed on the card, e.g. "12/26". */
+  expires: string
+  /** The network name printed on the card. Defaults to "VISA". */
+  network?: string
+  /** The words above the expiry. Defaults to "Valid thru". */
+  expiresLabel?: string
+  /** Drawn width in px; the height follows the card's 1.586 ratio. Each variant has its own default. */
+  width?: number
+  /** Read out instead of the drawn text, e.g. "Visa ending 4421, expires December 2026". */
+  label?: string
+}
+```
+
+### payment-card/tieline — Tieline
+
+A real card in small: graphite stock with a soft diagonal light sweep and a faint violet corner, a pale metal EMV chip, the contactless mark, a masked number ending in the last four, a 'Valid thru' expiry and the network name in heavy italic. Draws at any width; below 100px only the last group of dots stays.
+
+- Look: Tieline (`tieline`)
+- Tags: dark, compact, graphite, card, skeuomorphic
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Showing which card is on file next to a billing alert, payment method or auto reload rule; When a picture of the card says more than a 'Visa ending 4421' line
+- Avoid when: Card brands other than a printed network name; there is no logo slot; Long lists of cards, where a text row per card is easier to scan
+- Add: `npx kaaru add payment-card/tieline`
 
 ## Alert boards (`alert-board`)
 

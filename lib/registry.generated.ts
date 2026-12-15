@@ -312,6 +312,7 @@ import Ex_list_wallboard from "@/registry/list/wallboard/example"
 import Ex_list_wallboard_queues from "@/registry/list/wallboard-queues/example"
 import Ex_list_whisper from "@/registry/list/whisper/example"
 import Ex_credentials_tieline from "@/registry/credentials/tieline/example"
+import Ex_payment_card_tieline from "@/registry/payment-card/tieline/example"
 import Ex_alert_board_tieline from "@/registry/alert-board/tieline/example"
 import Ex_action_queue_linen from "@/registry/action-queue/linen/example"
 import Ex_deadline_strip_linen from "@/registry/deadline-strip/linen/example"
@@ -493,7 +494,7 @@ export const families: Family[] = [
   {
     "id": "tieline",
     "title": "Tieline",
-    "count": 33,
+    "count": 34,
     "themes": [
       "dark",
       "light"
@@ -524,6 +525,7 @@ export const families: Family[] = [
       "rate-table",
       "list",
       "credentials",
+      "payment-card",
       "alert-board",
       "step-progress",
       "chart-area",
@@ -1894,6 +1896,16 @@ export const categories: Category[] = [
     "props": "export type CredentialKind = \"key\" | \"secret\" | \"setting\"\n\nexport type Credential = {\n  id: string\n  label: string\n  /** key: shown in full and copyable. secret: masked, with a menu. setting: plain text, no action. */\n  kind: CredentialKind\n  /** The key, the mask (e.g. \"••••••••••••\") or the setting's value. */\n  value: string\n  /** A plain note after the value, e.g. \"created Oct 2, 2025\". */\n  note?: string\n  /** A short badge after the label when it is due, e.g. \"Rotate soon\". */\n  badge?: string\n}\n\nexport type CredentialOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type CredentialsProps = {\n  title: string\n  subtitle: string\n  items: Credential[]\n  /** The options in each secret's menu, e.g. Reveal and copy, Rotate. Secrets get no menu when left out. */\n  secretOptions?: CredentialOption[]\n  /** Called after a key's value is copied to the clipboard. */\n  onCopy?: (id: string) => void\n  /** Called with the secret's id and the option picked. */\n  onSecretOption?: (id: string, optionId: string) => void\n}",
     "variants": [
       "credentials/tieline"
+    ]
+  },
+  {
+    "id": "payment-card",
+    "title": "Payment cards",
+    "group": "Data",
+    "description": "The card on file drawn as a real card: last four digits, expiry and network.",
+    "props": "export type PaymentCardProps = {\n  /** The last four digits of the card number. */\n  last4: string\n  /** Expiry as printed on the card, e.g. \"12/26\". */\n  expires: string\n  /** The network name printed on the card. Defaults to \"VISA\". */\n  network?: string\n  /** The words above the expiry. Defaults to \"Valid thru\". */\n  expiresLabel?: string\n  /** Drawn width in px; the height follows the card's 1.586 ratio. Each variant has its own default. */\n  width?: number\n  /** Read out instead of the drawn text, e.g. \"Visa ending 4421, expires December 2026\". */\n  label?: string\n}",
+    "variants": [
+      "payment-card/tieline"
     ]
   },
   {
@@ -15528,6 +15540,46 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "payment-card/tieline",
+    "category": "payment-card",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "A real card in small: graphite stock with a soft diagonal light sweep and a faint violet corner, a pale metal EMV chip, the contactless mark, a masked number ending in the last four, a 'Valid thru' expiry and the network name in heavy italic. Draws at any width; below 100px only the last group of dots stays.",
+    "useWhen": [
+      "Showing which card is on file next to a billing alert, payment method or auto reload rule",
+      "When a picture of the card says more than a 'Visa ending 4421' line"
+    ],
+    "avoidWhen": [
+      "Card brands other than a printed network name; there is no logo slot",
+      "Long lists of cards, where a text row per card is easier to scan"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "compact",
+      "style": [
+        "graphite",
+        "card",
+        "skeuomorphic"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 460,
+      "height": 200
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
     "id": "alert-board/tieline",
     "category": "alert-board",
     "slug": "tieline",
@@ -21488,6 +21540,7 @@ export const examples: Record<string, ComponentType> = {
   "list/wallboard-queues": Ex_list_wallboard_queues,
   "list/whisper": Ex_list_whisper,
   "credentials/tieline": Ex_credentials_tieline,
+  "payment-card/tieline": Ex_payment_card_tieline,
   "alert-board/tieline": Ex_alert_board_tieline,
   "action-queue/linen": Ex_action_queue_linen,
   "deadline-strip/linen": Ex_deadline_strip_linen,
