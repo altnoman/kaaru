@@ -1,3 +1,5 @@
+import type { IconSvgElement } from "@hugeicons/react"
+
 /** Every table variant takes these props. */
 export type TableColumn = {
   key: string
@@ -16,6 +18,21 @@ export type TableProps = {
   rows: TableRow[]
   /** Maps a status cell's text to its tone. */
   statusTone?: Record<string, TableStatus>
+  /** A button in the card's corner, e.g. "New Subproject". */
+  action?: string
+  actionIcon?: IconSvgElement
+  onAction?: () => void
+  /** Shows a search over the first column, with this placeholder. */
+  searchPlaceholder?: string
+  /** A column whose value is written under the first cell instead of in its own column, e.g. the type. */
+  detailKey?: string
+  /** The column a phone row shows at its end, e.g. spend. Defaults to the last number column. */
+  summaryKey?: string
+  /** The first cell's name was pressed, e.g. to scope the page to that row. */
+  onRowPick?: (id: string) => void
+  /** Options in every row's ⋯ menu. No ⋯ when left out. */
+  rowMenu?: { id: string; label: string }[]
+  onRowMenu?: (rowId: string, optionId: string) => void
 }
 
 export const sample: TableProps = {

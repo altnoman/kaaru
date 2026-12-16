@@ -1,0 +1,31 @@
+{
+  "title": "Wirecenter",
+  "description": "A segmented pill on white: a faint ink tint over a blur, the picked segment a dark ink pill with white text; phones swap in short labels.",
+  "useWhen": [
+    "A small filter on a white card, such as product or view"
+  ],
+  "avoidWhen": [
+    "Many options or long labels"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "segmented",
+      "pill",
+      "frosted"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 150
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

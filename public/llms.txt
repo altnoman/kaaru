@@ -14,7 +14,7 @@ Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/
 
 MCP: connect `https://kaaru.rakibulism.space/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru.rakibulism.space/connect
 
-Library version 2026.12.15: 473 variants in 60 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.16: 505 variants in 63 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -30,6 +30,7 @@ License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-lin
 A look is a family of variants drawn in one style, named by the slug before the first "-" (`graphite-rows` belongs to `graphite`). Build a page from one look so every part agrees. Browse one at /looks/<look>.
 
 - `tieline` Tieline: 34 variants, dark and light, 32 categories
+- `wirecenter` Wirecenter: 32 variants, dark and light, 24 categories
 - `linen` Linen: 27 variants, light, 27 categories
 - `graphite` Graphite: 25 variants, light, 23 categories
 - `switchboard` Switchboard: 22 variants, dark, 22 categories
@@ -568,6 +569,17 @@ Frosted white pills straight on a mist canvas: workspace switcher, a search pill
 - Avoid when: Dark interfaces; Bars that need many text links or tabs
 - Add: `npx kaaru add top-bar/whisper`
 
+### top-bar/wirecenter — Wirecenter
+
+Night top bar straight over a city photo: logo tile, nav as plain text with the current page in a translucent pill and a More menu, a scope pill, and one frosted capsule holding the actions and the owner's photo. Turns to blurred smoked glass with a hairline once the page scrolls.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, pill, translucent, photo
+- Typeface: Inter, Urbanist (load it in your app; the component inherits the font)
+- Use when: Dashboards whose first screen is a full-bleed photo or dark gradient; Products whose main nav lives at the top, with a scope switch
+- Avoid when: Light pages with no backdrop; Bars that need a search field (none is drawn); Action badges that must be visible (counts go to the label only)
+- Add: `npx kaaru add top-bar/wirecenter`
+
 ## Page headers (`header`)
 
 Title, context and actions at the top of a page.
@@ -581,7 +593,12 @@ export type HeaderAction = {
   icon?: IconSvgElement
 }
 
-export type HeaderRange = { id: string; label: string }
+export type HeaderRange = {
+  id: string
+  label: string
+  /** A shorter label for phones, e.g. "30D". */
+  short?: string
+}
 
 export type HeaderProps = {
   title: string
@@ -882,6 +899,17 @@ A huge, light 76px title under a quiet breadcrumb, with the subtitle in a froste
 - Avoid when: Dense tools where vertical space is scarce; Dark interfaces
 - Add: `npx kaaru add header/whisper`
 
+### header/wirecenter — Wirecenter
+
+Night page header over a photo: a 56px light display title with the as-of note at its right, and the verdict sentence opened by a white range pill with a dropdown. Phones get a semibold title and a full-width segmented range with short labels.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, roomy, thin-type, pill, translucent, photo
+- Typeface: Inter, Urbanist (load it in your app; the component inherits the font)
+- Use when: Overview pages that lead with one verdict sentence; Photo or dark first screens where the date range rewrites the sentence
+- Avoid when: Headers that need buttons, breadcrumbs, a back link or search (none are drawn); Light pages
+- Add: `npx kaaru add header/wirecenter`
+
 ## Cards (`card`)
 
 A titled frame for any block of content on a dashboard grid.
@@ -1172,6 +1200,61 @@ Borderless white card with big 26px corners on a mist canvas: light 18px title, 
 - Avoid when: Dark interfaces; Dense admin screens where hairline frames work better
 - Add: `npx kaaru add card/whisper`
 
+### card/wirecenter — Wirecenter
+
+White card with one 1px hairline and big 28px corners (22 on phones): 15px semibold title, muted subtitle, and a text link with an up-right arrow in the corner.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, rounded, cool
+- Typeface: Inter, Urbanist (load it in your app; the component inherits the font)
+- Use when: Light dashboards on a soft mint or gray canvas; Below-the-fold widgets under a photo-led first screen
+- Avoid when: Dark interfaces or photo backgrounds (use card/wirecenter-night); Dense tables that need a tighter frame
+- Add: `npx kaaru add card/wirecenter`
+
+### card/wirecenter-glass — Wirecenter
+
+Smoked-glass hero card over a night photo: translucent wash with a blue haze top left and a warm haze bottom right, 32px blur, one white hairline, 28px corners.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, hairline, rounded, gradient
+- Typeface: Inter, Urbanist (load it in your app; the component inherits the font)
+- Use when: The one hero widget on a photo first screen, e.g. balance or status; Dark glass layouts that want a little color in the glass
+- Avoid when: Light pages; Grids of many equal cards (keep it to one hero)
+- Add: `npx kaaru add card/wirecenter-glass`
+
+### card/wirecenter-night — Wirecenter
+
+Translucent white panel over a night photo: 14% white wash, 32px backdrop blur, one 1px white hairline, 28px corners, light text and an arrow text link.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, hairline, rounded, translucent
+- Typeface: Inter, Urbanist (load it in your app; the component inherits the font)
+- Use when: Panels floating over a photo or dark gradient first screen; Night or hero sections where the backdrop should show through
+- Avoid when: Plain light pages (use card/wirecenter); Places without anything behind to blur
+- Add: `npx kaaru add card/wirecenter-night`
+
+### card/wirecenter-peri — Wirecenter
+
+Periwinkle-tinted glass tile over a night photo: lavender wash with a soft glow in the top right corner, 32px blur, no edge, 28px corners, white text.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, tinted, rounded, gradient
+- Typeface: Inter, Urbanist (load it in your app; the component inherits the font)
+- Use when: Spend or money widgets on a photo first screen; Pairing with the sage tile for a two-hue first screen
+- Avoid when: Light pages; Cards that need a visible edge on a busy backdrop
+- Add: `npx kaaru add card/wirecenter-peri`
+
+### card/wirecenter-sage — Wirecenter
+
+Sage-tinted glass tile over a night photo: gray-green wash with a soft glow in the top right corner, 32px blur, no edge, 28px corners, white text.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, tinted, rounded, gradient
+- Typeface: Inter, Urbanist (load it in your app; the component inherits the font)
+- Use when: Wide chart bands on a photo first screen, e.g. traffic; Pairing with the periwinkle tile for a two-hue first screen
+- Avoid when: Light pages; Cards that need a visible edge on a busy backdrop
+- Add: `npx kaaru add card/wirecenter-sage`
+
 ## Drawers (`drawer`)
 
 A side panel or bottom sheet that opens with the details behind a number.
@@ -1223,6 +1306,11 @@ export type DrawerProps = {
   onRowAction?: (id: string) => void
   /** A glyph on the primary button. */
   primaryActionIcon?: IconSvgElement
+  /** A status line above the rows: a mark drawn by tone and its word, e.g. "Active". */
+  status?: { label: string; tone?: DrawerRow["tone"] }
+  /** Small buttons under the rows that open related pages, e.g. "Statement". */
+  links?: { id: string; label: string; icon?: IconSvgElement }[]
+  onLink?: (id: string) => void
 }
 ```
 
@@ -1479,6 +1567,17 @@ A soft lavender-white side sheet with 28px corners and a midnight close circle; 
 - Avoid when: Dark interfaces; Long forms or tables, which need a full page
 - Add: `npx kaaru add drawer/whisper`
 
+### drawer/wirecenter — Wirecenter
+
+White sheet with one hairline and 28px corners, floating 12px in from the right on desktop and an iOS bottom sheet with a grabber and two detents on phones: a 24px Urbanist title, a status mark and word, an inset gray group of label and figure rows, quiet pill links, and a footer of two stretched pills, dark tint first.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, pill, grouped-list, glass
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Light dashboards where a project, alert or limit opens its details beside the page; Detail panels that are mostly label and figure facts, with a status and one or two follow-up actions; Lists of past events with a second line each, like top-up history
+- Avoid when: Dark interfaces; Detail panels that lead with big figure tiles or a part-of-whole bar: stats and the meter are written as plain rows here; Rows that need a colored tone per figure: state is drawn by fill and outline, never color
+- Add: `npx kaaru add drawer/wirecenter`
+
 ## Top-up panels (`top-up`)
 
 The add-funds panel behind a wallet: an amount, how to pay, the auto reload rule and a low balance alert, with one confirm button.
@@ -1492,7 +1591,12 @@ export type TopUpPreset = {
   amount: number
 }
 
-export type TopUpMethod = { id: string; label: string }
+export type TopUpMethod = {
+  id: string
+  label: string
+  /** A note under the method, e.g. "This card expires on Dec 31." */
+  note?: string
+}
 
 export type TopUpValues = {
   amount: number
@@ -1538,6 +1642,9 @@ export type TopUpProps = {
    * "inline" renders the panel in place, for previews and docs.
    */
   presentation?: "modal" | "inline"
+  /** A text button after the method's note, e.g. "Update card". */
+  methodAction?: string
+  onMethodAction?: (methodId: string) => void
 }
 ```
 
@@ -1551,6 +1658,17 @@ Warm off-white add-funds panel with one hairline and 22px corners, a right drawe
 - Use when: Light dashboards whose wallet or balance card has an Add funds button; Prepaid accounts with an automatic reload rule and a low balance email; Picking an amount from a few presets, with a custom amount as the fallback
 - Avoid when: Dark interfaces; Checkouts that take the card details themselves: this panel only picks a saved method
 - Add: `npx kaaru add top-up/tieline`
+
+### top-up/wirecenter — Wirecenter
+
+Wirecenter's add funds sheet: a white 460px drawer with one hairline and 28px corners on desktop, an iOS bottom sheet on phones; amount chips in one row with the picked one in a dark tint, the card on file as an inset gray row with an underlined Update card, auto reload and low balance sections with lime switches, and one stretched dark pill that names the amount.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, pill, grouped-list, glass, form
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Prepaid wallets on light dashboards, opened from an Add funds button; Top-ups that set the auto reload rule and the low balance alert in the same place; Phone-first billing flows where a bottom sheet beats a full page
+- Avoid when: Dark interfaces; Checkout that takes new card details: this only picks a method on file; More than four presets plus Custom, which crowd the single chip row
+- Add: `npx kaaru add top-up/wirecenter`
 
 ## Mobile headers (`mobile-header`)
 
@@ -1784,6 +1902,17 @@ iOS large-title header on mist: a white pill action and a 44pt photo up top, the
 - Avoid when: Dark interfaces; Screens that need a back button or a segmented control in the bar
 - Add: `npx kaaru add mobile-header/whisper`
 
+### mobile-header/wirecenter — Wirecenter
+
+Night phone header over a photo: a frosted workspace pill, the actions and the owner's photo in one frosted capsule, then a 34px semibold display title and its line. The bar turns to blurred smoked glass with a compact centered title once the page scrolls.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, pill, translucent, ios, photo
+- Typeface: Inter, Urbanist (load it in your app; the component inherits the font)
+- Use when: Phone screens whose first view sits on a photo or dark gradient; Apps with a workspace or project switcher in the bar
+- Avoid when: Light pages with no backdrop; Unread dots that must show (they go to the label only)
+- Add: `npx kaaru add mobile-header/wirecenter`
+
 ## Tab bars (`tab-bar`)
 
 The bottom tab bar of a phone app.
@@ -1798,6 +1927,12 @@ export type TabBarProps = {
   /** A round action beside the tabs, e.g. "Add funds" or "New call". Bars with no place for it ignore it. */
   action?: { label: string; icon: IconSvgElement }
   onAction?: () => void
+  /**
+   * A live pill beside the tabs for the one number that stops service, e.g. days of balance left: the
+   * number, its words, a row of `slots` dots lit up to the number, and a detail when there is room.
+   * Pressing it calls onAction.
+   */
+  status?: { value: number; label: string; slots?: number; detail?: string }
 }
 ```
 
@@ -2043,6 +2178,17 @@ A floating frosted capsule: the current tab grows into a midnight pill holding i
 - Avoid when: Dark interfaces; More than five tabs
 - Add: `npx kaaru add tab-bar/whisper`
 
+### tab-bar/wirecenter — Wirecenter
+
+Night phone dock over a photo: icon tabs in a smoked pill with one hairline and the open page in a light circle, plus a white live pill with the days left and a row of dots ramping green to orange, the rest ringed in coral.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, pill, dock, ios, photo
+- Typeface: Inter, Urbanist (load it in your app; the component inherits the font)
+- Use when: Phone apps with one number that stops service, like days of balance left; Photo or dark first screens with a floating dock
+- Avoid when: Tabs that need visible labels or badges; Light pages, or a round action button (no place for it)
+- Add: `npx kaaru add tab-bar/wirecenter`
+
 ## Workspace switchers (`workspace-switcher`)
 
 A sheet listing workspaces with colored tiles, settings and a link, to jump between products.
@@ -2098,7 +2244,13 @@ A white bottom sheet with 16px top corners and a gray grabber over a dim scrim: 
 Switch between views of the same data without leaving the page.
 
 ```ts
-export type TabItem = { id: string; label: string; count?: number }
+export type TabItem = {
+  id: string
+  label: string
+  count?: number
+  /** A shorter label for phones, e.g. "30D" for "Last 30 days". */
+  short?: string
+}
 
 export type TabsProps = {
   items: TabItem[]
@@ -2106,6 +2258,8 @@ export type TabsProps = {
   onChange: (id: string) => void
   /** Accessible name for the tab list. */
   label: string
+  /** Fills its row, the items sharing the width. */
+  stretch?: boolean
 }
 ```
 
@@ -2306,6 +2460,39 @@ Capsule track on a light gray field; the chosen tab is a solid near-black capsul
 - Use when: Light dashboards built from capsule controls; Range or status switches above a card
 - Avoid when: Dark cards, where the black capsule loses contrast; More than six tabs
 - Add: `npx kaaru add tabs/wallboard`
+
+### tabs/wirecenter — Wirecenter
+
+A segmented pill on white: a faint ink tint over a blur, the picked segment a dark ink pill with white text; phones swap in short labels.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, compact, segmented, pill, frosted
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A small filter on a white card, such as product or view
+- Avoid when: Many options or long labels
+- Add: `npx kaaru add tabs/wirecenter`
+
+### tabs/wirecenter-night — Wirecenter
+
+A segmented pill for panels over a night photo: a faint white tint, the picked segment a near-white pill with ink text; phones swap in short labels like 30D.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, compact, segmented, pill, glass
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A date range or view switch over a dark photo or translucent panel
+- Avoid when: Light pages, where the white tint disappears
+- Add: `npx kaaru add tabs/wirecenter-night`
+
+### tabs/wirecenter-tile — Wirecenter
+
+A segmented pill for tinted glass tiles: a dark wash with white labels, the picked segment a bright glass lens.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, compact, segmented, pill, glass
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A view switch inside a colored or tinted tile over a photo
+- Avoid when: White cards, where the white labels vanish
+- Add: `npx kaaru add tabs/wirecenter-tile`
 
 ## Filter bars (`filter-bar`)
 
@@ -2583,6 +2770,17 @@ Soft gray 22px-rounded tiles on a white card: the icon in a white circle, label 
 - Avoid when: Dark interfaces; More than six actions, where a menu is clearer
 - Add: `npx kaaru add quick-actions/whisper`
 
+### quick-actions/wirecenter — Wirecenter
+
+Round frosted buttons in a row on a white card: a 56px faint-ink circle with its glyph over a short centered label. Nine across at 1440, five per row below, and a sideways scrolling rail of 76px items on the phone. Descriptions show as the native tooltip.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, round-buttons, frosted
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Create shortcuts under the numbers of a light dashboard; Six to nine short, one- or two-word actions
+- Avoid when: Actions that need their description on screen; Dark pages
+- Add: `npx kaaru add quick-actions/wirecenter`
+
 ## Command palettes (`command-palette`)
 
 ⌘K search over pages, records and actions.
@@ -2680,6 +2878,8 @@ export type MenuProps = {
    */
   open?: boolean
   onOpenChange?: (open: boolean) => void
+  /** The surface the variant's own trigger sits on: "ghost" on white, "glass" on a glass card, "tile" on a colored tile. */
+  tone?: "ghost" | "glass" | "tile"
 }
 ```
 
@@ -2693,6 +2893,17 @@ A near-white panel with one hairline and 14px corners that pops 6px under its tr
 - Use when: Pick-one filters and scope switches (every item checked or not), or a row's ⋯ actions (items with glyphs); Light consoles where a menu should become a native-feeling action sheet on phones; Controlled use (open/onOpenChange, no trigger) from a phone header pill; on desktop render it next to its opener
 - Avoid when: Long lists that need search: use a command palette; Dark interfaces
 - Add: `npx kaaru add menu/tieline`
+
+### menu/wirecenter — Wirecenter
+
+A menu with one hairline and a blurred panel 6px under a round or pill trigger, white on white pages and smoked dark over the night photo; a white bottom sheet with a grabber, title and 56px rows on phones.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, hairline, sheet
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A scope switch in a top bar; A row's or tile's ⋯ actions
+- Avoid when: Long lists that need search
+- Add: `npx kaaru add menu/wirecenter`
 
 ## Buttons (`button`)
 
@@ -2715,6 +2926,8 @@ export type ButtonProps = {
   hasPopup?: "menu" | "dialog"
   expanded?: boolean
   controls?: string
+  /** Fills the width of its row, e.g. the buttons in a sheet's footer. */
+  stretch?: boolean
 }
 ```
 
@@ -2729,6 +2942,17 @@ A pink-into-orchid pill with a light glass rim and the icon in a glass bead for 
 - Avoid when: Dense tables or forms full of buttons; Dark pages, where the light rim and bead disappear
 - Add: `npx kaaru add button/tieline`
 
+### button/wirecenter — Wirecenter
+
+Frosted pills with no edge: a bright white tint for the one action on smoked glass at night, a dark ink tint for a sheet's main action, a faint ink tint for quiet ones; 38px, 44 on phones.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, pill, frosted
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: The main action on a glass card over a photo; A sheet footer's main and cancel buttons (stretch)
+- Avoid when: Pages with no blur or photo behind, where the tints read as plain gray; Dense toolbars full of buttons
+- Add: `npx kaaru add button/wirecenter`
+
 ## Icon buttons (`icon-button`)
 
 A round button with one icon, for small actions like open, copy or more.
@@ -2738,13 +2962,15 @@ export type IconButtonProps = {
   icon: IconSvgElement
   /** Accessible name, also the native title. */
   label: string
-  tone?: "ghost" | "solid" | "accent" | "glass"
+  tone?: "ghost" | "solid" | "accent" | "glass" | "tile"
   onClick?: () => void
   disabled?: boolean
   ref?: Ref<HTMLButtonElement>
   hasPopup?: "menu" | "dialog"
   expanded?: boolean
   controls?: string
+  /** Diameter in px. Defaults to the variant's own size. */
+  size?: number
 }
 ```
 
@@ -2759,6 +2985,17 @@ A 40 px round button with a hairline (44 px on phones), in ghost, frosted glass,
 - Avoid when: Actions that need a visible label
 - Add: `npx kaaru add icon-button/tieline`
 
+### icon-button/wirecenter — Wirecenter
+
+Round frosted icon buttons with no edge, 36px with a 44px hit area: faint ink on white, white tint on smoked glass, dark wash on tinted tiles, dark ink for solid.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, round, frosted
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A card's corner action or a row's ⋯ trigger; A sheet's close button
+- Avoid when: Actions that need a visible label; The accent tone: it has no drawing of its own and reads as solid
+- Add: `npx kaaru add icon-button/wirecenter`
+
 ## Switches (`switch`)
 
 Turns one setting on or off right away.
@@ -2770,6 +3007,8 @@ export type SwitchProps = {
   /** Accessible name, e.g. "Auto top-up". */
   label: string
   disabled?: boolean
+  /** The surface it sits on: "light" (default) on white, "dark" on a glass or dark card. */
+  tone?: "light" | "dark"
 }
 ```
 
@@ -2783,6 +3022,17 @@ An iOS-style switch: a soft gray track that turns orchid when on, a near-white k
 - Use when: A setting that applies right away, such as auto top-up or alerts
 - Avoid when: Choices that need a Save step
 - Add: `npx kaaru add switch/tieline`
+
+### switch/wirecenter — Wirecenter
+
+A 44 by 26 switch whose track turns lime when on, the knob sliding over and turning ink; a light form for white sheets and a dark form for smoked glass.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, ios, pill, lime
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A setting that applies right away, such as auto top-up or low-balance email
+- Avoid when: Choices that need a Save step
+- Add: `npx kaaru add switch/wirecenter`
 
 ## Range sliders (`range-slider`)
 
@@ -3157,6 +3407,45 @@ Six frosted tiles in one light glass card: light 36px figures with a muted unit,
 - Use when: A row of four to six headline numbers at the top of a light, glassy dashboard; Numbers that each need a small picture of what they are: a trend, a rate against last period, or the parts it is made of
 - Avoid when: Dark pages, where the white glass reads as a hole; More than six numbers, which wrap into a second row of tiles
 - Add: `npx kaaru add kpi-band/tieline`
+
+### kpi-band/wirecenter — Wirecenter
+
+Six figures on one white card parted by hairlines: a gray label, a big light Urbanist figure with a small unit, and a change line led by a triangle, filled lime for good news and a gray outline for worse. Three across below 1200; on the phone a sideways snap carousel of soft tinted tiles with the next one peeking.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, thin-type, lime-accent
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A row of headline numbers on a light, airy dashboard; When the change should read as words, not color
+- Avoid when: When each number needs its own small chart: this band draws none and ignores picture; Dark pages
+- Add: `npx kaaru add kpi-band/wirecenter`
+
+## Figures (`figure`)
+
+One big number with a small trailing unit, the readout at the head of a card.
+
+```ts
+export type FigureProps = {
+  /** The number as written, e.g. "$1,498.20" or "4.41". */
+  value: string
+  /** A small trailing unit, e.g. "MOS" or "calls". */
+  unit?: string
+  /** "s" for a figure in a row, "m" for a tile, "l" for a card's lead, "xl" for the page's one hero number. */
+  size?: "s" | "m" | "l" | "xl"
+  /** "light" (default) on white, "dark" on a glass card or colored tile. */
+  tone?: "light" | "dark"
+}
+```
+
+### figure/wirecenter — Wirecenter
+
+A big light display figure with tabular digits and a small medium-weight unit on its baseline; xl is the page's one hero number at weight 300.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, display, light, numeric
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: The lead number of a card or the page's balance; Figures in a row of key numbers
+- Avoid when: Long text values
+- Add: `npx kaaru add figure/wirecenter`
 
 ## Stat rows (`stat-row`)
 
@@ -3614,7 +3903,14 @@ export type RunwayProps = {
    * Below `threshold`, add `amount`, paid from `method`. The switch starts at `enabled`; leave the rule
    * out to hide its row, its level and any reload on the picture.
    */
-  autoTopUp?: { enabled: boolean; threshold: number; amount: number; method?: string }
+  autoTopUp?: {
+    enabled: boolean
+    threshold: number
+    amount: number
+    method?: string
+    /** The last day the method can pay, as YYYY-MM-DD; reloads after it fail and the days draw hollow. */
+    expires?: string
+  }
   /** Below `threshold`, send an email to `sendTo`. Leave out to hide its row and its level. */
   lowBalanceAlert?: { threshold: number; sendTo: string }
   /** A footnote under the rules, e.g. who shares the wallet. */
@@ -3626,6 +3922,9 @@ export type RunwayProps = {
   onAutoTopUpChange?: (enabled: boolean) => void
   /** Called from the low-balance rule's Edit. */
   onEditAlert?: () => void
+  /** The main button, e.g. "Add funds". */
+  primaryAction?: string
+  onPrimaryAction?: () => void
 }
 ```
 
@@ -3639,6 +3938,17 @@ A clear card with a white wash from the top right: the balance in big dot-matrix
 - Use when: Prepaid wallets where the question is how many days the money lasts and when auto reload steps in; A narrow column of a light, glassy billing or usage dashboard
 - Avoid when: Postpaid accounts with no balance to burn down; Dark pages, where the white wash and gray line disappear
 - Add: `npx kaaru add runway/tieline`
+
+### runway/wirecenter — Wirecenter
+
+A smoked-glass card over a night city photo: the balance in a big light figure, a dot-matrix runway with one dot column per day whose height is the projected balance, lime caps for each top-up, a lime ring for the one that fails and hollow days once the card has expired, then a frosted Add funds pill, a round history button and a lime Auto switch.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, dot-matrix, lime, photo-backdrop
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Prepaid wallets where the question is how many days the balance lasts and when auto top-up steps in; A narrow column of a dark, glassy first screen over a photo or deep backdrop
+- Avoid when: Light pages: the white dots and frosted buttons disappear on a pale ground; When the low-balance alert or a footnote must show on the card: this look draws neither (`lowBalanceAlert`, `note` and `onEditAlert` are ignored)
+- Add: `npx kaaru add runway/wirecenter`
 
 ## Tables (`table`)
 
@@ -3662,6 +3972,21 @@ export type TableProps = {
   rows: TableRow[]
   /** Maps a status cell's text to its tone. */
   statusTone?: Record<string, TableStatus>
+  /** A button in the card's corner, e.g. "New Subproject". */
+  action?: string
+  actionIcon?: IconSvgElement
+  onAction?: () => void
+  /** Shows a search over the first column, with this placeholder. */
+  searchPlaceholder?: string
+  /** A column whose value is written under the first cell instead of in its own column, e.g. the type. */
+  detailKey?: string
+  /** The column a phone row shows at its end, e.g. spend. Defaults to the last number column. */
+  summaryKey?: string
+  /** The first cell's name was pressed, e.g. to scope the page to that row. */
+  onRowPick?: (id: string) => void
+  /** Options in every row's ⋯ menu. No ⋯ when left out. */
+  rowMenu?: { id: string; label: string }[]
+  onRowMenu?: (rowId: string, optionId: string) => void
 }
 ```
 
@@ -3907,6 +4232,17 @@ Every row is a soft gray pill floating on a white card, split by 6px of air inst
 - Avoid when: Dark interfaces; Large data grids with many columns or sorting
 - Add: `npx kaaru add table/whisper`
 
+### table/wirecenter — Wirecenter
+
+A book of rows on a white card: a frosted pill action in the corner, a rounded search field, then a sortable table with hairline rows (↑ ↓ ↕ sort marks), the name in semibold with its type under it, status as a dot and words, and a round ⋯ per row; the picked row takes a soft sage tint. On the phone the table becomes plain rows with a dot, the name, "type · status", the summary figure and a chevron.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, status-dots, frosted-controls
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A partner's or admin's list of projects, accounts or sites with traffic and spend; Tables that need search, sorting and a row menu
+- Avoid when: Very wide tables with more than eight columns; Dark pages
+- Add: `npx kaaru add table/wirecenter`
+
 ## Rate tables (`rate-table`)
 
 Rows ranked by a success rate, each with its bar and the weak ones marked, with sorting and a one-column filter.
@@ -3975,6 +4311,10 @@ export type ListItem = {
   detail?: string
   /** A short button label for this row, e.g. "Call back" or "Fix". */
   action?: string
+  /** How much of a limit is used, 0 to 100, drawn as a thin bar under the meta. Full at 100. */
+  progress?: number
+  /** A group the item belongs to, e.g. its product. Variants that filter show "All" plus one choice per group. */
+  group?: string
 }
 
 export type ListMenuOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }
@@ -3995,6 +4335,8 @@ export type ListProps = {
   itemMenu?: ListMenuOption[]
   /** Called with the item id and the option id when a row's menu option is picked. */
   onItemMenu?: (id: string, optionId: string) => void
+  /** Accessible name for the group filter, e.g. "Product". */
+  groupsLabel?: string
 }
 ```
 
@@ -4339,6 +4681,39 @@ A quiet feed on a white card: hairlines between items, a small glyph circle and 
 - Avoid when: Dark interfaces; Long logs that need sorting or paging
 - Add: `npx kaaru add list/whisper`
 
+### list/wirecenter — Wirecenter
+
+Needs-attention rows on a white card: a status dot (filled deep sage when urgent, a lime core in a sage ring otherwise), a semibold sentence, and the one thing to do under it, led by "Urgent ·" for critical rows. Rows tint on hover and carry a round frosted ⋯ for snoozing or muting.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, status-dots, lime-accent
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A short list of issues, most urgent first, each with one next step; A narrow side column of a light dashboard
+- Avoid when: When each row needs a figure at its end: value is not drawn; Long lists that need paging
+- Add: `npx kaaru add list/wirecenter`
+
+### list/wirecenter-errors — Wirecenter
+
+Error codes on a white card: a frosted segmented filter by group (the picked one a dark pill), then rows that lead with what the code means, the code in mono with its group under it, and the count over its change at the end. The corner action is a text link with an up-right arrow.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, segmented, mono
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A few codes or events worth a look, filterable by product; Rows where a count and its change close the line
+- Avoid when: Rows without a code or a count; Status lists that need dots
+- Add: `npx kaaru add list/wirecenter-errors`
+
+### list/wirecenter-limits — Wirecenter
+
+Limits and states on a white card: each row a status dot (lime fine, lime core in a sage ring to watch, deep sage at the limit, gray outline off), the name, the reading, and a 4px sage meter of use that turns deep sage when full, with an info glyph at the end.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, status-dots, meter
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Account state and the limits that would stop traffic, closest first; Any list where some rows have a usage bar
+- Avoid when: When rows need figures or buttons at their end; Dark pages
+- Add: `npx kaaru add list/wirecenter-limits`
+
 ## Credentials (`credentials`)
 
 API keys and secrets: copy a key, reveal or rotate a secret, and a badge when one is due.
@@ -4357,6 +4732,8 @@ export type Credential = {
   note?: string
   /** A short badge after the label when it is due, e.g. "Rotate soon". */
   badge?: string
+  /** A short button at a setting's end, e.g. "Manage", for a setting kept on another page. */
+  action?: string
 }
 
 export type CredentialOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }
@@ -4371,6 +4748,8 @@ export type CredentialsProps = {
   onCopy?: (id: string) => void
   /** Called with the secret's id and the option picked. */
   onSecretOption?: (id: string, optionId: string) => void
+  /** Called with the item id when its action is pressed. */
+  onAction?: (id: string) => void
 }
 ```
 
@@ -4384,6 +4763,17 @@ Glass card of credential rows with hairlines between: the key in gray mono with 
 - Use when: API keys, secrets and the settings an app signs in with; Developer or admin dashboards where a key is copied and a secret rotated; Light dashboards on a tinted or gradient-washed canvas
 - Avoid when: Long lists of keys that need search or sorting (use a table); Plain white pages or dark interfaces
 - Add: `npx kaaru add credentials/tieline`
+
+### credentials/wirecenter — Wirecenter
+
+Plain rows on a white card with hairlines between: a small gray label over the value. Keys sit in mono with a round frosted copy button, secrets show their mask and note behind a round ⋯ menu, and a setting kept elsewhere ends in a frosted Manage pill. A due badge follows the label in ink.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, mono, frosted-controls
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: IDs, URLs and tokens an SDK asks for, in a narrow column; Values people copy
+- Avoid when: Long lists of keys that need a table; Dark pages
+- Add: `npx kaaru add credentials/wirecenter`
 
 ## Payment cards (`payment-card`)
 
@@ -5033,6 +5423,8 @@ export type ExplorerSeries = {
   label: string
   /** A shorter tab label, e.g. "Verify". Defaults to `label`. */
   tab?: string
+  /** The unit after a value in the readout, e.g. "calls". */
+  unit?: string
 }
 
 export type ExplorerPoint = {
@@ -5068,6 +5460,11 @@ export type SeriesExplorerProps = {
     /** Read after the chart's name, e.g. "Use the arrow keys to read each value." */
     keysHint?: string
   }
+  /** Entries for the ⋯ menu in the corner. No menu when left out. */
+  menu?: { id: string; label: string }[]
+  /** Names the menu, e.g. "Traffic"; its button reads "Traffic options". */
+  menuLabel?: string
+  onMenu?: (id: string) => void
 }
 ```
 
@@ -5081,6 +5478,17 @@ An LED matrix on a clear card with a white wash from the top left: one column of
 - Use when: Usage over time for one of several APIs or products, switched by tabs; Readers who scrub to one day and trim the period to a stretch of it; Light, glassy dashboards on a tinted page
 - Avoid when: Comparing several series at once; it shows one at a time; Fewer than about five buckets, where the matrix reads as a few tall blocks; Dark pages, where the white wash and readout box disappear
 - Add: `npx kaaru add series-explorer/tieline`
+
+### series-explorer/wirecenter — Wirecenter
+
+A voice-note waveform on a sage glass tile over a night photo: mirrored capsules per slot on a dotted center line, white at the line fading to the series hue at the edges, a lime capsule on the busiest slot, series totals as tabs in a light display face, and a readout that follows the pointer or arrow keys.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, waveform, photo
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Volume over time for one of a few products, picked by tabs that also show each total; Dark first screens over a photo, next to other glass panels; Readers who scrub to one day with the pointer or arrow keys
+- Avoid when: Trimming the period: this variant draws no brush and ignores windowStart and windowEnd; More than about five series; tabs wrap to a second row on the phone; Light pages, where the white capsules and translucent tile disappear
+- Add: `npx kaaru add series-explorer/wirecenter`
 
 ## Bar charts (`chart-bar`)
 
@@ -5697,6 +6105,12 @@ export type ShareBarProps = {
   onMenu?: (id: string) => void
   /** A part's row was picked, e.g. to filter the page to it. */
   onPick?: (viewId: string, label: string) => void
+  /**
+   * How far through the period the total is, for variants that draw the bar against the last period:
+   * `previous` is the last period's total (the bar's full length), `elapsed` the share of the period gone,
+   * 0 to 1, marked on the bar; `pace` and `paceNote` are the projected total and its change.
+   */
+  period?: { previous: number; previousLabel: string; elapsed: number; elapsedLabel: string; pace?: string; paceNote?: string }
 }
 ```
 
@@ -5710,6 +6124,17 @@ A deep night-violet glass plate with a light total, a pink-led segmented bar tha
 - Use when: The one highlight card on a light glass dashboard, such as the month's spend; One total split into up to six parts, with notes and two or more cuts of the same total
 - Avoid when: Dark pages, where the plate no longer stands out; More than six parts, where the white steps start to repeat
 - Add: `npx kaaru add share-bar/tieline`
+
+### share-bar/wirecenter — Wirecenter
+
+A periwinkle glass tile over a night city photo: the period's total in a big light figure with its pace on the right, one rounded rail whose length is last period's total, cut into pastel segments with a lime notch for today, a frosted two-way switch, and a key list whose rows light their segment and dim the rest.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, pastel, lime, photo-backdrop
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Month-to-date spend split by product or by account, read against last month and today's point in the month; A column of a dark, glassy first screen over a photo or deep backdrop
+- Avoid when: Light pages: the white text and translucent tile need a dark ground behind them; More than eight parts: the pastel hues and white steps run out and the rail segments get too thin to point at
+- Add: `npx kaaru add share-bar/wirecenter`
 
 ## Waterfalls (`waterfall`)
 
@@ -6101,6 +6526,52 @@ A compact frosted glass tile: a dot-matrix headline with a muted note, one tiny 
 - Use when: Showing a share out of a hundred (or every item) on a small light, glassy tile; When the item that slipped should stand out by outline, not by a warning color
 - Avoid when: Dark pages, where the white glass reads as a hole; When people need the counts per status written out; this tile leaves them to the square tooltips
 - Add: `npx kaaru add tally/tieline`
+
+## Waffles (`waffle`)
+
+One total as a field of dots, each an equal share filled by its part, with each part's share and count and a switch between cuts.
+
+```ts
+export type WafflePart = {
+  label: string
+  value: number
+  /** A quiet note, e.g. the range the part covers ("MOS 4.3 and up"). Variants show it as a tooltip. */
+  note?: string
+}
+
+export type WaffleView = {
+  id: string
+  /** Switch label, e.g. "MOS bands". */
+  label: string
+  /** Best first: the first parts fill deepest, the last is drawn as an outline. */
+  parts: WafflePart[]
+}
+
+export type WaffleProps = {
+  title: string
+  subtitle: string
+  /** One or more cuts of the same total. With two or more, a switch picks between them. */
+  views: WaffleView[]
+  /** Accessible name for the switch, e.g. "Quality view". */
+  viewsLabel?: string
+  /** Dots across and down. Default to the variant's own grid. */
+  columns?: number
+  rows?: number
+  /** A part's cell was pressed, e.g. to open those calls in the logs. */
+  onPick?: (viewId: string, label: string) => void
+}
+```
+
+### waffle/wirecenter — Wirecenter
+
+A dot field on a translucent white panel over a night photo: 144 round dots, each an equal share, in a pale-to-deep sage ramp with the worst part as an outline, a full-width segmented switch, and a strip of cells with share, count and name that each open their part.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, compact, glass, dot-matrix, photo
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Showing how one total splits into a few ranked bands, like call quality or outcomes; Narrow side lanes on dark first screens over a photo; Two or more cuts of the same total behind one switch
+- Avoid when: Parts under about 0.5% of the total; every part still gets at least one dot; More than five or six parts, where the strip cells get too narrow; Light pages, where the pale dots and white panel disappear
+- Add: `npx kaaru add waffle/wirecenter`
 
 ## Route maps (`route-map`)
 
@@ -6973,6 +7444,41 @@ The page's first card: a faint eyebrow, one firm 19px medium sentence, a gray li
 - Avoid when: Dark interfaces; Alerts that must be read as errors with a strong color
 - Add: `npx kaaru add verdict/linen`
 
+## Dialogs (`dialog`)
+
+Confirm a decision before it happens.
+
+```ts
+export type DialogProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  description: string
+  confirmLabel: string
+  cancelLabel?: string
+  tone?: "default" | "critical"
+  onConfirm?: () => void
+  /**
+   * "modal" (default) uses the native <dialog> top layer.
+   * "inline" renders the panel in place, for previews and docs.
+   */
+  presentation?: "modal" | "inline"
+  /** What happens if confirmed, one line each, drawn as a list under the description. */
+  points?: string[]
+}
+```
+
+### dialog/wirecenter — Wirecenter
+
+A question asked in Wirecenter's white sheet: a 460px drawer with one hairline and 28px corners on desktop, an iOS bottom sheet with a grabber on phones, a 24px Urbanist title, the consequences as a bulleted list, and two stretched pills where the safe answer leads in the dark tint.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, pill, sheet, glass
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Light dashboards that already open details in a side sheet, so questions land in the same place; Risky switches whose consequences take two or three lines to spell out; Phone-first flows where a bottom sheet beats a centered modal
+- Avoid when: Dark interfaces; Quick yes or no questions that should stay centered over the page; Destructive actions that need a red confirm: state is never drawn in color here
+- Add: `npx kaaru add dialog/wirecenter`
+
 ## Empty states (`empty-state`)
 
 What to show, and what to do next, when there is nothing yet.
@@ -7059,6 +7565,8 @@ export type TagProps = {
   direction?: "up" | "down"
   /** For "change": whether the move is good news, bad news or neither. Good news is marked. */
   tone?: "good" | "bad" | "neutral"
+  /** For "status": the state the mark draws. Defaults by `tone`: good is "ok", bad is "stop", neutral is "watch". */
+  status?: "ok" | "watch" | "stop" | "off"
 }
 ```
 
@@ -7072,6 +7580,17 @@ Three small pills: an ink status badge, a gray change chip with an arrow that tu
 - Use when: A status on a row (Rotate soon); Period-over-period change under a KPI; A peak or marker label over a chart
 - Avoid when: Long labels or several tags per row
 - Add: `npx kaaru add tag/tieline`
+
+### tag/wirecenter — Wirecenter
+
+State by fill and outline, never a traffic-light hue: a 10px mark with its word, a lime or gray-outline triangle before a change, and a lime key bar before a callout.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, compact, dot, flat, lime
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: A status in a list or table row; The delta line under a key number; A label for the peak or today marker on a tile
+- Avoid when: Colored pill badges
+- Add: `npx kaaru add tag/wirecenter`
 
 ## Tooltips (`tooltip`)
 

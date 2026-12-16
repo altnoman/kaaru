@@ -58,6 +58,8 @@ export type MenuProps = {
    */
   open?: boolean
   onOpenChange?: (open: boolean) => void
+  /** The surface the variant's own trigger sits on: "ghost" on white, "glass" on a glass card, "tile" on a colored tile. */
+  tone?: "ghost" | "glass" | "tile"
 }
 
 /** Pick one: the account the whole page is scoped to, each with its id. */

@@ -1,0 +1,37 @@
+{
+  "title": "Wirecenter",
+  "description": "Night phone header over a photo: a frosted workspace pill, the actions and the owner's photo in one frosted capsule, then a 34px semibold display title and its line. The bar turns to blurred smoked glass with a compact centered title once the page scrolls.",
+  "useWhen": [
+    "Phone screens whose first view sits on a photo or dark gradient",
+    "Apps with a workspace or project switcher in the bar"
+  ],
+  "avoidWhen": [
+    "Light pages with no backdrop",
+    "Unread dots that must show (they go to the label only)"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "pill",
+      "translucent",
+      "ios",
+      "photo"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 170
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Inter",
+    "Urbanist"
+  ]
+}

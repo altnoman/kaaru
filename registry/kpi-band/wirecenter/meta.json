@@ -1,0 +1,34 @@
+{
+  "title": "Wirecenter",
+  "description": "Six figures on one white card parted by hairlines: a gray label, a big light Urbanist figure with a small unit, and a change line led by a triangle, filled lime for good news and a gray outline for worse. Three across below 1200; on the phone a sideways snap carousel of soft tinted tiles with the next one peeking.",
+  "useWhen": [
+    "A row of headline numbers on a light, airy dashboard",
+    "When the change should read as words, not color"
+  ],
+  "avoidWhen": [
+    "When each number needs its own small chart: this band draws none and ignores picture",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "thin-type",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 1440,
+    "height": 250
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

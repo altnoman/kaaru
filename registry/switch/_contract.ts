@@ -5,6 +5,8 @@ export type SwitchProps = {
   /** Accessible name, e.g. "Auto top-up". */
   label: string
   disabled?: boolean
+  /** The surface it sits on: "light" (default) on white, "dark" on a glass or dark card. */
+  tone?: "light" | "dark"
 }
 
 export const sample = {

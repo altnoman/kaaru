@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "White card with one 1px hairline and big 28px corners (22 on phones): 15px semibold title, muted subtitle, and a text link with an up-right arrow in the corner.",
+  "useWhen": [
+    "Light dashboards on a soft mint or gray canvas",
+    "Below-the-fold widgets under a photo-led first screen"
+  ],
+  "avoidWhen": [
+    "Dark interfaces or photo backgrounds (use card/wirecenter-night)",
+    "Dense tables that need a tighter frame"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 428,
+    "height": 220
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Inter",
+    "Urbanist"
+  ]
+}

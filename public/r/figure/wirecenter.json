@@ -1,0 +1,18 @@
+{
+  "id": "figure/wirecenter",
+  "title": "Wirecenter",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "files": [
+    {
+      "path": "figure/_contract.ts",
+      "content": "// figure props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n/**\n * Every figure variant takes these props: one big number with a small trailing unit, the readout at the\n * head of a card. `size` sets its weight; `tone` the surface it sits on.\n */\nexport type FigureProps = {\n  /** The number as written, e.g. \"$1,498.20\" or \"4.41\". */\n  value: string\n  /** A small trailing unit, e.g. \"MOS\" or \"calls\". */\n  unit?: string\n  /** \"s\" for a figure in a row, \"m\" for a tile, \"l\" for a card's lead, \"xl\" for the page's one hero number. */\n  size?: \"s\" | \"m\" | \"l\" | \"xl\"\n  /** \"light\" (default) on white, \"dark\" on a glass card or colored tile. */\n  tone?: \"light\" | \"dark\"\n}\n\nexport const sample = {\n  value: \"$1,498.20\",\n  size: \"xl\",\n  tone: \"dark\",\n} satisfies FigureProps\n\nexport const samples = [\n  { value: \"$1,498.20\", size: \"xl\", tone: \"dark\" },\n  { value: \"$5,105\", size: \"l\", tone: \"dark\" },\n  { value: \"4.41\", unit: \"MOS\", size: \"m\" },\n  { value: \"68,940\", unit: \"calls\", size: \"s\" },\n] satisfies FigureProps[]\n"
+    },
+    {
+      "path": "figure/wirecenter.tsx",
+      "content": "// figure/wirecenter from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport * as stylex from \"@stylexjs/stylex\"\n\nimport type { FigureProps } from \"./_contract\"\n\nconst PHONE = \"@media (max-width: 860px)\"\n\n/**\n * Wirecenter's big figure: a light display number (Urbanist) with tabular digits and tight tracking,\n * and a small medium-weight unit on its baseline. \"xl\" is the page's one hero number, at weight 300.\n */\nexport function Figure({ value, unit, size = \"m\", tone = \"light\" }: FigureProps) {\n  const dark = tone === \"dark\"\n  return (\n    <span {...stylex.props(s.wrap, dark ? s.wrapDark : s.wrapLight)}>\n      <span {...stylex.props(s.value, s[size])}>{value}</span>\n      {unit && <span {...stylex.props(s.unit, dark && s.unitDark)}>{unit}</span>}\n    </span>\n  )\n}\n\nconst DISPLAY = \"var(--font-urbanist), Urbanist, var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif\"\n\nconst s = stylex.create({\n  wrap: { display: \"inline-flex\", alignItems: \"baseline\", gap: 6, minWidth: 0, whiteSpace: \"nowrap\" },\n  wrapLight: { color: \"#10161A\" },\n  wrapDark: { color: \"#F3F5F6\" },\n  value: {\n    fontFamily: DISPLAY,\n    fontWeight: 400,\n    letterSpacing: \"-0.025em\",\n    lineHeight: 1,\n    fontVariantNumeric: \"tabular-nums\",\n  },\n  s: { fontSize: 22 },\n  m: { fontSize: { default: 32, \"@media (max-width: 1280px)\": 28 } },\n  l: { fontSize: 40 },\n  xl: { fontSize: { default: 52, [PHONE]: 46 }, fontWeight: 300 },\n  unit: { fontSize: 14, color: \"#535C57\", fontFamily: DISPLAY, fontWeight: 500 },\n  unitDark: { color: \"#CBD3D8\" },\n})\n"
+    }
+  ]
+}

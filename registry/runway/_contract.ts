@@ -23,7 +23,14 @@ export type RunwayProps = {
    * Below `threshold`, add `amount`, paid from `method`. The switch starts at `enabled`; leave the rule
    * out to hide its row, its level and any reload on the picture.
    */
-  autoTopUp?: { enabled: boolean; threshold: number; amount: number; method?: string }
+  autoTopUp?: {
+    enabled: boolean
+    threshold: number
+    amount: number
+    method?: string
+    /** The last day the method can pay, as YYYY-MM-DD; reloads after it fail and the days draw hollow. */
+    expires?: string
+  }
   /** Below `threshold`, send an email to `sendTo`. Leave out to hide its row and its level. */
   lowBalanceAlert?: { threshold: number; sendTo: string }
   /** A footnote under the rules, e.g. who shares the wallet. */
@@ -35,6 +42,9 @@ export type RunwayProps = {
   onAutoTopUpChange?: (enabled: boolean) => void
   /** Called from the low-balance rule's Edit. */
   onEditAlert?: () => void
+  /** The main button, e.g. "Add funds". */
+  primaryAction?: string
+  onPrimaryAction?: () => void
 }
 
 export const sample: RunwayProps = {

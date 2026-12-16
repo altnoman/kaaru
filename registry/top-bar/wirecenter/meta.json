@@ -1,0 +1,37 @@
+{
+  "title": "Wirecenter",
+  "description": "Night top bar straight over a city photo: logo tile, nav as plain text with the current page in a translucent pill and a More menu, a scope pill, and one frosted capsule holding the actions and the owner's photo. Turns to blurred smoked glass with a hairline once the page scrolls.",
+  "useWhen": [
+    "Dashboards whose first screen is a full-bleed photo or dark gradient",
+    "Products whose main nav lives at the top, with a scope switch"
+  ],
+  "avoidWhen": [
+    "Light pages with no backdrop",
+    "Bars that need a search field (none is drawn)",
+    "Action badges that must be visible (counts go to the label only)"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "pill",
+      "translucent",
+      "photo"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 360
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Inter",
+    "Urbanist"
+  ]
+}

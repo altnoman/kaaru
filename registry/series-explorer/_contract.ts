@@ -9,6 +9,8 @@ export type ExplorerSeries = {
   label: string
   /** A shorter tab label, e.g. "Verify". Defaults to `label`. */
   tab?: string
+  /** The unit after a value in the readout, e.g. "calls". */
+  unit?: string
 }
 
 export type ExplorerPoint = {
@@ -44,6 +46,11 @@ export type SeriesExplorerProps = {
     /** Read after the chart's name, e.g. "Use the arrow keys to read each value." */
     keysHint?: string
   }
+  /** Entries for the ⋯ menu in the corner. No menu when left out. */
+  menu?: { id: string; label: string }[]
+  /** Names the menu, e.g. "Traffic"; its button reads "Traffic options". */
+  menuLabel?: string
+  onMenu?: (id: string) => void
 }
 
 /** Sample traffic: Nov 15 to Dec 14, weekends lighter, a slow climb and a little noise. */

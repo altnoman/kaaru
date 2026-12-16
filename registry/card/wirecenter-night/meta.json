@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "Translucent white panel over a night photo: 14% white wash, 32px backdrop blur, one 1px white hairline, 28px corners, light text and an arrow text link.",
+  "useWhen": [
+    "Panels floating over a photo or dark gradient first screen",
+    "Night or hero sections where the backdrop should show through"
+  ],
+  "avoidWhen": [
+    "Plain light pages (use card/wirecenter)",
+    "Places without anything behind to blur"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "hairline",
+      "rounded",
+      "translucent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 428,
+    "height": 220
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Inter",
+    "Urbanist"
+  ]
+}

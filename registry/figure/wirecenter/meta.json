@@ -1,0 +1,32 @@
+{
+  "title": "Wirecenter",
+  "description": "A big light display figure with tabular digits and a small medium-weight unit on its baseline; xl is the page's one hero number at weight 300.",
+  "useWhen": [
+    "The lead number of a card or the page's balance",
+    "Figures in a row of key numbers"
+  ],
+  "avoidWhen": [
+    "Long text values"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "display",
+      "light",
+      "numeric"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 240
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

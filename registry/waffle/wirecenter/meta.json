@@ -1,0 +1,19 @@
+{
+  "title": "Wirecenter",
+  "description": "A dot field on a translucent white panel over a night photo: 144 round dots, each an equal share, in a pale-to-deep sage ramp with the worst part as an outline, a full-width segmented switch, and a strip of cells with share, count and name that each open their part.",
+  "useWhen": [
+    "Showing how one total splits into a few ranked bands, like call quality or outcomes",
+    "Narrow side lanes on dark first screens over a photo",
+    "Two or more cuts of the same total behind one switch"
+  ],
+  "avoidWhen": [
+    "Parts under about 0.5% of the total; every part still gets at least one dot",
+    "More than five or six parts, where the strip cells get too narrow",
+    "Light pages, where the pale dots and white panel disappear"
+  ],
+  "tags": { "theme": "dark", "density": "compact", "style": ["glass", "dot-matrix", "photo"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 380, "height": 380 },
+  "source": "wirecenter",
+  "fonts": ["Urbanist", "Inter"]
+}

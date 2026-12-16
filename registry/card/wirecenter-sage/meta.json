@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "Sage-tinted glass tile over a night photo: gray-green wash with a soft glow in the top right corner, 32px blur, no edge, 28px corners, white text.",
+  "useWhen": [
+    "Wide chart bands on a photo first screen, e.g. traffic",
+    "Pairing with the periwinkle tile for a two-hue first screen"
+  ],
+  "avoidWhen": [
+    "Light pages",
+    "Cards that need a visible edge on a busy backdrop"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "tinted",
+      "rounded",
+      "gradient"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 428,
+    "height": 220
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Inter",
+    "Urbanist"
+  ]
+}

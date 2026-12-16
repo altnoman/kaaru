@@ -1,0 +1,35 @@
+{
+  "title": "Wirecenter",
+  "description": "Frosted pills with no edge: a bright white tint for the one action on smoked glass at night, a dark ink tint for a sheet's main action, a faint ink tint for quiet ones; 38px, 44 on phones.",
+  "useWhen": [
+    "The main action on a glass card over a photo",
+    "A sheet footer's main and cancel buttons (stretch)"
+  ],
+  "avoidWhen": [
+    "Pages with no blur or photo behind, where the tints read as plain gray",
+    "Dense toolbars full of buttons"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "pill",
+      "frosted"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 140
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

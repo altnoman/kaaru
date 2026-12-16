@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "Night page header over a photo: a 56px light display title with the as-of note at its right, and the verdict sentence opened by a white range pill with a dropdown. Phones get a semibold title and a full-width segmented range with short labels.",
+  "useWhen": [
+    "Overview pages that lead with one verdict sentence",
+    "Photo or dark first screens where the date range rewrites the sentence"
+  ],
+  "avoidWhen": [
+    "Headers that need buttons, breadcrumbs, a back link or search (none are drawn)",
+    "Light pages"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "thin-type",
+      "pill",
+      "translucent",
+      "photo"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 320
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Inter",
+    "Urbanist"
+  ]
+}

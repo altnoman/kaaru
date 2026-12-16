@@ -1,0 +1,35 @@
+{
+  "title": "Wirecenter",
+  "description": "Round frosted icon buttons with no edge, 36px with a 44px hit area: faint ink on white, white tint on smoked glass, dark wash on tinted tiles, dark ink for solid.",
+  "useWhen": [
+    "A card's corner action or a row's \u22ef trigger",
+    "A sheet's close button"
+  ],
+  "avoidWhen": [
+    "Actions that need a visible label",
+    "The accent tone: it has no drawing of its own and reads as solid"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "round",
+      "frosted"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 140
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

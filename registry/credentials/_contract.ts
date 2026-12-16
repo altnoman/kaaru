@@ -18,6 +18,8 @@ export type Credential = {
   note?: string
   /** A short badge after the label when it is due, e.g. "Rotate soon". */
   badge?: string
+  /** A short button at a setting's end, e.g. "Manage", for a setting kept on another page. */
+  action?: string
 }
 
 /** One entry in a secret's menu. */
@@ -33,6 +35,8 @@ export type CredentialsProps = {
   onCopy?: (id: string) => void
   /** Called with the secret's id and the option picked. */
   onSecretOption?: (id: string, optionId: string) => void
+  /** Called with the item id when its action is pressed. */
+  onAction?: (id: string) => void
 }
 
 export const sample: CredentialsProps = {

@@ -40,6 +40,7 @@ import Ex_top_bar_tieline from "@/registry/top-bar/tieline/example"
 import Ex_top_bar_trunkcall from "@/registry/top-bar/trunkcall/example"
 import Ex_top_bar_wallboard from "@/registry/top-bar/wallboard/example"
 import Ex_top_bar_whisper from "@/registry/top-bar/whisper/example"
+import Ex_top_bar_wirecenter from "@/registry/top-bar/wirecenter/example"
 import Ex_header_airtime from "@/registry/header/airtime/example"
 import Ex_header_backhaul from "@/registry/header/backhaul/example"
 import Ex_header_busylamp from "@/registry/header/busylamp/example"
@@ -65,6 +66,7 @@ import Ex_header_tieline from "@/registry/header/tieline/example"
 import Ex_header_trunkcall from "@/registry/header/trunkcall/example"
 import Ex_header_wallboard from "@/registry/header/wallboard/example"
 import Ex_header_whisper from "@/registry/header/whisper/example"
+import Ex_header_wirecenter from "@/registry/header/wirecenter/example"
 import Ex_card_airtime from "@/registry/card/airtime/example"
 import Ex_card_backhaul from "@/registry/card/backhaul/example"
 import Ex_card_busylamp from "@/registry/card/busylamp/example"
@@ -90,6 +92,11 @@ import Ex_card_tieline from "@/registry/card/tieline/example"
 import Ex_card_trunkcall from "@/registry/card/trunkcall/example"
 import Ex_card_wallboard from "@/registry/card/wallboard/example"
 import Ex_card_whisper from "@/registry/card/whisper/example"
+import Ex_card_wirecenter from "@/registry/card/wirecenter/example"
+import Ex_card_wirecenter_glass from "@/registry/card/wirecenter-glass/example"
+import Ex_card_wirecenter_night from "@/registry/card/wirecenter-night/example"
+import Ex_card_wirecenter_peri from "@/registry/card/wirecenter-peri/example"
+import Ex_card_wirecenter_sage from "@/registry/card/wirecenter-sage/example"
 import Ex_drawer_airtime from "@/registry/drawer/airtime/example"
 import Ex_drawer_backhaul from "@/registry/drawer/backhaul/example"
 import Ex_drawer_busylamp from "@/registry/drawer/busylamp/example"
@@ -113,7 +120,9 @@ import Ex_drawer_tieline from "@/registry/drawer/tieline/example"
 import Ex_drawer_trunkcall from "@/registry/drawer/trunkcall/example"
 import Ex_drawer_wallboard from "@/registry/drawer/wallboard/example"
 import Ex_drawer_whisper from "@/registry/drawer/whisper/example"
+import Ex_drawer_wirecenter from "@/registry/drawer/wirecenter/example"
 import Ex_top_up_tieline from "@/registry/top-up/tieline/example"
+import Ex_top_up_wirecenter from "@/registry/top-up/wirecenter/example"
 import Ex_mobile_header_airtime from "@/registry/mobile-header/airtime/example"
 import Ex_mobile_header_backhaul from "@/registry/mobile-header/backhaul/example"
 import Ex_mobile_header_busylamp from "@/registry/mobile-header/busylamp/example"
@@ -133,6 +142,7 @@ import Ex_mobile_header_tandem from "@/registry/mobile-header/tandem/example"
 import Ex_mobile_header_tieline from "@/registry/mobile-header/tieline/example"
 import Ex_mobile_header_wallboard from "@/registry/mobile-header/wallboard/example"
 import Ex_mobile_header_whisper from "@/registry/mobile-header/whisper/example"
+import Ex_mobile_header_wirecenter from "@/registry/mobile-header/wirecenter/example"
 import Ex_tab_bar_airtime from "@/registry/tab-bar/airtime/example"
 import Ex_tab_bar_backhaul from "@/registry/tab-bar/backhaul/example"
 import Ex_tab_bar_busylamp from "@/registry/tab-bar/busylamp/example"
@@ -155,6 +165,7 @@ import Ex_tab_bar_tieline from "@/registry/tab-bar/tieline/example"
 import Ex_tab_bar_trunkcall from "@/registry/tab-bar/trunkcall/example"
 import Ex_tab_bar_wallboard from "@/registry/tab-bar/wallboard/example"
 import Ex_tab_bar_whisper from "@/registry/tab-bar/whisper/example"
+import Ex_tab_bar_wirecenter from "@/registry/tab-bar/wirecenter/example"
 import Ex_workspace_switcher_graphite from "@/registry/workspace-switcher/graphite/example"
 import Ex_tabs_crossbar from "@/registry/tabs/crossbar/example"
 import Ex_tabs_graphite from "@/registry/tabs/graphite/example"
@@ -174,6 +185,9 @@ import Ex_tabs_tieline from "@/registry/tabs/tieline/example"
 import Ex_tabs_tieline_glass from "@/registry/tabs/tieline-glass/example"
 import Ex_tabs_trunkcall from "@/registry/tabs/trunkcall/example"
 import Ex_tabs_wallboard from "@/registry/tabs/wallboard/example"
+import Ex_tabs_wirecenter from "@/registry/tabs/wirecenter/example"
+import Ex_tabs_wirecenter_night from "@/registry/tabs/wirecenter-night/example"
+import Ex_tabs_wirecenter_tile from "@/registry/tabs/wirecenter-tile/example"
 import Ex_filter_bar_keepalive from "@/registry/filter-bar/keepalive/example"
 import Ex_filter_bar_linen from "@/registry/filter-bar/linen/example"
 import Ex_quick_actions_airtime from "@/registry/quick-actions/airtime/example"
@@ -196,11 +210,16 @@ import Ex_quick_actions_switchboard from "@/registry/quick-actions/switchboard/e
 import Ex_quick_actions_tandem from "@/registry/quick-actions/tandem/example"
 import Ex_quick_actions_tieline from "@/registry/quick-actions/tieline/example"
 import Ex_quick_actions_whisper from "@/registry/quick-actions/whisper/example"
+import Ex_quick_actions_wirecenter from "@/registry/quick-actions/wirecenter/example"
 import Ex_command_palette_linen from "@/registry/command-palette/linen/example"
 import Ex_menu_tieline from "@/registry/menu/tieline/example"
+import Ex_menu_wirecenter from "@/registry/menu/wirecenter/example"
 import Ex_button_tieline from "@/registry/button/tieline/example"
+import Ex_button_wirecenter from "@/registry/button/wirecenter/example"
 import Ex_icon_button_tieline from "@/registry/icon-button/tieline/example"
+import Ex_icon_button_wirecenter from "@/registry/icon-button/wirecenter/example"
 import Ex_switch_tieline from "@/registry/switch/tieline/example"
+import Ex_switch_wirecenter from "@/registry/switch/wirecenter/example"
 import Ex_range_slider_tieline from "@/registry/range-slider/tieline/example"
 import Ex_kpi_airtime from "@/registry/kpi/airtime/example"
 import Ex_kpi_backhaul from "@/registry/kpi/backhaul/example"
@@ -228,6 +247,8 @@ import Ex_kpi_trunkcall from "@/registry/kpi/trunkcall/example"
 import Ex_kpi_wallboard from "@/registry/kpi/wallboard/example"
 import Ex_kpi_whisper from "@/registry/kpi/whisper/example"
 import Ex_kpi_band_tieline from "@/registry/kpi-band/tieline/example"
+import Ex_kpi_band_wirecenter from "@/registry/kpi-band/wirecenter/example"
+import Ex_figure_wirecenter from "@/registry/figure/wirecenter/example"
 import Ex_stat_row_graphite from "@/registry/stat-row/graphite/example"
 import Ex_figure_strip_linen from "@/registry/figure-strip/linen/example"
 import Ex_live_now_busylamp from "@/registry/live-now/busylamp/example"
@@ -257,6 +278,7 @@ import Ex_balance_ringback from "@/registry/balance/ringback/example"
 import Ex_balance_switchboard from "@/registry/balance/switchboard/example"
 import Ex_balance_trunkcall from "@/registry/balance/trunkcall/example"
 import Ex_runway_tieline from "@/registry/runway/tieline/example"
+import Ex_runway_wirecenter from "@/registry/runway/wirecenter/example"
 import Ex_table_airtime from "@/registry/table/airtime/example"
 import Ex_table_backhaul from "@/registry/table/backhaul/example"
 import Ex_table_busylamp from "@/registry/table/busylamp/example"
@@ -279,6 +301,7 @@ import Ex_table_tandem from "@/registry/table/tandem/example"
 import Ex_table_trunkcall from "@/registry/table/trunkcall/example"
 import Ex_table_wallboard from "@/registry/table/wallboard/example"
 import Ex_table_whisper from "@/registry/table/whisper/example"
+import Ex_table_wirecenter from "@/registry/table/wirecenter/example"
 import Ex_rate_table_tieline from "@/registry/rate-table/tieline/example"
 import Ex_list_airtime from "@/registry/list/airtime/example"
 import Ex_list_backhaul from "@/registry/list/backhaul/example"
@@ -311,7 +334,11 @@ import Ex_list_trunkcall_activity from "@/registry/list/trunkcall-activity/examp
 import Ex_list_wallboard from "@/registry/list/wallboard/example"
 import Ex_list_wallboard_queues from "@/registry/list/wallboard-queues/example"
 import Ex_list_whisper from "@/registry/list/whisper/example"
+import Ex_list_wirecenter from "@/registry/list/wirecenter/example"
+import Ex_list_wirecenter_errors from "@/registry/list/wirecenter-errors/example"
+import Ex_list_wirecenter_limits from "@/registry/list/wirecenter-limits/example"
 import Ex_credentials_tieline from "@/registry/credentials/tieline/example"
+import Ex_credentials_wirecenter from "@/registry/credentials/wirecenter/example"
 import Ex_payment_card_airtime from "@/registry/payment-card/airtime/example"
 import Ex_payment_card_backhaul from "@/registry/payment-card/backhaul/example"
 import Ex_payment_card_busylamp from "@/registry/payment-card/busylamp/example"
@@ -350,6 +377,7 @@ import Ex_chart_line_tandem from "@/registry/chart-line/tandem/example"
 import Ex_chart_line_wallboard from "@/registry/chart-line/wallboard/example"
 import Ex_chart_area_tieline from "@/registry/chart-area/tieline/example"
 import Ex_series_explorer_tieline from "@/registry/series-explorer/tieline/example"
+import Ex_series_explorer_wirecenter from "@/registry/series-explorer/wirecenter/example"
 import Ex_chart_bar_airtime from "@/registry/chart-bar/airtime/example"
 import Ex_chart_bar_backhaul from "@/registry/chart-bar/backhaul/example"
 import Ex_chart_bar_busylamp from "@/registry/chart-bar/busylamp/example"
@@ -392,6 +420,7 @@ import Ex_breakdown_graphite from "@/registry/breakdown/graphite/example"
 import Ex_breakdown_graphite_beds from "@/registry/breakdown/graphite-beds/example"
 import Ex_breakdown_graphite_rows from "@/registry/breakdown/graphite-rows/example"
 import Ex_share_bar_tieline from "@/registry/share-bar/tieline/example"
+import Ex_share_bar_wirecenter from "@/registry/share-bar/wirecenter/example"
 import Ex_waterfall_linen from "@/registry/waterfall/linen/example"
 import Ex_variance_bars_linen from "@/registry/variance-bars/linen/example"
 import Ex_target_dots_graphite from "@/registry/target-dots/graphite/example"
@@ -413,6 +442,7 @@ import Ex_chart_donut_wallboard from "@/registry/chart-donut/wallboard/example"
 import Ex_chart_donut_whisper from "@/registry/chart-donut/whisper/example"
 import Ex_tally_graphite from "@/registry/tally/graphite/example"
 import Ex_tally_tieline from "@/registry/tally/tieline/example"
+import Ex_waffle_wirecenter from "@/registry/waffle/wirecenter/example"
 import Ex_route_map_compass from "@/registry/route-map/compass/example"
 import Ex_heatmap_graphite from "@/registry/heatmap/graphite/example"
 import Ex_heatmap_partyline from "@/registry/heatmap/partyline/example"
@@ -469,10 +499,12 @@ import Ex_sparkline_trunkcall from "@/registry/sparkline/trunkcall/example"
 import Ex_sparkline_wallboard from "@/registry/sparkline/wallboard/example"
 import Ex_sparkline_whisper from "@/registry/sparkline/whisper/example"
 import Ex_verdict_linen from "@/registry/verdict/linen/example"
+import Ex_dialog_wirecenter from "@/registry/dialog/wirecenter/example"
 import Ex_empty_state_linen from "@/registry/empty-state/linen/example"
 import Ex_empty_state_sidetone from "@/registry/empty-state/sidetone/example"
 import Ex_notifications_linen from "@/registry/notifications/linen/example"
 import Ex_tag_tieline from "@/registry/tag/tieline/example"
+import Ex_tag_wirecenter from "@/registry/tag/wirecenter/example"
 import Ex_tooltip_tieline from "@/registry/tooltip/tieline/example"
 
 export type VariantTags = { theme: "light" | "dark"; density: string; style?: string[] }
@@ -562,6 +594,46 @@ export const families: Family[] = [
       "sparkline",
       "tag",
       "tooltip"
+    ]
+  },
+  {
+    "id": "wirecenter",
+    "title": "Wirecenter",
+    "count": 32,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "top-up",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "menu",
+      "button",
+      "icon-button",
+      "switch",
+      "kpi-band",
+      "figure",
+      "runway",
+      "table",
+      "list",
+      "credentials",
+      "series-explorer",
+      "share-bar",
+      "waffle",
+      "dialog",
+      "tag"
     ]
   },
   {
@@ -1430,7 +1502,8 @@ export const categories: Category[] = [
       "top-bar/tieline",
       "top-bar/trunkcall",
       "top-bar/wallboard",
-      "top-bar/whisper"
+      "top-bar/whisper",
+      "top-bar/wirecenter"
     ]
   },
   {
@@ -1438,7 +1511,7 @@ export const categories: Category[] = [
     "title": "Page headers",
     "group": "Layout",
     "description": "Title, context and actions at the top of a page.",
-    "props": "export type HeaderAction = {\n  id: string\n  label: string\n  primary?: boolean\n  /** A glyph for variants that draw one on the button. */\n  icon?: IconSvgElement\n}\n\nexport type HeaderRange = { id: string; label: string }\n\nexport type HeaderProps = {\n  title: string\n  subtitle?: string\n  breadcrumb?: string[]\n  actions?: HeaderAction[]\n  searchPlaceholder?: string\n  user?: { name: string; avatar: string }\n  onAction?: (id: string) => void\n  /** A short as-of or freshness note that sits beside the action, e.g. \"As of 10:42 am\". */\n  meta?: string\n  /** A link back to the parent page, drawn with a leading arrow above the title. */\n  back?: { label: string }\n  onBack?: () => void\n  /** One verdict sentence; variants that support it show it as the line under the title in place of the subtitle. */\n  verdict?: string\n  /** A one-of-few switch beside the actions, e.g. the date range every widget on the page follows. */\n  ranges?: HeaderRange[]\n  rangeId?: string\n  onRangeChange?: (id: string) => void\n  /** Accessible name for the range switch. Defaults to \"Date range\". */\n  rangesLabel?: string\n}",
+    "props": "export type HeaderAction = {\n  id: string\n  label: string\n  primary?: boolean\n  /** A glyph for variants that draw one on the button. */\n  icon?: IconSvgElement\n}\n\nexport type HeaderRange = {\n  id: string\n  label: string\n  /** A shorter label for phones, e.g. \"30D\". */\n  short?: string\n}\n\nexport type HeaderProps = {\n  title: string\n  subtitle?: string\n  breadcrumb?: string[]\n  actions?: HeaderAction[]\n  searchPlaceholder?: string\n  user?: { name: string; avatar: string }\n  onAction?: (id: string) => void\n  /** A short as-of or freshness note that sits beside the action, e.g. \"As of 10:42 am\". */\n  meta?: string\n  /** A link back to the parent page, drawn with a leading arrow above the title. */\n  back?: { label: string }\n  onBack?: () => void\n  /** One verdict sentence; variants that support it show it as the line under the title in place of the subtitle. */\n  verdict?: string\n  /** A one-of-few switch beside the actions, e.g. the date range every widget on the page follows. */\n  ranges?: HeaderRange[]\n  rangeId?: string\n  onRangeChange?: (id: string) => void\n  /** Accessible name for the range switch. Defaults to \"Date range\". */\n  rangesLabel?: string\n}",
     "variants": [
       "header/airtime",
       "header/backhaul",
@@ -1464,7 +1537,8 @@ export const categories: Category[] = [
       "header/tieline",
       "header/trunkcall",
       "header/wallboard",
-      "header/whisper"
+      "header/whisper",
+      "header/wirecenter"
     ]
   },
   {
@@ -1498,7 +1572,12 @@ export const categories: Category[] = [
       "card/tieline",
       "card/trunkcall",
       "card/wallboard",
-      "card/whisper"
+      "card/whisper",
+      "card/wirecenter",
+      "card/wirecenter-glass",
+      "card/wirecenter-night",
+      "card/wirecenter-peri",
+      "card/wirecenter-sage"
     ]
   },
   {
@@ -1506,7 +1585,7 @@ export const categories: Category[] = [
     "title": "Drawers",
     "group": "Layout",
     "description": "A side panel or bottom sheet that opens with the details behind a number.",
-    "props": "export type DrawerRow = {\n  id: string\n  label: string\n  /** The figure at the row's end. Pass \"\" on rows that end in an action or a current chip. */\n  value: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A muted second line under the label. */\n  detail?: string\n  /** A small button at the row's end, e.g. \"Receipt\" or \"Choose\"; it calls onRowAction. */\n  action?: string\n  actionIcon?: IconSvgElement\n  /** Marks the row as the one in use; variants draw this label as a chip in place of the action, e.g. \"Active\". */\n  current?: string\n}\n\nexport type DrawerStat = { id: string; label: string; value: string }\n\nexport type DrawerProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  subtitle: string\n  /** A short paragraph that leads the panel. */\n  lede?: string\n  rows: DrawerRow[]\n  primaryAction?: string\n  secondaryAction?: string\n  onPrimaryAction?: () => void\n  onSecondaryAction?: () => void\n  /**\n   * \"modal\" (default) opens over the page with the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n  /** Two or three headline figures in tiles above the rows. */\n  stats?: DrawerStat[]\n  /** One part of a whole as a bar, e.g. delivered of submitted; tone \"warning\" or \"critical\" marks it as weak. */\n  meter?: { label: string; value: number; max: number; tone?: DrawerRow[\"tone\"] }\n  /** A boxed note above the rows, e.g. the most recent alert. */\n  callout?: { eyebrow: string; title: string; body: string }\n  /** A small heading over the rows, e.g. \"Plans\". */\n  rowsLabel?: string\n  /** Called with the row id when a row's own action is pressed. */\n  onRowAction?: (id: string) => void\n  /** A glyph on the primary button. */\n  primaryActionIcon?: IconSvgElement\n}",
+    "props": "export type DrawerRow = {\n  id: string\n  label: string\n  /** The figure at the row's end. Pass \"\" on rows that end in an action or a current chip. */\n  value: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A muted second line under the label. */\n  detail?: string\n  /** A small button at the row's end, e.g. \"Receipt\" or \"Choose\"; it calls onRowAction. */\n  action?: string\n  actionIcon?: IconSvgElement\n  /** Marks the row as the one in use; variants draw this label as a chip in place of the action, e.g. \"Active\". */\n  current?: string\n}\n\nexport type DrawerStat = { id: string; label: string; value: string }\n\nexport type DrawerProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  subtitle: string\n  /** A short paragraph that leads the panel. */\n  lede?: string\n  rows: DrawerRow[]\n  primaryAction?: string\n  secondaryAction?: string\n  onPrimaryAction?: () => void\n  onSecondaryAction?: () => void\n  /**\n   * \"modal\" (default) opens over the page with the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n  /** Two or three headline figures in tiles above the rows. */\n  stats?: DrawerStat[]\n  /** One part of a whole as a bar, e.g. delivered of submitted; tone \"warning\" or \"critical\" marks it as weak. */\n  meter?: { label: string; value: number; max: number; tone?: DrawerRow[\"tone\"] }\n  /** A boxed note above the rows, e.g. the most recent alert. */\n  callout?: { eyebrow: string; title: string; body: string }\n  /** A small heading over the rows, e.g. \"Plans\". */\n  rowsLabel?: string\n  /** Called with the row id when a row's own action is pressed. */\n  onRowAction?: (id: string) => void\n  /** A glyph on the primary button. */\n  primaryActionIcon?: IconSvgElement\n  /** A status line above the rows: a mark drawn by tone and its word, e.g. \"Active\". */\n  status?: { label: string; tone?: DrawerRow[\"tone\"] }\n  /** Small buttons under the rows that open related pages, e.g. \"Statement\". */\n  links?: { id: string; label: string; icon?: IconSvgElement }[]\n  onLink?: (id: string) => void\n}",
     "variants": [
       "drawer/airtime",
       "drawer/backhaul",
@@ -1530,7 +1609,8 @@ export const categories: Category[] = [
       "drawer/tieline",
       "drawer/trunkcall",
       "drawer/wallboard",
-      "drawer/whisper"
+      "drawer/whisper",
+      "drawer/wirecenter"
     ]
   },
   {
@@ -1538,9 +1618,10 @@ export const categories: Category[] = [
     "title": "Top-up panels",
     "group": "Layout",
     "description": "The add-funds panel behind a wallet: an amount, how to pay, the auto reload rule and a low balance alert, with one confirm button.",
-    "props": "export type TopUpPreset = {\n  id: string\n  /** The choice as written, e.g. \"€2,000\". */\n  label: string\n  /** The same amount in currency units. */\n  amount: number\n}\n\nexport type TopUpMethod = { id: string; label: string }\n\nexport type TopUpValues = {\n  amount: number\n  methodId: string\n  /** Present when the panel shows the auto reload rule. */\n  autoReload?: { on: boolean; threshold: number; amount: number }\n  /** Present when the panel shows the low balance alert. */\n  alertBelow?: number\n}\n\nexport type TopUpProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  /** One line under the title, e.g. the balance now and who shares it. */\n  subtitle: string\n  /** ISO 4217 code the amounts are in, e.g. \"EUR\". Field labels and the confirm button use its symbol. */\n  currency: string\n  presets: TopUpPreset[]\n  /** The preset picked when the panel opens. Defaults to the first. */\n  defaultPresetId?: string\n  /** Adds a \"Custom\" choice that shows an amount field. */\n  allowCustom?: boolean\n  /** Ways to pay, e.g. the card on file. */\n  methods: TopUpMethod[]\n  /** The method picked when the panel opens. Defaults to the first. */\n  defaultMethodId?: string\n  /**\n   * The automatic reload: below `threshold`, add `amount`. Leave out to hide its switch and fields.\n   * The switch starts at `on` and follows the prop when the page changes it.\n   */\n  autoReload?: { on: boolean; threshold: number; amount: number; note?: string }\n  /** Called as the auto reload switch flips. */\n  onAutoReloadChange?: (on: boolean) => void\n  /** The low balance alert: an email below `threshold`. Leave out to hide it. */\n  lowBalanceAlert?: { threshold: number; note?: string }\n  /** A closing line under the form. */\n  note?: string\n  /** Called with what was chosen when the confirm button is pressed; the panel then closes. */\n  onConfirm?: (values: TopUpValues) => void\n  /**\n   * \"modal\" (default) opens over the page.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
+    "props": "export type TopUpPreset = {\n  id: string\n  /** The choice as written, e.g. \"€2,000\". */\n  label: string\n  /** The same amount in currency units. */\n  amount: number\n}\n\nexport type TopUpMethod = {\n  id: string\n  label: string\n  /** A note under the method, e.g. \"This card expires on Dec 31.\" */\n  note?: string\n}\n\nexport type TopUpValues = {\n  amount: number\n  methodId: string\n  /** Present when the panel shows the auto reload rule. */\n  autoReload?: { on: boolean; threshold: number; amount: number }\n  /** Present when the panel shows the low balance alert. */\n  alertBelow?: number\n}\n\nexport type TopUpProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  /** One line under the title, e.g. the balance now and who shares it. */\n  subtitle: string\n  /** ISO 4217 code the amounts are in, e.g. \"EUR\". Field labels and the confirm button use its symbol. */\n  currency: string\n  presets: TopUpPreset[]\n  /** The preset picked when the panel opens. Defaults to the first. */\n  defaultPresetId?: string\n  /** Adds a \"Custom\" choice that shows an amount field. */\n  allowCustom?: boolean\n  /** Ways to pay, e.g. the card on file. */\n  methods: TopUpMethod[]\n  /** The method picked when the panel opens. Defaults to the first. */\n  defaultMethodId?: string\n  /**\n   * The automatic reload: below `threshold`, add `amount`. Leave out to hide its switch and fields.\n   * The switch starts at `on` and follows the prop when the page changes it.\n   */\n  autoReload?: { on: boolean; threshold: number; amount: number; note?: string }\n  /** Called as the auto reload switch flips. */\n  onAutoReloadChange?: (on: boolean) => void\n  /** The low balance alert: an email below `threshold`. Leave out to hide it. */\n  lowBalanceAlert?: { threshold: number; note?: string }\n  /** A closing line under the form. */\n  note?: string\n  /** Called with what was chosen when the confirm button is pressed; the panel then closes. */\n  onConfirm?: (values: TopUpValues) => void\n  /**\n   * \"modal\" (default) opens over the page.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n  /** A text button after the method's note, e.g. \"Update card\". */\n  methodAction?: string\n  onMethodAction?: (methodId: string) => void\n}",
     "variants": [
-      "top-up/tieline"
+      "top-up/tieline",
+      "top-up/wirecenter"
     ]
   },
   {
@@ -1568,7 +1649,8 @@ export const categories: Category[] = [
       "mobile-header/tandem",
       "mobile-header/tieline",
       "mobile-header/wallboard",
-      "mobile-header/whisper"
+      "mobile-header/whisper",
+      "mobile-header/wirecenter"
     ]
   },
   {
@@ -1576,7 +1658,7 @@ export const categories: Category[] = [
     "title": "Tab bars",
     "group": "Mobile",
     "description": "The bottom tab bar of a phone app.",
-    "props": "export type TabBarItem = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type TabBarProps = {\n  items: TabBarItem[]\n  activeId: string\n  onSelect?: (id: string) => void\n  /** A round action beside the tabs, e.g. \"Add funds\" or \"New call\". Bars with no place for it ignore it. */\n  action?: { label: string; icon: IconSvgElement }\n  onAction?: () => void\n}",
+    "props": "export type TabBarItem = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type TabBarProps = {\n  items: TabBarItem[]\n  activeId: string\n  onSelect?: (id: string) => void\n  /** A round action beside the tabs, e.g. \"Add funds\" or \"New call\". Bars with no place for it ignore it. */\n  action?: { label: string; icon: IconSvgElement }\n  onAction?: () => void\n  /**\n   * A live pill beside the tabs for the one number that stops service, e.g. days of balance left: the\n   * number, its words, a row of `slots` dots lit up to the number, and a detail when there is room.\n   * Pressing it calls onAction.\n   */\n  status?: { value: number; label: string; slots?: number; detail?: string }\n}",
     "variants": [
       "tab-bar/airtime",
       "tab-bar/backhaul",
@@ -1599,7 +1681,8 @@ export const categories: Category[] = [
       "tab-bar/tieline",
       "tab-bar/trunkcall",
       "tab-bar/wallboard",
-      "tab-bar/whisper"
+      "tab-bar/whisper",
+      "tab-bar/wirecenter"
     ]
   },
   {
@@ -1617,7 +1700,7 @@ export const categories: Category[] = [
     "title": "Tabs",
     "group": "Navigation",
     "description": "Switch between views of the same data without leaving the page.",
-    "props": "export type TabItem = { id: string; label: string; count?: number }\n\nexport type TabsProps = {\n  items: TabItem[]\n  value: string\n  onChange: (id: string) => void\n  /** Accessible name for the tab list. */\n  label: string\n}",
+    "props": "export type TabItem = {\n  id: string\n  label: string\n  count?: number\n  /** A shorter label for phones, e.g. \"30D\" for \"Last 30 days\". */\n  short?: string\n}\n\nexport type TabsProps = {\n  items: TabItem[]\n  value: string\n  onChange: (id: string) => void\n  /** Accessible name for the tab list. */\n  label: string\n  /** Fills its row, the items sharing the width. */\n  stretch?: boolean\n}",
     "variants": [
       "tabs/crossbar",
       "tabs/graphite",
@@ -1636,7 +1719,10 @@ export const categories: Category[] = [
       "tabs/tieline",
       "tabs/tieline-glass",
       "tabs/trunkcall",
-      "tabs/wallboard"
+      "tabs/wallboard",
+      "tabs/wirecenter",
+      "tabs/wirecenter-night",
+      "tabs/wirecenter-tile"
     ]
   },
   {
@@ -1676,7 +1762,8 @@ export const categories: Category[] = [
       "quick-actions/switchboard",
       "quick-actions/tandem",
       "quick-actions/tieline",
-      "quick-actions/whisper"
+      "quick-actions/whisper",
+      "quick-actions/wirecenter"
     ]
   },
   {
@@ -1694,9 +1781,10 @@ export const categories: Category[] = [
     "title": "Menus",
     "group": "Navigation",
     "description": "A short list of choices that drops from a button on desktop and rises as a sheet on phones, with a detail line, an icon or a check.",
-    "props": "export type MenuItem = {\n  id: string\n  label: string\n  /** A quiet second line, e.g. an account id, a file type or \"Owner only\". */\n  detail?: string\n  icon?: IconSvgElement\n  /**\n   * Set on every item to make a pick-one menu; true marks the current pick. The caller updates it\n   * (and `triggerLabel`) after onPick. Leave out on every item for a menu of actions.\n   */\n  checked?: boolean\n}\n\nexport type MenuTriggerProps = {\n  open: boolean\n  toggle: () => void\n  ref: RefObject<HTMLButtonElement | null>\n  /** The panel's id, for aria-controls while open. */\n  id: string\n}\n\nexport type MenuProps = {\n  /** Names the menu for screen readers; phones show it as the sheet's title, e.g. \"Account scope\". */\n  label: string\n  items: MenuItem[]\n  /** Called after the menu closes and focus is back on the trigger. */\n  onPick?: (id: string) => void\n  /** Which edge of the trigger the desktop panel lines up with. Defaults to \"end\". */\n  align?: \"start\" | \"end\"\n  /**\n   * The text of the variant's own trigger, e.g. \"All countries\" or the current pick. An icon-only\n   * trigger reads it as its name. Leave out when `renderTrigger` draws the button, or when the menu\n   * opens only through `open`.\n   */\n  triggerLabel?: string\n  /** A glyph before the trigger's text, or the whole trigger when `iconOnly`. */\n  triggerIcon?: IconSvgElement\n  /** A round, icon-only trigger, e.g. a row's ⋯. */\n  iconOnly?: boolean\n  /** A down chevron after the trigger's text. */\n  chevron?: boolean\n  /** Draws a custom trigger in place of the variant's own, e.g. a scope switch with a share bar. */\n  renderTrigger?: (t: MenuTriggerProps) => ReactNode\n  /**\n   * Controlled open state, e.g. for a phone header pill that opens the sheet with no trigger inside the\n   * menu. Without a trigger, focus goes back on close to whatever had it when the menu opened, and a\n   * press on that element does not count as a press outside.\n   */\n  open?: boolean\n  onOpenChange?: (open: boolean) => void\n}",
+    "props": "export type MenuItem = {\n  id: string\n  label: string\n  /** A quiet second line, e.g. an account id, a file type or \"Owner only\". */\n  detail?: string\n  icon?: IconSvgElement\n  /**\n   * Set on every item to make a pick-one menu; true marks the current pick. The caller updates it\n   * (and `triggerLabel`) after onPick. Leave out on every item for a menu of actions.\n   */\n  checked?: boolean\n}\n\nexport type MenuTriggerProps = {\n  open: boolean\n  toggle: () => void\n  ref: RefObject<HTMLButtonElement | null>\n  /** The panel's id, for aria-controls while open. */\n  id: string\n}\n\nexport type MenuProps = {\n  /** Names the menu for screen readers; phones show it as the sheet's title, e.g. \"Account scope\". */\n  label: string\n  items: MenuItem[]\n  /** Called after the menu closes and focus is back on the trigger. */\n  onPick?: (id: string) => void\n  /** Which edge of the trigger the desktop panel lines up with. Defaults to \"end\". */\n  align?: \"start\" | \"end\"\n  /**\n   * The text of the variant's own trigger, e.g. \"All countries\" or the current pick. An icon-only\n   * trigger reads it as its name. Leave out when `renderTrigger` draws the button, or when the menu\n   * opens only through `open`.\n   */\n  triggerLabel?: string\n  /** A glyph before the trigger's text, or the whole trigger when `iconOnly`. */\n  triggerIcon?: IconSvgElement\n  /** A round, icon-only trigger, e.g. a row's ⋯. */\n  iconOnly?: boolean\n  /** A down chevron after the trigger's text. */\n  chevron?: boolean\n  /** Draws a custom trigger in place of the variant's own, e.g. a scope switch with a share bar. */\n  renderTrigger?: (t: MenuTriggerProps) => ReactNode\n  /**\n   * Controlled open state, e.g. for a phone header pill that opens the sheet with no trigger inside the\n   * menu. Without a trigger, focus goes back on close to whatever had it when the menu opened, and a\n   * press on that element does not count as a press outside.\n   */\n  open?: boolean\n  onOpenChange?: (open: boolean) => void\n  /** The surface the variant's own trigger sits on: \"ghost\" on white, \"glass\" on a glass card, \"tile\" on a colored tile. */\n  tone?: \"ghost\" | \"glass\" | \"tile\"\n}",
     "variants": [
-      "menu/tieline"
+      "menu/tieline",
+      "menu/wirecenter"
     ]
   },
   {
@@ -1704,9 +1792,10 @@ export const categories: Category[] = [
     "title": "Buttons",
     "group": "Navigation",
     "description": "The main action on a page or card, with its label and an optional icon.",
-    "props": "export type ButtonProps = {\n  label: string\n  /** Leading icon. */\n  icon?: IconSvgElement\n  /** Trailing icon, e.g. a chevron on a button that opens a menu. */\n  trailingIcon?: IconSvgElement\n  /** Defaults to the variant's own main look. */\n  tone?: \"accent\" | \"ink\" | \"quiet\"\n  onClick?: () => void\n  type?: \"button\" | \"submit\"\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  /** Set when the button opens a menu. */\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n}",
+    "props": "export type ButtonProps = {\n  label: string\n  /** Leading icon. */\n  icon?: IconSvgElement\n  /** Trailing icon, e.g. a chevron on a button that opens a menu. */\n  trailingIcon?: IconSvgElement\n  /** Defaults to the variant's own main look. */\n  tone?: \"accent\" | \"ink\" | \"quiet\"\n  onClick?: () => void\n  type?: \"button\" | \"submit\"\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  /** Set when the button opens a menu. */\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n  /** Fills the width of its row, e.g. the buttons in a sheet's footer. */\n  stretch?: boolean\n}",
     "variants": [
-      "button/tieline"
+      "button/tieline",
+      "button/wirecenter"
     ]
   },
   {
@@ -1714,9 +1803,10 @@ export const categories: Category[] = [
     "title": "Icon buttons",
     "group": "Navigation",
     "description": "A round button with one icon, for small actions like open, copy or more.",
-    "props": "export type IconButtonProps = {\n  icon: IconSvgElement\n  /** Accessible name, also the native title. */\n  label: string\n  tone?: \"ghost\" | \"solid\" | \"accent\" | \"glass\"\n  onClick?: () => void\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n}",
+    "props": "export type IconButtonProps = {\n  icon: IconSvgElement\n  /** Accessible name, also the native title. */\n  label: string\n  tone?: \"ghost\" | \"solid\" | \"accent\" | \"glass\" | \"tile\"\n  onClick?: () => void\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n  /** Diameter in px. Defaults to the variant's own size. */\n  size?: number\n}",
     "variants": [
-      "icon-button/tieline"
+      "icon-button/tieline",
+      "icon-button/wirecenter"
     ]
   },
   {
@@ -1724,9 +1814,10 @@ export const categories: Category[] = [
     "title": "Switches",
     "group": "Navigation",
     "description": "Turns one setting on or off right away.",
-    "props": "export type SwitchProps = {\n  checked: boolean\n  onChange: (checked: boolean) => void\n  /** Accessible name, e.g. \"Auto top-up\". */\n  label: string\n  disabled?: boolean\n}",
+    "props": "export type SwitchProps = {\n  checked: boolean\n  onChange: (checked: boolean) => void\n  /** Accessible name, e.g. \"Auto top-up\". */\n  label: string\n  disabled?: boolean\n  /** The surface it sits on: \"light\" (default) on white, \"dark\" on a glass or dark card. */\n  tone?: \"light\" | \"dark\"\n}",
     "variants": [
-      "switch/tieline"
+      "switch/tieline",
+      "switch/wirecenter"
     ]
   },
   {
@@ -1780,7 +1871,18 @@ export const categories: Category[] = [
     "description": "Several headline numbers in one card, each with its change, what it was, and a small trend, rate or split.",
     "props": "export type BandPicture =\n  /** Recent values, oldest first, drawn as a small trend that ends in a dot. */\n  | { kind: \"trend\"; values: number[] }\n  /** A rate now and where the previous period ended, both from 0 to 100, on a 0-to-100 scale. */\n  | { kind: \"rate\"; value: number; previous: number }\n  /** What the number is made of, largest first, drawn as one bar split into parts. */\n  | { kind: \"parts\"; parts: { label: string; value: number }[] }\n\nexport type BandItem = {\n  id: string\n  label: string\n  /** One quiet line under the label, e.g. \"Delivered ÷ submitted\". */\n  note?: string\n  /** The figure, formatted. A leading currency sign or a trailing unit is set smaller: \"€16,240\", \"95.9%\", \"1.3M\". */\n  value: string\n  /** Change against the previous period, in percent. Positive is up. */\n  delta: number\n  /** Whether \"up\" is good for this number (false for spend or failures). Defaults to true. */\n  upIsGood?: boolean\n  /** What the change is measured against, e.g. \"was €15,310\". */\n  comparison: string\n  picture?: BandPicture\n}\n\nexport type KpiBandProps = {\n  title: string\n  subtitle: string\n  items: BandItem[]\n}",
     "variants": [
-      "kpi-band/tieline"
+      "kpi-band/tieline",
+      "kpi-band/wirecenter"
+    ]
+  },
+  {
+    "id": "figure",
+    "title": "Figures",
+    "group": "Data",
+    "description": "One big number with a small trailing unit, the readout at the head of a card.",
+    "props": "export type FigureProps = {\n  /** The number as written, e.g. \"$1,498.20\" or \"4.41\". */\n  value: string\n  /** A small trailing unit, e.g. \"MOS\" or \"calls\". */\n  unit?: string\n  /** \"s\" for a figure in a row, \"m\" for a tile, \"l\" for a card's lead, \"xl\" for the page's one hero number. */\n  size?: \"s\" | \"m\" | \"l\" | \"xl\"\n  /** \"light\" (default) on white, \"dark\" on a glass card or colored tile. */\n  tone?: \"light\" | \"dark\"\n}",
+    "variants": [
+      "figure/wirecenter"
     ]
   },
   {
@@ -1852,9 +1954,10 @@ export const categories: Category[] = [
     "title": "Runways",
     "group": "Data",
     "description": "A prepaid balance projected day by day at the current burn, with the top-up and alert levels drawn and written out.",
-    "props": "export type RunwayProps = {\n  title: string\n  subtitle: string\n  /** ISO 4217 code every amount is in, e.g. \"EUR\". */\n  currency: string\n  /** Balance now, in currency units. */\n  balance: number\n  /** Average spend a day: the rate the projection burns at. */\n  burnPerDay: number\n  /** The window the burn is averaged over, e.g. \"last 7 days\". */\n  burnWindow?: string\n  /** Days the balance lasts at that burn. Defaults to balance ÷ burn, rounded. */\n  runwayDays?: number\n  /** The first day of the projection, as YYYY-MM-DD. */\n  today: string\n  /** Days drawn, today included. Defaults to 14 (two weeks). */\n  horizon?: number\n  /**\n   * Below `threshold`, add `amount`, paid from `method`. The switch starts at `enabled`; leave the rule\n   * out to hide its row, its level and any reload on the picture.\n   */\n  autoTopUp?: { enabled: boolean; threshold: number; amount: number; method?: string }\n  /** Below `threshold`, send an email to `sendTo`. Leave out to hide its row and its level. */\n  lowBalanceAlert?: { threshold: number; sendTo: string }\n  /** A footnote under the rules, e.g. who shares the wallet. */\n  note?: string\n  /** Label of the round corner button, e.g. \"Payment history\". */\n  action?: string\n  onAction?: () => void\n  /** Called when the auto top-up switch flips. */\n  onAutoTopUpChange?: (enabled: boolean) => void\n  /** Called from the low-balance rule's Edit. */\n  onEditAlert?: () => void\n}",
+    "props": "export type RunwayProps = {\n  title: string\n  subtitle: string\n  /** ISO 4217 code every amount is in, e.g. \"EUR\". */\n  currency: string\n  /** Balance now, in currency units. */\n  balance: number\n  /** Average spend a day: the rate the projection burns at. */\n  burnPerDay: number\n  /** The window the burn is averaged over, e.g. \"last 7 days\". */\n  burnWindow?: string\n  /** Days the balance lasts at that burn. Defaults to balance ÷ burn, rounded. */\n  runwayDays?: number\n  /** The first day of the projection, as YYYY-MM-DD. */\n  today: string\n  /** Days drawn, today included. Defaults to 14 (two weeks). */\n  horizon?: number\n  /**\n   * Below `threshold`, add `amount`, paid from `method`. The switch starts at `enabled`; leave the rule\n   * out to hide its row, its level and any reload on the picture.\n   */\n  autoTopUp?: {\n    enabled: boolean\n    threshold: number\n    amount: number\n    method?: string\n    /** The last day the method can pay, as YYYY-MM-DD; reloads after it fail and the days draw hollow. */\n    expires?: string\n  }\n  /** Below `threshold`, send an email to `sendTo`. Leave out to hide its row and its level. */\n  lowBalanceAlert?: { threshold: number; sendTo: string }\n  /** A footnote under the rules, e.g. who shares the wallet. */\n  note?: string\n  /** Label of the round corner button, e.g. \"Payment history\". */\n  action?: string\n  onAction?: () => void\n  /** Called when the auto top-up switch flips. */\n  onAutoTopUpChange?: (enabled: boolean) => void\n  /** Called from the low-balance rule's Edit. */\n  onEditAlert?: () => void\n  /** The main button, e.g. \"Add funds\". */\n  primaryAction?: string\n  onPrimaryAction?: () => void\n}",
     "variants": [
-      "runway/tieline"
+      "runway/tieline",
+      "runway/wirecenter"
     ]
   },
   {
@@ -1862,7 +1965,7 @@ export const categories: Category[] = [
     "title": "Tables",
     "group": "Data",
     "description": "Rows of records with text, numbers and status.",
-    "props": "export type TableColumn = {\n  key: string\n  label: string\n  kind?: \"text\" | \"number\" | \"status\" | \"muted\"\n}\n\nexport type TableStatus = \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n\nexport type TableRow = Record<string, string | number> & { id: string }\n\nexport type TableProps = {\n  title: string\n  subtitle: string\n  columns: TableColumn[]\n  rows: TableRow[]\n  /** Maps a status cell's text to its tone. */\n  statusTone?: Record<string, TableStatus>\n}",
+    "props": "export type TableColumn = {\n  key: string\n  label: string\n  kind?: \"text\" | \"number\" | \"status\" | \"muted\"\n}\n\nexport type TableStatus = \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n\nexport type TableRow = Record<string, string | number> & { id: string }\n\nexport type TableProps = {\n  title: string\n  subtitle: string\n  columns: TableColumn[]\n  rows: TableRow[]\n  /** Maps a status cell's text to its tone. */\n  statusTone?: Record<string, TableStatus>\n  /** A button in the card's corner, e.g. \"New Subproject\". */\n  action?: string\n  actionIcon?: IconSvgElement\n  onAction?: () => void\n  /** Shows a search over the first column, with this placeholder. */\n  searchPlaceholder?: string\n  /** A column whose value is written under the first cell instead of in its own column, e.g. the type. */\n  detailKey?: string\n  /** The column a phone row shows at its end, e.g. spend. Defaults to the last number column. */\n  summaryKey?: string\n  /** The first cell's name was pressed, e.g. to scope the page to that row. */\n  onRowPick?: (id: string) => void\n  /** Options in every row's ⋯ menu. No ⋯ when left out. */\n  rowMenu?: { id: string; label: string }[]\n  onRowMenu?: (rowId: string, optionId: string) => void\n}",
     "variants": [
       "table/airtime",
       "table/backhaul",
@@ -1885,7 +1988,8 @@ export const categories: Category[] = [
       "table/tandem",
       "table/trunkcall",
       "table/wallboard",
-      "table/whisper"
+      "table/whisper",
+      "table/wirecenter"
     ]
   },
   {
@@ -1903,7 +2007,7 @@ export const categories: Category[] = [
     "title": "Lists",
     "group": "Data",
     "description": "A short, scannable feed of items that need a look.",
-    "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  /** A second gray line under the value, e.g. the date it renews. */\n  valueDetail?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A second gray line under the title, e.g. what changed or by how much. */\n  detail?: string\n  /** A short button label for this row, e.g. \"Call back\" or \"Fix\". */\n  action?: string\n}\n\nexport type ListMenuOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n  /** Icon drawn before the action's label, e.g. a bell on \"Subscribe\". */\n  actionIcon?: IconSvgElement\n  /** Called with the item id when a row's own action is pressed. */\n  onItemAction?: (id: string) => void\n  /** A quiet line at the foot of the list, beside the action, e.g. \"Next bill dates, in order\". */\n  footnote?: string\n  /** Options in every row's ⋯ menu, e.g. Manage and Cancel renewal. No ⋯ when left out. */\n  itemMenu?: ListMenuOption[]\n  /** Called with the item id and the option id when a row's menu option is picked. */\n  onItemMenu?: (id: string, optionId: string) => void\n}",
+    "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  /** A second gray line under the value, e.g. the date it renews. */\n  valueDetail?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A second gray line under the title, e.g. what changed or by how much. */\n  detail?: string\n  /** A short button label for this row, e.g. \"Call back\" or \"Fix\". */\n  action?: string\n  /** How much of a limit is used, 0 to 100, drawn as a thin bar under the meta. Full at 100. */\n  progress?: number\n  /** A group the item belongs to, e.g. its product. Variants that filter show \"All\" plus one choice per group. */\n  group?: string\n}\n\nexport type ListMenuOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n  /** Icon drawn before the action's label, e.g. a bell on \"Subscribe\". */\n  actionIcon?: IconSvgElement\n  /** Called with the item id when a row's own action is pressed. */\n  onItemAction?: (id: string) => void\n  /** A quiet line at the foot of the list, beside the action, e.g. \"Next bill dates, in order\". */\n  footnote?: string\n  /** Options in every row's ⋯ menu, e.g. Manage and Cancel renewal. No ⋯ when left out. */\n  itemMenu?: ListMenuOption[]\n  /** Called with the item id and the option id when a row's menu option is picked. */\n  onItemMenu?: (id: string, optionId: string) => void\n  /** Accessible name for the group filter, e.g. \"Product\". */\n  groupsLabel?: string\n}",
     "variants": [
       "list/airtime",
       "list/backhaul",
@@ -1935,7 +2039,10 @@ export const categories: Category[] = [
       "list/trunkcall-activity",
       "list/wallboard",
       "list/wallboard-queues",
-      "list/whisper"
+      "list/whisper",
+      "list/wirecenter",
+      "list/wirecenter-errors",
+      "list/wirecenter-limits"
     ]
   },
   {
@@ -1943,9 +2050,10 @@ export const categories: Category[] = [
     "title": "Credentials",
     "group": "Data",
     "description": "API keys and secrets: copy a key, reveal or rotate a secret, and a badge when one is due.",
-    "props": "export type CredentialKind = \"key\" | \"secret\" | \"setting\"\n\nexport type Credential = {\n  id: string\n  label: string\n  /** key: shown in full and copyable. secret: masked, with a menu. setting: plain text, no action. */\n  kind: CredentialKind\n  /** The key, the mask (e.g. \"••••••••••••\") or the setting's value. */\n  value: string\n  /** A plain note after the value, e.g. \"created Oct 2, 2025\". */\n  note?: string\n  /** A short badge after the label when it is due, e.g. \"Rotate soon\". */\n  badge?: string\n}\n\nexport type CredentialOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type CredentialsProps = {\n  title: string\n  subtitle: string\n  items: Credential[]\n  /** The options in each secret's menu, e.g. Reveal and copy, Rotate. Secrets get no menu when left out. */\n  secretOptions?: CredentialOption[]\n  /** Called after a key's value is copied to the clipboard. */\n  onCopy?: (id: string) => void\n  /** Called with the secret's id and the option picked. */\n  onSecretOption?: (id: string, optionId: string) => void\n}",
+    "props": "export type CredentialKind = \"key\" | \"secret\" | \"setting\"\n\nexport type Credential = {\n  id: string\n  label: string\n  /** key: shown in full and copyable. secret: masked, with a menu. setting: plain text, no action. */\n  kind: CredentialKind\n  /** The key, the mask (e.g. \"••••••••••••\") or the setting's value. */\n  value: string\n  /** A plain note after the value, e.g. \"created Oct 2, 2025\". */\n  note?: string\n  /** A short badge after the label when it is due, e.g. \"Rotate soon\". */\n  badge?: string\n  /** A short button at a setting's end, e.g. \"Manage\", for a setting kept on another page. */\n  action?: string\n}\n\nexport type CredentialOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type CredentialsProps = {\n  title: string\n  subtitle: string\n  items: Credential[]\n  /** The options in each secret's menu, e.g. Reveal and copy, Rotate. Secrets get no menu when left out. */\n  secretOptions?: CredentialOption[]\n  /** Called after a key's value is copied to the clipboard. */\n  onCopy?: (id: string) => void\n  /** Called with the secret's id and the option picked. */\n  onSecretOption?: (id: string, optionId: string) => void\n  /** Called with the item id when its action is pressed. */\n  onAction?: (id: string) => void\n}",
     "variants": [
-      "credentials/tieline"
+      "credentials/tieline",
+      "credentials/wirecenter"
     ]
   },
   {
@@ -2053,9 +2161,10 @@ export const categories: Category[] = [
     "title": "Series explorers",
     "group": "Charts",
     "description": "One of several series over time, picked by tabs, with a readout that follows the pointer, the peak called out and a brush to trim the window.",
-    "props": "export type ExplorerSeries = {\n  id: string\n  /** Full name, used in the readout and read out, e.g. \"Verify requests\". */\n  label: string\n  /** A shorter tab label, e.g. \"Verify\". Defaults to `label`. */\n  tab?: string\n}\n\nexport type ExplorerPoint = {\n  /** Bucket label, e.g. \"Dec 14\" or \"09:00\". */\n  label: string\n  /** One value per series, in the order of `series`. */\n  values: number[]\n}\n\nexport type SeriesExplorerProps = {\n  title: string\n  subtitle: string\n  /** The period the points cover, e.g. \"30 days\". Added after the subtitle and to the data table's caption. */\n  rangeLabel?: string\n  series: ExplorerSeries[]\n  /**\n   * The buckets for the chosen period. The brush window resets to all of them when their number, or their\n   * first or last label, changes; switching series or changing values alone keeps the window.\n   */\n  points: ExplorerPoint[]\n  /** Id of the series shown. Leave out to let the component keep its own choice, starting with the first. */\n  value?: string\n  onChange?: (id: string) => void\n  /** Accessible name for the series tabs. Defaults to \"Series\". */\n  tabsLabel?: string\n  /** Interface words, for other languages. Each defaults to the English shown in the sample. */\n  labels?: {\n    perBucket?: string\n    vsAverage?: string\n    peak?: string\n    windowStart?: string\n    windowEnd?: string\n    /** Read after the chart's name, e.g. \"Use the arrow keys to read each value.\" */\n    keysHint?: string\n  }\n}",
+    "props": "export type ExplorerSeries = {\n  id: string\n  /** Full name, used in the readout and read out, e.g. \"Verify requests\". */\n  label: string\n  /** A shorter tab label, e.g. \"Verify\". Defaults to `label`. */\n  tab?: string\n  /** The unit after a value in the readout, e.g. \"calls\". */\n  unit?: string\n}\n\nexport type ExplorerPoint = {\n  /** Bucket label, e.g. \"Dec 14\" or \"09:00\". */\n  label: string\n  /** One value per series, in the order of `series`. */\n  values: number[]\n}\n\nexport type SeriesExplorerProps = {\n  title: string\n  subtitle: string\n  /** The period the points cover, e.g. \"30 days\". Added after the subtitle and to the data table's caption. */\n  rangeLabel?: string\n  series: ExplorerSeries[]\n  /**\n   * The buckets for the chosen period. The brush window resets to all of them when their number, or their\n   * first or last label, changes; switching series or changing values alone keeps the window.\n   */\n  points: ExplorerPoint[]\n  /** Id of the series shown. Leave out to let the component keep its own choice, starting with the first. */\n  value?: string\n  onChange?: (id: string) => void\n  /** Accessible name for the series tabs. Defaults to \"Series\". */\n  tabsLabel?: string\n  /** Interface words, for other languages. Each defaults to the English shown in the sample. */\n  labels?: {\n    perBucket?: string\n    vsAverage?: string\n    peak?: string\n    windowStart?: string\n    windowEnd?: string\n    /** Read after the chart's name, e.g. \"Use the arrow keys to read each value.\" */\n    keysHint?: string\n  }\n  /** Entries for the ⋯ menu in the corner. No menu when left out. */\n  menu?: { id: string; label: string }[]\n  /** Names the menu, e.g. \"Traffic\"; its button reads \"Traffic options\". */\n  menuLabel?: string\n  onMenu?: (id: string) => void\n}",
     "variants": [
-      "series-explorer/tieline"
+      "series-explorer/tieline",
+      "series-explorer/wirecenter"
     ]
   },
   {
@@ -2140,9 +2249,10 @@ export const categories: Category[] = [
     "title": "Share bars",
     "group": "Charts",
     "description": "One total split into parts on a single bar, a row per part with its value and share, and a switch between cuts.",
-    "props": "export type SharePart = {\n  label: string\n  value: number\n  /** The value as written in the row, e.g. \"€3,410\". */\n  display: string\n  /** One quiet line under the label. */\n  note?: string\n}\n\nexport type ShareView = {\n  id: string\n  /** Switch label, e.g. \"By API\". */\n  label: string\n  /** The view's total, formatted. A leading currency sign is set smaller, e.g. \"€7,520\". */\n  total: string\n  /** In order. The first part takes the accent. */\n  parts: SharePart[]\n}\n\nexport type ShareMenuItem = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type ShareBarProps = {\n  title: string\n  subtitle: string\n  /** One or more cuts of the same total. With two or more, a switch picks between them; the first shows first. */\n  views: ShareView[]\n  /** Accessible name for the switch, e.g. \"Cut spend\". */\n  viewsLabel?: string\n  /** Entries for the ⋯ menu in the corner. No menu when left out. */\n  menu?: ShareMenuItem[]\n  /** Names the menu, e.g. \"Spend\"; its button reads \"Spend options\". */\n  menuLabel?: string\n  onMenu?: (id: string) => void\n  /** A part's row was picked, e.g. to filter the page to it. */\n  onPick?: (viewId: string, label: string) => void\n}",
+    "props": "export type SharePart = {\n  label: string\n  value: number\n  /** The value as written in the row, e.g. \"€3,410\". */\n  display: string\n  /** One quiet line under the label. */\n  note?: string\n}\n\nexport type ShareView = {\n  id: string\n  /** Switch label, e.g. \"By API\". */\n  label: string\n  /** The view's total, formatted. A leading currency sign is set smaller, e.g. \"€7,520\". */\n  total: string\n  /** In order. The first part takes the accent. */\n  parts: SharePart[]\n}\n\nexport type ShareMenuItem = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type ShareBarProps = {\n  title: string\n  subtitle: string\n  /** One or more cuts of the same total. With two or more, a switch picks between them; the first shows first. */\n  views: ShareView[]\n  /** Accessible name for the switch, e.g. \"Cut spend\". */\n  viewsLabel?: string\n  /** Entries for the ⋯ menu in the corner. No menu when left out. */\n  menu?: ShareMenuItem[]\n  /** Names the menu, e.g. \"Spend\"; its button reads \"Spend options\". */\n  menuLabel?: string\n  onMenu?: (id: string) => void\n  /** A part's row was picked, e.g. to filter the page to it. */\n  onPick?: (viewId: string, label: string) => void\n  /**\n   * How far through the period the total is, for variants that draw the bar against the last period:\n   * `previous` is the last period's total (the bar's full length), `elapsed` the share of the period gone,\n   * 0 to 1, marked on the bar; `pace` and `paceNote` are the projected total and its change.\n   */\n  period?: { previous: number; previousLabel: string; elapsed: number; elapsedLabel: string; pace?: string; paceNote?: string }\n}",
     "variants": [
-      "share-bar/tieline"
+      "share-bar/tieline",
+      "share-bar/wirecenter"
     ]
   },
   {
@@ -2218,6 +2328,16 @@ export const categories: Category[] = [
     "variants": [
       "tally/graphite",
       "tally/tieline"
+    ]
+  },
+  {
+    "id": "waffle",
+    "title": "Waffles",
+    "group": "Charts",
+    "description": "One total as a field of dots, each an equal share filled by its part, with each part's share and count and a switch between cuts.",
+    "props": "export type WafflePart = {\n  label: string\n  value: number\n  /** A quiet note, e.g. the range the part covers (\"MOS 4.3 and up\"). Variants show it as a tooltip. */\n  note?: string\n}\n\nexport type WaffleView = {\n  id: string\n  /** Switch label, e.g. \"MOS bands\". */\n  label: string\n  /** Best first: the first parts fill deepest, the last is drawn as an outline. */\n  parts: WafflePart[]\n}\n\nexport type WaffleProps = {\n  title: string\n  subtitle: string\n  /** One or more cuts of the same total. With two or more, a switch picks between them. */\n  views: WaffleView[]\n  /** Accessible name for the switch, e.g. \"Quality view\". */\n  viewsLabel?: string\n  /** Dots across and down. Default to the variant's own grid. */\n  columns?: number\n  rows?: number\n  /** A part's cell was pressed, e.g. to open those calls in the logs. */\n  onPick?: (viewId: string, label: string) => void\n}",
+    "variants": [
+      "waffle/wirecenter"
     ]
   },
   {
@@ -2349,6 +2469,16 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "dialog",
+    "title": "Dialogs",
+    "group": "Feedback",
+    "description": "Confirm a decision before it happens.",
+    "props": "export type DialogProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  description: string\n  confirmLabel: string\n  cancelLabel?: string\n  tone?: \"default\" | \"critical\"\n  onConfirm?: () => void\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n  /** What happens if confirmed, one line each, drawn as a list under the description. */\n  points?: string[]\n}",
+    "variants": [
+      "dialog/wirecenter"
+    ]
+  },
+  {
     "id": "empty-state",
     "title": "Empty states",
     "group": "Feedback",
@@ -2374,9 +2504,10 @@ export const categories: Category[] = [
     "title": "Tags",
     "group": "Feedback",
     "description": "A short label on top of content: a status, a change, or a callout like a peak.",
-    "props": "export type TagProps = {\n  label: string\n  kind?: \"status\" | \"change\" | \"callout\"\n  /** For \"change\": which way the figure moved. Defaults to \"up\". */\n  direction?: \"up\" | \"down\"\n  /** For \"change\": whether the move is good news, bad news or neither. Good news is marked. */\n  tone?: \"good\" | \"bad\" | \"neutral\"\n}",
+    "props": "export type TagProps = {\n  label: string\n  kind?: \"status\" | \"change\" | \"callout\"\n  /** For \"change\": which way the figure moved. Defaults to \"up\". */\n  direction?: \"up\" | \"down\"\n  /** For \"change\": whether the move is good news, bad news or neither. Good news is marked. */\n  tone?: \"good\" | \"bad\" | \"neutral\"\n  /** For \"status\": the state the mark draws. Defaults by `tone`: good is \"ok\", bad is \"stop\", neutral is \"watch\". */\n  status?: \"ok\" | \"watch\" | \"stop\" | \"off\"\n}",
     "variants": [
-      "tag/tieline"
+      "tag/tieline",
+      "tag/wirecenter"
     ]
   },
   {
@@ -4081,6 +4212,51 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "top-bar/wirecenter",
+    "category": "top-bar",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Night top bar straight over a city photo: logo tile, nav as plain text with the current page in a translucent pill and a More menu, a scope pill, and one frosted capsule holding the actions and the owner's photo. Turns to blurred smoked glass with a hairline once the page scrolls.",
+    "useWhen": [
+      "Dashboards whose first screen is a full-bleed photo or dark gradient",
+      "Products whose main nav lives at the top, with a scope switch"
+    ],
+    "avoidWhen": [
+      "Light pages with no backdrop",
+      "Bars that need a search field (none is drawn)",
+      "Action badges that must be visible (counts go to the label only)"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "pill",
+        "translucent",
+        "photo"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1200,
+      "height": 360
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Inter",
+      "Urbanist"
+    ],
+    "accents": [
+      "#e3e65a"
+    ]
+  },
+  {
     "id": "header/airtime",
     "category": "header",
     "slug": "airtime",
@@ -5124,6 +5300,48 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "header/wirecenter",
+    "category": "header",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Night page header over a photo: a 56px light display title with the as-of note at its right, and the verdict sentence opened by a white range pill with a dropdown. Phones get a semibold title and a full-width segmented range with short labels.",
+    "useWhen": [
+      "Overview pages that lead with one verdict sentence",
+      "Photo or dark first screens where the date range rewrites the sentence"
+    ],
+    "avoidWhen": [
+      "Headers that need buttons, breadcrumbs, a back link or search (none are drawn)",
+      "Light pages"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "thin-type",
+        "pill",
+        "translucent",
+        "photo"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1200,
+      "height": 320
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Inter",
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
     "id": "card/airtime",
     "category": "card",
     "slug": "airtime",
@@ -6127,6 +6345,223 @@ export const variants: Variant[] = [
     "source": "whisper",
     "accents": [
       "#1e63e0"
+    ]
+  },
+  {
+    "id": "card/wirecenter",
+    "category": "card",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "White card with one 1px hairline and big 28px corners (22 on phones): 15px semibold title, muted subtitle, and a text link with an up-right arrow in the corner.",
+    "useWhen": [
+      "Light dashboards on a soft mint or gray canvas",
+      "Below-the-fold widgets under a photo-led first screen"
+    ],
+    "avoidWhen": [
+      "Dark interfaces or photo backgrounds (use card/wirecenter-night)",
+      "Dense tables that need a tighter frame"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "rounded",
+        "cool"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 428,
+      "height": 220
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Inter",
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "card/wirecenter-glass",
+    "category": "card",
+    "slug": "wirecenter-glass",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Smoked-glass hero card over a night photo: translucent wash with a blue haze top left and a warm haze bottom right, 32px blur, one white hairline, 28px corners.",
+    "useWhen": [
+      "The one hero widget on a photo first screen, e.g. balance or status",
+      "Dark glass layouts that want a little color in the glass"
+    ],
+    "avoidWhen": [
+      "Light pages",
+      "Grids of many equal cards (keep it to one hero)"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "hairline",
+        "rounded",
+        "gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 428,
+      "height": 220
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Inter",
+      "Urbanist"
+    ],
+    "accents": [
+      "#96b9e1",
+      "#e1b4a0"
+    ]
+  },
+  {
+    "id": "card/wirecenter-night",
+    "category": "card",
+    "slug": "wirecenter-night",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Translucent white panel over a night photo: 14% white wash, 32px backdrop blur, one 1px white hairline, 28px corners, light text and an arrow text link.",
+    "useWhen": [
+      "Panels floating over a photo or dark gradient first screen",
+      "Night or hero sections where the backdrop should show through"
+    ],
+    "avoidWhen": [
+      "Plain light pages (use card/wirecenter)",
+      "Places without anything behind to blur"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "hairline",
+        "rounded",
+        "translucent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 428,
+      "height": 220
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Inter",
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "card/wirecenter-peri",
+    "category": "card",
+    "slug": "wirecenter-peri",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Periwinkle-tinted glass tile over a night photo: lavender wash with a soft glow in the top right corner, 32px blur, no edge, 28px corners, white text.",
+    "useWhen": [
+      "Spend or money widgets on a photo first screen",
+      "Pairing with the sage tile for a two-hue first screen"
+    ],
+    "avoidWhen": [
+      "Light pages",
+      "Cards that need a visible edge on a busy backdrop"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "tinted",
+        "rounded",
+        "gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 428,
+      "height": 220
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Inter",
+      "Urbanist"
+    ],
+    "accents": [
+      "#b9bceb"
+    ]
+  },
+  {
+    "id": "card/wirecenter-sage",
+    "category": "card",
+    "slug": "wirecenter-sage",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Sage-tinted glass tile over a night photo: gray-green wash with a soft glow in the top right corner, 32px blur, no edge, 28px corners, white text.",
+    "useWhen": [
+      "Wide chart bands on a photo first screen, e.g. traffic",
+      "Pairing with the periwinkle tile for a two-hue first screen"
+    ],
+    "avoidWhen": [
+      "Light pages",
+      "Cards that need a visible edge on a busy backdrop"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "tinted",
+        "rounded",
+        "gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 428,
+      "height": 220
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Inter",
+      "Urbanist"
+    ],
+    "accents": [
+      "#bee1d0"
     ]
   },
   {
@@ -7153,6 +7588,54 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "drawer/wirecenter",
+    "category": "drawer",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "White sheet with one hairline and 28px corners, floating 12px in from the right on desktop and an iOS bottom sheet with a grabber and two detents on phones: a 24px Urbanist title, a status mark and word, an inset gray group of label and figure rows, quiet pill links, and a footer of two stretched pills, dark tint first.",
+    "useWhen": [
+      "Light dashboards where a project, alert or limit opens its details beside the page",
+      "Detail panels that are mostly label and figure facts, with a status and one or two follow-up actions",
+      "Lists of past events with a second line each, like top-up history"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Detail panels that lead with big figure tiles or a part-of-whole bar: stats and the meter are written as plain rows here",
+      "Rows that need a colored tone per figure: state is drawn by fill and outline, never color"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "pill",
+        "grouped-list",
+        "glass"
+      ]
+    },
+    "dependencies": [
+      "react",
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 484,
+      "height": 760
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a"
+    ]
+  },
+  {
     "id": "top-up/tieline",
     "category": "top-up",
     "slug": "tieline",
@@ -7195,6 +7678,55 @@ export const variants: Variant[] = [
     ],
     "accents": [
       "#a673ee"
+    ]
+  },
+  {
+    "id": "top-up/wirecenter",
+    "category": "top-up",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Wirecenter's add funds sheet: a white 460px drawer with one hairline and 28px corners on desktop, an iOS bottom sheet on phones; amount chips in one row with the picked one in a dark tint, the card on file as an inset gray row with an underlined Update card, auto reload and low balance sections with lime switches, and one stretched dark pill that names the amount.",
+    "useWhen": [
+      "Prepaid wallets on light dashboards, opened from an Add funds button",
+      "Top-ups that set the auto reload rule and the low balance alert in the same place",
+      "Phone-first billing flows where a bottom sheet beats a full page"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Checkout that takes new card details: this only picks a method on file",
+      "More than four presets plus Custom, which crowd the single chip row"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "pill",
+        "grouped-list",
+        "glass",
+        "form"
+      ]
+    },
+    "dependencies": [
+      "react",
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 484,
+      "height": 900
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a"
     ]
   },
   {
@@ -8000,6 +8532,49 @@ export const variants: Variant[] = [
     "accents": [
       "#1e63e0"
     ]
+  },
+  {
+    "id": "mobile-header/wirecenter",
+    "category": "mobile-header",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Night phone header over a photo: a frosted workspace pill, the actions and the owner's photo in one frosted capsule, then a 34px semibold display title and its line. The bar turns to blurred smoked glass with a compact centered title once the page scrolls.",
+    "useWhen": [
+      "Phone screens whose first view sits on a photo or dark gradient",
+      "Apps with a workspace or project switcher in the bar"
+    ],
+    "avoidWhen": [
+      "Light pages with no backdrop",
+      "Unread dots that must show (they go to the label only)"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "pill",
+        "translucent",
+        "ios",
+        "photo"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 170
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Inter",
+      "Urbanist"
+    ],
+    "accents": []
   },
   {
     "id": "tab-bar/airtime",
@@ -8942,6 +9517,53 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "tab-bar/wirecenter",
+    "category": "tab-bar",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Night phone dock over a photo: icon tabs in a smoked pill with one hairline and the open page in a light circle, plus a white live pill with the days left and a row of dots ramping green to orange, the rest ringed in coral.",
+    "useWhen": [
+      "Phone apps with one number that stops service, like days of balance left",
+      "Photo or dark first screens with a floating dock"
+    ],
+    "avoidWhen": [
+      "Tabs that need visible labels or badges",
+      "Light pages, or a round action button (no place for it)"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "pill",
+        "dock",
+        "ios",
+        "photo"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 192
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Inter",
+      "Urbanist"
+    ],
+    "accents": [
+      "#178f5e",
+      "#b87a00",
+      "#d2561f"
+    ]
+  },
+  {
     "id": "workspace-switcher/graphite",
     "category": "workspace-switcher",
     "slug": "graphite",
@@ -9701,6 +10323,117 @@ export const variants: Variant[] = [
     "accents": [
       "#ff6a00"
     ]
+  },
+  {
+    "id": "tabs/wirecenter",
+    "category": "tabs",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A segmented pill on white: a faint ink tint over a blur, the picked segment a dark ink pill with white text; phones swap in short labels.",
+    "useWhen": [
+      "A small filter on a white card, such as product or view"
+    ],
+    "avoidWhen": [
+      "Many options or long labels"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "segmented",
+        "pill",
+        "frosted"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 520,
+      "height": 150
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
+  },
+  {
+    "id": "tabs/wirecenter-night",
+    "category": "tabs",
+    "slug": "wirecenter-night",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A segmented pill for panels over a night photo: a faint white tint, the picked segment a near-white pill with ink text; phones swap in short labels like 30D.",
+    "useWhen": [
+      "A date range or view switch over a dark photo or translucent panel"
+    ],
+    "avoidWhen": [
+      "Light pages, where the white tint disappears"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "compact",
+      "style": [
+        "segmented",
+        "pill",
+        "glass"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 520,
+      "height": 170
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
+  },
+  {
+    "id": "tabs/wirecenter-tile",
+    "category": "tabs",
+    "slug": "wirecenter-tile",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A segmented pill for tinted glass tiles: a dark wash with white labels, the picked segment a bright glass lens.",
+    "useWhen": [
+      "A view switch inside a colored or tinted tile over a photo"
+    ],
+    "avoidWhen": [
+      "White cards, where the white labels vanish"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "compact",
+      "style": [
+        "segmented",
+        "pill",
+        "glass"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 520,
+      "height": 170
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
   },
   {
     "id": "filter-bar/keepalive",
@@ -10629,6 +11362,48 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "quick-actions/wirecenter",
+    "category": "quick-actions",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Round frosted buttons in a row on a white card: a 56px faint-ink circle with its glyph over a short centered label. Nine across at 1440, five per row below, and a sideways scrolling rail of 76px items on the phone. Descriptions show as the native tooltip.",
+    "useWhen": [
+      "Create shortcuts under the numbers of a light dashboard",
+      "Six to nine short, one- or two-word actions"
+    ],
+    "avoidWhen": [
+      "Actions that need their description on screen",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "round-buttons",
+        "frosted"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1093,
+      "height": 250
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
+  },
+  {
     "id": "command-palette/linen",
     "category": "command-palette",
     "slug": "linen",
@@ -10714,6 +11489,46 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "menu/wirecenter",
+    "category": "menu",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A menu with one hairline and a blurred panel 6px under a round or pill trigger, white on white pages and smoked dark over the night photo; a white bottom sheet with a grabber, title and 56px rows on phones.",
+    "useWhen": [
+      "A scope switch in a top bar",
+      "A row's or tile's ⋯ actions"
+    ],
+    "avoidWhen": [
+      "Long lists that need search"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "hairline",
+        "sheet"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 420
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
+  },
+  {
     "id": "button/tieline",
     "category": "button",
     "slug": "tieline",
@@ -10756,6 +11571,47 @@ export const variants: Variant[] = [
       "#a673ee",
       "#dc8be6"
     ]
+  },
+  {
+    "id": "button/wirecenter",
+    "category": "button",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Frosted pills with no edge: a bright white tint for the one action on smoked glass at night, a dark ink tint for a sheet's main action, a faint ink tint for quiet ones; 38px, 44 on phones.",
+    "useWhen": [
+      "The main action on a glass card over a photo",
+      "A sheet footer's main and cancel buttons (stretch)"
+    ],
+    "avoidWhen": [
+      "Pages with no blur or photo behind, where the tints read as plain gray",
+      "Dense toolbars full of buttons"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "pill",
+        "frosted"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 560,
+      "height": 140
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
   },
   {
     "id": "icon-button/tieline",
@@ -10801,6 +11657,47 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "icon-button/wirecenter",
+    "category": "icon-button",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Round frosted icon buttons with no edge, 36px with a 44px hit area: faint ink on white, white tint on smoked glass, dark wash on tinted tiles, dark ink for solid.",
+    "useWhen": [
+      "A card's corner action or a row's ⋯ trigger",
+      "A sheet's close button"
+    ],
+    "avoidWhen": [
+      "Actions that need a visible label",
+      "The accent tone: it has no drawing of its own and reads as solid"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "round",
+        "frosted"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 520,
+      "height": 140
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
+  },
+  {
     "id": "switch/tieline",
     "category": "switch",
     "slug": "tieline",
@@ -10836,6 +11733,45 @@ export const variants: Variant[] = [
     ],
     "accents": [
       "#a673ee"
+    ]
+  },
+  {
+    "id": "switch/wirecenter",
+    "category": "switch",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A 44 by 26 switch whose track turns lime when on, the knob sliding over and turning ink; a light form for white sheets and a dark form for smoked glass.",
+    "useWhen": [
+      "A setting that applies right away, such as auto top-up or low-balance email"
+    ],
+    "avoidWhen": [
+      "Choices that need a Save step"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "ios",
+        "pill",
+        "lime"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 120
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a"
     ]
   },
   {
@@ -11980,6 +12916,86 @@ export const variants: Variant[] = [
       "#f48acb",
       "#b98af7"
     ]
+  },
+  {
+    "id": "kpi-band/wirecenter",
+    "category": "kpi-band",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Six figures on one white card parted by hairlines: a gray label, a big light Urbanist figure with a small unit, and a change line led by a triangle, filled lime for good news and a gray outline for worse. Three across below 1200; on the phone a sideways snap carousel of soft tinted tiles with the next one peeking.",
+    "useWhen": [
+      "A row of headline numbers on a light, airy dashboard",
+      "When the change should read as words, not color"
+    ],
+    "avoidWhen": [
+      "When each number needs its own small chart: this band draws none and ignores picture",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "thin-type",
+        "lime-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 1440,
+      "height": 250
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a"
+    ]
+  },
+  {
+    "id": "figure/wirecenter",
+    "category": "figure",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A big light display figure with tabular digits and a small medium-weight unit on its baseline; xl is the page's one hero number at weight 300.",
+    "useWhen": [
+      "The lead number of a card or the page's balance",
+      "Figures in a row of key numbers"
+    ],
+    "avoidWhen": [
+      "Long text values"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "display",
+        "light",
+        "numeric"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 240
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
   },
   {
     "id": "stat-row/graphite",
@@ -13233,6 +14249,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "runway/wirecenter",
+    "category": "runway",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A smoked-glass card over a night city photo: the balance in a big light figure, a dot-matrix runway with one dot column per day whose height is the projected balance, lime caps for each top-up, a lime ring for the one that fails and hollow days once the card has expired, then a frosted Add funds pill, a round history button and a lime Auto switch.",
+    "useWhen": [
+      "Prepaid wallets where the question is how many days the balance lasts and when auto top-up steps in",
+      "A narrow column of a dark, glassy first screen over a photo or deep backdrop"
+    ],
+    "avoidWhen": [
+      "Light pages: the white dots and frosted buttons disappear on a pale ground",
+      "When the low-balance alert or a footnote must show on the card: this look draws neither (`lowBalanceAlert`, `note` and `onEditAlert` are ignored)"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "dot-matrix",
+        "lime",
+        "photo-backdrop"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 380,
+      "height": 440
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a",
+      "#96b9e1",
+      "#e1b4a0"
+    ]
+  },
+  {
     "id": "table/airtime",
     "category": "table",
     "slug": "airtime",
@@ -14158,6 +15220,50 @@ export const variants: Variant[] = [
       "#2b7a4b",
       "#8f5e00",
       "#1d5fd0"
+    ]
+  },
+  {
+    "id": "table/wirecenter",
+    "category": "table",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A book of rows on a white card: a frosted pill action in the corner, a rounded search field, then a sortable table with hairline rows (↑ ↓ ↕ sort marks), the name in semibold with its type under it, status as a dot and words, and a round ⋯ per row; the picked row takes a soft sage tint. On the phone the table becomes plain rows with a dot, the name, \"type · status\", the summary figure and a chevron.",
+    "useWhen": [
+      "A partner's or admin's list of projects, accounts or sites with traffic and spend",
+      "Tables that need search, sorting and a row menu"
+    ],
+    "avoidWhen": [
+      "Very wide tables with more than eight columns",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "status-dots",
+        "frosted-controls"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1093,
+      "height": 640
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a"
     ]
   },
   {
@@ -15570,6 +16676,136 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "list/wirecenter",
+    "category": "list",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Needs-attention rows on a white card: a status dot (filled deep sage when urgent, a lime core in a sage ring otherwise), a semibold sentence, and the one thing to do under it, led by \"Urgent ·\" for critical rows. Rows tint on hover and carry a round frosted ⋯ for snoozing or muting.",
+    "useWhen": [
+      "A short list of issues, most urgent first, each with one next step",
+      "A narrow side column of a light dashboard"
+    ],
+    "avoidWhen": [
+      "When each row needs a figure at its end: value is not drawn",
+      "Long lists that need paging"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "status-dots",
+        "lime-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 380,
+      "height": 532
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a"
+    ]
+  },
+  {
+    "id": "list/wirecenter-errors",
+    "category": "list",
+    "slug": "wirecenter-errors",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Error codes on a white card: a frosted segmented filter by group (the picked one a dark pill), then rows that lead with what the code means, the code in mono with its group under it, and the count over its change at the end. The corner action is a text link with an up-right arrow.",
+    "useWhen": [
+      "A few codes or events worth a look, filterable by product",
+      "Rows where a count and its change close the line"
+    ],
+    "avoidWhen": [
+      "Rows without a code or a count",
+      "Status lists that need dots"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "segmented",
+        "mono"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1093,
+      "height": 490
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
+  },
+  {
+    "id": "list/wirecenter-limits",
+    "category": "list",
+    "slug": "wirecenter-limits",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Limits and states on a white card: each row a status dot (lime fine, lime core in a sage ring to watch, deep sage at the limit, gray outline off), the name, the reading, and a 4px sage meter of use that turns deep sage when full, with an info glyph at the end.",
+    "useWhen": [
+      "Account state and the limits that would stop traffic, closest first",
+      "Any list where some rows have a usage bar"
+    ],
+    "avoidWhen": [
+      "When rows need figures or buttons at their end",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "status-dots",
+        "meter"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 380,
+      "height": 676
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a"
+    ]
+  },
+  {
     "id": "credentials/tieline",
     "category": "credentials",
     "slug": "tieline",
@@ -15613,6 +16849,48 @@ export const variants: Variant[] = [
     "accents": [
       "#a673ee"
     ]
+  },
+  {
+    "id": "credentials/wirecenter",
+    "category": "credentials",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Plain rows on a white card with hairlines between: a small gray label over the value. Keys sit in mono with a round frosted copy button, secrets show their mask and note behind a round ⋯ menu, and a setting kept elsewhere ends in a frosted Manage pill. A due badge follows the label in ink.",
+    "useWhen": [
+      "IDs, URLs and tokens an SDK asks for, in a narrow column",
+      "Values people copy"
+    ],
+    "avoidWhen": [
+      "Long lists of keys that need a table",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "mono",
+        "frosted-controls"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 380,
+      "height": 490
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
   },
   {
     "id": "payment-card/airtime",
@@ -17276,6 +18554,53 @@ export const variants: Variant[] = [
     "accents": [
       "#a673ee",
       "#f48acb"
+    ]
+  },
+  {
+    "id": "series-explorer/wirecenter",
+    "category": "series-explorer",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A voice-note waveform on a sage glass tile over a night photo: mirrored capsules per slot on a dotted center line, white at the line fading to the series hue at the edges, a lime capsule on the busiest slot, series totals as tabs in a light display face, and a readout that follows the pointer or arrow keys.",
+    "useWhen": [
+      "Volume over time for one of a few products, picked by tabs that also show each total",
+      "Dark first screens over a photo, next to other glass panels",
+      "Readers who scrub to one day with the pointer or arrow keys"
+    ],
+    "avoidWhen": [
+      "Trimming the period: this variant draws no brush and ignores windowStart and windowEnd",
+      "More than about five series; tabs wrap to a second row on the phone",
+      "Light pages, where the white capsules and translucent tile disappear"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "waveform",
+        "photo"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1100,
+      "height": 360
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a",
+      "#86e3bc",
+      "#a3aaff"
     ]
   },
   {
@@ -19020,6 +20345,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "share-bar/wirecenter",
+    "category": "share-bar",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A periwinkle glass tile over a night city photo: the period's total in a big light figure with its pace on the right, one rounded rail whose length is last period's total, cut into pastel segments with a lime notch for today, a frosted two-way switch, and a key list whose rows light their segment and dim the rest.",
+    "useWhen": [
+      "Month-to-date spend split by product or by account, read against last month and today's point in the month",
+      "A column of a dark, glassy first screen over a photo or deep backdrop"
+    ],
+    "avoidWhen": [
+      "Light pages: the white text and translucent tile need a dark ground behind them",
+      "More than eight parts: the pastel hues and white steps run out and the rail segments get too thin to point at"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "pastel",
+        "lime",
+        "photo-backdrop"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 413,
+      "height": 560
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a",
+      "#ffb68e",
+      "#a3aaff"
+    ]
+  },
+  {
     "id": "waterfall/linen",
     "category": "waterfall",
     "slug": "linen",
@@ -19898,6 +21269,47 @@ export const variants: Variant[] = [
     "accents": [
       "#b98af7"
     ]
+  },
+  {
+    "id": "waffle/wirecenter",
+    "category": "waffle",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A dot field on a translucent white panel over a night photo: 144 round dots, each an equal share, in a pale-to-deep sage ramp with the worst part as an outline, a full-width segmented switch, and a strip of cells with share, count and name that each open their part.",
+    "useWhen": [
+      "Showing how one total splits into a few ranked bands, like call quality or outcomes",
+      "Narrow side lanes on dark first screens over a photo",
+      "Two or more cuts of the same total behind one switch"
+    ],
+    "avoidWhen": [
+      "Parts under about 0.5% of the total; every part still gets at least one dot",
+      "More than five or six parts, where the strip cells get too narrow",
+      "Light pages, where the pale dots and white panel disappear"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "compact",
+      "style": [
+        "glass",
+        "dot-matrix",
+        "photo"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 380,
+      "height": 380
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
   },
   {
     "id": "route-map/compass",
@@ -22203,6 +23615,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "dialog/wirecenter",
+    "category": "dialog",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "A question asked in Wirecenter's white sheet: a 460px drawer with one hairline and 28px corners on desktop, an iOS bottom sheet with a grabber on phones, a 24px Urbanist title, the consequences as a bulleted list, and two stretched pills where the safe answer leads in the dark tint.",
+    "useWhen": [
+      "Light dashboards that already open details in a side sheet, so questions land in the same place",
+      "Risky switches whose consequences take two or three lines to spell out",
+      "Phone-first flows where a bottom sheet beats a centered modal"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Quick yes or no questions that should stay centered over the page",
+      "Destructive actions that need a red confirm: state is never drawn in color here"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "pill",
+        "sheet",
+        "glass"
+      ]
+    },
+    "dependencies": [
+      "react",
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 484,
+      "height": 760
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
+  },
+  {
     "id": "empty-state/linen",
     "category": "empty-state",
     "slug": "linen",
@@ -22371,6 +23829,47 @@ export const variants: Variant[] = [
     "accents": []
   },
   {
+    "id": "tag/wirecenter",
+    "category": "tag",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "State by fill and outline, never a traffic-light hue: a 10px mark with its word, a lime or gray-outline triangle before a change, and a lime key bar before a callout.",
+    "useWhen": [
+      "A status in a list or table row",
+      "The delta line under a key number",
+      "A label for the peak or today marker on a tile"
+    ],
+    "avoidWhen": [
+      "Colored pill badges"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "dot",
+        "flat",
+        "lime"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 300
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": [
+      "#e3e65a"
+    ]
+  },
+  {
     "id": "tooltip/tieline",
     "category": "tooltip",
     "slug": "tieline",
@@ -22450,6 +23949,7 @@ export const examples: Record<string, ComponentType> = {
   "top-bar/trunkcall": Ex_top_bar_trunkcall,
   "top-bar/wallboard": Ex_top_bar_wallboard,
   "top-bar/whisper": Ex_top_bar_whisper,
+  "top-bar/wirecenter": Ex_top_bar_wirecenter,
   "header/airtime": Ex_header_airtime,
   "header/backhaul": Ex_header_backhaul,
   "header/busylamp": Ex_header_busylamp,
@@ -22475,6 +23975,7 @@ export const examples: Record<string, ComponentType> = {
   "header/trunkcall": Ex_header_trunkcall,
   "header/wallboard": Ex_header_wallboard,
   "header/whisper": Ex_header_whisper,
+  "header/wirecenter": Ex_header_wirecenter,
   "card/airtime": Ex_card_airtime,
   "card/backhaul": Ex_card_backhaul,
   "card/busylamp": Ex_card_busylamp,
@@ -22500,6 +24001,11 @@ export const examples: Record<string, ComponentType> = {
   "card/trunkcall": Ex_card_trunkcall,
   "card/wallboard": Ex_card_wallboard,
   "card/whisper": Ex_card_whisper,
+  "card/wirecenter": Ex_card_wirecenter,
+  "card/wirecenter-glass": Ex_card_wirecenter_glass,
+  "card/wirecenter-night": Ex_card_wirecenter_night,
+  "card/wirecenter-peri": Ex_card_wirecenter_peri,
+  "card/wirecenter-sage": Ex_card_wirecenter_sage,
   "drawer/airtime": Ex_drawer_airtime,
   "drawer/backhaul": Ex_drawer_backhaul,
   "drawer/busylamp": Ex_drawer_busylamp,
@@ -22523,7 +24029,9 @@ export const examples: Record<string, ComponentType> = {
   "drawer/trunkcall": Ex_drawer_trunkcall,
   "drawer/wallboard": Ex_drawer_wallboard,
   "drawer/whisper": Ex_drawer_whisper,
+  "drawer/wirecenter": Ex_drawer_wirecenter,
   "top-up/tieline": Ex_top_up_tieline,
+  "top-up/wirecenter": Ex_top_up_wirecenter,
   "mobile-header/airtime": Ex_mobile_header_airtime,
   "mobile-header/backhaul": Ex_mobile_header_backhaul,
   "mobile-header/busylamp": Ex_mobile_header_busylamp,
@@ -22543,6 +24051,7 @@ export const examples: Record<string, ComponentType> = {
   "mobile-header/tieline": Ex_mobile_header_tieline,
   "mobile-header/wallboard": Ex_mobile_header_wallboard,
   "mobile-header/whisper": Ex_mobile_header_whisper,
+  "mobile-header/wirecenter": Ex_mobile_header_wirecenter,
   "tab-bar/airtime": Ex_tab_bar_airtime,
   "tab-bar/backhaul": Ex_tab_bar_backhaul,
   "tab-bar/busylamp": Ex_tab_bar_busylamp,
@@ -22565,6 +24074,7 @@ export const examples: Record<string, ComponentType> = {
   "tab-bar/trunkcall": Ex_tab_bar_trunkcall,
   "tab-bar/wallboard": Ex_tab_bar_wallboard,
   "tab-bar/whisper": Ex_tab_bar_whisper,
+  "tab-bar/wirecenter": Ex_tab_bar_wirecenter,
   "workspace-switcher/graphite": Ex_workspace_switcher_graphite,
   "tabs/crossbar": Ex_tabs_crossbar,
   "tabs/graphite": Ex_tabs_graphite,
@@ -22584,6 +24094,9 @@ export const examples: Record<string, ComponentType> = {
   "tabs/tieline-glass": Ex_tabs_tieline_glass,
   "tabs/trunkcall": Ex_tabs_trunkcall,
   "tabs/wallboard": Ex_tabs_wallboard,
+  "tabs/wirecenter": Ex_tabs_wirecenter,
+  "tabs/wirecenter-night": Ex_tabs_wirecenter_night,
+  "tabs/wirecenter-tile": Ex_tabs_wirecenter_tile,
   "filter-bar/keepalive": Ex_filter_bar_keepalive,
   "filter-bar/linen": Ex_filter_bar_linen,
   "quick-actions/airtime": Ex_quick_actions_airtime,
@@ -22606,11 +24119,16 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/tandem": Ex_quick_actions_tandem,
   "quick-actions/tieline": Ex_quick_actions_tieline,
   "quick-actions/whisper": Ex_quick_actions_whisper,
+  "quick-actions/wirecenter": Ex_quick_actions_wirecenter,
   "command-palette/linen": Ex_command_palette_linen,
   "menu/tieline": Ex_menu_tieline,
+  "menu/wirecenter": Ex_menu_wirecenter,
   "button/tieline": Ex_button_tieline,
+  "button/wirecenter": Ex_button_wirecenter,
   "icon-button/tieline": Ex_icon_button_tieline,
+  "icon-button/wirecenter": Ex_icon_button_wirecenter,
   "switch/tieline": Ex_switch_tieline,
+  "switch/wirecenter": Ex_switch_wirecenter,
   "range-slider/tieline": Ex_range_slider_tieline,
   "kpi/airtime": Ex_kpi_airtime,
   "kpi/backhaul": Ex_kpi_backhaul,
@@ -22638,6 +24156,8 @@ export const examples: Record<string, ComponentType> = {
   "kpi/wallboard": Ex_kpi_wallboard,
   "kpi/whisper": Ex_kpi_whisper,
   "kpi-band/tieline": Ex_kpi_band_tieline,
+  "kpi-band/wirecenter": Ex_kpi_band_wirecenter,
+  "figure/wirecenter": Ex_figure_wirecenter,
   "stat-row/graphite": Ex_stat_row_graphite,
   "figure-strip/linen": Ex_figure_strip_linen,
   "live-now/busylamp": Ex_live_now_busylamp,
@@ -22667,6 +24187,7 @@ export const examples: Record<string, ComponentType> = {
   "balance/switchboard": Ex_balance_switchboard,
   "balance/trunkcall": Ex_balance_trunkcall,
   "runway/tieline": Ex_runway_tieline,
+  "runway/wirecenter": Ex_runway_wirecenter,
   "table/airtime": Ex_table_airtime,
   "table/backhaul": Ex_table_backhaul,
   "table/busylamp": Ex_table_busylamp,
@@ -22689,6 +24210,7 @@ export const examples: Record<string, ComponentType> = {
   "table/trunkcall": Ex_table_trunkcall,
   "table/wallboard": Ex_table_wallboard,
   "table/whisper": Ex_table_whisper,
+  "table/wirecenter": Ex_table_wirecenter,
   "rate-table/tieline": Ex_rate_table_tieline,
   "list/airtime": Ex_list_airtime,
   "list/backhaul": Ex_list_backhaul,
@@ -22721,7 +24243,11 @@ export const examples: Record<string, ComponentType> = {
   "list/wallboard": Ex_list_wallboard,
   "list/wallboard-queues": Ex_list_wallboard_queues,
   "list/whisper": Ex_list_whisper,
+  "list/wirecenter": Ex_list_wirecenter,
+  "list/wirecenter-errors": Ex_list_wirecenter_errors,
+  "list/wirecenter-limits": Ex_list_wirecenter_limits,
   "credentials/tieline": Ex_credentials_tieline,
+  "credentials/wirecenter": Ex_credentials_wirecenter,
   "payment-card/airtime": Ex_payment_card_airtime,
   "payment-card/backhaul": Ex_payment_card_backhaul,
   "payment-card/busylamp": Ex_payment_card_busylamp,
@@ -22760,6 +24286,7 @@ export const examples: Record<string, ComponentType> = {
   "chart-line/wallboard": Ex_chart_line_wallboard,
   "chart-area/tieline": Ex_chart_area_tieline,
   "series-explorer/tieline": Ex_series_explorer_tieline,
+  "series-explorer/wirecenter": Ex_series_explorer_wirecenter,
   "chart-bar/airtime": Ex_chart_bar_airtime,
   "chart-bar/backhaul": Ex_chart_bar_backhaul,
   "chart-bar/busylamp": Ex_chart_bar_busylamp,
@@ -22802,6 +24329,7 @@ export const examples: Record<string, ComponentType> = {
   "breakdown/graphite-beds": Ex_breakdown_graphite_beds,
   "breakdown/graphite-rows": Ex_breakdown_graphite_rows,
   "share-bar/tieline": Ex_share_bar_tieline,
+  "share-bar/wirecenter": Ex_share_bar_wirecenter,
   "waterfall/linen": Ex_waterfall_linen,
   "variance-bars/linen": Ex_variance_bars_linen,
   "target-dots/graphite": Ex_target_dots_graphite,
@@ -22823,6 +24351,7 @@ export const examples: Record<string, ComponentType> = {
   "chart-donut/whisper": Ex_chart_donut_whisper,
   "tally/graphite": Ex_tally_graphite,
   "tally/tieline": Ex_tally_tieline,
+  "waffle/wirecenter": Ex_waffle_wirecenter,
   "route-map/compass": Ex_route_map_compass,
   "heatmap/graphite": Ex_heatmap_graphite,
   "heatmap/partyline": Ex_heatmap_partyline,
@@ -22879,9 +24408,11 @@ export const examples: Record<string, ComponentType> = {
   "sparkline/wallboard": Ex_sparkline_wallboard,
   "sparkline/whisper": Ex_sparkline_whisper,
   "verdict/linen": Ex_verdict_linen,
+  "dialog/wirecenter": Ex_dialog_wirecenter,
   "empty-state/linen": Ex_empty_state_linen,
   "empty-state/sidetone": Ex_empty_state_sidetone,
   "notifications/linen": Ex_notifications_linen,
   "tag/tieline": Ex_tag_tieline,
+  "tag/wirecenter": Ex_tag_wirecenter,
   "tooltip/tieline": Ex_tooltip_tieline,
 }

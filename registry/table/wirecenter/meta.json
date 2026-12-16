@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "A book of rows on a white card: a frosted pill action in the corner, a rounded search field, then a sortable table with hairline rows (↑ ↓ ↕ sort marks), the name in semibold with its type under it, status as a dot and words, and a round ⋯ per row; the picked row takes a soft sage tint. On the phone the table becomes plain rows with a dot, the name, \"type · status\", the summary figure and a chevron.",
+  "useWhen": [
+    "A partner's or admin's list of projects, accounts or sites with traffic and spend",
+    "Tables that need search, sorting and a row menu"
+  ],
+  "avoidWhen": [
+    "Very wide tables with more than eight columns",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "status-dots",
+      "frosted-controls"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1093,
+    "height": 640
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

@@ -14,6 +14,10 @@ export type ListItem = {
   detail?: string
   /** A short button label for this row, e.g. "Call back" or "Fix". */
   action?: string
+  /** How much of a limit is used, 0 to 100, drawn as a thin bar under the meta. Full at 100. */
+  progress?: number
+  /** A group the item belongs to, e.g. its product. Variants that filter show "All" plus one choice per group. */
+  group?: string
 }
 
 /** One option in a row's ⋯ menu. */
@@ -35,6 +39,8 @@ export type ListProps = {
   itemMenu?: ListMenuOption[]
   /** Called with the item id and the option id when a row's menu option is picked. */
   onItemMenu?: (id: string, optionId: string) => void
+  /** Accessible name for the group filter, e.g. "Product". */
+  groupsLabel?: string
 }
 
 export const sample: ListProps = {

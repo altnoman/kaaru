@@ -1,0 +1,18 @@
+{
+  "id": "switch/wirecenter",
+  "title": "Wirecenter",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "files": [
+    {
+      "path": "switch/_contract.ts",
+      "content": "// switch props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n/** Every switch variant takes these props: one setting turned on or off right away. Controlled. */\nexport type SwitchProps = {\n  checked: boolean\n  onChange: (checked: boolean) => void\n  /** Accessible name, e.g. \"Auto top-up\". */\n  label: string\n  disabled?: boolean\n  /** The surface it sits on: \"light\" (default) on white, \"dark\" on a glass or dark card. */\n  tone?: \"light\" | \"dark\"\n}\n\nexport const sample = {\n  label: \"Auto top-up when balance falls below $50\",\n  checked: true,\n} satisfies Omit<SwitchProps, \"onChange\">\n"
+    },
+    {
+      "path": "switch/wirecenter.tsx",
+      "content": "// switch/wirecenter from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport * as stylex from \"@stylexjs/stylex\"\n\nimport type { SwitchProps } from \"./_contract\"\n\n/**\n * Wirecenter's switch: a 44 by 26 track that turns lime when on, the knob slides 18px on the sheet's\n * ease and turns ink. \"light\" on white (gray track, white knob); \"dark\" on the smoked-glass card\n * (translucent track, near-white knob that turns solid dark when on). 44px hit area.\n */\nexport function Switch({ checked, onChange, label, disabled, tone = \"light\" }: SwitchProps) {\n  const dark = tone === \"dark\"\n  return (\n    <button\n      type=\"button\"\n      role=\"switch\"\n      aria-checked={checked}\n      aria-label={label}\n      disabled={disabled}\n      onClick={() => onChange(!checked)}\n      {...stylex.props(s.hit, disabled && s.disabled)}\n    >\n      <span {...stylex.props(s.track, dark && s.trackDark, checked && s.on)}>\n        <span {...stylex.props(s.knob, dark && s.knobDark, checked && s.knobOn, checked && dark && s.knobOnDark)} />\n      </span>\n    </button>\n  )\n}\n\nconst s = stylex.create({\n  hit: {\n    appearance: \"none\",\n    borderWidth: 0,\n    backgroundColor: \"transparent\",\n    padding: 0,\n    cursor: \"pointer\",\n    minHeight: 44,\n    minWidth: 44,\n    display: \"inline-flex\",\n    alignItems: \"center\",\n    justifyContent: \"center\",\n  },\n  track: {\n    position: \"relative\",\n    width: 44,\n    height: 26,\n    borderRadius: 999,\n    backgroundColor: \"#E6EAE6\",\n    transition: \"background-color 220ms\",\n  },\n  trackDark: { backgroundColor: \"rgba(255,255,255,.14)\" },\n  on: { backgroundColor: \"#E3E65A\" },\n  knob: {\n    position: \"absolute\",\n    top: 3,\n    left: 3,\n    width: 20,\n    height: 20,\n    borderRadius: 999,\n    backgroundColor: \"#FFFFFF\",\n    transition: \"transform 220ms cubic-bezier(.32,.72,0,1)\",\n  },\n  knobDark: { backgroundColor: \"#F3F5F6\" },\n  knobOn: { transform: \"translateX(18px)\", backgroundColor: \"#10161A\" },\n  // A solid knob: the card behind it is translucent over the photo.\n  knobOnDark: { backgroundColor: \"#181E25\" },\n  disabled: { opacity: 0.45, cursor: \"default\" },\n})\n"
+    }
+  ]
+}

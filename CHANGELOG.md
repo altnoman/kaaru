@@ -34,6 +34,11 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ## Library
 
+### 2026-12-16
+
+- **Wirecenter**, 32 variants ported from the wirecenter project: a night-city first screen with smoked glass, lime and sage accents and a day mint canvas below. Shell (top bar, phone header, dock tab bar, page header), five card frames, runway, spend share bar, traffic explorer, call-quality waffle, the sheet family (drawer, add funds, dialog), key numbers, three lists (attention, limits, error codes), projects table, quick actions, credentials, and the parts inside them: button, icon button, switch, three tab styles, menu, tag and figure.
+- New categories: figures (one big number with a small unit) and waffles (one total as a field of dots). Dialogs return with their first real variant. 18 contracts gain optional props for what the source draws.
+
 ### 2026-12-15
 
 - Payment cards in every look: 19 more (linen, graphite, switchboard, wallboard, tandem, partyline, keepalive, whisper, sidetone, ringback, patchbay, offhook, huntgroup, trunkcall, ratedeck, backhaul, pickup, airtime, compass), 26 in all. The contract gains an optional `brand` (Visa, Mastercard, Amex, Apple Pay, Google Pay, PayPal); every card draws all six in its own ink, and `network` now prints any other name.

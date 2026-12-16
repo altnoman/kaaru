@@ -1,0 +1,31 @@
+{
+  "title": "Wirecenter",
+  "description": "A segmented pill for tinted glass tiles: a dark wash with white labels, the picked segment a bright glass lens.",
+  "useWhen": [
+    "A view switch inside a colored or tinted tile over a photo"
+  ],
+  "avoidWhen": [
+    "White cards, where the white labels vanish"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "segmented",
+      "pill",
+      "glass"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 170
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

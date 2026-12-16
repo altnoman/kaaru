@@ -120,6 +120,12 @@
     "description": "Several headline numbers in one card, each with its change, what it was, and a small trend, rate or split."
   },
   {
+    "id": "figure",
+    "title": "Figures",
+    "group": "Data",
+    "description": "One big number with a small trailing unit, the readout at the head of a card."
+  },
+  {
     "id": "stat-row",
     "title": "Stat rows",
     "group": "Data",
@@ -286,6 +292,12 @@
     "title": "Tallies",
     "group": "Charts",
     "description": "One square per item, filled by status, with counts and one call to action."
+  },
+  {
+    "id": "waffle",
+    "title": "Waffles",
+    "group": "Charts",
+    "description": "One total as a field of dots, each an equal share filled by its part, with each part's share and count and a switch between cuts."
   },
   {
     "id": "route-map",

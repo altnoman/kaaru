@@ -1,0 +1,23 @@
+{
+  "title": "Wirecenter",
+  "description": "White sheet with one hairline and 28px corners, floating 12px in from the right on desktop and an iOS bottom sheet with a grabber and two detents on phones: a 24px Urbanist title, a status mark and word, an inset gray group of label and figure rows, quiet pill links, and a footer of two stretched pills, dark tint first.",
+  "useWhen": [
+    "Light dashboards where a project, alert or limit opens its details beside the page",
+    "Detail panels that are mostly label and figure facts, with a status and one or two follow-up actions",
+    "Lists of past events with a second line each, like top-up history"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Detail panels that lead with big figure tiles or a part-of-whole bar: stats and the meter are written as plain rows here",
+    "Rows that need a colored tone per figure: state is drawn by fill and outline, never color"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": ["flat", "hairline", "pill", "grouped-list", "glass"]
+  },
+  "dependencies": ["react", "@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 484, "height": 760 },
+  "source": "wirecenter",
+  "fonts": ["Urbanist", "Inter"]
+}

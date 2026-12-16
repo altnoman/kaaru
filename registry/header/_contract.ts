@@ -11,7 +11,12 @@ export type HeaderAction = {
 }
 
 /** One choice in the header's range switch, e.g. "30 days". */
-export type HeaderRange = { id: string; label: string }
+export type HeaderRange = {
+  id: string
+  label: string
+  /** A shorter label for phones, e.g. "30D". */
+  short?: string
+}
 
 export type HeaderProps = {
   title: string

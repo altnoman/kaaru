@@ -1,0 +1,33 @@
+{
+  "title": "Wirecenter",
+  "description": "State by fill and outline, never a traffic-light hue: a 10px mark with its word, a lime or gray-outline triangle before a change, and a lime key bar before a callout.",
+  "useWhen": [
+    "A status in a list or table row",
+    "The delta line under a key number",
+    "A label for the peak or today marker on a tile"
+  ],
+  "avoidWhen": [
+    "Colored pill badges"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "dot",
+      "flat",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 300
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

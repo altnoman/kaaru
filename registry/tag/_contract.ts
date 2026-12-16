@@ -10,6 +10,8 @@ export type TagProps = {
   direction?: "up" | "down"
   /** For "change": whether the move is good news, bad news or neither. Good news is marked. */
   tone?: "good" | "bad" | "neutral"
+  /** For "status": the state the mark draws. Defaults by `tone`: good is "ok", bad is "stop", neutral is "watch". */
+  status?: "ok" | "watch" | "stop" | "off"
 }
 
 export const sample = {

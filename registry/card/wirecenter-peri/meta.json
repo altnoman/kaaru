@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "Periwinkle-tinted glass tile over a night photo: lavender wash with a soft glow in the top right corner, 32px blur, no edge, 28px corners, white text.",
+  "useWhen": [
+    "Spend or money widgets on a photo first screen",
+    "Pairing with the sage tile for a two-hue first screen"
+  ],
+  "avoidWhen": [
+    "Light pages",
+    "Cards that need a visible edge on a busy backdrop"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "tinted",
+      "rounded",
+      "gradient"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 428,
+    "height": 220
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Inter",
+    "Urbanist"
+  ]
+}

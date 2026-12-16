@@ -8,7 +8,7 @@
   "files": [
     {
       "path": "switch/_contract.ts",
-      "content": "// switch props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n/** Every switch variant takes these props: one setting turned on or off right away. Controlled. */\nexport type SwitchProps = {\n  checked: boolean\n  onChange: (checked: boolean) => void\n  /** Accessible name, e.g. \"Auto top-up\". */\n  label: string\n  disabled?: boolean\n}\n\nexport const sample = {\n  label: \"Auto top-up when balance falls below $50\",\n  checked: true,\n} satisfies Omit<SwitchProps, \"onChange\">\n"
+      "content": "// switch props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n/** Every switch variant takes these props: one setting turned on or off right away. Controlled. */\nexport type SwitchProps = {\n  checked: boolean\n  onChange: (checked: boolean) => void\n  /** Accessible name, e.g. \"Auto top-up\". */\n  label: string\n  disabled?: boolean\n  /** The surface it sits on: \"light\" (default) on white, \"dark\" on a glass or dark card. */\n  tone?: \"light\" | \"dark\"\n}\n\nexport const sample = {\n  label: \"Auto top-up when balance falls below $50\",\n  checked: true,\n} satisfies Omit<SwitchProps, \"onChange\">\n"
     },
     {
       "path": "switch/tieline.tsx",

@@ -18,6 +18,12 @@ export type TabBarProps = {
   /** A round action beside the tabs, e.g. "Add funds" or "New call". Bars with no place for it ignore it. */
   action?: { label: string; icon: IconSvgElement }
   onAction?: () => void
+  /**
+   * A live pill beside the tabs for the one number that stops service, e.g. days of balance left: the
+   * number, its words, a row of `slots` dots lit up to the number, and a detail when there is room.
+   * Pressing it calls onAction.
+   */
+  status?: { value: number; label: string; slots?: number; detail?: string }
 }
 
 export const sample: TabBarProps = {

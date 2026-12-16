@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "Needs-attention rows on a white card: a status dot (filled deep sage when urgent, a lime core in a sage ring otherwise), a semibold sentence, and the one thing to do under it, led by \"Urgent ·\" for critical rows. Rows tint on hover and carry a round frosted ⋯ for snoozing or muting.",
+  "useWhen": [
+    "A short list of issues, most urgent first, each with one next step",
+    "A narrow side column of a light dashboard"
+  ],
+  "avoidWhen": [
+    "When each row needs a figure at its end: value is not drawn",
+    "Long lists that need paging"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "status-dots",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 380,
+    "height": 532
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

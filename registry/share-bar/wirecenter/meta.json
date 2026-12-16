@@ -1,0 +1,21 @@
+{
+  "title": "Wirecenter",
+  "description": "A periwinkle glass tile over a night city photo: the period's total in a big light figure with its pace on the right, one rounded rail whose length is last period's total, cut into pastel segments with a lime notch for today, a frosted two-way switch, and a key list whose rows light their segment and dim the rest.",
+  "useWhen": [
+    "Month-to-date spend split by product or by account, read against last month and today's point in the month",
+    "A column of a dark, glassy first screen over a photo or deep backdrop"
+  ],
+  "avoidWhen": [
+    "Light pages: the white text and translucent tile need a dark ground behind them",
+    "More than eight parts: the pastel hues and white steps run out and the rail segments get too thin to point at"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": ["glass", "pastel", "lime", "photo-backdrop"]
+  },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 413, "height": 560 },
+  "source": "wirecenter",
+  "fonts": ["Urbanist", "Inter"]
+}

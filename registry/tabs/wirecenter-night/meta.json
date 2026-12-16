@@ -1,0 +1,31 @@
+{
+  "title": "Wirecenter",
+  "description": "A segmented pill for panels over a night photo: a faint white tint, the picked segment a near-white pill with ink text; phones swap in short labels like 30D.",
+  "useWhen": [
+    "A date range or view switch over a dark photo or translucent panel"
+  ],
+  "avoidWhen": [
+    "Light pages, where the white tint disappears"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "segmented",
+      "pill",
+      "glass"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 170
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

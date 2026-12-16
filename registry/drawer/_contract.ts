@@ -48,6 +48,11 @@ export type DrawerProps = {
   onRowAction?: (id: string) => void
   /** A glyph on the primary button. */
   primaryActionIcon?: IconSvgElement
+  /** A status line above the rows: a mark drawn by tone and its word, e.g. "Active". */
+  status?: { label: string; tone?: DrawerRow["tone"] }
+  /** Small buttons under the rows that open related pages, e.g. "Statement". */
+  links?: { id: string; label: string; icon?: IconSvgElement }[]
+  onLink?: (id: string) => void
 }
 
 export const sample: Omit<DrawerProps, "open" | "onOpenChange"> = {

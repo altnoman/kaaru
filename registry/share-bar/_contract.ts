@@ -41,6 +41,12 @@ export type ShareBarProps = {
   onMenu?: (id: string) => void
   /** A part's row was picked, e.g. to filter the page to it. */
   onPick?: (viewId: string, label: string) => void
+  /**
+   * How far through the period the total is, for variants that draw the bar against the last period:
+   * `previous` is the last period's total (the bar's full length), `elapsed` the share of the period gone,
+   * 0 to 1, marked on the bar; `pace` and `paceNote` are the projected total and its change.
+   */
+  period?: { previous: number; previousLabel: string; elapsed: number; elapsedLabel: string; pace?: string; paceNote?: string }
 }
 
 export const sample: ShareBarProps = {

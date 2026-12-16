@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "Error codes on a white card: a frosted segmented filter by group (the picked one a dark pill), then rows that lead with what the code means, the code in mono with its group under it, and the count over its change at the end. The corner action is a text link with an up-right arrow.",
+  "useWhen": [
+    "A few codes or events worth a look, filterable by product",
+    "Rows where a count and its change close the line"
+  ],
+  "avoidWhen": [
+    "Rows without a code or a count",
+    "Status lists that need dots"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "segmented",
+      "mono"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1093,
+    "height": 490
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

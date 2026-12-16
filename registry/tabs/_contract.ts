@@ -1,5 +1,11 @@
 /** Every tabs variant takes these props. Controlled. */
-export type TabItem = { id: string; label: string; count?: number }
+export type TabItem = {
+  id: string
+  label: string
+  count?: number
+  /** A shorter label for phones, e.g. "30D" for "Last 30 days". */
+  short?: string
+}
 
 export type TabsProps = {
   items: TabItem[]
@@ -7,6 +13,8 @@ export type TabsProps = {
   onChange: (id: string) => void
   /** Accessible name for the tab list. */
   label: string
+  /** Fills its row, the items sharing the width. */
+  stretch?: boolean
 }
 
 export const sample = {

@@ -1,0 +1,37 @@
+{
+  "title": "Wirecenter",
+  "description": "Night phone dock over a photo: icon tabs in a smoked pill with one hairline and the open page in a light circle, plus a white live pill with the days left and a row of dots ramping green to orange, the rest ringed in coral.",
+  "useWhen": [
+    "Phone apps with one number that stops service, like days of balance left",
+    "Photo or dark first screens with a floating dock"
+  ],
+  "avoidWhen": [
+    "Tabs that need visible labels or badges",
+    "Light pages, or a round action button (no place for it)"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "pill",
+      "dock",
+      "ios",
+      "photo"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 192
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Inter",
+    "Urbanist"
+  ]
+}

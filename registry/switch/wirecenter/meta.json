@@ -1,0 +1,31 @@
+{
+  "title": "Wirecenter",
+  "description": "A 44 by 26 switch whose track turns lime when on, the knob sliding over and turning ink; a light form for white sheets and a dark form for smoked glass.",
+  "useWhen": [
+    "A setting that applies right away, such as auto top-up or low-balance email"
+  ],
+  "avoidWhen": [
+    "Choices that need a Save step"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "ios",
+      "pill",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 120
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

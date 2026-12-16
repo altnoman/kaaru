@@ -1,0 +1,34 @@
+{
+  "title": "Wirecenter",
+  "description": "A menu with one hairline and a blurred panel 6px under a round or pill trigger, white on white pages and smoked dark over the night photo; a white bottom sheet with a grabber, title and 56px rows on phones.",
+  "useWhen": [
+    "A scope switch in a top bar",
+    "A row's or tile's \u22ef actions"
+  ],
+  "avoidWhen": [
+    "Long lists that need search"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "hairline",
+      "sheet"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 420
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

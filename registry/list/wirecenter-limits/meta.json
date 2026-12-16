@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "Limits and states on a white card: each row a status dot (lime fine, lime core in a sage ring to watch, deep sage at the limit, gray outline off), the name, the reading, and a 4px sage meter of use that turns deep sage when full, with an info glyph at the end.",
+  "useWhen": [
+    "Account state and the limits that would stop traffic, closest first",
+    "Any list where some rows have a usage bar"
+  ],
+  "avoidWhen": [
+    "When rows need figures or buttons at their end",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "status-dots",
+      "meter"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 380,
+    "height": 676
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

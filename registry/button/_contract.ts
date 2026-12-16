@@ -23,6 +23,8 @@ export type ButtonProps = {
   hasPopup?: "menu" | "dialog"
   expanded?: boolean
   controls?: string
+  /** Fills the width of its row, e.g. the buttons in a sheet's footer. */
+  stretch?: boolean
 }
 
 export const sample = {

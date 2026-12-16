@@ -1,0 +1,19 @@
+{
+  "title": "Wirecenter",
+  "description": "A voice-note waveform on a sage glass tile over a night photo: mirrored capsules per slot on a dotted center line, white at the line fading to the series hue at the edges, a lime capsule on the busiest slot, series totals as tabs in a light display face, and a readout that follows the pointer or arrow keys.",
+  "useWhen": [
+    "Volume over time for one of a few products, picked by tabs that also show each total",
+    "Dark first screens over a photo, next to other glass panels",
+    "Readers who scrub to one day with the pointer or arrow keys"
+  ],
+  "avoidWhen": [
+    "Trimming the period: this variant draws no brush and ignores windowStart and windowEnd",
+    "More than about five series; tabs wrap to a second row on the phone",
+    "Light pages, where the white capsules and translucent tile disappear"
+  ],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["glass", "waveform", "photo"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 360 },
+  "source": "wirecenter",
+  "fonts": ["Urbanist", "Inter"]
+}

@@ -11,7 +11,12 @@ export type TopUpPreset = {
   amount: number
 }
 
-export type TopUpMethod = { id: string; label: string }
+export type TopUpMethod = {
+  id: string
+  label: string
+  /** A note under the method, e.g. "This card expires on Dec 31." */
+  note?: string
+}
 
 /** What the person chose, handed to onConfirm. */
 export type TopUpValues = {
@@ -58,6 +63,9 @@ export type TopUpProps = {
    * "inline" renders the panel in place, for previews and docs.
    */
   presentation?: "modal" | "inline"
+  /** A text button after the method's note, e.g. "Update card". */
+  methodAction?: string
+  onMethodAction?: (methodId: string) => void
 }
 
 export const sample: Omit<TopUpProps, "open" | "onOpenChange"> = {

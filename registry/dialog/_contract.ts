@@ -13,6 +13,8 @@ export type DialogProps = {
    * "inline" renders the panel in place, for previews and docs.
    */
   presentation?: "modal" | "inline"
+  /** What happens if confirmed, one line each, drawn as a list under the description. */
+  points?: string[]
 }
 
 export const sample: Omit<DialogProps, "open" | "onOpenChange"> = {

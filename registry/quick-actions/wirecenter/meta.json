@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "Round frosted buttons in a row on a white card: a 56px faint-ink circle with its glyph over a short centered label. Nine across at 1440, five per row below, and a sideways scrolling rail of 76px items on the phone. Descriptions show as the native tooltip.",
+  "useWhen": [
+    "Create shortcuts under the numbers of a light dashboard",
+    "Six to nine short, one- or two-word actions"
+  ],
+  "avoidWhen": [
+    "Actions that need their description on screen",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "round-buttons",
+      "frosted"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1093,
+    "height": 250
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Wirecenter",
+  "description": "Wirecenter's add funds sheet: a white 460px drawer with one hairline and 28px corners on desktop, an iOS bottom sheet on phones; amount chips in one row with the picked one in a dark tint, the card on file as an inset gray row with an underlined Update card, auto reload and low balance sections with lime switches, and one stretched dark pill that names the amount.",
+  "useWhen": [
+    "Prepaid wallets on light dashboards, opened from an Add funds button",
+    "Top-ups that set the auto reload rule and the low balance alert in the same place",
+    "Phone-first billing flows where a bottom sheet beats a full page"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Checkout that takes new card details: this only picks a method on file",
+    "More than four presets plus Custom, which crowd the single chip row"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": ["flat", "hairline", "pill", "grouped-list", "glass", "form"]
+  },
+  "dependencies": ["react", "@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 484, "height": 900 },
+  "source": "wirecenter",
+  "fonts": ["Urbanist", "Inter"]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Wirecenter",
+  "description": "A smoked-glass card over a night city photo: the balance in a big light figure, a dot-matrix runway with one dot column per day whose height is the projected balance, lime caps for each top-up, a lime ring for the one that fails and hollow days once the card has expired, then a frosted Add funds pill, a round history button and a lime Auto switch.",
+  "useWhen": [
+    "Prepaid wallets where the question is how many days the balance lasts and when auto top-up steps in",
+    "A narrow column of a dark, glassy first screen over a photo or deep backdrop"
+  ],
+  "avoidWhen": [
+    "Light pages: the white dots and frosted buttons disappear on a pale ground",
+    "When the low-balance alert or a footnote must show on the card: this look draws neither (`lowBalanceAlert`, `note` and `onEditAlert` are ignored)"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": ["glass", "dot-matrix", "lime", "photo-backdrop"]
+  },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 380, "height": 440 },
+  "source": "wirecenter",
+  "fonts": ["Urbanist", "Inter"]
+}

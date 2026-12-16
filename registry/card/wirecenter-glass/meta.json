@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "Smoked-glass hero card over a night photo: translucent wash with a blue haze top left and a warm haze bottom right, 32px blur, one white hairline, 28px corners.",
+  "useWhen": [
+    "The one hero widget on a photo first screen, e.g. balance or status",
+    "Dark glass layouts that want a little color in the glass"
+  ],
+  "avoidWhen": [
+    "Light pages",
+    "Grids of many equal cards (keep it to one hero)"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "hairline",
+      "rounded",
+      "gradient"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 428,
+    "height": 220
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Inter",
+    "Urbanist"
+  ]
+}

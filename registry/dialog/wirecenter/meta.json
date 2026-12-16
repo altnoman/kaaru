@@ -1,0 +1,23 @@
+{
+  "title": "Wirecenter",
+  "description": "A question asked in Wirecenter's white sheet: a 460px drawer with one hairline and 28px corners on desktop, an iOS bottom sheet with a grabber on phones, a 24px Urbanist title, the consequences as a bulleted list, and two stretched pills where the safe answer leads in the dark tint.",
+  "useWhen": [
+    "Light dashboards that already open details in a side sheet, so questions land in the same place",
+    "Risky switches whose consequences take two or three lines to spell out",
+    "Phone-first flows where a bottom sheet beats a centered modal"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Quick yes or no questions that should stay centered over the page",
+    "Destructive actions that need a red confirm: state is never drawn in color here"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": ["flat", "hairline", "pill", "sheet", "glass"]
+  },
+  "dependencies": ["react", "@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 484, "height": 760 },
+  "source": "wirecenter",
+  "fonts": ["Urbanist", "Inter"]
+}
