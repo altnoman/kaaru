@@ -43,6 +43,8 @@ type Props = {
   actions?: ReactNode
   /** Lead with a large search field and search by color instead of the page title (home). */
   hero?: boolean
+  /** Look cards; while the search names a look ("dialplan"), its card leads the results. */
+  looks?: { id: string; text: string; node: ReactNode }[]
 }
 
 const ALL = "all"
@@ -79,7 +81,7 @@ function matches(i: BrowseItem, s: State, skip?: Facet) {
 }
 
 /** Grid of live previews with Look, Type, Theme and Density filters, counts, and 2–4 per row. */
-export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFacets, grouped = false, after, actions, hero = false }: Props) {
+export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFacets, grouped = false, after, actions, hero = false, looks: lookCards = [] }: Props) {
   // The hero adds free text and color to the page's filters.
   const facets = useMemo<Facet[]>(() => (hero ? [...pageFacets, "q", "color"] : pageFacets), [hero, pageFacets])
   const [state, setState] = useState<State>(EMPTY)
@@ -122,6 +124,11 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
   }
 
   const shown = useMemo(() => items.filter((i) => matches(i, state)), [items, state])
+  // Looks whose name holds every word of the search; none while the search is empty.
+  const lookHits = useMemo(
+    () => (state.q === ALL ? [] : lookCards.filter((l) => words(state.q).every((w) => l.text.includes(w)))),
+    [lookCards, state.q],
+  )
   const active = facets.some((f) => f !== "q" && f !== "color" && state[f] !== ALL)
 
   const colorCounts = useMemo(() => {
@@ -253,6 +260,22 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
           </>
         }
       >
+        {lookHits.length > 0 ? (
+          <section aria-labelledby="look-hits" {...stylex.props(styles.section)}>
+            <h2 id="look-hits" {...stylex.props(styles.sectionTitle)}>
+              {lookHits.length === 1 ? "Look" : "Looks"}
+              <span {...stylex.props(styles.sectionCount)}>{lookHits.length}</span>
+            </h2>
+            <ul {...stylex.props(styles.grid, cols === 2 ? styles.cols2 : cols === 4 ? styles.cols4 : styles.cols3)}>
+              {lookHits.map((l) => (
+                <li key={l.id} {...stylex.props(styles.cell)}>
+                  {l.node}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         {shown.length === 0 ? (
           <div {...stylex.props(styles.empty)}>
             <p {...stylex.props(styles.emptyTitle)}>Nothing matches these filters</p>

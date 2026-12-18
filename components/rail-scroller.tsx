@@ -1,9 +1,10 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
+import { usePathname } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowDown01Icon } from "@hugeicons/core-free-icons"
+import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
 
 // Hover scroll speed, in px per second, reached after a short ease-in so it never jumps.
 const SPEED = 90
@@ -20,11 +21,26 @@ export function RailScroller({ children }: { children: ReactNode }) {
   const frame = useRef<number | null>(null)
   const [below, setBelow] = useState<string[] | null>(null)
   const [rolling, setRolling] = useState(false)
+  // Scrolled down from the top: the top edge blurs out and an up button shows.
+  const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
+
+  // Bring the current page's link into view, so the rail always shows where you are. Only the
+  // rail scrolls, never the page, and a link already in view stays put.
+  useEffect(() => {
+    const el = box.current
+    const on = el?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!el || !on) return
+    const top = on.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop
+    const inView = top >= el.scrollTop && top + on.offsetHeight <= el.scrollTop + el.clientHeight - 96
+    if (!inView) el.scrollTop = Math.max(0, top - el.clientHeight / 3)
+  }, [pathname])
 
   // Which section headings sit under the visible part; null once the end is in view.
   const measure = useCallback(() => {
     const el = box.current
     if (!el) return
+    setScrolled(el.scrollTop > 8)
     const bottom = el.scrollTop + el.clientHeight
     if (el.scrollHeight - bottom < 4) {
       setBelow(null)
@@ -93,14 +109,29 @@ export function RailScroller({ children }: { children: ReactNode }) {
     el.scrollBy({ top: el.clientHeight * 0.7, behavior: smooth ? "smooth" : "auto" })
   }
 
+  const toTop = () => {
+    const el = box.current
+    if (!el) return
+    stop()
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    el.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" })
+  }
+
   // Short enough for the 208px rail: "Charts and 2 more", "Looks below".
   const label = !below || below.length === 0 ? "More below" : below.length === 1 ? `${below[0]} below` : `${below[0]} and ${below.length - 1} more`
 
   return (
     <div {...stylex.props(styles.frame)}>
-      <div ref={box} {...stylex.props(styles.box, below && styles.fade)}>
+      <div ref={box} {...stylex.props(styles.box, below && styles.fade, scrolled && styles.fadeTop, below && scrolled && styles.fadeBoth)}>
         {children}
       </div>
+      {/* A soft blur over the top edge, strongest at the very top, gone 48px down. */}
+      <span aria-hidden {...stylex.props(styles.blur, scrolled && styles.blurOn)} />
+      {scrolled && (
+        <button type="button" onClick={toTop} aria-label="Scroll the list back to the top" {...stylex.props(styles.up)}>
+          <HugeiconsIcon icon={ArrowUp01Icon} size={16} strokeWidth={1.6} />
+        </button>
+      )}
       {below && (
         <button
           type="button"
@@ -151,6 +182,45 @@ const styles = stylex.create({
   // The list fades out under the hint instead of being cut by its edge.
   fade: {
     maskImage: "linear-gradient(to bottom, #000 calc(100% - 96px), transparent calc(100% - 16px))",
+  },
+  fadeTop: {
+    maskImage: "linear-gradient(to bottom, transparent 0, #000 40px)",
+  },
+  fadeBoth: {
+    maskImage: "linear-gradient(to bottom, transparent 0, #000 40px, #000 calc(100% - 96px), transparent calc(100% - 16px))",
+  },
+  blur: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 48,
+    pointerEvents: "none",
+    backdropFilter: "blur(6px)",
+    maskImage: "linear-gradient(to bottom, #000 0, transparent 100%)",
+    opacity: 0,
+    transitionProperty: "opacity",
+    transitionDuration: "160ms",
+  },
+  blurOn: { opacity: 1 },
+  up: {
+    position: "absolute",
+    top: 4,
+    right: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: 32,
+    height: 32,
+    padding: 0,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-tint)" },
+    color: { default: "var(--k-muted)", ":hover": "var(--k-text)" },
+    cursor: "pointer",
+    transitionProperty: "background-color, color",
+    transitionDuration: "120ms",
+    ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
   },
   hint: {
     position: "absolute",

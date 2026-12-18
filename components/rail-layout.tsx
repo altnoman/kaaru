@@ -33,6 +33,7 @@ export function RailLayout({ rail, toolbar, toolbarEnd, children }: Props) {
   const [stuck, setStuck] = useState(false)
   const marker = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLDivElement>(null)
+  const side = useRef<HTMLElement>(null)
   const pathname = usePathname()
   useEffect(() => setOpen(false), [pathname])
 
@@ -49,6 +50,10 @@ export function RailLayout({ rail, toolbar, toolbarEnd, children }: Props) {
     const check = () => {
       const offset = parseFloat(getComputedStyle(tb).top) || 0
       setStuck(el.getBoundingClientRect().top + gap < offset - 0.5)
+      // The rail ends at the bottom of the screen wherever it starts, so its "more below" hint is
+      // on screen before the page is scrolled too, not only once the rail is pinned at 92px.
+      const rail = side.current
+      if (rail && rail.offsetParent) rail.style.maxHeight = `${Math.max(160, window.innerHeight - Math.max(92, rail.getBoundingClientRect().top) - 20)}px`
       // Where the pinned row ends, plus 8px of air, so a card that takes keyboard focus scrolls
       // clear of the row (globals.css turns it into scroll-margin under [data-rail-content]).
       document.documentElement.style.setProperty("--k-sticky", `${Math.round(offset + tb.offsetHeight + 8)}px`)
@@ -66,7 +71,7 @@ export function RailLayout({ rail, toolbar, toolbarEnd, children }: Props) {
 
   return (
     <div {...stylex.props(styles.body)}>
-      <aside data-pinned="rail" {...stylex.props(styles.rail)}>
+      <aside ref={side} data-pinned="rail" {...stylex.props(styles.rail)}>
         <RailScroller>{rail}</RailScroller>
       </aside>
       <div data-rail-content="" {...stylex.props(styles.content)}>
