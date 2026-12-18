@@ -1,5 +1,10 @@
 import type { NextConfig } from "next"
 
+// One tab icon per environment, so localhost and preview tabs never pass for the live site.
+// VERCEL_ENV is set on every Vercel build; off Vercel only `next dev` counts as development,
+// so anything ambiguous gets the production icon.
+const env = process.env.VERCEL_ENV ?? (process.env.NODE_ENV === "development" ? "development" : "production")
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
@@ -13,6 +18,16 @@ const nextConfig: NextConfig = {
   // has no dot in the last part, so the .json files themselves never match.
   async redirects() {
     return [{ source: "/r/:category([^./]+)/:variant([^./]+)", destination: "/r/:category/:variant.json", permanent: false }]
+  },
+  // The tab shows app/icon.svg. Outside production it is swapped for public/icon.<env>.svg.
+  // It must be beforeFiles: afterFiles rewrites run after files are served and never fire here.
+  async rewrites() {
+    if (env === "production") return []
+    return {
+      beforeFiles: [{ source: "/icon.svg", destination: `/icon.${env}.svg` }],
+      afterFiles: [],
+      fallback: [],
+    }
   },
 }
 
