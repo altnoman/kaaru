@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- Image search reads what the picture shows. It names the part and puts that name in the search bar as text you can edit, then lists the closest look-alikes first. A full screenshot is split into its parts ("Found in your image: Sidebar · Gauge · Table"), and tapping one shows its matches. This runs in the browser with a small image model that loads once per device. When unsure, it says so and falls back to the closest looks across every part.
 - Image search chip shows only the picture in its frame, no label; hovering or focusing it dims the picture and shows a ✕ to remove it (always shown on touch screens).
 - A new search, color, image or filter shows its results from the first one: scrolled down the old list, the page jumps back so the first match sits right under the pinned filter row.
 - Collection sheet: the folder pills soften into a progressive blur at whichever edge has more to scroll to.

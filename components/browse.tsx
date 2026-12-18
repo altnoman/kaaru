@@ -5,9 +5,11 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
-import { IMAGE, matchesColor, SWATCHES } from "@/lib/colors"
+import { IMAGE, isImage, matchesColor, SWATCHES } from "@/lib/colors"
+import { onModelProgress, readVisual, setPartTitles, type Reading } from "@/lib/visual-search"
+import { singular } from "@/lib/visual-shared.mjs"
 import { ColumnToggle, FilterPills, FilterSelect, type Option, type OptionGroup } from "./filters"
-import { HeroSearch } from "./hero-search"
+import { HeroSearch, type ImageRead } from "./hero-search"
 import { NoResults } from "./no-results"
 import { PageHead } from "./page-head"
 import { RailLayout } from "./rail-layout"
@@ -50,6 +52,8 @@ type Props = {
   looks?: { id: string; text: string; node: ReactNode }[]
 }
 
+type Visual = { status: "reading" | "done" | "failed"; reading?: Reading; pick: number; progress: number | null }
+
 const ALL = "all"
 const EMPTY: State = { look: ALL, type: ALL, theme: ALL, density: ALL, color: ALL, q: ALL }
 const PAGE = 36
@@ -70,8 +74,33 @@ const words = (q: string) =>
     .filter(Boolean)
     .map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w))
 
+// Part names in a search ("dark sidebars", "kpi tile", "top bar") narrow to that part, rather than
+// matching the words anywhere in a description. Longest phrases first: "payment card" before "card".
+let partPhrases: { re: RegExp; id: string }[] = []
+function learnParts(items: BrowseItem[]) {
+  if (partPhrases.length) return
+  const seen = new Map<string, string>()
+  for (const i of items) {
+    const title = i.categoryTitle.toLowerCase()
+    for (const ph of [title, singular(title), i.category.replace(/-/g, " ")]) if (!seen.has(ph)) seen.set(ph, i.category)
+  }
+  const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  partPhrases = [...seen]
+    .sort((a, b) => b[0].length - a[0].length)
+    .map(([ph, id]) => ({ re: new RegExp(`(^|\\s)${esc(ph)}s?(?=\\s|$)`), id }))
+}
+function readQuery(q: string) {
+  const text = q.toLowerCase()
+  for (const { re, id } of partPhrases) if (re.test(text)) return { part: id, rest: text.replace(re, " ") }
+  return { part: null, rest: text }
+}
+
 function matches(i: BrowseItem, s: State, skip?: Facet) {
-  if (skip !== "q" && s.q !== ALL && !words(s.q).every((w) => i.text.includes(w))) return false
+  if (skip !== "q" && s.q !== ALL) {
+    const { part, rest } = readQuery(s.q)
+    if (part && i.category !== part) return false
+    if (!words(rest).every((w) => i.text.includes(w))) return false
+  }
   if (skip !== "color" && s.color !== ALL && !matchesColor(i.accents, s.color)) return false
   if (skip !== "look" && s.look !== ALL && i.family !== s.look) return false
   if (skip !== "type" && s.type !== ALL) {
@@ -148,7 +177,79 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
     } catch {}
   }
 
-  const shown = useMemo(() => items.filter((i) => matches(i, state)), [items, state])
+  learnParts(items)
+  useEffect(() => setPartTitles(Object.fromEntries(items.map((i) => [i.category, i.categoryTitle]))), [items])
+
+  // Image search, read closely: the parts the picture shows and every component's likeness to it.
+  // While it reads, the image's colors filter; once read, likeness orders the results instead.
+  const [visual, setVisual] = useState<Visual | null>(null)
+  const readToken = useRef(0)
+  // The words image search put in the field, so they can be replaced or cleared, but never what
+  // the person typed themselves.
+  const autoQ = useRef<string | null>(null)
+  const setAutoQuery = useCallback((name: string | null) => {
+    // Read the last auto text now: React runs the updater later, after it has changed.
+    const before = autoQ.current
+    setState((st) => {
+      const mine = st.q !== ALL && st.q !== before
+      return mine ? st : { ...st, q: name ?? ALL }
+    })
+    autoQ.current = name
+    setLimit(PAGE)
+  }, [])
+  useEffect(() => onModelProgress((share) => setVisual((v) => (v?.status === "reading" ? { ...v, progress: share } : v))), [])
+  // The image chip removed: its reading and its words go too.
+  useEffect(() => {
+    if (isImage(state.color)) return
+    readToken.current++
+    setVisual(null)
+    if (autoQ.current) setAutoQuery(null)
+  }, [state.color, setAutoQuery])
+
+  const readImageClosely = ({ colors, theme, img }: ImageRead) => {
+    const color = `${IMAGE}${colors.join(",")}`
+    // Light or dark only narrows when something is left; otherwise the colors decide alone.
+    const kept = items.some((i) => matches(i, { ...state, color, theme }))
+    setState((st) => ({ ...st, color, theme: kept ? theme : ALL }))
+    setLimit(PAGE)
+    // A first guess from the shape alone, while the model reads: a tall strip is a sidebar, a
+    // long thin one a top bar.
+    const ratio = img.naturalHeight / Math.max(1, img.naturalWidth)
+    setAutoQuery(ratio > 2.4 ? "sidebar" : ratio < 0.16 ? "top bar" : null)
+    const token = ++readToken.current
+    setVisual({ status: "reading", pick: 0, progress: null })
+    readVisual(img)
+      .then((reading) => {
+        if (token !== readToken.current) return
+        setVisual({ status: "done", reading, pick: 0, progress: null })
+        setAutoQuery(reading.found[0]?.name ?? null)
+      })
+      .catch(() => {
+        if (token !== readToken.current) return
+        setVisual({ status: "failed", pick: 0, progress: null })
+      })
+  }
+
+  const pickFound = (k: number) => {
+    const f = visual?.reading?.found[k]
+    if (!f) return
+    setVisual((v) => (v ? { ...v, pick: k } : v))
+    setAutoQuery(f.name)
+  }
+
+  // Likeness to the picked part of the image (or the whole image), once read.
+  const likeness =
+    visual?.status === "done" && visual.reading && isImage(state.color)
+      ? (visual.reading.found[visual.pick]?.scores ?? visual.reading.scores)
+      : null
+  // With likeness known, the image's colors stop filtering: likeness already weighs them.
+  const eff = useMemo(() => (likeness ? { ...state, color: ALL } : state), [likeness, state])
+
+  const shown = useMemo(() => {
+    const list = items.filter((i) => matches(i, eff))
+    if (likeness) list.sort((a, b) => (likeness.get(b.id) ?? 0) - (likeness.get(a.id) ?? 0))
+    return list
+  }, [items, eff, likeness])
   // Looks whose name holds every word of the search; none while the search is empty.
   const lookHits = useMemo(
     () => (state.q === ALL ? [] : lookCards.filter((l) => words(state.q).every((w) => l.text.includes(w)))),
@@ -167,8 +268,8 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
   // Counts for each facet respect every other active filter, so a number always means
   // "this many if you pick it".
   const count = useCallback(
-    (facet: Facet, test: (i: BrowseItem) => boolean) => items.filter((i) => matches(i, state, facet) && test(i)).length,
-    [items, state],
+    (facet: Facet, test: (i: BrowseItem) => boolean) => items.filter((i) => matches(i, eff, facet) && test(i)).length,
+    [items, eff],
   )
 
   const looks: Option[] = useMemo(() => {
@@ -272,13 +373,7 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
           onColor={(c) => update("color", c)}
           colorCounts={colorCounts}
           countColor={(c) => items.filter((i) => matches(i, state, "color") && matchesColor(i.accents, c)).length}
-          onImage={({ colors, theme }) => {
-            const color = `${IMAGE}${colors.join(",")}`
-            // Light or dark only narrows when something is left; otherwise the colors decide alone.
-            const kept = items.some((i) => matches(i, { ...state, color, theme }))
-            setState((st) => ({ ...st, color, theme: kept ? theme : ALL }))
-            setLimit(PAGE)
-          }}
+          onImage={readImageClosely}
         />
       ) : (
       <PageHead
@@ -305,6 +400,7 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
         }
       >
         <div ref={resultsTop} aria-hidden data-results-top="" {...stylex.props(styles.resultsTop)} />
+        {visual && isImage(state.color) ? <VisualStatus visual={visual} onPick={pickFound} /> : null}
         {lookHits.length > 0 ? (
           <section aria-labelledby="look-hits" {...stylex.props(styles.section)}>
             <h2 id="look-hits" {...stylex.props(styles.sectionTitle)}>
@@ -362,7 +458,92 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
   )
 }
 
+/**
+ * What image search is doing, above the results: reading (with the one-time model download), the
+ * parts found in a whole screen to pick from, or why it fell back to colors.
+ */
+function VisualStatus({ visual, onPick }: { visual: Visual; onPick: (k: number) => void }) {
+  const found = visual.reading?.found ?? []
+  if (visual.status === "reading") {
+    const pct = visual.progress != null && visual.progress < 1 ? Math.round(visual.progress * 100) : null
+    return (
+      <div role="status" {...stylex.props(styles.visual)}>
+        <span {...stylex.props(styles.visualText)}>
+          {pct != null ? `Getting image search ready, ${pct}%. This happens once on this device.` : "Reading your image…"}
+        </span>
+        <span aria-hidden {...stylex.props(styles.visualTrack)}>
+          <span {...stylex.props(pct != null ? styles.visualFill(pct) : styles.visualSweep)} />
+        </span>
+      </div>
+    )
+  }
+  if (visual.status === "failed") {
+    return (
+      <p role="status" {...stylex.props(styles.visual, styles.visualText)}>
+        The image couldn&apos;t be read closely here, so these match its colors.
+      </p>
+    )
+  }
+  if (visual.reading?.screen && found.length > 1) {
+    return (
+      <div role="group" aria-label="Parts found in your image" {...stylex.props(styles.visual)}>
+        <span {...stylex.props(styles.visualText)}>Found in your image</span>
+        <span {...stylex.props(styles.foundPills)}>
+          {found.map((f, k) => (
+            <button key={f.part} type="button" aria-pressed={k === visual.pick} onClick={() => onPick(k)} {...stylex.props(styles.foundPill, k === visual.pick && styles.foundPillOn)}>
+              {cap(f.name)}
+            </button>
+          ))}
+        </span>
+      </div>
+    )
+  }
+  if (!found.length) {
+    return (
+      <p role="status" {...stylex.props(styles.visual, styles.visualText)}>
+        Not sure which part this is, so these are the closest looks across every part.
+      </p>
+    )
+  }
+  return null
+}
+
+const sweep = stylex.keyframes({
+  from: { transform: "translateX(-100%)" },
+  to: { transform: "translateX(250%)" },
+})
+
 const styles = stylex.create({
+  visual: { display: "flex", alignItems: "center", flexWrap: "wrap", gap: "8px 12px", margin: 0, marginBottom: 16 },
+  visualText: { fontSize: 14, color: "var(--k-muted)" },
+  visualTrack: { position: "relative", width: 120, height: 4, borderRadius: 999, overflow: "hidden", backgroundColor: "var(--k-fill)" },
+  visualFill: (pct: number) => ({ position: "absolute", inset: 0, width: `${pct}%`, borderRadius: 999, backgroundColor: "var(--k-text)" }),
+  visualSweep: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    width: "40%",
+    borderRadius: 999,
+    backgroundColor: "var(--k-text)",
+    animationName: { default: sweep, "@media (prefers-reduced-motion: reduce)": "none" },
+    animationDuration: "1.1s",
+    animationIterationCount: "infinite",
+    animationTimingFunction: "ease-in-out",
+  },
+  foundPills: { display: "flex", flexWrap: "wrap", gap: 6 },
+  foundPill: {
+    height: 32,
+    paddingInline: 14,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" },
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 14,
+    cursor: "pointer",
+    ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
+  },
+  foundPillOn: { backgroundColor: { default: "var(--k-text)", ":hover": "var(--k-text)" }, color: "var(--k-canvas)" },
   showing: {
     margin: 0,
     fontSize: 13,

@@ -6,6 +6,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon, ImageUpload01Icon, ScanImageIcon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
+import { warmUp } from "@/lib/visual-search"
 import { hexToHsv, hsvToHex, imageColors, isHex, isImage, readImage, SWATCHES } from "@/lib/colors"
 import { setDocked, useDockSlot } from "@/lib/hero-dock"
 
@@ -27,11 +28,13 @@ type Shared = {
   colorCounts: Record<string, number>
   /** The same count for any #rrggbb, for the free color picker. */
   countColor: (c: string) => number
-  /** An image was read: search its main color (null: mostly gray) and its light or dark. */
-  onImage: (r: { colors: string[]; theme: "light" | "dark" }) => void
+  /** An image was read: its main colors and light or dark at once, and the picture for a closer read. */
+  onImage: (r: ImageRead) => void
 }
 
 type Props = Shared & { title: string; subtitle: string }
+
+export type ImageRead = { colors: string[]; theme: "light" | "dark"; img: HTMLImageElement }
 
 // A band of light crosses the example word from its start to its end.
 const sweep = stylex.keyframes({
@@ -620,7 +623,9 @@ function useThumb() {
   return { thumb, name }
 }
 
-function ImagePanel({ onImage }: { onImage: (r: { colors: string[]; theme: "light" | "dark" }) => void }) {
+function ImagePanel({ onImage }: { onImage: (r: ImageRead) => void }) {
+  // The image model starts loading as soon as the panel opens, so it is often ready by the drop.
+  useEffect(() => warmUp(), [])
   const [over, setOver] = useState(false)
   const [error, setError] = useState("")
   const file = useRef<HTMLInputElement>(null)
@@ -640,7 +645,7 @@ function ImagePanel({ onImage }: { onImage: (r: { colors: string[]; theme: "ligh
         sessionStorage.setItem(NAME_KEY, nameOf(f))
       } catch {}
       window.dispatchEvent(new Event(THUMB_KEY))
-      onImage(read)
+      onImage({ colors: read.colors, theme: read.theme, img })
       URL.revokeObjectURL(url)
     }
     img.onerror = () => {
@@ -684,7 +689,7 @@ function ImagePanel({ onImage }: { onImage: (r: { colors: string[]; theme: "ligh
           choose a file
         </button>
       </p>
-      <p {...stylex.props(styles.dropNote)}>Matches up to three of its main colors, and whether it is light or dark.</p>
+      <p {...stylex.props(styles.dropNote)}>Names the part it shows and finds look-alikes. A full screen is split into its parts.</p>
       {error ? (
         <p role="alert" {...stylex.props(styles.dropError)}>
           {error}
