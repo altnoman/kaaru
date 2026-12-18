@@ -255,7 +255,7 @@ function Controls({
   const popId = useId()
   const inputId = useId()
   const swatch = SWATCHES.find((s) => s.id === color)
-  const thumb = useThumb()
+  const { thumb, name: imageName } = useThumb()
   const image = isImage(color)
   const chosen = swatch
     ? { label: swatch.label, hex: swatch.hex }
@@ -315,7 +315,10 @@ function Controls({
             {image ? (
               <>
                 {thumb ? <img src={thumb} alt="" {...stylex.props(styles.chipThumb)} /> : null}
-                <span {...stylex.props(dock && styles.chipLabelDock)}>Image</span>
+                {/* The image's own name, so it's clear which picture the results came from. */}
+                <span title={imageName || undefined} {...stylex.props(styles.chipName, dock && styles.chipLabelDock)}>
+                  {imageName || "Image"}
+                </span>
                 {imageColors(color).map((c) => (
                   <span key={c} {...stylex.props(styles.chipDot, styles.chipDotSmall)} style={{ backgroundColor: c }} />
                 ))}
@@ -326,7 +329,7 @@ function Controls({
                 <span {...stylex.props(dock && styles.chipLabelDock)}>{chosen.label}</span>
               </>
             )}
-            <button type="button" onClick={() => onColor("all")} aria-label={`Remove ${chosen.label}`} data-tip={image ? "Remove image" : "Remove color"} {...stylex.props(styles.chipX)}>
+            <button type="button" onClick={() => onColor("all")} aria-label={`Remove ${image ? imageName || "image" : chosen.label}`} data-tip={image ? "Remove image" : "Remove color"} {...stylex.props(styles.chipX)}>
               <HugeiconsIcon icon={Cancel01Icon} size={13} strokeWidth={1.8} />
             </button>
           </span>
@@ -580,20 +583,33 @@ function DropArt() {
 /** Drop, paste or choose an image; its main color and light or dark become the filters. */
 const THUMB_KEY = "kaaru:image"
 
-/** The last searched image's thumbnail, kept for this tab. */
+const NAME_KEY = "kaaru:image-name"
+
+/**
+ * A readable name for the searched image, shown in the search bar: the file's own name without
+ * its extension, or "Pasted image" for a paste or a generic name like "image.png".
+ */
+function nameOf(f: File) {
+  const stem = f.name.replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").trim()
+  return !stem || /^(image|blob|untitled|clipboard)$/i.test(stem) ? "Pasted image" : stem
+}
+
+/** The last searched image's thumbnail and name, kept for this tab. */
 function useThumb() {
   const [thumb, setThumb] = useState("")
+  const [name, setName] = useState("")
   useEffect(() => {
     const load = () => {
       try {
         setThumb(sessionStorage.getItem(THUMB_KEY) ?? "")
+        setName(sessionStorage.getItem(NAME_KEY) ?? "")
       } catch {}
     }
     load()
     window.addEventListener(THUMB_KEY, load)
     return () => window.removeEventListener(THUMB_KEY, load)
   }, [])
-  return thumb
+  return { thumb, name }
 }
 
 function ImagePanel({ onImage }: { onImage: (r: { colors: string[]; theme: "light" | "dark" }) => void }) {
@@ -613,6 +629,7 @@ function ImagePanel({ onImage }: { onImage: (r: { colors: string[]; theme: "ligh
       // The chip shows the picture; it lives for the tab, not in the link.
       try {
         sessionStorage.setItem(THUMB_KEY, read.thumb)
+        sessionStorage.setItem(NAME_KEY, nameOf(f))
       } catch {}
       window.dispatchEvent(new Event(THUMB_KEY))
       onImage(read)
@@ -671,6 +688,8 @@ function ImagePanel({ onImage }: { onImage: (r: { colors: string[]; theme: "ligh
 }
 
 const styles = stylex.create({
+  // One line; a long file name ends in an ellipsis instead of pushing the field away.
+  chipName: { display: "inline-block", maxWidth: { default: 180, [PHONE]: 110 }, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   hero: {
     display: "flex",
     flexDirection: "column",
@@ -802,7 +821,7 @@ const styles = stylex.create({
   },
   chipDock: { height: 26, fontSize: 12 },
   // In the bar the color's dot says enough; the name returns on wider screens.
-  chipLabelDock: { display: { default: "inline", [COMPACT]: "none" } },
+  chipLabelDock: { display: { default: "inline-block", [COMPACT]: "none" } },
   chipDot: { width: 12, height: 12, borderRadius: 999 },
   chipDotSmall: { width: 8, height: 8, marginLeft: -2 },
   chipThumb: { display: "block", width: 22, height: 22, borderRadius: 6, objectFit: "cover", marginLeft: -4 },

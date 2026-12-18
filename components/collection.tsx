@@ -211,9 +211,15 @@ export function Collection() {
         <NameField label="New folder name" onDone={makeFolder} />
       </span>
     ) : (
-      <button type="button" onClick={() => setNaming("new")} {...stylex.props(styles.pill, styles.pillNew)}>
+      <button
+        type="button"
+        onClick={() => setNaming("new")}
+        aria-label="New folder"
+        data-tip="New folder"
+        {...stylex.props(styles.pill, styles.pillNew)}
+      >
         <HugeiconsIcon icon={Add01Icon} size={14} strokeWidth={2} />
-        New folder
+        <span {...stylex.props(styles.notPhone)}>New folder</span>
       </button>
     )
 
@@ -245,6 +251,8 @@ export function Collection() {
             {/* Folders: one row of pills, the open one tinted. */}
             {/* Folders: a row of pills while there are a few; past that, one searchable list. */}
             {folders.length <= FEW ? (
+              // The folder pills scroll; New folder stays pinned at the end so it's never pushed off.
+              <div {...stylex.props(styles.pillRow)}>
               <div role="tablist" aria-label="Folders" {...stylex.props(styles.pills)}>
                 <button type="button" role="tab" aria-selected={!folder} onClick={() => show("all")} {...stylex.props(styles.pill, !folder && styles.pillOn)}>
                   All saved
@@ -267,7 +275,8 @@ export function Collection() {
                     </button>
                   )
                 })}
-                {newFolderControl}
+              </div>
+              {newFolderControl}
               </div>
             ) : (
               <div {...stylex.props(styles.pickerRow)}>
@@ -483,8 +492,12 @@ const styles = stylex.create({
   emptyText: { margin: 0, fontSize: 14, lineHeight: "20px", color: "var(--k-muted)", textWrap: "pretty" },
   // Fills the sheet: folders, command and footer stay put; only the list scrolls.
   body: { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column", gap: 14, paddingInline: 8, paddingTop: 2 },
+  pillRow: { flexShrink: 0, display: "flex", alignItems: "center", gap: 6, minWidth: 0 },
   pills: {
-    flexShrink: 0,
+    flex: "1 1 auto",
+    minWidth: 0,
+    // Fades out at the right edge so a cut-off pill reads as "more this way".
+    maskImage: "linear-gradient(to right, #000 calc(100% - 24px), transparent)",
     display: "flex",
     gap: 6,
     overflowX: "auto",
@@ -516,6 +529,9 @@ const styles = stylex.create({
     backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
     borderWidth: 1,
     borderStyle: "dashed",
+    paddingInline: { default: 14, [PHONE]: 0 },
+    width: { default: "auto", [PHONE]: 34 },
+    justifyContent: "center",
     borderColor: "var(--k-line-strong)",
     color: "var(--k-muted)",
   },
