@@ -10,6 +10,7 @@ import { toast } from "@/components/toast"
 import { saveAvatar, setProfile, updateName, usernameFree } from "@/lib/actions/account"
 import { refreshAccount, type Me } from "@/lib/account"
 import { normalizeAvatar, type AvatarSpec } from "@/lib/avatar"
+import { joinedDate } from "@/lib/joined"
 import { Button, Field, FormError } from "./form"
 import { MeAvatar } from "./me-avatar"
 import { Row, Section, SmallButton, Switch } from "./settings-ui"
@@ -83,6 +84,14 @@ export function ProfileSection({ me }: { me: Me }) {
           </div>
         </div>
       </Sheet>
+      <Row
+        title="Joined"
+        value={
+          <>
+            <time dateTime={new Date(me.createdAt).toISOString()}>{joinedDate(me.createdAt)}</time>. Always shown on your public profile.
+          </>
+        }
+      />
     </Section>
   )
 }
@@ -144,7 +153,7 @@ export function PublicSection({ me }: { me: Me }) {
           ) : null}
         </div>
       </form>
-      <Row title="Shown on the profile" value="Avatar, name, username, and your GitHub requests and submissions to Kaaru. Never your email, phone, saved parts or activity." />
+      <Row title="Shown on the profile" value="Avatar, name, username, the date you joined, and your GitHub requests and submissions to Kaaru. Never your email, phone, saved parts or activity." />
     </Section>
   )
 }

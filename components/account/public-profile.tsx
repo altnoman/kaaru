@@ -5,13 +5,13 @@ import { ArrowUpRight01Icon, GithubIcon } from "@hugeicons/core-free-icons"
 import { Avatar } from "@/components/avatar"
 import { GlassArt } from "@/components/glass-art"
 import type { AvatarSpec } from "@/lib/avatar"
+import { joinedDate } from "@/lib/joined"
 import type { Contribution } from "@/lib/server/github"
 
 const PHONE = "@media (max-width: 639px)"
 
 type Props = { name: string; username: string; avatar: AvatarSpec; joined: number; github: string | null; items: Contribution[] | null }
 
-const month = (t: number | string) => new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(new Date(t))
 const day = (t: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(new Date(t))
 const STATE: Record<Contribution["state"], string> = { open: "Open", closed: "Closed", merged: "Merged" }
 
@@ -26,7 +26,7 @@ export function PublicProfile({ name, username, avatar, joined, github, items }:
         <div {...stylex.props(st.who)}>
           <h1 {...stylex.props(st.name)}>{name}</h1>
           <p {...stylex.props(st.meta)}>
-            @{username} · Joined {month(joined)}
+            @{username} · Joined <time dateTime={new Date(joined).toISOString()}>{joinedDate(joined)}</time>
           </p>
           {github ? (
             <a href={`https://github.com/${github}`} rel="noopener" target="_blank" data-sound="link" {...stylex.props(st.gh)}>

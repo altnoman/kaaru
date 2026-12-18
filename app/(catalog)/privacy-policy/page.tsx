@@ -56,8 +56,8 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Public profiles">
         <P>
-          Profiles are private until you make yours public. A public profile shows your avatar, name, username, the month you joined, and, if
-          you linked GitHub, your GitHub username and the components you requested or submitted. Never your email, phone, saves or activity.
+          Profiles are private until you make yours public. A public profile shows your avatar, name, username, the date you joined (always
+          shown, since it can't be changed), and, if you linked GitHub, your GitHub username and the components you requested or submitted. Never your email, phone, saves or activity.
         </P>
       </LegalSection>
 
