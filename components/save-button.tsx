@@ -29,6 +29,10 @@ export function SaveButton({ id, name, variant = "tile" }: Props) {
         e.stopPropagation()
         // Saving lives in an account: signed out, it asks to sign in and saves the part after.
         if (accountNow() === undefined) await refreshAccount()
+        if (accountNow() === undefined) {
+          toast("Couldn't reach Kaaru to save that. Check your connection and try again.", "error", undefined, "save-offline")
+          return
+        }
         if (!accountNow()) {
           try {
             sessionStorage.setItem(PENDING_SAVE, JSON.stringify({ id, name }))

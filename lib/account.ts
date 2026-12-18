@@ -36,16 +36,29 @@ let loading: Promise<void> | null = null
 const listeners = new Set<() => void>()
 const emit = () => listeners.forEach((l) => l())
 
-/** Asks the server who is signed in. Called once on load and again after any change. */
-export function refreshAccount() {
-  loading = fetch("/api/me", { cache: "no-store", credentials: "same-origin" })
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null)
-    .then((me: Me | null) => {
-      state = me
+/**
+ * Asks the server who is signed in. Called once on load and again after any change. Only a real
+ * answer counts: a server error or a dropped connection keeps what we knew (or "not known yet")
+ * and tries again, so a blip never reads as signed out.
+ */
+export function refreshAccount(): Promise<void> {
+  const ask = async (attempt: number): Promise<void> => {
+    try {
+      const r = await fetch("/api/me", { cache: "no-store", credentials: "same-origin" })
+      if (!r.ok) throw new Error(String(r.status))
+      state = (await r.json()) as Me | null
       emit()
-    })
-  return loading
+    } catch {
+      if (attempt >= 4) return
+      await new Promise((done) => setTimeout(done, 800 * 2 ** attempt))
+      return ask(attempt + 1)
+    }
+  }
+  const run: Promise<void> = ask(0).finally(() => {
+    if (loading === run) loading = null
+  })
+  loading = run
+  return run
 }
 
 function subscribe(l: () => void) {
