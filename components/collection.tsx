@@ -22,6 +22,7 @@ import { CopyButton } from "./copy-button"
 import { FolderChecklist } from "./folder-checklist"
 import { Listbox } from "./listbox"
 import { Sheet } from "./sheet"
+import { confirmAction } from "./confirm"
 import { toast } from "./toast"
 
 const PHONE = "@media (max-width: 639px)"
@@ -162,7 +163,6 @@ export function Collection() {
   const [view, setView] = useState("all")
   const [pick, setPick] = useState<string | null>(null)
   const [naming, setNaming] = useState<null | "new" | "new-pick" | "rename">(null)
-  const [confirming, setConfirming] = useState(false)
   const info = useInfo(open && ids.length > 0)
   const pathname = usePathname()
   useEffect(() => setOpen(false), [pathname])
@@ -173,7 +173,6 @@ export function Collection() {
       const want = (e as CustomEvent<{ pick?: string }>).detail?.pick ?? null
       setView("all")
       setNaming(null)
-      setConfirming(false)
       setPick(want)
       setOpen(true)
     }
@@ -195,7 +194,6 @@ export function Collection() {
     setView(next)
     setNaming(null)
     setPick(null)
-    setConfirming(false)
   }
   const makeFolder = (name: string | null) => {
     const fromPick = naming === "new-pick" && pick
@@ -418,29 +416,23 @@ export function Collection() {
 
             {/* The way to the full page, and the one destructive action behind a yes. */}
             <div {...stylex.props(styles.footer)}>
-              {confirming ? (
-                <span {...stylex.props(styles.confirm)}>
-                  <span {...stylex.props(styles.folderNote)}>Remove all {ids.length} saved?</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      clear()
-                      setConfirming(false)
-                      toast("Cleared your collection")
-                    }}
-                    {...stylex.props(styles.textButton, styles.textStrong)}
-                  >
-                    Remove all
-                  </button>
-                  <button type="button" onClick={() => setConfirming(false)} {...stylex.props(styles.textButton)}>
-                    Keep
-                  </button>
-                </span>
-              ) : (
-                <button type="button" onClick={() => setConfirming(true)} {...stylex.props(styles.textButton)}>
-                  Clear all
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={async () => {
+                  const yes = await confirmAction({
+                    title: `Remove all ${ids.length} saved ${ids.length === 1 ? "part" : "parts"}?`,
+                    body: "They come out of every folder too, and your folders stay. This can't be undone.",
+                    confirm: "Remove all",
+                    cancel: "Keep them",
+                  })
+                  if (!yes) return
+                  clear()
+                  toast("Cleared your collection")
+                }}
+                {...stylex.props(styles.textButton)}
+              >
+                Clear all
+              </button>
               <Link href="/saved" onClick={() => setOpen(false)} {...stylex.props(styles.pageLink)}>
                 Open the Saved page
                 <HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={1.8} />
@@ -549,7 +541,6 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
     cursor: "pointer",
   },
-  textStrong: { color: "var(--k-text)", fontWeight: 500 },
   command: {
     flexShrink: 0,
     display: "flex",
@@ -708,7 +699,6 @@ const styles = stylex.create({
     borderTopStyle: "solid",
     borderTopColor: "var(--k-line)",
   },
-  confirm: { display: "inline-flex", alignItems: "center", gap: 2, minWidth: 0, paddingLeft: 10 },
   pageLink: {
     display: "inline-flex",
     alignItems: "center",

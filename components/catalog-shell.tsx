@@ -3,6 +3,7 @@ import * as stylex from "@stylexjs/stylex"
 
 import { FlyingHover } from "./flying-hover"
 import { Toaster } from "./toast"
+import { ConfirmHost } from "./confirm"
 import { TopBar } from "./top-bar"
 
 const PHONE = "@media (max-width: 639px)"
@@ -20,6 +21,7 @@ export function CatalogShell({ children, section }: Props) {
       <TopBar section={section} />
       <main {...stylex.props(styles.main)}>{children}</main>
       <Toaster />
+      <ConfirmHost />
       <Tooltips />
       <FlyingHover />
     </div>

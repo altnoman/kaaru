@@ -21,6 +21,7 @@ import { CopyButton } from "./copy-button"
 import { FolderChecklist } from "./folder-checklist"
 import { FilterSelect } from "./filters"
 import { RailLayout } from "./rail-layout"
+import { confirmAction } from "./confirm"
 import { toast } from "./toast"
 
 const PHONE = "@media (max-width: 639px)"
@@ -122,7 +123,7 @@ function EmptyFolder() {
   )
 }
 
-type Mode = "list" | "new" | "rename" | "clear"
+type Mode = "list" | "new" | "rename"
 
 /**
  * Everything you can do to folders and the collection, behind one "⋯" next to the Folder pill.
@@ -224,26 +225,6 @@ function FolderActions({ view, setView }: { view: string; setView: (v: string) =
                 }}
               />
             </div>
-          ) : mode === "clear" ? (
-            <div {...stylex.props(styles.actionField)}>
-              <p {...stylex.props(styles.actionHead)}>Remove all {ids.length} saved parts? They come out of every folder too.</p>
-              <div {...stylex.props(styles.confirmRow)}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    clear()
-                    close()
-                    toast("Cleared your collection")
-                  }}
-                  {...stylex.props(styles.confirmYes)}
-                >
-                  Remove all
-                </button>
-                <button type="button" onClick={() => setMode("list")} {...stylex.props(styles.confirmNo)}>
-                  Keep them
-                </button>
-              </div>
-            </div>
           ) : (
             <>
               {folder ? (
@@ -268,7 +249,18 @@ function FolderActions({ view, setView }: { view: string; setView: (v: string) =
                   })
                 : null}
               <span aria-hidden {...stylex.props(styles.actionRule)} />
-              {item(Cancel01Icon, "Clear all saved", () => setMode("clear"))}
+              {item(Cancel01Icon, "Clear all saved", async () => {
+                close()
+                const yes = await confirmAction({
+                    title: `Remove all ${ids.length} saved ${ids.length === 1 ? "part" : "parts"}?`,
+                    body: "They come out of every folder too, and your folders stay. This can't be undone.",
+                    confirm: "Remove all",
+                    cancel: "Keep them",
+                  })
+                if (!yes) return
+                clear()
+                toast("Cleared your collection")
+              })}
             </>
           )}
         </div>
@@ -454,30 +446,6 @@ const styles = stylex.create({
   actionRule: { height: 1, marginBlock: 4, marginInline: 10, backgroundColor: "var(--k-line)" },
   actionField: { display: "flex", flexDirection: "column", gap: 10, padding: 8 },
   actionHead: { margin: 0, fontSize: 13, lineHeight: "18px", color: "var(--k-muted)" },
-  confirmRow: { display: "flex", gap: 6 },
-  confirmYes: {
-    height: 32,
-    paddingInline: 14,
-    borderWidth: 0,
-    borderRadius: 999,
-    backgroundColor: "var(--k-text)",
-    color: "var(--k-canvas)",
-    font: "inherit",
-    fontSize: 13,
-    fontWeight: 500,
-    cursor: "pointer",
-  },
-  confirmNo: {
-    height: 32,
-    paddingInline: 14,
-    borderWidth: 0,
-    borderRadius: 999,
-    backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" },
-    color: "var(--k-text)",
-    font: "inherit",
-    fontSize: 13,
-    cursor: "pointer",
-  },
   placeholder: { minHeight: 400 },
   // Folder cards wrap into rows, as many to a row as fit.
   // Two rows (112px cards, 12px gap) until the visitor asks for all.
