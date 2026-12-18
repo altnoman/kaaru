@@ -10,6 +10,7 @@ import { verifyPassword, verifySigned } from "@/lib/server/secrets"
 import { checkCode } from "@/lib/server/totp"
 import { createUser, findByIdentifier, getUser, updateUser, type UserRow } from "@/lib/server/users"
 import { verifyAuthentication } from "@/lib/server/webauthn"
+import { LINK_COOKIE } from "@/lib/server/link"
 
 declare module "next-auth" {
   interface Session {
@@ -26,8 +27,6 @@ class Wrong extends CredentialsSignin {
 
 /** A short-lived pass made by the server right after sign-up or a password reset. */
 export const TICKET = "ticket"
-/** Set while a signed-in person links GitHub, so GitHub joins their account instead of making one. */
-export const LINK_COOKIE = "kaaru-link"
 
 const asUser = (u: UserRow) => ({ id: u.id, name: `${u.first_name} ${u.last_name}`.trim() })
 

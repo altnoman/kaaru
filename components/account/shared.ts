@@ -29,7 +29,7 @@ export async function credentialSignIn(provider: "password" | "passkey" | "totp"
 /** A device's own error for a cancelled or refused passkey prompt reads as plain words. */
 export function passkeyError(e: unknown) {
   const name = (e as { name?: string })?.name
-  if (name === "NotAllowedError" || name === "AbortError") return "That was cancelled or timed out. Try again when you're ready."
+  if (name === "NotAllowedError" || name === "AbortError") return "That was canceled or timed out. Try again when you're ready."
   if (name === "InvalidStateError") return "This device already has a passkey for this account."
   if (name === "SecurityError") return "Passkeys need a secure address (https)."
   return "Your device couldn't do that. Try again, or use another way."
