@@ -36,6 +36,8 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- The side list's up button sits centered, and resting the pointer on it scrolls the list up slowly, as the hint at the bottom does going down.
+- The search docked in the top bar shows the same lit, cycling examples.
 - The search field cycles through examples, Search ‘dark gauges’, with a band of light crossing each one before the next.
 - Search by color takes any color: a saturation square, a hue slider and a hex field, with a live count. The quick colors stay as a row of dots.
 - Search by image: drop, paste or choose an image, and the grid shows components in its main color and its light or dark.

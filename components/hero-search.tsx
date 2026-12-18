@@ -186,7 +186,8 @@ export function HeroSearch({ title, subtitle, ...shared }: Props) {
           inputRef={heroInput}
           hidden={docked && !!slot}
           example={EXAMPLES[example]}
-          onExampleDone={nextExample}
+          // While docked, the bar's copy moves the examples on; two would skip every other one.
+          onExampleDone={docked && slot ? undefined : nextExample}
         />
       </div>
 
@@ -198,8 +199,10 @@ export function HeroSearch({ title, subtitle, ...shared }: Props) {
                 onQuery={onDockQuery}
                 onColor={onDockColor}
                 size="dock"
-                // The dock can be under 200px wide on phones; the cycling examples stay in the hero.
                 placeholder="Search"
+                // The same cycling example as the hero, at the bar's size; on a narrow bar it clips.
+                example={EXAMPLES[example]}
+                onExampleDone={nextExample}
                 inputRef={dockInput}
                 onFocusChange={(f) => {
                   dockFocused.current = f
@@ -325,7 +328,7 @@ function Controls({
             {...stylex.props(styles.input, dock && styles.inputDock)}
           />
           {example && !query ? (
-            <span aria-hidden {...stylex.props(styles.hint)}>
+            <span aria-hidden {...stylex.props(styles.hint, dock && styles.hintDock)}>
               Search ‘
               <span key={example} onAnimationEnd={onExampleDone} {...stylex.props(styles.shine)}>
                 {example}
@@ -818,6 +821,7 @@ const styles = stylex.create({
     color: "var(--k-faint)",
     fontSize: { default: 17, [PHONE]: 16 },
   },
+  hintDock: { fontSize: { default: 14, [PHONE]: 16, "@media (pointer: coarse)": 16 } },
   shine: {
     color: "transparent",
     backgroundImage: "linear-gradient(90deg, var(--k-faint) 0%, var(--k-faint) 38%, var(--k-text) 50%, var(--k-faint) 62%, var(--k-faint) 100%)",

@@ -13,14 +13,14 @@ const REDUCED = "@media (prefers-reduced-motion: reduce)"
 
 /**
  * The rail's scroll box, with a hint at the bottom while more of the list is out of view. The
- * hint names the sections still below; resting the pointer on it scrolls the rail down slowly,
+ * hint names the sections still below; resting the pointer on it scrolls the rail down slowly (and on the up button, up),
  * and clicking it (or Enter) moves down most of a screen.
  */
 export function RailScroller({ children }: { children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   const frame = useRef<number | null>(null)
   const [below, setBelow] = useState<string[] | null>(null)
-  const [rolling, setRolling] = useState(false)
+  const [rolling, setRolling] = useState<0 | 1 | -1>(0)
   // Scrolled down from the top: the top edge blurs out and an up button shows.
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
@@ -69,14 +69,14 @@ export function RailScroller({ children }: { children: ReactNode }) {
   const stop = useCallback(() => {
     if (frame.current !== null) cancelAnimationFrame(frame.current)
     frame.current = null
-    setRolling(false)
+    setRolling(0)
   }, [])
 
-  const start = useCallback(() => {
+  const start = useCallback((dir: 1 | -1 = 1) => {
     const el = box.current
     if (!el || frame.current !== null) return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    setRolling(true)
+    setRolling(dir)
     const began = performance.now()
     let last = began
     // Sub-pixel steps add up here, since scrollTop rounds on some screens.
@@ -87,10 +87,10 @@ export function RailScroller({ children }: { children: ReactNode }) {
       last = now
       const step = Math.floor(carry)
       if (step > 0) {
-        el.scrollTop += step
+        el.scrollTop += step * dir
         carry -= step
       }
-      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 1) {
+      if (dir === 1 ? el.scrollTop + el.clientHeight >= el.scrollHeight - 1 : el.scrollTop <= 0) {
         stop()
         return
       }
@@ -128,7 +128,15 @@ export function RailScroller({ children }: { children: ReactNode }) {
       {/* A soft blur over the top edge, strongest at the very top, gone 48px down. */}
       <span aria-hidden {...stylex.props(styles.blur, scrolled && styles.blurOn)} />
       {scrolled && (
-        <button type="button" onClick={toTop} aria-label="Scroll the list back to the top" {...stylex.props(styles.up)}>
+        <button
+          type="button"
+          onClick={toTop}
+          onPointerEnter={(e) => e.pointerType === "mouse" && start(-1)}
+          onPointerLeave={stop}
+          onBlur={stop}
+          aria-label="Scroll the list back to the top"
+          {...stylex.props(styles.up, rolling === -1 && styles.hintRolling)}
+        >
           <HugeiconsIcon icon={ArrowUp01Icon} size={16} strokeWidth={1.6} />
         </button>
       )}
@@ -136,13 +144,13 @@ export function RailScroller({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={jump}
-          onPointerEnter={(e) => e.pointerType === "mouse" && start()}
+          onPointerEnter={(e) => e.pointerType === "mouse" && start(1)}
           onPointerLeave={stop}
           onBlur={stop}
           aria-label={`Scroll the list down. ${label}`}
-          {...stylex.props(styles.hint, rolling && styles.hintRolling)}
+          {...stylex.props(styles.hint, rolling === 1 && styles.hintRolling)}
         >
-          <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.6} {...stylex.props(styles.arrow, rolling && styles.arrowStill)} />
+          <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.6} {...stylex.props(styles.arrow, rolling === 1 && styles.arrowStill)} />
           <span {...stylex.props(styles.hintText)}>{label}</span>
         </button>
       )}
@@ -206,7 +214,8 @@ const styles = stylex.create({
   up: {
     position: "absolute",
     top: 4,
-    right: 0,
+    left: "50%",
+    transform: "translateX(-50%)",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
