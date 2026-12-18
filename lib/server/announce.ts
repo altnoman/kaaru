@@ -1,5 +1,5 @@
 import "server-only"
-import webpush from "web-push"
+import * as webpush from "web-push"
 
 import items from "@/lib/announce.generated.json"
 import { all, now, run } from "./db"
