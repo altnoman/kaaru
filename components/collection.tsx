@@ -18,6 +18,7 @@ import {
 } from "@hugeicons/core-free-icons"
 
 import { byRecent, collectionCommand, OPEN_COLLECTION, useCollection, useFolders } from "@/lib/collection"
+import { signInHref, useAccount } from "@/lib/account"
 import { CopyButton } from "./copy-button"
 import { EdgeScroll } from "./edge-scroll"
 import { FolderChecklist } from "./folder-checklist"
@@ -155,6 +156,7 @@ function NameField({ initial = "", label, onDone }: { initial?: string; label: s
 /** The top bar's "Saved" button and the sheet with the saved parts, their folders and one add command. */
 export function Collection() {
   const { ids, remove, clear } = useCollection()
+  const me = useAccount()
   const { folders: stored, create, rename, remove: removeFolder, restore, toggleIn } = useFolders()
   // Latest used first everywhere, so the folder you just made or filled is the one in reach.
   const folders = byRecent(stored)
@@ -242,9 +244,19 @@ export function Collection() {
       <Sheet open={open} onClose={() => setOpen(false)} title="Your collection" contentScrolls={ids.length > 0}>
         {ids.length === 0 ? (
           <div {...stylex.props(styles.empty)}>
-            <p {...stylex.props(styles.emptyTitle)}>Nothing saved yet</p>
+            <p {...stylex.props(styles.emptyTitle)}>{me === null ? "Sign in to save components" : "Nothing saved yet"}</p>
             <p {...stylex.props(styles.emptyText)}>
-              Use the bookmark on any component to gather the parts for one project, then add them all with one command.
+              {me === null ? (
+                <>
+                  Saved parts live in your Kaaru account, on every device.{" "}
+                  <Link href={signInHref()} onClick={() => setOpen(false)} style={{ color: "var(--k-text)", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                    Sign in
+                  </Link>{" "}
+                  or make an account, then use the bookmark on any component.
+                </>
+              ) : (
+                "Use the bookmark on any component to gather the parts for one project, then add them all with one command."
+              )}
             </p>
           </div>
         ) : (

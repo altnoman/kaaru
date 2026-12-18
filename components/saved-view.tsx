@@ -15,6 +15,7 @@ import {
   PencilEdit01Icon,
 } from "@hugeicons/core-free-icons"
 
+import { signInHref, useAccount } from "@/lib/account"
 import { byRecent, collectionCommand, useCollection, useFolders } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
 import { GlassArt } from "./glass-art"
@@ -251,6 +252,7 @@ function FolderActions({ view, setView }: { view: string; setView: (v: string) =
  */
 export function SavedView({ rail, tiles }: { rail: ReactNode; tiles: { id: string; name: string; node: ReactNode }[] }) {
   const { ids } = useCollection()
+  const me = useAccount()
   const { folders: stored } = useFolders()
   // Latest used first, so the folder you just made or filled is the one in reach.
   const folders = byRecent(stored)
@@ -278,12 +280,14 @@ export function SavedView({ rail, tiles }: { rail: ReactNode; tiles: { id: strin
         <div {...stylex.props(styles.empty, styles.emptyWide)}>
           <EmptyFolder />
           <div {...stylex.props(styles.emptyBody)}>
-            <p {...stylex.props(styles.emptyTitle)}>Nothing saved yet</p>
+            <p {...stylex.props(styles.emptyTitle)}>{me === null ? "Sign in to save components" : "Nothing saved yet"}</p>
             <p {...stylex.props(styles.emptyText)}>
-              Use the bookmark on any component to keep it here. Group what you save into a folder per project, then add a whole folder with one command.
+              {me === null
+                ? "Saved parts and folders live in your Kaaru account, so they follow you to any device. Sign in or make an account, then use the bookmark on any component."
+                : "Use the bookmark on any component to keep it here. Group what you save into a folder per project, then add a whole folder with one command."}
             </p>
-            <Link href="/" {...stylex.props(styles.primary)}>
-              Browse components
+            <Link href={me === null ? signInHref("/saved") : "/"} {...stylex.props(styles.primary)}>
+              {me === null ? "Sign in" : "Browse components"}
             </Link>
           </div>
         </div>
