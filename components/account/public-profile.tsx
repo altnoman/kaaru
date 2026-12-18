@@ -43,7 +43,19 @@ export function PublicProfile({ name, username, avatar, joined, github, items }:
         <Empty text="GitHub didn't answer just now. Requests and submissions show again in a few minutes." />
       ) : (
         <div {...stylex.props(st.columns)}>
-          <List title="Submitted" subtitle="Components and fixes sent to Kaaru as pull requests." items={submissions} empty="No submissions yet." />
+          <List
+            title="Submitted"
+            subtitle={
+              <>
+                Components and fixes sent to Kaaru as pull requests.{" "}
+                <a href="https://github.com/rakibulism/kaaru/blob/main/CONTRIBUTING.md#send-in-a-component" target="_blank" rel="noopener" {...stylex.props(st.inline)}>
+                  How to send one in
+                </a>
+              </>
+            }
+            items={submissions}
+            empty="No submissions yet."
+          />
           <List title="Requested" subtitle="Components asked for as GitHub issues." items={requests} empty="No requests yet." />
         </div>
       )}
@@ -51,7 +63,7 @@ export function PublicProfile({ name, username, avatar, joined, github, items }:
   )
 }
 
-function List({ title, subtitle, items, empty }: { title: string; subtitle: string; items: Contribution[]; empty: string }) {
+function List({ title, subtitle, items, empty }: { title: string; subtitle: React.ReactNode; items: Contribution[]; empty: string }) {
   return (
     <section {...stylex.props(st.list)}>
       <h2 {...stylex.props(st.listTitle)}>
@@ -99,6 +111,7 @@ const st = stylex.create({
   list: { display: "flex", flexDirection: "column", minWidth: 0 },
   listTitle: { margin: 0, fontSize: 20, fontWeight: 500, display: "flex", alignItems: "baseline", gap: 8 },
   count: { fontSize: 14, color: "var(--k-muted)", fontVariantNumeric: "tabular-nums" },
+  inline: { color: "var(--k-text)", textDecoration: "underline", textUnderlineOffset: 3 },
   listSub: { marginTop: 4, marginBottom: 12, fontSize: 14, color: "var(--k-muted)" },
   ul: { listStyle: "none", margin: 0, padding: 0, borderTopWidth: 1, borderTopStyle: "solid", borderTopColor: "var(--k-line)" },
   item: {
