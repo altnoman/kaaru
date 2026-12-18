@@ -11,9 +11,9 @@ export async function locked(key: string) {
 }
 
 export async function failed(key: string) {
+  // Anything older than the window is no longer needed, for anyone.
+  await run("DELETE FROM attempts WHERE at < ?", [now() - WINDOW])
   await run("INSERT INTO attempts (key, at) VALUES (?, ?)", [key, now()])
-  // Old rows go now and then.
-  if (Math.random() < 0.05) await run("DELETE FROM attempts WHERE at < ?", [now() - WINDOW])
 }
 
 export const cleared = (key: string) => run("DELETE FROM attempts WHERE key = ?", [key])

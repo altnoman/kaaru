@@ -131,6 +131,9 @@ export function SignUp({ next: rawNext, providers, art }: { next?: string; provi
       foot={
         <>
           Have an account? <TextLink href={`/sign-in${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`}>Sign in</TextLink>
+          <span style={{ display: "block", marginTop: 8 }}>
+            What an account keeps is in the <TextLink href="/privacy-policy">privacy policy</TextLink>.
+          </span>
         </>
       }
     >

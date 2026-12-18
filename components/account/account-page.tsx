@@ -65,6 +65,7 @@ export function AccountPage({ taken, providers }: { taken?: OAuthId; providers: 
         <PrefsSection />
         <ActivitySection />
         <Section id="delete" title="Delete account" subtitle="Removes everything tied to your account. Components you copied stay in your projects.">
+          <Row title="What Kaaru keeps" value="Every piece of account data, why it's kept and who handles it." actions={<SmallButton onClick={() => router.push("/privacy-policy")}>Privacy policy</SmallButton>} />
           <Row title="Delete this account" value="There's no undo." actions={<SmallButton onClick={remove}>Delete account</SmallButton>} />
         </Section>
       </div>

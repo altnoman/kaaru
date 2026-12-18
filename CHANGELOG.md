@@ -44,6 +44,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 - Every kind of control has its own soft sound, and Kaaru can send a browser notification, with a chime, when new components or updates land. Both are on/off in your account.
 - Delete or Backspace removes the image from search.
 - Empty states and errors now use glass objects instead of flat drawings.
+- A privacy policy at /privacy-policy lists everything an account keeps, why, who handles it, and how to remove it.
 - Image search names what an image shows even when Kaaru doesn't have it: 178 interface names (search bar, pagination, date picker, sign-in form…), each mapped to the Kaaru part it is or the parts that contain one. It also reads the text in the image with a free open model (Florence-2) on the device, so words like "Previous 1 2 3 Next" or "Search…" name the piece, and a screen's blocks are named by their own text. Nothing is sent anywhere.
 - When Kaaru lacks the piece, image search says so plainly, lists the parts that include one, and offers Request it (a GitHub issue named for it). When unsure, it shows "Could be" guesses to pick from.
 - Image search models load in a worker and use every core (the site is now cross-origin isolated), so the page keeps scrolling while an image is read.

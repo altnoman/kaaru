@@ -71,6 +71,9 @@ export function SignIn({ next: rawNext, error: oauthError, provider, providers, 
       foot={
         <>
           New here? <TextLink href={`/sign-up${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`}>Make an account</TextLink>
+          <span style={{ display: "block", marginTop: 8 }}>
+            <TextLink href="/privacy-policy">Privacy policy</TextLink>
+          </span>
         </>
       }
     >
