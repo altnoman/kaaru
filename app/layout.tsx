@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
-import Script from "next/script"
 import { ModelPrefetch } from "@/components/model-prefetch"
-import { THEME_SCRIPT } from "@/lib/theme-script"
+import { ThemeScript } from "@/components/theme-script"
 
 import "./globals.css"
 import "./stylex.css"
@@ -44,10 +43,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+      <head>
+        <ThemeScript />
+      </head>
       <body style={{ fontFamily: "var(--font-sans), ui-sans-serif, system-ui, sans-serif" }}>
-        <Script id="kaaru-theme" strategy="beforeInteractive">
-          {THEME_SCRIPT}
-        </Script>
         {children}
         <ModelPrefetch />
       </body>
