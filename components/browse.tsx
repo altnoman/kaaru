@@ -114,6 +114,28 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
     window.history.replaceState(window.history.state, "", qs ? `?${qs}` : window.location.pathname)
   }, [state, facets, ready])
 
+  // A new search or filter shows its results from the first one. Scrolled down the old list, the
+  // page jumps back so the first match sits right under the pinned filter row; already above the
+  // results (say, at the hero), nothing moves. The view read from the link on load doesn't count.
+  const resultsTop = useRef<HTMLDivElement>(null)
+  const settled = useRef<State | null>(null)
+  useEffect(() => {
+    if (!ready) return
+    if (!settled.current) {
+      settled.current = state
+      return
+    }
+    if (settled.current === state) return
+    settled.current = state
+    // The new results are in the page by now (the hero folds in a layout effect, before this).
+    const top = resultsTop.current
+    if (!top) return
+    const row = document.querySelector<HTMLElement>("[data-pinned=row]")
+    const stick = row ? (parseFloat(getComputedStyle(row).top) || 0) + row.offsetHeight : 72
+    const y = top.getBoundingClientRect().top
+    if (y < stick) window.scrollTo({ top: Math.max(0, window.scrollY + y - stick - 12) })
+  }, [state, ready])
+
   const update = useCallback((facet: Facet, value: string) => {
     setState((s) => ({ ...s, [facet]: value }))
     setLimit(PAGE)
@@ -282,6 +304,7 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
           </>
         }
       >
+        <div ref={resultsTop} aria-hidden data-results-top="" {...stylex.props(styles.resultsTop)} />
         {lookHits.length > 0 ? (
           <section aria-labelledby="look-hits" {...stylex.props(styles.section)}>
             <h2 id="look-hits" {...stylex.props(styles.sectionTitle)}>
@@ -348,6 +371,7 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
     fontVariantNumeric: "tabular-nums",
   },
+  resultsTop: { height: 0 },
   colsSlot: { display: { default: "none", [DESKTOP]: "block" } },
   grid: { listStyle: "none", margin: 0, padding: 0, display: "grid", columnGap: 20, rowGap: 32 },
   cols2: { gridTemplateColumns: { default: "repeat(2, minmax(0, 1fr))", [PHONE]: "minmax(0, 1fr)" } },

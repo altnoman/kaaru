@@ -19,6 +19,7 @@ import {
 
 import { byRecent, collectionCommand, OPEN_COLLECTION, useCollection, useFolders } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
+import { EdgeScroll } from "./edge-scroll"
 import { FolderChecklist } from "./folder-checklist"
 import { Listbox } from "./listbox"
 import { Sheet } from "./sheet"
@@ -253,7 +254,7 @@ export function Collection() {
             {folders.length <= FEW ? (
               // The folder pills scroll; New folder stays pinned at the end so it's never pushed off.
               <div {...stylex.props(styles.pillRow)}>
-              <div role="tablist" aria-label="Folders" {...stylex.props(styles.pills)}>
+              <EdgeScroll role="tablist" label="Folders">
                 <button type="button" role="tab" aria-selected={!folder} onClick={() => show("all")} {...stylex.props(styles.pill, !folder && styles.pillOn)}>
                   All saved
                   <span {...stylex.props(styles.pillCount)}>{ids.length}</span>
@@ -275,7 +276,7 @@ export function Collection() {
                     </button>
                   )
                 })}
-              </div>
+              </EdgeScroll>
               {newFolderControl}
               </div>
             ) : (
@@ -493,19 +494,6 @@ const styles = stylex.create({
   // Fills the sheet: folders, command and footer stay put; only the list scrolls.
   body: { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column", gap: 14, paddingInline: 8, paddingTop: 2 },
   pillRow: { flexShrink: 0, display: "flex", alignItems: "center", gap: 6, minWidth: 0 },
-  pills: {
-    flex: "1 1 auto",
-    minWidth: 0,
-    // Fades out at the right edge so a cut-off pill reads as "more this way".
-    maskImage: "linear-gradient(to right, #000 calc(100% - 24px), transparent)",
-    display: "flex",
-    gap: 6,
-    overflowX: "auto",
-    overscrollBehaviorX: "contain",
-    scrollbarWidth: "none",
-    padding: 3,
-    margin: -3,
-  },
   pill: {
     flexShrink: 0,
     display: "inline-flex",

@@ -36,6 +36,8 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- A new search, color, image or filter shows its results from the first one: scrolled down the old list, the page jumps back so the first match sits right under the pinned filter row.
+- Collection sheet: the folder pills soften into a progressive blur at whichever edge has more to scroll to.
 - Image search names the picture in the search bar: the file's own name next to its thumbnail ("Pasted image" for a paste), cut short with the full name on hover.
 - Collection sheet: New folder stays pinned at the end of the folder pills instead of scrolling off; the pills fade out under it, and on phones it is a + icon.
 - Clear all asks in a modal now, in the collection sheet and on the Saved page: a short title, what happens, and Keep them focused first. Esc or a backdrop click keeps everything; the sheet behind stays open.
