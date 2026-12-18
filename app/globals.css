@@ -28,6 +28,13 @@
   --k-bar: rgba(255, 255, 255, 0.82);
   --k-show-light: inline-flex;
   --k-show-dark: none;
+  /* Glass illustrations (components/glass-art.tsx): the glass-style recipe as it is. */
+  --k-glass-dark-top: #575757;
+  --k-glass-dark-bottom: #151515;
+  --k-glass-top: #e3e3e5;
+  --k-glass-bottom: #bbbbc0;
+  --k-glass-rim: #ffffff;
+  --k-glass-label: #3a3a3a;
   color-scheme: light;
 }
 
@@ -50,6 +57,12 @@
     --k-bar: rgba(0, 0, 0, 0.74);
     --k-show-light: none;
     --k-show-dark: inline-flex;
+    --k-glass-dark-top: #5c5c5c;
+    --k-glass-dark-bottom: #2a2a2a;
+    --k-glass-top: #a6a6aa;
+    --k-glass-bottom: #707075;
+    --k-glass-rim: rgba(255, 255, 255, 0.55);
+    --k-glass-label: #2c2c2c;
     color-scheme: dark;
   }
 }
@@ -72,6 +85,14 @@
   --k-bar: rgba(0, 0, 0, 0.74);
   --k-show-light: none;
   --k-show-dark: inline-flex;
+  /* Glass on a black canvas: the dark shape a step lighter so it stands off the canvas, the glass
+     a step darker so it stays a soft mid gray, and a dimmer rim. */
+  --k-glass-dark-top: #5c5c5c;
+  --k-glass-dark-bottom: #2a2a2a;
+  --k-glass-top: #a6a6aa;
+  --k-glass-bottom: #707075;
+  --k-glass-rim: rgba(255, 255, 255, 0.55);
+  --k-glass-label: #2c2c2c;
   color-scheme: dark;
 }
 
