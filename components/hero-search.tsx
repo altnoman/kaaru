@@ -310,26 +310,34 @@ function Controls({
           button would be the label's control and a click on the pill would clear the color. */}
       <label htmlFor={inputId} {...stylex.props(styles.field, dock && styles.fieldDock)}>
         <HugeiconsIcon icon={Search01Icon} size={dock ? 17 : 20} strokeWidth={1.6} {...stylex.props(styles.icon)} />
-        {chosen ? (
-          <span {...stylex.props(styles.chip, dock && styles.chipDock)}>
-            {image ? (
-              <>
-                {thumb ? <img src={thumb} alt="" {...stylex.props(styles.chipThumb)} /> : null}
-                {/* The image's own name, so it's clear which picture the results came from. */}
-                <span title={imageName || undefined} {...stylex.props(styles.chipName, dock && styles.chipLabelDock)}>
-                  {imageName || "Image"}
-                </span>
+        {chosen && image ? (
+          // Just the picture in its own small frame; hovering it (or focusing it) shows the remove ✕
+          // over it. On touch screens, which can't hover, the ✕ stays shown.
+          <span {...stylex.props(styles.chip, styles.chipImage, dock && styles.chipImageDock)}>
+            {thumb ? (
+              <img src={thumb} alt="" {...stylex.props(styles.imageThumb)} />
+            ) : (
+              <span {...stylex.props(styles.imageDots)}>
                 {imageColors(color).map((c) => (
                   <span key={c} {...stylex.props(styles.chipDot, styles.chipDotSmall)} style={{ backgroundColor: c }} />
                 ))}
-              </>
-            ) : (
-              <>
-                <span {...stylex.props(styles.chipDot)} style={{ backgroundColor: chosen.hex }} />
-                <span {...stylex.props(dock && styles.chipLabelDock)}>{chosen.label}</span>
-              </>
+              </span>
             )}
-            <button type="button" onClick={() => onColor("all")} aria-label={`Remove ${image ? imageName || "image" : chosen.label}`} data-tip={image ? "Remove image" : "Remove color"} {...stylex.props(styles.chipX)}>
+            <button
+              type="button"
+              onClick={() => onColor("all")}
+              aria-label={`Remove image${imageName ? `: ${imageName}` : ""}`}
+              data-tip="Remove image"
+              {...stylex.props(styles.imageX, dock && styles.imageXDock)}
+            >
+              <HugeiconsIcon icon={Cancel01Icon} size={dock ? 13 : 15} strokeWidth={2} />
+            </button>
+          </span>
+        ) : chosen ? (
+          <span {...stylex.props(styles.chip, dock && styles.chipDock)}>
+            <span {...stylex.props(styles.chipDot)} style={{ backgroundColor: chosen.hex }} />
+            <span {...stylex.props(dock && styles.chipLabelDock)}>{chosen.label}</span>
+            <button type="button" onClick={() => onColor("all")} aria-label={`Remove ${chosen.label}`} data-tip="Remove color" {...stylex.props(styles.chipX)}>
               <HugeiconsIcon icon={Cancel01Icon} size={13} strokeWidth={1.8} />
             </button>
           </span>
@@ -689,7 +697,6 @@ function ImagePanel({ onImage }: { onImage: (r: { colors: string[]; theme: "ligh
 
 const styles = stylex.create({
   // One line; a long file name ends in an ellipsis instead of pushing the field away.
-  chipName: { display: "inline-block", maxWidth: { default: 180, [PHONE]: 110 }, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   hero: {
     display: "flex",
     flexDirection: "column",
@@ -824,7 +831,29 @@ const styles = stylex.create({
   chipLabelDock: { display: { default: "inline-block", [COMPACT]: "none" } },
   chipDot: { width: 12, height: 12, borderRadius: 999 },
   chipDotSmall: { width: 8, height: 8, marginLeft: -2 },
-  chipThumb: { display: "block", width: 22, height: 22, borderRadius: 6, objectFit: "cover", marginLeft: -4 },
+  // The image chip: the same tinted frame, holding only the picture.
+  chipImage: { position: "relative", padding: 3, gap: 0, borderRadius: 10 },
+  chipImageDock: { padding: 2, borderRadius: 8 },
+  imageThumb: { display: "block", height: "100%", aspectRatio: "4 / 3", borderRadius: { default: 7 }, objectFit: "cover" },
+  imageXDock: { inset: 2, borderRadius: 6 },
+  imageDots: { display: "inline-flex", alignItems: "center", gap: 4, height: "100%", paddingInline: 6 },
+  // Covers the picture; its ✕ and a soft dark wash appear on hover or keyboard focus.
+  imageX: {
+    position: "absolute",
+    inset: 3,
+    display: "grid",
+    placeItems: "center",
+    padding: 0,
+    borderWidth: 0,
+    borderRadius: 7,
+    backgroundColor: "rgba(0, 0, 0, 0.45)",
+    color: "#fff",
+    cursor: "pointer",
+    opacity: { default: 0, ":hover": 1, ":focus-visible": 1, "@media (hover: none)": 1 },
+    transitionProperty: "opacity",
+    transitionDuration: "120ms",
+    outlineOffset: { default: null, ":focus-visible": 2 },
+  },
   chipX: {
     display: "inline-grid",
     placeItems: "center",

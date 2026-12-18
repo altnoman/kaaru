@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- Image search chip shows only the picture in its frame, no label; hovering or focusing it dims the picture and shows a ✕ to remove it (always shown on touch screens).
 - A new search, color, image or filter shows its results from the first one: scrolled down the old list, the page jumps back so the first match sits right under the pinned filter row.
 - Collection sheet: the folder pills soften into a progressive blur at whichever edge has more to scroll to.
 - Image search names the picture in the search bar: the file's own name next to its thumbnail ("Pasted image" for a paste), cut short with the full name on hover.
