@@ -91,11 +91,12 @@ export default function PrivacyPolicy() {
       <section {...stylex.props(st.section)}>
         <h2 {...stylex.props(st.h2)}>Changes and questions</h2>
         <p {...stylex.props(st.p)}>
-          If this policy changes, the date at the top changes with it, and anything that matters is noted in the changelog. For questions,{" "}
-          <a href="https://github.com/rakibulism/kaaru/issues" rel="noopener" target="_blank" {...stylex.props(st.link)}>
-            open an issue on GitHub
+          If this policy changes, the date at the top changes with it, and anything that matters is noted in the changelog. For questions
+          or requests about your data, email{" "}
+          <a href="mailto:kaaru@rakibulism.space" {...stylex.props(st.link)}>
+            kaaru@rakibulism.space
           </a>
-          ; please leave personal details out of it, since issues are public.
+          .
         </p>
       </section>
     </article>
