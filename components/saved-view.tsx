@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Add01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { Add01Icon, Bookmark01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon, Tick02Icon } from "@hugeicons/core-free-icons"
 
 import { collectionCommand, useCollection, useFolders } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
@@ -118,6 +118,36 @@ function FolderMenu({ id }: { id: string }) {
 }
 
 /**
+ * An open folder with two parts tucked in and a bookmark on top: what this page fills up with.
+ */
+function EmptyFolder() {
+  return (
+    <span aria-hidden {...stylex.props(styles.art)}>
+      <span {...stylex.props(styles.artTab)} />
+      <span {...stylex.props(styles.artBack)} />
+      <span {...stylex.props(styles.artCard, styles.artCardLeft)}>
+        <span {...stylex.props(styles.artLine, styles.artLineShort)} />
+        <span {...stylex.props(styles.artBars)}>
+          {[45, 75, 55, 95].map((h, i) => (
+            <span key={i} {...stylex.props(styles.artBar, i === 3 && styles.artBarOn)} style={{ height: `${h}%` }} />
+          ))}
+        </span>
+      </span>
+      <span {...stylex.props(styles.artCard, styles.artCardRight)}>
+        <span {...stylex.props(styles.artDot)} />
+        <span {...stylex.props(styles.artLine)} />
+        <span {...stylex.props(styles.artLine)} />
+        <span {...stylex.props(styles.artLine, styles.artLineShort)} />
+      </span>
+      <span {...stylex.props(styles.artFront)} />
+      <span {...stylex.props(styles.artBadge)}>
+        <HugeiconsIcon icon={Bookmark01Icon} size={18} strokeWidth={1.8} />
+      </span>
+    </span>
+  )
+}
+
+/**
  * The Saved page: folders across the top, one add command for what's open, and the saved parts
  * as full tiles. Everything lives in this browser, so it renders after the page loads.
  */
@@ -139,14 +169,17 @@ export function SavedView({ tiles }: { tiles: { id: string; node: ReactNode }[] 
 
   if (ids.length === 0) {
     return (
-      <div {...stylex.props(styles.empty)}>
-        <p {...stylex.props(styles.emptyTitle)}>Nothing saved yet</p>
-        <p {...stylex.props(styles.emptyText)}>
-          Use the bookmark on any component to keep it here. Group what you save into a folder per project, then add a whole folder with one command.
-        </p>
-        <Link href="/" {...stylex.props(styles.primary)}>
-          Browse components
-        </Link>
+      <div {...stylex.props(styles.empty, styles.emptyWide)}>
+        <EmptyFolder />
+        <div {...stylex.props(styles.emptyBody)}>
+          <p {...stylex.props(styles.emptyTitle)}>Nothing saved yet</p>
+          <p {...stylex.props(styles.emptyText)}>
+            Use the bookmark on any component to keep it here. Group what you save into a folder per project, then add a whole folder with one command.
+          </p>
+          <Link href="/" {...stylex.props(styles.primary)}>
+            Browse components
+          </Link>
+        </div>
       </div>
     )
   }
@@ -431,6 +464,66 @@ const styles = stylex.create({
   menuNew: { color: "var(--k-muted)" },
   menuField: { padding: 4 },
   empty: { display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, padding: 40, borderRadius: 24, backgroundColor: "var(--k-fill)" },
+  // With nothing saved: the drawing beside the words, above them on phones.
+  emptyWide: {
+    flexDirection: { default: "row", [PHONE]: "column" },
+    alignItems: { default: "center", [PHONE]: "flex-start" },
+    gap: { default: 48, [PHONE]: 24 },
+    padding: { default: 48, [PHONE]: 24 },
+  },
+  emptyBody: { display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, minWidth: 0 },
+  art: { position: "relative", flexShrink: 0, display: "block", width: 200, height: 150 },
+  artTab: { position: "absolute", left: 14, top: 22, width: 64, height: 24, borderTopLeftRadius: 10, borderTopRightRadius: 10, backgroundColor: "var(--k-faint)", opacity: 0.45 },
+  artBack: { position: "absolute", left: 14, right: 14, top: 36, bottom: 8, borderRadius: 14, backgroundColor: "var(--k-faint)", opacity: 0.45 },
+  artCard: {
+    position: "absolute",
+    display: "flex",
+    flexDirection: "column",
+    gap: 5,
+    width: 70,
+    height: 76,
+    padding: 8,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "var(--k-line)",
+    backgroundColor: "var(--k-canvas)",
+    boxSizing: "border-box",
+  },
+  artCardLeft: { left: 40, top: 10, transform: "rotate(-9deg)" },
+  artCardRight: { left: 96, top: 4, transform: "rotate(7deg)" },
+  artLine: { height: 5, borderRadius: 3, backgroundColor: "var(--k-line-strong)" },
+  artLineShort: { width: "55%" },
+  artDot: { width: 12, height: 12, borderRadius: 999, backgroundColor: "#3e63dd", marginBottom: 2 },
+  artBars: { flex: 1, display: "flex", alignItems: "flex-end", gap: 4 },
+  artBar: { flex: 1, borderRadius: 2, backgroundColor: "var(--k-line-strong)" },
+  artBarOn: { backgroundColor: "#3e63dd" },
+  // The folder's front, in front of the cards' lower halves.
+  artFront: {
+    position: "absolute",
+    left: 6,
+    right: 6,
+    top: 66,
+    bottom: 0,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "var(--k-line-strong)",
+    backgroundColor: "color-mix(in srgb, var(--k-line-strong) 55%, var(--k-canvas))",
+    transform: "skewX(-4deg)",
+  },
+  artBadge: {
+    position: "absolute",
+    right: 4,
+    top: 56,
+    display: "grid",
+    placeItems: "center",
+    width: 40,
+    height: 40,
+    borderRadius: 999,
+    backgroundColor: "var(--k-text)",
+    color: "var(--k-canvas)",
+  },
   emptyTitle: { margin: 0, fontSize: 20, fontWeight: 500 },
   emptyText: { margin: 0, maxWidth: 520, fontSize: 14, lineHeight: "21px", color: "var(--k-muted)" },
   primary: {
