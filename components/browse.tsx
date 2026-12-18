@@ -6,6 +6,7 @@ import * as stylex from "@stylexjs/stylex"
 import { matchesColor, SWATCHES } from "@/lib/colors"
 import { ColumnToggle, FilterPills, FilterSelect, type Option, type OptionGroup } from "./filters"
 import { HeroSearch } from "./hero-search"
+import { NoResults } from "./no-results"
 import { PageHead } from "./page-head"
 import { RailLayout } from "./rail-layout"
 
@@ -129,6 +130,8 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
     () => (state.q === ALL ? [] : lookCards.filter((l) => words(state.q).every((w) => l.text.includes(w)))),
     [lookCards, state.q],
   )
+  // Names search knows, for "did you mean": every look and every type of part.
+  const vocabulary = useMemo(() => [...new Set(items.flatMap((i) => [i.familyTitle, i.categoryTitle.toLowerCase()]))], [items])
   const active = facets.some((f) => f !== "q" && f !== "color" && state[f] !== ALL)
 
   const colorCounts = useMemo(() => {
@@ -282,10 +285,18 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
         ) : null}
 
         {shown.length === 0 ? (
-          <div {...stylex.props(styles.empty)}>
-            <p {...stylex.props(styles.emptyTitle)}>Nothing matches these filters</p>
-            <p {...stylex.props(styles.emptyText)}>Loosen one of them, or clear them all to see every component here.</p>
-          </div>
+          <NoResults
+            query={state.q === ALL ? "" : state.q}
+            vocabulary={vocabulary}
+            countFor={(q) => items.filter((i) => matches(i, { ...state, q })).length}
+            withoutFilters={state.q === ALL ? 0 : items.filter((i) => matches(i, { ...EMPTY, q: state.q })).length}
+            filtersOn={active || state.color !== ALL}
+            onQuery={(q) => update("q", q.trim() ? q : ALL)}
+            onClearFilters={() => {
+              setState((st) => ({ ...EMPTY, q: st.q }))
+              setLimit(PAGE)
+            }}
+          />
         ) : grouped ? (
           sections.map((s) => (
             <section key={s.group} aria-labelledby={`group-${s.group}`} {...stylex.props(styles.section)}>
