@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- Image search reads up to three main colors, keeps light or dark only when that leaves matches, and shows the image and its colors in the search field.
 - The Type filter is now Part, and the Look and Part lists open with a search field: type to narrow, arrows and Enter to pick.
 - Saving or removing a component shows a toast that says which one.
 - Image and color search panels open under the whole search row; the image panel shows what it reads, a screenshot and a color, as a small drawing.

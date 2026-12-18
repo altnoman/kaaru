@@ -5,7 +5,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
-import { matchesColor, SWATCHES } from "@/lib/colors"
+import { IMAGE, matchesColor, SWATCHES } from "@/lib/colors"
 import { ColumnToggle, FilterPills, FilterSelect, type Option, type OptionGroup } from "./filters"
 import { HeroSearch } from "./hero-search"
 import { NoResults } from "./no-results"
@@ -250,8 +250,11 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
           onColor={(c) => update("color", c)}
           colorCounts={colorCounts}
           countColor={(c) => items.filter((i) => matches(i, state, "color") && matchesColor(i.accents, c)).length}
-          onImage={({ hex, theme }) => {
-            setState((st) => ({ ...st, color: hex ?? "neutral", theme }))
+          onImage={({ colors, theme }) => {
+            const color = `${IMAGE}${colors.join(",")}`
+            // Light or dark only narrows when something is left; otherwise the colors decide alone.
+            const kept = items.some((i) => matches(i, { ...state, color, theme }))
+            setState((st) => ({ ...st, color, theme: kept ? theme : ALL }))
             setLimit(PAGE)
           }}
         />

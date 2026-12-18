@@ -6,7 +6,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon, ImageUpload01Icon, ScanImageIcon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
-import { hexToHsv, hsvToHex, isHex, readImage, SWATCHES } from "@/lib/colors"
+import { hexToHsv, hsvToHex, imageColors, isHex, isImage, readImage, SWATCHES } from "@/lib/colors"
 import { setDocked, useDockSlot } from "@/lib/hero-dock"
 
 const PHONE = "@media (max-width: 639px)"
@@ -28,7 +28,7 @@ type Shared = {
   /** The same count for any #rrggbb, for the free color picker. */
   countColor: (c: string) => number
   /** An image was read: search its main color (null: mostly gray) and its light or dark. */
-  onImage: (r: { hex: string | null; theme: "light" | "dark" }) => void
+  onImage: (r: { colors: string[]; theme: "light" | "dark" }) => void
 }
 
 type Props = Shared & { title: string; subtitle: string }
@@ -255,7 +255,15 @@ function Controls({
   const popId = useId()
   const inputId = useId()
   const swatch = SWATCHES.find((s) => s.id === color)
-  const chosen = swatch ? { label: swatch.label, hex: swatch.hex } : isHex(color) ? { label: color.toUpperCase(), hex: color } : null
+  const thumb = useThumb()
+  const image = isImage(color)
+  const chosen = swatch
+    ? { label: swatch.label, hex: swatch.hex }
+    : isHex(color)
+      ? { label: color.toUpperCase(), hex: color }
+      : image
+        ? { label: "Image", hex: imageColors(color)[0] ?? "var(--k-faint)" }
+        : null
   const dock = size === "dock"
 
   useEffect(() => {
@@ -304,9 +312,21 @@ function Controls({
         <HugeiconsIcon icon={Search01Icon} size={dock ? 17 : 20} strokeWidth={1.6} {...stylex.props(styles.icon)} />
         {chosen ? (
           <span {...stylex.props(styles.chip, dock && styles.chipDock)}>
-            <span {...stylex.props(styles.chipDot)} style={{ backgroundColor: chosen.hex }} />
-            <span {...stylex.props(dock && styles.chipLabelDock)}>{chosen.label}</span>
-            <button type="button" onClick={() => onColor("all")} aria-label={`Remove ${chosen.label}`} data-tip="Remove color" {...stylex.props(styles.chipX)}>
+            {image ? (
+              <>
+                {thumb ? <img src={thumb} alt="" {...stylex.props(styles.chipThumb)} /> : null}
+                <span {...stylex.props(dock && styles.chipLabelDock)}>Image</span>
+                {imageColors(color).map((c) => (
+                  <span key={c} {...stylex.props(styles.chipDot, styles.chipDotSmall)} style={{ backgroundColor: c }} />
+                ))}
+              </>
+            ) : (
+              <>
+                <span {...stylex.props(styles.chipDot)} style={{ backgroundColor: chosen.hex }} />
+                <span {...stylex.props(dock && styles.chipLabelDock)}>{chosen.label}</span>
+              </>
+            )}
+            <button type="button" onClick={() => onColor("all")} aria-label={`Remove ${chosen.label}`} data-tip={image ? "Remove image" : "Remove color"} {...stylex.props(styles.chipX)}>
               <HugeiconsIcon icon={Cancel01Icon} size={13} strokeWidth={1.8} />
             </button>
           </span>
@@ -558,7 +578,25 @@ function DropArt() {
 }
 
 /** Drop, paste or choose an image; its main color and light or dark become the filters. */
-function ImagePanel({ onImage }: { onImage: (r: { hex: string | null; theme: "light" | "dark" }) => void }) {
+const THUMB_KEY = "kaaru:image"
+
+/** The last searched image's thumbnail, kept for this tab. */
+function useThumb() {
+  const [thumb, setThumb] = useState("")
+  useEffect(() => {
+    const load = () => {
+      try {
+        setThumb(sessionStorage.getItem(THUMB_KEY) ?? "")
+      } catch {}
+    }
+    load()
+    window.addEventListener(THUMB_KEY, load)
+    return () => window.removeEventListener(THUMB_KEY, load)
+  }, [])
+  return thumb
+}
+
+function ImagePanel({ onImage }: { onImage: (r: { colors: string[]; theme: "light" | "dark" }) => void }) {
   const [over, setOver] = useState(false)
   const [error, setError] = useState("")
   const file = useRef<HTMLInputElement>(null)
@@ -571,7 +609,13 @@ function ImagePanel({ onImage }: { onImage: (r: { hex: string | null; theme: "li
     const url = URL.createObjectURL(f)
     const img = new Image()
     img.onload = () => {
-      onImage(readImage(img))
+      const read = readImage(img)
+      // The chip shows the picture; it lives for the tab, not in the link.
+      try {
+        sessionStorage.setItem(THUMB_KEY, read.thumb)
+      } catch {}
+      window.dispatchEvent(new Event(THUMB_KEY))
+      onImage(read)
       URL.revokeObjectURL(url)
     }
     img.onerror = () => {
@@ -615,7 +659,7 @@ function ImagePanel({ onImage }: { onImage: (r: { hex: string | null; theme: "li
           choose a file
         </button>
       </p>
-      <p {...stylex.props(styles.dropNote)}>Matches its main color and whether it is light or dark.</p>
+      <p {...stylex.props(styles.dropNote)}>Matches up to three of its main colors, and whether it is light or dark.</p>
       {error ? (
         <p role="alert" {...stylex.props(styles.dropError)}>
           {error}
@@ -760,6 +804,8 @@ const styles = stylex.create({
   // In the bar the color's dot says enough; the name returns on wider screens.
   chipLabelDock: { display: { default: "inline", [COMPACT]: "none" } },
   chipDot: { width: 12, height: 12, borderRadius: 999 },
+  chipDotSmall: { width: 8, height: 8, marginLeft: -2 },
+  chipThumb: { display: "block", width: 22, height: 22, borderRadius: 6, objectFit: "cover", marginLeft: -4 },
   chipX: {
     display: "inline-grid",
     placeItems: "center",

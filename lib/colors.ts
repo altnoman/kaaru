@@ -94,16 +94,16 @@ function nearHex(accents: string[], hex: string) {
 }
 
 /**
- * The look of an image in two answers: its main color (or null when it is mostly gray) and whether
- * it is a light or a dark picture. Read from a 48px copy, so any size of image is quick.
+ * The look of an image: up to three main colors (none when it is mostly gray), whether it is a light
+ * or a dark picture, and a small thumbnail to show it by. Read from a 48px copy, so any size is quick.
  */
-export function readImage(img: CanvasImageSource): { hex: string | null; theme: "light" | "dark" } {
+export function readImage(img: HTMLImageElement): { colors: string[]; theme: "light" | "dark"; thumb: string } {
   const size = 48
   const canvas = document.createElement("canvas")
   canvas.width = size
   canvas.height = size
   const ctx = canvas.getContext("2d", { willReadFrequently: true })
-  if (!ctx) return { hex: null, theme: "light" }
+  if (!ctx) return { colors: [], theme: "light", thumb: "" }
   ctx.drawImage(img, 0, 0, size, size)
   const px = ctx.getImageData(0, 0, size, size).data
   // 24 hue bins, each weighted by how colorful its pixels are, with their summed color.
@@ -116,7 +116,7 @@ export function readImage(img: CanvasImageSource): { hex: string | null; theme: 
     const c = hsl(toHex(r, g, b))
     light += c.l
     count++
-    if (c.s < 0.3 || c.l < 0.15 || c.l > 0.88) continue
+    if (c.s < 0.22 || c.l < 0.12 || c.l > 0.92) continue
     const bin = bins[Math.floor(c.h / 15) % 24]
     bin.w += c.s
     bin.r += r
@@ -125,10 +125,43 @@ export function readImage(img: CanvasImageSource): { hex: string | null; theme: 
     bin.n++
   }
   const theme = count && light / count < 0.45 ? "dark" : "light"
-  const top = bins.reduce((a, b) => (b.w > a.w ? b : a))
-  // A color has to cover a little of the picture to count, not a stray logo dot.
-  if (!count || top.n < count * 0.03) return { hex: null, theme }
-  return { hex: toHex(top.r / top.n, top.g / top.n, top.b / top.n), theme }
+  // A color has to cover a little of the picture to count (1.5%), not a stray dot; next-door bins
+  // are one color, so a bin beside a stronger one is skipped.
+  const ranked = bins
+    .map((bin, i) => ({ ...bin, i }))
+    .filter((bin) => count && bin.n >= count * 0.015)
+    .sort((x, y) => y.w - x.w)
+  const picked: typeof ranked = []
+  for (const bin of ranked) {
+    if (picked.length === 3) break
+    if (picked.some((p) => Math.min(Math.abs(p.i - bin.i), 24 - Math.abs(p.i - bin.i)) <= 1)) continue
+    picked.push(bin)
+  }
+  const colors = picked.map((bin) => toHex(bin.r / bin.n, bin.g / bin.n, bin.b / bin.n))
+  // The thumbnail keeps the image's shape, 96px on its long side.
+  const t = document.createElement("canvas")
+  const k = 96 / Math.max(img.naturalWidth || 96, img.naturalHeight || 96)
+  t.width = Math.max(1, Math.round((img.naturalWidth || 96) * k))
+  t.height = Math.max(1, Math.round((img.naturalHeight || 96) * k))
+  t.getContext("2d")?.drawImage(img, 0, 0, t.width, t.height)
+  return { colors, theme, thumb: t.toDataURL("image/jpeg", 0.8) }
+}
+
+/** An image search, as the color filter holds it: "img:" and the colors read from it. */
+export const IMAGE = "img:"
+export const isImage = (v: string) => v.startsWith(IMAGE)
+export const imageColors = (v: string) => v.slice(IMAGE.length).split(",").filter(isHex)
+
+/** Any accent near any of the image's colors; an image with no color leaves the filter to light or dark. */
+function nearImage(accents: string[], colors: string[]) {
+  if (!colors.length) return true
+  return colors.some((hex) => {
+    const p = hsl(hex)
+    return accents.some((a) => {
+      const c = hsl(a)
+      return c.s >= GRAY && gap(c.h, p.h) <= 24 && Math.abs(c.l - p.l) <= 0.4
+    })
+  })
 }
 
 /**
@@ -136,6 +169,7 @@ export function readImage(img: CanvasImageSource): { hex: string | null; theme: 
  * value (picked freely, or read from an image) matches accents near that color.
  */
 export function matchesColor(accents: string[] = [], swatchId: string) {
+  if (isImage(swatchId)) return nearImage(accents, imageColors(swatchId))
   if (isHex(swatchId)) return nearHex(accents, swatchId)
   if (!SWATCHES.some((x) => x.id === swatchId)) return true
   if (swatchId === "neutral") return accents.length === 0
