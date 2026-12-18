@@ -17,7 +17,7 @@ import {
   Tick02Icon,
 } from "@hugeicons/core-free-icons"
 
-import { collectionCommand, OPEN_COLLECTION, useCollection, useFolders } from "@/lib/collection"
+import { byRecent, collectionCommand, OPEN_COLLECTION, useCollection, useFolders } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
 import { FolderChecklist } from "./folder-checklist"
 import { Listbox } from "./listbox"
@@ -153,7 +153,9 @@ function NameField({ initial = "", label, onDone }: { initial?: string; label: s
 /** The top bar's "Saved" button and the sheet with the saved parts, their folders and one add command. */
 export function Collection() {
   const { ids, remove, clear } = useCollection()
-  const { folders, create, rename, remove: removeFolder, toggleIn } = useFolders()
+  const { folders: stored, create, rename, remove: removeFolder, restore, toggleIn } = useFolders()
+  // Latest used first everywhere, so the folder you just made or filled is the one in reach.
+  const folders = byRecent(stored)
   const [open, setOpen] = useState(false)
   // Which folder is open ("all" for everything), whose folder list is showing, which name is
   // being typed, and whether Clear all is waiting for a yes.
@@ -305,7 +307,7 @@ export function Collection() {
                     label="Folder name"
                     onDone={(name) => {
                       setNaming(null)
-                      if (name) rename(folder.id, name)
+                      if (name && !rename(folder.id, name)) toast(`You already have a folder called ${name}`, "error")
                     }}
                   />
                 ) : (
@@ -320,8 +322,9 @@ export function Collection() {
                       type="button"
                       onClick={() => {
                         removeFolder(folder.id)
+                        const gone = folder
                         show("all")
-                        toast(`Deleted ${folder.name}. Its parts are still saved.`)
+                        toast(`Deleted ${gone.name}. Its parts are still saved.`, "done", { label: "Undo", run: () => restore([gone]) })
                       }}
                       {...stylex.props(styles.textButton)}
                     >

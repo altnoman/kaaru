@@ -1,11 +1,11 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Add01Icon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
-import { useFolders } from "@/lib/collection"
+import { byRecent, matchFolders, useFolders } from "@/lib/collection"
 import { toast } from "./toast"
 
 // From this many folders on, the list gets a search field and scrolls inside a fixed height.
@@ -20,10 +20,21 @@ export function FolderChecklist({ id, name }: { id: string; name: string }) {
   const [query, setQuery] = useState("")
   const [naming, setNaming] = useState(false)
   const [draft, setDraft] = useState("")
+  // Order set once when the list opens: the folders it is in, then the latest used. Ticking a box
+  // then never moves the row out from under the pointer; folders made meanwhile go on top.
+  const [order] = useState(() => {
+    const recent = byRecent(folders)
+    return [...recent.filter((f) => f.ids.includes(id)), ...recent.filter((f) => !f.ids.includes(id))].map((f) => f.id)
+  })
+  const sorted = useMemo(() => {
+    const rank = new Map(order.map((fid, i) => [fid, i]))
+    return [...folders].sort((a, b) => (rank.get(a.id) ?? -1) - (rank.get(b.id) ?? -1))
+  }, [folders, order])
   const many = folders.length >= MANY
   const q = query.trim().toLowerCase()
-  const list = q ? folders.filter((f) => f.name.toLowerCase().includes(q)) : folders
+  const list = matchFolders(sorted, query)
   const exact = folders.some((f) => f.name.toLowerCase() === q)
+  const inCount = folders.filter((f) => f.ids.includes(id)).length
 
   const make = (value: string) => {
     const n = value.trim()
@@ -31,13 +42,16 @@ export function FolderChecklist({ id, name }: { id: string; name: string }) {
     setDraft("")
     setQuery("")
     if (!n) return
+    const had = folders.find((f) => f.name.toLowerCase() === n.toLowerCase())
     create(n, id)
-    toast(`Added ${name} to ${n}`)
+    toast(had ? `Added ${name} to ${had.name}, which you already had` : `Added ${name} to ${n}`)
   }
 
   return (
     <div role="group" aria-label={`Folders for ${name}`} {...stylex.props(styles.root)}>
-      <p {...stylex.props(styles.head)}>Keep {name} in</p>
+      <p {...stylex.props(styles.head)}>
+        Keep {name} in{inCount ? <span {...stylex.props(styles.headCount)}> · {inCount} of {folders.length}</span> : null}
+      </p>
       {many ? (
         <label {...stylex.props(styles.search)}>
           <HugeiconsIcon icon={Search01Icon} size={15} strokeWidth={1.8} />
@@ -118,6 +132,7 @@ export function FolderChecklist({ id, name }: { id: string; name: string }) {
 
 const styles = stylex.create({
   root: { display: "flex", flexDirection: "column", padding: 6, borderRadius: 14, backgroundColor: "var(--k-fill)" },
+  headCount: { color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
   head: { margin: 0, paddingInline: 10, paddingTop: 6, paddingBottom: 4, fontSize: 12, color: "var(--k-muted)" },
   search: {
     display: "flex",

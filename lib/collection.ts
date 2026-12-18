@@ -71,7 +71,8 @@ export function useCollection() {
 
 // Folders group saved parts by project. A part can sit in several folders; every one stays in
 // the collection itself, so "All saved" always has everything.
-export type Folder = { id: string; name: string; ids: string[] }
+/** `used` is when the folder was last made, renamed or changed; lists show the latest first. */
+export type Folder = { id: string; name: string; ids: string[]; used?: number }
 const FOLDERS_KEY = "kaaru-folders"
 const NO_FOLDERS: Folder[] = []
 const folderListeners = new Set<() => void>()
@@ -84,7 +85,12 @@ function readFolders(): Folder[] {
     folderCache = Array.isArray(v)
       ? v
           .filter((f) => f && typeof f.id === "string" && typeof f.name === "string" && Array.isArray(f.ids))
-          .map((f) => ({ id: f.id, name: f.name, ids: f.ids.filter((x: unknown): x is string => typeof x === "string") }))
+          .map((f) => ({
+            id: f.id,
+            name: f.name,
+            ids: f.ids.filter((x: unknown): x is string => typeof x === "string"),
+            used: typeof f.used === "number" ? f.used : 0,
+          }))
       : []
   } catch {
     folderCache = []
@@ -114,25 +120,62 @@ function subscribeFolders(l: () => void) {
   }
 }
 
+const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
+
+/** Latest used first; folders from before `used` existed keep their made order, oldest last. */
+export function byRecent(folders: Folder[]) {
+  return folders
+    .map((f, i) => ({ f, i }))
+    .sort((a, b) => (b.f.used ?? 0) - (a.f.used ?? 0) || b.i - a.i)
+    .map(({ f }) => f)
+}
+
+/** Folders whose name contains the query, ignoring case. */
+export function matchFolders(folders: Folder[], query: string) {
+  const q = query.trim().toLowerCase()
+  return q ? folders.filter((f) => f.name.toLowerCase().includes(q)) : folders
+}
+
 export function useFolders() {
   const folders = useSyncExternalStore(subscribeFolders, readFolders, () => NO_FOLDERS)
+  const touch = (id: string, change: (f: Folder) => Folder) =>
+    writeFolders(readFolders().map((f) => (f.id === id ? { ...change(f), used: Date.now() } : f)))
   return {
     folders,
-    /** Makes a folder, with `first` in it when given; returns its id. */
+    /** The folder with this name (any case), if there is one. */
+    find: (name: string) => readFolders().find((f) => sameName(f.name, name)),
+    /**
+     * Makes a folder, with `first` in it when given, and returns its id. A name that is already
+     * taken opens that folder instead of making a twin, and `first` goes into it.
+     */
     create: (name: string, first?: string) => {
-      const id = `f${Date.now().toString(36)}`
-      writeFolders([...readFolders(), { id, name: name.trim() || "Untitled", ids: first ? [first] : [] }])
+      const taken = readFolders().find((f) => sameName(f.name, name))
+      if (taken) {
+        touch(taken.id, (f) => (first && !f.ids.includes(first) ? { ...f, ids: [...f.ids, first] } : f))
+        return taken.id
+      }
+      const id = `f${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
+      writeFolders([...readFolders(), { id, name: name.trim() || "Untitled", ids: first ? [first] : [], used: Date.now() }])
       return id
     },
-    rename: (id: string, name: string) =>
-      writeFolders(readFolders().map((f) => (f.id === id ? { ...f, name: name.trim() || f.name } : f))),
+    /** Renames a folder; false when another folder already has that name. */
+    rename: (id: string, name: string) => {
+      const n = name.trim()
+      if (!n) return true
+      if (readFolders().some((f) => f.id !== id && sameName(f.name, n))) return false
+      touch(id, (f) => ({ ...f, name: n }))
+      return true
+    },
     remove: (id: string) => writeFolders(readFolders().filter((f) => f.id !== id)),
+    /** Removes several folders at once, as for clearing out the empty ones. */
+    removeMany: (ids: string[]) => writeFolders(readFolders().filter((f) => !ids.includes(f.id))),
+    /** Puts back folders that were just removed, for Undo. */
+    restore: (back: Folder[]) => {
+      const have = new Set(readFolders().map((f) => f.id))
+      writeFolders([...readFolders(), ...back.filter((f) => !have.has(f.id))])
+    },
     toggleIn: (folderId: string, item: string) =>
-      writeFolders(
-        readFolders().map((f) =>
-          f.id !== folderId ? f : { ...f, ids: f.ids.includes(item) ? f.ids.filter((x) => x !== item) : [...f.ids, item] },
-        ),
-      ),
+      touch(folderId, (f) => ({ ...f, ids: f.ids.includes(item) ? f.ids.filter((x) => x !== item) : [...f.ids, item] })),
   }
 }
 

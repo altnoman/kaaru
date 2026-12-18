@@ -4,9 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowDown01Icon, Bookmark01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon } from "@hugeicons/core-free-icons"
+import { ArrowDown01Icon, Bookmark01Icon, Search01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon } from "@hugeicons/core-free-icons"
 
-import { collectionCommand, useCollection, useFolders } from "@/lib/collection"
+import { byRecent, collectionCommand, matchFolders, useCollection, useFolders } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
 import { FolderChecklist } from "./folder-checklist"
 import { Listbox } from "./listbox"
@@ -116,7 +116,9 @@ function EmptyFolder() {
  */
 export function SavedView({ tiles }: { tiles: { id: string; name: string; node: ReactNode }[] }) {
   const { ids, clear } = useCollection()
-  const { folders, create, rename, remove } = useFolders()
+  const { folders: stored, create, rename, remove, removeMany, restore } = useFolders()
+  // Latest used first everywhere, so the folder you just made or filled is the one in reach.
+  const folders = byRecent(stored)
   const [view, setView] = useState("all")
   const [naming, setNaming] = useState<null | "new" | "rename">(null)
   const [ready, setReady] = useState(false)
@@ -127,6 +129,11 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
   const byId = new Map(tiles.map((t) => [t.id, t.node]))
   const names = new Map(tiles.map((t) => [t.id, t.name]))
   const [allFolders, setAllFolders] = useState(false)
+  const [folderQuery, setFolderQuery] = useState("")
+  const many = folders.length > MANY_FOLDERS
+  const visible = matchFolders(folders, folderQuery)
+  const searching = folderQuery.trim().length > 0
+  const empties = folders.filter((f) => !f.ids.some((id) => ids.includes(id)))
   // Newest first, as a saved list is read.
   const list = [...shown].reverse().filter((id) => byId.has(id))
 
@@ -151,7 +158,38 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
 
   return (
     <div {...stylex.props(styles.root)}>
-      <div role="tablist" aria-label="Folders" {...stylex.props(styles.folders, folders.length > MANY_FOLDERS && !allFolders && styles.foldersShort)}>
+      {/* Many folders: find one by name, and clear out the ones with nothing in them. */}
+      {many ? (
+        <div {...stylex.props(styles.folderTools)}>
+          <label {...stylex.props(styles.folderSearch)}>
+            <HugeiconsIcon icon={Search01Icon} size={16} strokeWidth={1.8} />
+            <input
+              value={folderQuery}
+              onChange={(e) => setFolderQuery(e.target.value)}
+              onKeyDown={(e) => e.key === "Escape" && setFolderQuery("")}
+              placeholder={`Search ${folders.length} folders`}
+              aria-label="Search folders"
+              {...stylex.props(styles.folderSearchInput)}
+            />
+          </label>
+          {empties.length ? (
+            <button
+              type="button"
+              onClick={() => {
+                const gone = empties
+                removeMany(gone.map((f) => f.id))
+                if (gone.some((f) => f.id === view)) setView("all")
+                toast(`Removed ${gone.length} empty ${gone.length === 1 ? "folder" : "folders"}`, "done", { label: "Undo", run: () => restore(gone) })
+              }}
+              {...stylex.props(styles.textButton)}
+            >
+              Remove {empties.length} empty {empties.length === 1 ? "folder" : "folders"}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div role="tablist" aria-label="Folders" {...stylex.props(styles.folders, many && !allFolders && !searching && styles.foldersShort)}>
         <button
           type="button"
           role="tab"
@@ -166,7 +204,28 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
           <span {...stylex.props(styles.folderName)}>All saved</span>
           <span {...stylex.props(styles.folderCount)}>{ids.length} parts</span>
         </button>
-        {folders.map((f) => {
+        {/* Right after All saved, so making a folder is never hidden behind Show all. */}
+        {naming === "new" ? (
+          <span {...stylex.props(styles.folderCard, styles.folderNew)}>
+            <HugeiconsIcon icon={FolderAddIcon} size={20} strokeWidth={1.6} />
+            <span {...stylex.props(styles.folderName)}>
+              <NameField
+                label="New folder name"
+                onDone={(name) => {
+                  setNaming(null)
+                  if (name) setView(create(name))
+                }}
+              />
+            </span>
+          </span>
+        ) : (
+          <button type="button" onClick={() => setNaming("new")} {...stylex.props(styles.folderCard, styles.folderNew)}>
+            <HugeiconsIcon icon={FolderAddIcon} size={20} strokeWidth={1.6} />
+            <span {...stylex.props(styles.folderName)}>New folder</span>
+            <span {...stylex.props(styles.folderCount)}>One per project</span>
+          </button>
+        )}
+        {visible.map((f) => {
           const n = f.ids.filter((id) => ids.includes(id)).length
           return (
             <button
@@ -188,29 +247,13 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
             </button>
           )
         })}
-        {naming === "new" ? (
-          <span {...stylex.props(styles.folderCard, styles.folderNew)}>
-            <HugeiconsIcon icon={FolderAddIcon} size={20} strokeWidth={1.6} />
-            <span {...stylex.props(styles.folderName)}>
-              <NameField
-                label="New folder name"
-                onDone={(name) => {
-                  setNaming(null)
-                  if (name) setView(create(name))
-                }}
-              />
-            </span>
-          </span>
-        ) : (
-          <button type="button" onClick={() => setNaming("new")} {...stylex.props(styles.folderCard, styles.folderNew)}>
-            <HugeiconsIcon icon={FolderAddIcon} size={20} strokeWidth={1.6} />
-            <span {...stylex.props(styles.folderName)}>New folder</span>
-            <span {...stylex.props(styles.folderCount)}>One per project</span>
-          </button>
-        )}
       </div>
 
-      {folders.length > MANY_FOLDERS ? (
+      {searching && visible.length === 0 ? (
+        <p {...stylex.props(styles.folderNone)}>No folder called “{folderQuery.trim()}”. Make it with New folder.</p>
+      ) : null}
+
+      {many && !searching ? (
         <button type="button" onClick={() => setAllFolders(!allFolders)} {...stylex.props(styles.moreFolders)}>
           {allFolders ? "Show fewer folders" : `Show all ${folders.length} folders`}
         </button>
@@ -226,7 +269,7 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
               label="Folder name"
               onDone={(name) => {
                 setNaming(null)
-                if (name) rename(folder.id, name)
+                if (name && !rename(folder.id, name)) toast(`You already have a folder called ${name}`, "error")
               }}
             />
           ) : (
@@ -264,8 +307,9 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
                   type="button"
                   onClick={() => {
                     remove(folder.id)
+                        const gone = folder
                     setView("all")
-                    toast(`Deleted ${folder.name}. Its parts are still saved.`)
+                    toast(`Deleted ${gone.name}. Its parts are still saved.`, "done", { label: "Undo", run: () => restore([gone]) })
                   }}
                   {...stylex.props(styles.textButton)}
                 >
@@ -323,6 +367,30 @@ const styles = stylex.create({
   },
   // Two rows (112px cards, 12px gap) until the visitor asks for all.
   foldersShort: { maxHeight: 236, overflow: "hidden", padding: 3, margin: -3 },
+  folderTools: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: -8 },
+  folderSearch: {
+    flex: { default: "0 1 320px", [PHONE]: "1 1 100%" },
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+    height: 40,
+    paddingInline: 14,
+    borderRadius: 999,
+    backgroundColor: "var(--k-fill)",
+    color: "var(--k-faint)",
+  },
+  folderSearchInput: {
+    flex: 1,
+    minWidth: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 14,
+    outline: "none",
+    "::placeholder": { color: "var(--k-faint)" },
+  },
+  folderNone: { margin: 0, marginTop: -8, fontSize: 14, color: "var(--k-muted)" },
   moreFolders: {
     alignSelf: "flex-start",
     marginTop: -12,
