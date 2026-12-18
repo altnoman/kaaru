@@ -19,6 +19,7 @@ import Ex_sidebar_whisper from "@/registry/sidebar/whisper/example"
 import Ex_top_bar_airtime from "@/registry/top-bar/airtime/example"
 import Ex_top_bar_busylamp from "@/registry/top-bar/busylamp/example"
 import Ex_top_bar_crossbar from "@/registry/top-bar/crossbar/example"
+import Ex_top_bar_dialplan from "@/registry/top-bar/dialplan/example"
 import Ex_top_bar_dialtone from "@/registry/top-bar/dialtone/example"
 import Ex_top_bar_graphite from "@/registry/top-bar/graphite/example"
 import Ex_top_bar_hookflash from "@/registry/top-bar/hookflash/example"
@@ -45,6 +46,7 @@ import Ex_header_airtime from "@/registry/header/airtime/example"
 import Ex_header_backhaul from "@/registry/header/backhaul/example"
 import Ex_header_busylamp from "@/registry/header/busylamp/example"
 import Ex_header_crossbar from "@/registry/header/crossbar/example"
+import Ex_header_dialplan from "@/registry/header/dialplan/example"
 import Ex_header_dialtone from "@/registry/header/dialtone/example"
 import Ex_header_graphite from "@/registry/header/graphite/example"
 import Ex_header_hookflash from "@/registry/header/hookflash/example"
@@ -71,6 +73,7 @@ import Ex_card_airtime from "@/registry/card/airtime/example"
 import Ex_card_backhaul from "@/registry/card/backhaul/example"
 import Ex_card_busylamp from "@/registry/card/busylamp/example"
 import Ex_card_crossbar from "@/registry/card/crossbar/example"
+import Ex_card_dialplan from "@/registry/card/dialplan/example"
 import Ex_card_dialtone from "@/registry/card/dialtone/example"
 import Ex_card_graphite from "@/registry/card/graphite/example"
 import Ex_card_hookflash from "@/registry/card/hookflash/example"
@@ -101,6 +104,7 @@ import Ex_drawer_airtime from "@/registry/drawer/airtime/example"
 import Ex_drawer_backhaul from "@/registry/drawer/backhaul/example"
 import Ex_drawer_busylamp from "@/registry/drawer/busylamp/example"
 import Ex_drawer_crossbar from "@/registry/drawer/crossbar/example"
+import Ex_drawer_dialplan from "@/registry/drawer/dialplan/example"
 import Ex_drawer_hookflash from "@/registry/drawer/hookflash/example"
 import Ex_drawer_huntgroup from "@/registry/drawer/huntgroup/example"
 import Ex_drawer_keepalive from "@/registry/drawer/keepalive/example"
@@ -121,11 +125,13 @@ import Ex_drawer_trunkcall from "@/registry/drawer/trunkcall/example"
 import Ex_drawer_wallboard from "@/registry/drawer/wallboard/example"
 import Ex_drawer_whisper from "@/registry/drawer/whisper/example"
 import Ex_drawer_wirecenter from "@/registry/drawer/wirecenter/example"
+import Ex_top_up_dialplan from "@/registry/top-up/dialplan/example"
 import Ex_top_up_tieline from "@/registry/top-up/tieline/example"
 import Ex_top_up_wirecenter from "@/registry/top-up/wirecenter/example"
 import Ex_mobile_header_airtime from "@/registry/mobile-header/airtime/example"
 import Ex_mobile_header_backhaul from "@/registry/mobile-header/backhaul/example"
 import Ex_mobile_header_busylamp from "@/registry/mobile-header/busylamp/example"
+import Ex_mobile_header_dialplan from "@/registry/mobile-header/dialplan/example"
 import Ex_mobile_header_dialtone from "@/registry/mobile-header/dialtone/example"
 import Ex_mobile_header_graphite from "@/registry/mobile-header/graphite/example"
 import Ex_mobile_header_hookflash from "@/registry/mobile-header/hookflash/example"
@@ -146,6 +152,7 @@ import Ex_mobile_header_wirecenter from "@/registry/mobile-header/wirecenter/exa
 import Ex_tab_bar_airtime from "@/registry/tab-bar/airtime/example"
 import Ex_tab_bar_backhaul from "@/registry/tab-bar/backhaul/example"
 import Ex_tab_bar_busylamp from "@/registry/tab-bar/busylamp/example"
+import Ex_tab_bar_dialplan from "@/registry/tab-bar/dialplan/example"
 import Ex_tab_bar_dialtone from "@/registry/tab-bar/dialtone/example"
 import Ex_tab_bar_graphite from "@/registry/tab-bar/graphite/example"
 import Ex_tab_bar_hookflash from "@/registry/tab-bar/hookflash/example"
@@ -168,6 +175,7 @@ import Ex_tab_bar_whisper from "@/registry/tab-bar/whisper/example"
 import Ex_tab_bar_wirecenter from "@/registry/tab-bar/wirecenter/example"
 import Ex_workspace_switcher_graphite from "@/registry/workspace-switcher/graphite/example"
 import Ex_tabs_crossbar from "@/registry/tabs/crossbar/example"
+import Ex_tabs_dialplan from "@/registry/tabs/dialplan/example"
 import Ex_tabs_graphite from "@/registry/tabs/graphite/example"
 import Ex_tabs_hookflash from "@/registry/tabs/hookflash/example"
 import Ex_tabs_huntgroup from "@/registry/tabs/huntgroup/example"
@@ -212,12 +220,16 @@ import Ex_quick_actions_tieline from "@/registry/quick-actions/tieline/example"
 import Ex_quick_actions_whisper from "@/registry/quick-actions/whisper/example"
 import Ex_quick_actions_wirecenter from "@/registry/quick-actions/wirecenter/example"
 import Ex_command_palette_linen from "@/registry/command-palette/linen/example"
+import Ex_menu_dialplan from "@/registry/menu/dialplan/example"
 import Ex_menu_tieline from "@/registry/menu/tieline/example"
 import Ex_menu_wirecenter from "@/registry/menu/wirecenter/example"
+import Ex_button_dialplan from "@/registry/button/dialplan/example"
 import Ex_button_tieline from "@/registry/button/tieline/example"
 import Ex_button_wirecenter from "@/registry/button/wirecenter/example"
+import Ex_icon_button_dialplan from "@/registry/icon-button/dialplan/example"
 import Ex_icon_button_tieline from "@/registry/icon-button/tieline/example"
 import Ex_icon_button_wirecenter from "@/registry/icon-button/wirecenter/example"
+import Ex_switch_dialplan from "@/registry/switch/dialplan/example"
 import Ex_switch_tieline from "@/registry/switch/tieline/example"
 import Ex_switch_wirecenter from "@/registry/switch/wirecenter/example"
 import Ex_range_slider_tieline from "@/registry/range-slider/tieline/example"
@@ -246,8 +258,10 @@ import Ex_kpi_tieline from "@/registry/kpi/tieline/example"
 import Ex_kpi_trunkcall from "@/registry/kpi/trunkcall/example"
 import Ex_kpi_wallboard from "@/registry/kpi/wallboard/example"
 import Ex_kpi_whisper from "@/registry/kpi/whisper/example"
+import Ex_kpi_band_dialplan from "@/registry/kpi-band/dialplan/example"
 import Ex_kpi_band_tieline from "@/registry/kpi-band/tieline/example"
 import Ex_kpi_band_wirecenter from "@/registry/kpi-band/wirecenter/example"
+import Ex_figure_dialplan from "@/registry/figure/dialplan/example"
 import Ex_figure_wirecenter from "@/registry/figure/wirecenter/example"
 import Ex_stat_row_graphite from "@/registry/stat-row/graphite/example"
 import Ex_figure_strip_linen from "@/registry/figure-strip/linen/example"
@@ -277,12 +291,14 @@ import Ex_balance_partyline from "@/registry/balance/partyline/example"
 import Ex_balance_ringback from "@/registry/balance/ringback/example"
 import Ex_balance_switchboard from "@/registry/balance/switchboard/example"
 import Ex_balance_trunkcall from "@/registry/balance/trunkcall/example"
+import Ex_runway_dialplan from "@/registry/runway/dialplan/example"
 import Ex_runway_tieline from "@/registry/runway/tieline/example"
 import Ex_runway_wirecenter from "@/registry/runway/wirecenter/example"
 import Ex_table_airtime from "@/registry/table/airtime/example"
 import Ex_table_backhaul from "@/registry/table/backhaul/example"
 import Ex_table_busylamp from "@/registry/table/busylamp/example"
 import Ex_table_crossbar from "@/registry/table/crossbar/example"
+import Ex_table_dialplan from "@/registry/table/dialplan/example"
 import Ex_table_dialtone from "@/registry/table/dialtone/example"
 import Ex_table_graphite from "@/registry/table/graphite/example"
 import Ex_table_hookflash from "@/registry/table/hookflash/example"
@@ -307,6 +323,10 @@ import Ex_list_airtime from "@/registry/list/airtime/example"
 import Ex_list_backhaul from "@/registry/list/backhaul/example"
 import Ex_list_busylamp from "@/registry/list/busylamp/example"
 import Ex_list_crossbar from "@/registry/list/crossbar/example"
+import Ex_list_dialplan from "@/registry/list/dialplan/example"
+import Ex_list_dialplan_links from "@/registry/list/dialplan-links/example"
+import Ex_list_dialplan_porting from "@/registry/list/dialplan-porting/example"
+import Ex_list_dialplan_status from "@/registry/list/dialplan-status/example"
 import Ex_list_dialtone from "@/registry/list/dialtone/example"
 import Ex_list_graphite from "@/registry/list/graphite/example"
 import Ex_list_hookflash from "@/registry/list/hookflash/example"
@@ -344,6 +364,7 @@ import Ex_payment_card_backhaul from "@/registry/payment-card/backhaul/example"
 import Ex_payment_card_busylamp from "@/registry/payment-card/busylamp/example"
 import Ex_payment_card_compass from "@/registry/payment-card/compass/example"
 import Ex_payment_card_crossbar from "@/registry/payment-card/crossbar/example"
+import Ex_payment_card_dialplan from "@/registry/payment-card/dialplan/example"
 import Ex_payment_card_dialtone from "@/registry/payment-card/dialtone/example"
 import Ex_payment_card_graphite from "@/registry/payment-card/graphite/example"
 import Ex_payment_card_hookflash from "@/registry/payment-card/hookflash/example"
@@ -365,6 +386,7 @@ import Ex_payment_card_tieline from "@/registry/payment-card/tieline/example"
 import Ex_payment_card_trunkcall from "@/registry/payment-card/trunkcall/example"
 import Ex_payment_card_wallboard from "@/registry/payment-card/wallboard/example"
 import Ex_payment_card_whisper from "@/registry/payment-card/whisper/example"
+import Ex_alert_board_dialplan from "@/registry/alert-board/dialplan/example"
 import Ex_alert_board_tieline from "@/registry/alert-board/tieline/example"
 import Ex_action_queue_linen from "@/registry/action-queue/linen/example"
 import Ex_deadline_strip_linen from "@/registry/deadline-strip/linen/example"
@@ -397,6 +419,7 @@ import Ex_chart_bar_tandem from "@/registry/chart-bar/tandem/example"
 import Ex_chart_bar_wallboard from "@/registry/chart-bar/wallboard/example"
 import Ex_chart_bar_whisper from "@/registry/chart-bar/whisper/example"
 import Ex_period_bars_tieline from "@/registry/period-bars/tieline/example"
+import Ex_coverage_weeks_dialplan from "@/registry/coverage-weeks/dialplan/example"
 import Ex_chart_stacked_backhaul from "@/registry/chart-stacked/backhaul/example"
 import Ex_chart_stacked_busylamp from "@/registry/chart-stacked/busylamp/example"
 import Ex_chart_stacked_crossbar from "@/registry/chart-stacked/crossbar/example"
@@ -416,11 +439,14 @@ import Ex_chart_stacked_switchboard from "@/registry/chart-stacked/switchboard/e
 import Ex_chart_stacked_tandem from "@/registry/chart-stacked/tandem/example"
 import Ex_chart_stacked_trunkcall from "@/registry/chart-stacked/trunkcall/example"
 import Ex_chart_stacked_whisper from "@/registry/chart-stacked/whisper/example"
+import Ex_capacity_bars_dialplan from "@/registry/capacity-bars/dialplan/example"
 import Ex_breakdown_graphite from "@/registry/breakdown/graphite/example"
 import Ex_breakdown_graphite_beds from "@/registry/breakdown/graphite-beds/example"
 import Ex_breakdown_graphite_rows from "@/registry/breakdown/graphite-rows/example"
+import Ex_share_bar_dialplan from "@/registry/share-bar/dialplan/example"
 import Ex_share_bar_tieline from "@/registry/share-bar/tieline/example"
 import Ex_share_bar_wirecenter from "@/registry/share-bar/wirecenter/example"
+import Ex_capacity_strip_dialplan from "@/registry/capacity-strip/dialplan/example"
 import Ex_waterfall_linen from "@/registry/waterfall/linen/example"
 import Ex_variance_bars_linen from "@/registry/variance-bars/linen/example"
 import Ex_target_dots_graphite from "@/registry/target-dots/graphite/example"
@@ -443,6 +469,7 @@ import Ex_chart_donut_whisper from "@/registry/chart-donut/whisper/example"
 import Ex_tally_graphite from "@/registry/tally/graphite/example"
 import Ex_tally_tieline from "@/registry/tally/tieline/example"
 import Ex_waffle_wirecenter from "@/registry/waffle/wirecenter/example"
+import Ex_flow_dialplan from "@/registry/flow/dialplan/example"
 import Ex_route_map_compass from "@/registry/route-map/compass/example"
 import Ex_heatmap_graphite from "@/registry/heatmap/graphite/example"
 import Ex_heatmap_partyline from "@/registry/heatmap/partyline/example"
@@ -452,6 +479,7 @@ import Ex_lane_timeline_linen from "@/registry/lane-timeline/linen/example"
 import Ex_trail_board_graphite from "@/registry/trail-board/graphite/example"
 import Ex_gauge_backhaul from "@/registry/gauge/backhaul/example"
 import Ex_gauge_busylamp from "@/registry/gauge/busylamp/example"
+import Ex_gauge_dialplan from "@/registry/gauge/dialplan/example"
 import Ex_gauge_hookflash from "@/registry/gauge/hookflash/example"
 import Ex_gauge_huntgroup from "@/registry/gauge/huntgroup/example"
 import Ex_gauge_huntgroup_score from "@/registry/gauge/huntgroup-score/example"
@@ -464,6 +492,7 @@ import Ex_gauge_wallboard from "@/registry/gauge/wallboard/example"
 import Ex_meter_backhaul from "@/registry/meter/backhaul/example"
 import Ex_meter_busylamp from "@/registry/meter/busylamp/example"
 import Ex_meter_crossbar from "@/registry/meter/crossbar/example"
+import Ex_meter_dialplan from "@/registry/meter/dialplan/example"
 import Ex_meter_dialtone from "@/registry/meter/dialtone/example"
 import Ex_meter_graphite from "@/registry/meter/graphite/example"
 import Ex_meter_hookflash from "@/registry/meter/hookflash/example"
@@ -499,10 +528,12 @@ import Ex_sparkline_trunkcall from "@/registry/sparkline/trunkcall/example"
 import Ex_sparkline_wallboard from "@/registry/sparkline/wallboard/example"
 import Ex_sparkline_whisper from "@/registry/sparkline/whisper/example"
 import Ex_verdict_linen from "@/registry/verdict/linen/example"
+import Ex_dialog_dialplan from "@/registry/dialog/dialplan/example"
 import Ex_dialog_wirecenter from "@/registry/dialog/wirecenter/example"
 import Ex_empty_state_linen from "@/registry/empty-state/linen/example"
 import Ex_empty_state_sidetone from "@/registry/empty-state/sidetone/example"
 import Ex_notifications_linen from "@/registry/notifications/linen/example"
+import Ex_tag_dialplan from "@/registry/tag/dialplan/example"
 import Ex_tag_tieline from "@/registry/tag/tieline/example"
 import Ex_tag_wirecenter from "@/registry/tag/wirecenter/example"
 import Ex_tooltip_tieline from "@/registry/tooltip/tieline/example"
@@ -632,6 +663,48 @@ export const families: Family[] = [
       "series-explorer",
       "share-bar",
       "waffle",
+      "dialog",
+      "tag"
+    ]
+  },
+  {
+    "id": "dialplan",
+    "title": "Dialplan",
+    "count": 31,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "top-up",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "menu",
+      "button",
+      "icon-button",
+      "switch",
+      "kpi-band",
+      "figure",
+      "runway",
+      "table",
+      "list",
+      "payment-card",
+      "alert-board",
+      "coverage-weeks",
+      "capacity-bars",
+      "share-bar",
+      "capacity-strip",
+      "flow",
+      "gauge",
+      "meter",
       "dialog",
       "tag"
     ]
@@ -1482,6 +1555,7 @@ export const categories: Category[] = [
       "top-bar/airtime",
       "top-bar/busylamp",
       "top-bar/crossbar",
+      "top-bar/dialplan",
       "top-bar/dialtone",
       "top-bar/graphite",
       "top-bar/hookflash",
@@ -1517,6 +1591,7 @@ export const categories: Category[] = [
       "header/backhaul",
       "header/busylamp",
       "header/crossbar",
+      "header/dialplan",
       "header/dialtone",
       "header/graphite",
       "header/hookflash",
@@ -1552,6 +1627,7 @@ export const categories: Category[] = [
       "card/backhaul",
       "card/busylamp",
       "card/crossbar",
+      "card/dialplan",
       "card/dialtone",
       "card/graphite",
       "card/hookflash",
@@ -1591,6 +1667,7 @@ export const categories: Category[] = [
       "drawer/backhaul",
       "drawer/busylamp",
       "drawer/crossbar",
+      "drawer/dialplan",
       "drawer/hookflash",
       "drawer/huntgroup",
       "drawer/keepalive",
@@ -1618,8 +1695,9 @@ export const categories: Category[] = [
     "title": "Top-up panels",
     "group": "Layout",
     "description": "The add-funds panel behind a wallet: an amount, how to pay, the auto reload rule and a low balance alert, with one confirm button.",
-    "props": "export type TopUpPreset = {\n  id: string\n  /** The choice as written, e.g. \"€2,000\". */\n  label: string\n  /** The same amount in currency units. */\n  amount: number\n}\n\nexport type TopUpMethod = {\n  id: string\n  label: string\n  /** A note under the method, e.g. \"This card expires on Dec 31.\" */\n  note?: string\n}\n\nexport type TopUpValues = {\n  amount: number\n  methodId: string\n  /** Present when the panel shows the auto reload rule. */\n  autoReload?: { on: boolean; threshold: number; amount: number }\n  /** Present when the panel shows the low balance alert. */\n  alertBelow?: number\n}\n\nexport type TopUpProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  /** One line under the title, e.g. the balance now and who shares it. */\n  subtitle: string\n  /** ISO 4217 code the amounts are in, e.g. \"EUR\". Field labels and the confirm button use its symbol. */\n  currency: string\n  presets: TopUpPreset[]\n  /** The preset picked when the panel opens. Defaults to the first. */\n  defaultPresetId?: string\n  /** Adds a \"Custom\" choice that shows an amount field. */\n  allowCustom?: boolean\n  /** Ways to pay, e.g. the card on file. */\n  methods: TopUpMethod[]\n  /** The method picked when the panel opens. Defaults to the first. */\n  defaultMethodId?: string\n  /**\n   * The automatic reload: below `threshold`, add `amount`. Leave out to hide its switch and fields.\n   * The switch starts at `on` and follows the prop when the page changes it.\n   */\n  autoReload?: { on: boolean; threshold: number; amount: number; note?: string }\n  /** Called as the auto reload switch flips. */\n  onAutoReloadChange?: (on: boolean) => void\n  /** The low balance alert: an email below `threshold`. Leave out to hide it. */\n  lowBalanceAlert?: { threshold: number; note?: string }\n  /** A closing line under the form. */\n  note?: string\n  /** Called with what was chosen when the confirm button is pressed; the panel then closes. */\n  onConfirm?: (values: TopUpValues) => void\n  /**\n   * \"modal\" (default) opens over the page.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n  /** A text button after the method's note, e.g. \"Update card\". */\n  methodAction?: string\n  onMethodAction?: (methodId: string) => void\n}",
+    "props": "export type TopUpPreset = {\n  id: string\n  /** The choice as written, e.g. \"€2,000\". */\n  label: string\n  /** The same amount in currency units. */\n  amount: number\n  /** A quiet line under the amount on the preset, e.g. \"Covers Dec 22–28\". */\n  detail?: string\n}\n\nexport type TopUpMethod = {\n  id: string\n  label: string\n  /** A note under the method, e.g. \"This card expires on Dec 31.\" */\n  note?: string\n  /** A glyph before the method's name, e.g. a card or bank icon. */\n  icon?: IconSvgElement\n}\n\nexport type TopUpValues = {\n  amount: number\n  methodId: string\n  /** Present when the panel shows the auto reload rule. */\n  autoReload?: { on: boolean; threshold: number; amount: number }\n  /** Present when the panel shows the low balance alert. */\n  alertBelow?: number\n}\n\nexport type TopUpProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  /** One line under the title, e.g. the balance now and who shares it. */\n  subtitle: string\n  /** ISO 4217 code the amounts are in, e.g. \"EUR\". Field labels and the confirm button use its symbol. */\n  currency: string\n  presets: TopUpPreset[]\n  /** The preset picked when the panel opens. Defaults to the first. */\n  defaultPresetId?: string\n  /** Adds a \"Custom\" choice that shows an amount field. */\n  allowCustom?: boolean\n  /** Ways to pay, e.g. the card on file. */\n  methods: TopUpMethod[]\n  /** The method picked when the panel opens. Defaults to the first. */\n  defaultMethodId?: string\n  /**\n   * The automatic reload: below `threshold`, add `amount`. Leave out to hide its switch and fields.\n   * The switch starts at `on` and follows the prop when the page changes it.\n   */\n  autoReload?: { on: boolean; threshold: number; amount: number; note?: string }\n  /** Called as the auto reload switch flips. */\n  onAutoReloadChange?: (on: boolean) => void\n  /** The low balance alert: an email below `threshold`. Leave out to hide it. */\n  lowBalanceAlert?: { threshold: number; note?: string }\n  /** A closing line under the form. */\n  note?: string\n  /** Called with what was chosen when the confirm button is pressed; the panel then closes. */\n  onConfirm?: (values: TopUpValues) => void\n  /**\n   * \"modal\" (default) opens over the page.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n  /** A text button after the method's note, e.g. \"Update card\". */\n  methodAction?: string\n  onMethodAction?: (methodId: string) => void\n}",
     "variants": [
+      "top-up/dialplan",
       "top-up/tieline",
       "top-up/wirecenter"
     ]
@@ -1634,6 +1712,7 @@ export const categories: Category[] = [
       "mobile-header/airtime",
       "mobile-header/backhaul",
       "mobile-header/busylamp",
+      "mobile-header/dialplan",
       "mobile-header/dialtone",
       "mobile-header/graphite",
       "mobile-header/hookflash",
@@ -1663,6 +1742,7 @@ export const categories: Category[] = [
       "tab-bar/airtime",
       "tab-bar/backhaul",
       "tab-bar/busylamp",
+      "tab-bar/dialplan",
       "tab-bar/dialtone",
       "tab-bar/graphite",
       "tab-bar/hookflash",
@@ -1700,9 +1780,10 @@ export const categories: Category[] = [
     "title": "Tabs",
     "group": "Navigation",
     "description": "Switch between views of the same data without leaving the page.",
-    "props": "export type TabItem = {\n  id: string\n  label: string\n  count?: number\n  /** A shorter label for phones, e.g. \"30D\" for \"Last 30 days\". */\n  short?: string\n}\n\nexport type TabsProps = {\n  items: TabItem[]\n  value: string\n  onChange: (id: string) => void\n  /** Accessible name for the tab list. */\n  label: string\n  /** Fills its row, the items sharing the width. */\n  stretch?: boolean\n}",
+    "props": "export type TabItem = {\n  id: string\n  label: string\n  count?: number\n  /** A shorter label for phones, e.g. \"30D\" for \"Last 30 days\". */\n  short?: string\n}\n\nexport type TabsProps = {\n  items: TabItem[]\n  value: string\n  onChange: (id: string) => void\n  /** Accessible name for the tab list. */\n  label: string\n  /** Fills its row, the items sharing the width. */\n  stretch?: boolean\n  /** \"s\" for a card head, \"m\" (default) for a page row. */\n  size?: \"s\" | \"m\"\n}",
     "variants": [
       "tabs/crossbar",
+      "tabs/dialplan",
       "tabs/graphite",
       "tabs/hookflash",
       "tabs/huntgroup",
@@ -1783,6 +1864,7 @@ export const categories: Category[] = [
     "description": "A short list of choices that drops from a button on desktop and rises as a sheet on phones, with a detail line, an icon or a check.",
     "props": "export type MenuItem = {\n  id: string\n  label: string\n  /** A quiet second line, e.g. an account id, a file type or \"Owner only\". */\n  detail?: string\n  icon?: IconSvgElement\n  /**\n   * Set on every item to make a pick-one menu; true marks the current pick. The caller updates it\n   * (and `triggerLabel`) after onPick. Leave out on every item for a menu of actions.\n   */\n  checked?: boolean\n}\n\nexport type MenuTriggerProps = {\n  open: boolean\n  toggle: () => void\n  ref: RefObject<HTMLButtonElement | null>\n  /** The panel's id, for aria-controls while open. */\n  id: string\n}\n\nexport type MenuProps = {\n  /** Names the menu for screen readers; phones show it as the sheet's title, e.g. \"Account scope\". */\n  label: string\n  items: MenuItem[]\n  /** Called after the menu closes and focus is back on the trigger. */\n  onPick?: (id: string) => void\n  /** Which edge of the trigger the desktop panel lines up with. Defaults to \"end\". */\n  align?: \"start\" | \"end\"\n  /**\n   * The text of the variant's own trigger, e.g. \"All countries\" or the current pick. An icon-only\n   * trigger reads it as its name. Leave out when `renderTrigger` draws the button, or when the menu\n   * opens only through `open`.\n   */\n  triggerLabel?: string\n  /** A glyph before the trigger's text, or the whole trigger when `iconOnly`. */\n  triggerIcon?: IconSvgElement\n  /** A round, icon-only trigger, e.g. a row's ⋯. */\n  iconOnly?: boolean\n  /** A down chevron after the trigger's text. */\n  chevron?: boolean\n  /** Draws a custom trigger in place of the variant's own, e.g. a scope switch with a share bar. */\n  renderTrigger?: (t: MenuTriggerProps) => ReactNode\n  /**\n   * Controlled open state, e.g. for a phone header pill that opens the sheet with no trigger inside the\n   * menu. Without a trigger, focus goes back on close to whatever had it when the menu opened, and a\n   * press on that element does not count as a press outside.\n   */\n  open?: boolean\n  onOpenChange?: (open: boolean) => void\n  /** The surface the variant's own trigger sits on: \"ghost\" on white, \"glass\" on a glass card, \"tile\" on a colored tile. */\n  tone?: \"ghost\" | \"glass\" | \"tile\"\n}",
     "variants": [
+      "menu/dialplan",
       "menu/tieline",
       "menu/wirecenter"
     ]
@@ -1792,8 +1874,9 @@ export const categories: Category[] = [
     "title": "Buttons",
     "group": "Navigation",
     "description": "The main action on a page or card, with its label and an optional icon.",
-    "props": "export type ButtonProps = {\n  label: string\n  /** Leading icon. */\n  icon?: IconSvgElement\n  /** Trailing icon, e.g. a chevron on a button that opens a menu. */\n  trailingIcon?: IconSvgElement\n  /** Defaults to the variant's own main look. */\n  tone?: \"accent\" | \"ink\" | \"quiet\"\n  onClick?: () => void\n  type?: \"button\" | \"submit\"\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  /** Set when the button opens a menu. */\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n  /** Fills the width of its row, e.g. the buttons in a sheet's footer. */\n  stretch?: boolean\n}",
+    "props": "export type ButtonProps = {\n  label: string\n  /** Leading icon. */\n  icon?: IconSvgElement\n  /** Trailing icon, e.g. a chevron on a button that opens a menu. */\n  trailingIcon?: IconSvgElement\n  /** Defaults to the variant's own main look. */\n  tone?: \"accent\" | \"ink\" | \"quiet\"\n  onClick?: () => void\n  type?: \"button\" | \"submit\"\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  /** Set when the button opens a menu. */\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n  /** Fills the width of its row, e.g. the buttons in a sheet's footer. */\n  stretch?: boolean\n  /** A smaller button for card heads and dense rows. Defaults to the variant's own size. */\n  size?: \"s\" | \"m\"\n  /** Draws the action as plain underlined text, for a low-weight choice next to a main button. Variants without a text look fall back to \"quiet\". */\n  plain?: boolean\n}",
     "variants": [
+      "button/dialplan",
       "button/tieline",
       "button/wirecenter"
     ]
@@ -1805,6 +1888,7 @@ export const categories: Category[] = [
     "description": "A round button with one icon, for small actions like open, copy or more.",
     "props": "export type IconButtonProps = {\n  icon: IconSvgElement\n  /** Accessible name, also the native title. */\n  label: string\n  tone?: \"ghost\" | \"solid\" | \"accent\" | \"glass\" | \"tile\"\n  onClick?: () => void\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n  /** Diameter in px. Defaults to the variant's own size. */\n  size?: number\n}",
     "variants": [
+      "icon-button/dialplan",
       "icon-button/tieline",
       "icon-button/wirecenter"
     ]
@@ -1816,6 +1900,7 @@ export const categories: Category[] = [
     "description": "Turns one setting on or off right away.",
     "props": "export type SwitchProps = {\n  checked: boolean\n  onChange: (checked: boolean) => void\n  /** Accessible name, e.g. \"Auto top-up\". */\n  label: string\n  disabled?: boolean\n  /** The surface it sits on: \"light\" (default) on white, \"dark\" on a glass or dark card. */\n  tone?: \"light\" | \"dark\"\n}",
     "variants": [
+      "switch/dialplan",
       "switch/tieline",
       "switch/wirecenter"
     ]
@@ -1869,8 +1954,9 @@ export const categories: Category[] = [
     "title": "KPI bands",
     "group": "Data",
     "description": "Several headline numbers in one card, each with its change, what it was, and a small trend, rate or split.",
-    "props": "export type BandPicture =\n  /** Recent values, oldest first, drawn as a small trend that ends in a dot. */\n  | { kind: \"trend\"; values: number[] }\n  /** A rate now and where the previous period ended, both from 0 to 100, on a 0-to-100 scale. */\n  | { kind: \"rate\"; value: number; previous: number }\n  /** What the number is made of, largest first, drawn as one bar split into parts. */\n  | { kind: \"parts\"; parts: { label: string; value: number }[] }\n\nexport type BandItem = {\n  id: string\n  label: string\n  /** One quiet line under the label, e.g. \"Delivered ÷ submitted\". */\n  note?: string\n  /** The figure, formatted. A leading currency sign or a trailing unit is set smaller: \"€16,240\", \"95.9%\", \"1.3M\". */\n  value: string\n  /** Change against the previous period, in percent. Positive is up. */\n  delta: number\n  /** Whether \"up\" is good for this number (false for spend or failures). Defaults to true. */\n  upIsGood?: boolean\n  /** What the change is measured against, e.g. \"was €15,310\". */\n  comparison: string\n  picture?: BandPicture\n}\n\nexport type KpiBandProps = {\n  title: string\n  subtitle: string\n  items: BandItem[]\n}",
+    "props": "export type BandPicture =\n  /** Recent values, oldest first, drawn as a small trend that ends in a dot. */\n  | { kind: \"trend\"; values: number[] }\n  /** A rate now and where the previous period ended, both from 0 to 100, on a 0-to-100 scale. */\n  | { kind: \"rate\"; value: number; previous: number }\n  /** What the number is made of, largest first, drawn as one bar split into parts. */\n  | { kind: \"parts\"; parts: { label: string; value: number }[] }\n\nexport type BandItem = {\n  id: string\n  label: string\n  /** One quiet line under the label, e.g. \"Delivered ÷ submitted\". */\n  note?: string\n  /** The figure, formatted. A leading currency sign or a trailing unit is set smaller: \"€16,240\", \"95.9%\", \"1.3M\". */\n  value: string\n  /** Change against the previous period, in percent. Positive is up. */\n  delta: number\n  /** Whether \"up\" is good for this number (false for spend or failures). Defaults to true. */\n  upIsGood?: boolean\n  /** What the change is measured against, e.g. \"was €15,310\". */\n  comparison: string\n  picture?: BandPicture\n}\n\nexport type KpiBandProps = {\n  title: string\n  subtitle: string\n  items: BandItem[]\n  /** Date ranges offered as a switch in the corner. The items are the caller's to swap when one is picked. */\n  ranges?: { id: string; label: string; short?: string }[]\n  /** The picked range's id. Leave out to let the component keep its own choice, starting with the first. */\n  range?: string\n  onRangeChange?: (id: string) => void\n  /** Accessible name for the range switch. Defaults to \"Date range\". */\n  rangesLabel?: string\n}",
     "variants": [
+      "kpi-band/dialplan",
       "kpi-band/tieline",
       "kpi-band/wirecenter"
     ]
@@ -1880,8 +1966,9 @@ export const categories: Category[] = [
     "title": "Figures",
     "group": "Data",
     "description": "One big number with a small trailing unit, the readout at the head of a card.",
-    "props": "export type FigureProps = {\n  /** The number as written, e.g. \"$1,498.20\" or \"4.41\". */\n  value: string\n  /** A small trailing unit, e.g. \"MOS\" or \"calls\". */\n  unit?: string\n  /** \"s\" for a figure in a row, \"m\" for a tile, \"l\" for a card's lead, \"xl\" for the page's one hero number. */\n  size?: \"s\" | \"m\" | \"l\" | \"xl\"\n  /** \"light\" (default) on white, \"dark\" on a glass card or colored tile. */\n  tone?: \"light\" | \"dark\"\n}",
+    "props": "export type FigureProps = {\n  /** The number as written, e.g. \"$1,498.20\" or \"4.41\". */\n  value: string\n  /** A small trailing unit, e.g. \"MOS\" or \"calls\". */\n  unit?: string\n  /** \"s\" for a figure in a row, \"m\" for a tile, \"l\" for a card's lead, \"xl\" for the page's one hero number. */\n  size?: \"s\" | \"m\" | \"l\" | \"xl\"\n  /** \"light\" (default) on white, \"dark\" on a glass card or colored tile. */\n  tone?: \"light\" | \"dark\"\n  /** A small leading mark at half size, e.g. \"$\" before \"2,140\". */\n  prefix?: string\n  /** A quiet line under the figure, e.g. \"short\" or \"covered\". */\n  caption?: string\n}",
     "variants": [
+      "figure/dialplan",
       "figure/wirecenter"
     ]
   },
@@ -1954,8 +2041,9 @@ export const categories: Category[] = [
     "title": "Runways",
     "group": "Data",
     "description": "A prepaid balance projected day by day at the current burn, with the top-up and alert levels drawn and written out.",
-    "props": "export type RunwayProps = {\n  title: string\n  subtitle: string\n  /** ISO 4217 code every amount is in, e.g. \"EUR\". */\n  currency: string\n  /** Balance now, in currency units. */\n  balance: number\n  /** Average spend a day: the rate the projection burns at. */\n  burnPerDay: number\n  /** The window the burn is averaged over, e.g. \"last 7 days\". */\n  burnWindow?: string\n  /** Days the balance lasts at that burn. Defaults to balance ÷ burn, rounded. */\n  runwayDays?: number\n  /** The first day of the projection, as YYYY-MM-DD. */\n  today: string\n  /** Days drawn, today included. Defaults to 14 (two weeks). */\n  horizon?: number\n  /**\n   * Below `threshold`, add `amount`, paid from `method`. The switch starts at `enabled`; leave the rule\n   * out to hide its row, its level and any reload on the picture.\n   */\n  autoTopUp?: {\n    enabled: boolean\n    threshold: number\n    amount: number\n    method?: string\n    /** The last day the method can pay, as YYYY-MM-DD; reloads after it fail and the days draw hollow. */\n    expires?: string\n  }\n  /** Below `threshold`, send an email to `sendTo`. Leave out to hide its row and its level. */\n  lowBalanceAlert?: { threshold: number; sendTo: string }\n  /** A footnote under the rules, e.g. who shares the wallet. */\n  note?: string\n  /** Label of the round corner button, e.g. \"Payment history\". */\n  action?: string\n  onAction?: () => void\n  /** Called when the auto top-up switch flips. */\n  onAutoTopUpChange?: (enabled: boolean) => void\n  /** Called from the low-balance rule's Edit. */\n  onEditAlert?: () => void\n  /** The main button, e.g. \"Add funds\". */\n  primaryAction?: string\n  onPrimaryAction?: () => void\n}",
+    "props": "export type RunwayProps = {\n  title: string\n  subtitle: string\n  /** ISO 4217 code every amount is in, e.g. \"EUR\". */\n  currency: string\n  /** Balance now, in currency units. */\n  balance: number\n  /** Average spend a day: the rate the projection burns at. */\n  burnPerDay: number\n  /** The window the burn is averaged over, e.g. \"last 7 days\". */\n  burnWindow?: string\n  /** Days the balance lasts at that burn. Defaults to balance ÷ burn, rounded. */\n  runwayDays?: number\n  /** The first day of the projection, as YYYY-MM-DD. */\n  today: string\n  /** Days drawn, today included. Defaults to 14 (two weeks). */\n  horizon?: number\n  /**\n   * Below `threshold`, add `amount`, paid from `method`. The switch starts at `enabled`; leave the rule\n   * out to hide its row, its level and any reload on the picture.\n   */\n  autoTopUp?: {\n    enabled: boolean\n    threshold: number\n    amount: number\n    method?: string\n    /** The last day the method can pay, as YYYY-MM-DD; reloads after it fail and the days draw hollow. */\n    expires?: string\n  }\n  /** Below `threshold`, send an email to `sendTo`. Leave out to hide its row and its level. */\n  lowBalanceAlert?: { threshold: number; sendTo: string }\n  /** Credit on top of the balance; variants that show it add it to the funds available. */\n  credit?: number\n  /** Money on its way in, e.g. a wire waiting on confirmation, with one line on what it is. */\n  pending?: { amount: number; detail: string }\n  /** What falls due soon, e.g. { label: \"Renewals in the next 30 days\", amount: 14870 }; variants that show it draw how much of it the funds cover. */\n  due?: { label: string; amount: number }\n  /** A footnote under the rules, e.g. who shares the wallet. */\n  note?: string\n  /** Label of the round corner button, e.g. \"Payment history\". */\n  action?: string\n  onAction?: () => void\n  /** Called when the auto top-up switch flips. */\n  onAutoTopUpChange?: (enabled: boolean) => void\n  /** Called from the low-balance rule's Edit. */\n  onEditAlert?: () => void\n  /** The main button, e.g. \"Add funds\". */\n  primaryAction?: string\n  onPrimaryAction?: () => void\n}",
     "variants": [
+      "runway/dialplan",
       "runway/tieline",
       "runway/wirecenter"
     ]
@@ -1965,12 +2053,13 @@ export const categories: Category[] = [
     "title": "Tables",
     "group": "Data",
     "description": "Rows of records with text, numbers and status.",
-    "props": "export type TableColumn = {\n  key: string\n  label: string\n  kind?: \"text\" | \"number\" | \"status\" | \"muted\"\n}\n\nexport type TableStatus = \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n\nexport type TableRow = Record<string, string | number> & { id: string }\n\nexport type TableProps = {\n  title: string\n  subtitle: string\n  columns: TableColumn[]\n  rows: TableRow[]\n  /** Maps a status cell's text to its tone. */\n  statusTone?: Record<string, TableStatus>\n  /** A button in the card's corner, e.g. \"New Subproject\". */\n  action?: string\n  actionIcon?: IconSvgElement\n  onAction?: () => void\n  /** Shows a search over the first column, with this placeholder. */\n  searchPlaceholder?: string\n  /** A column whose value is written under the first cell instead of in its own column, e.g. the type. */\n  detailKey?: string\n  /** The column a phone row shows at its end, e.g. spend. Defaults to the last number column. */\n  summaryKey?: string\n  /** The first cell's name was pressed, e.g. to scope the page to that row. */\n  onRowPick?: (id: string) => void\n  /** Options in every row's ⋯ menu. No ⋯ when left out. */\n  rowMenu?: { id: string; label: string }[]\n  onRowMenu?: (rowId: string, optionId: string) => void\n}",
+    "props": "export type TableColumn = {\n  key: string\n  label: string\n  kind?: \"text\" | \"number\" | \"status\" | \"muted\"\n  /** How a number cell reads: \"int\" → 18,420, \"pct\" → 67.1%, \"usd\" → $13,480. Variants that format numbers use it. */\n  format?: \"int\" | \"pct\" | \"usd\"\n  /** A short lowercase name written under the value on phone rows, e.g. \"calls\". */\n  short?: string\n  /** Write the value in short form on phone rows, e.g. 318.4K. */\n  compact?: boolean\n}\n\nexport type TableStatus = \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n\nexport type TableRow = Record<string, string | number> & { id: string }\n\nexport type TableProps = {\n  title: string\n  subtitle: string\n  columns: TableColumn[]\n  rows: TableRow[]\n  /** Maps a status cell's text to its tone. */\n  statusTone?: Record<string, TableStatus>\n  /** A button in the card's corner, e.g. \"New Subproject\". */\n  action?: string\n  actionIcon?: IconSvgElement\n  onAction?: () => void\n  /** Shows a search over the first column, with this placeholder. */\n  searchPlaceholder?: string\n  /** A column whose value is written under the first cell instead of in its own column, e.g. the type. */\n  detailKey?: string\n  /** The column a phone row shows at its end, e.g. spend. Defaults to the last number column. */\n  summaryKey?: string\n  /** The first cell's name was pressed, e.g. to scope the page to that row. */\n  onRowPick?: (id: string) => void\n  /** Options in every row's ⋯ menu. No ⋯ when left out. */\n  rowMenu?: { id: string; label: string }[]\n  onRowMenu?: (rowId: string, optionId: string) => void\n  /** Where sorting starts, for variants whose headers sort. */\n  sort?: { key: string; dir: \"asc\" | \"desc\" }\n  /** Rows shown before a \"Show all\" link. All rows when left out. */\n  limit?: number\n  /** A row field written under the name on phone rows, e.g. \"140 channels · ASR 67.1%\". Not a column. */\n  metaKey?: string\n  /** Column keys offered as a sort switch on the phone. */\n  phoneSort?: string[]\n  /** Opens one row, e.g. its detail sheet. */\n  onRowOpen?: (id: string) => void\n}",
     "variants": [
       "table/airtime",
       "table/backhaul",
       "table/busylamp",
       "table/crossbar",
+      "table/dialplan",
       "table/dialtone",
       "table/graphite",
       "table/hookflash",
@@ -2007,12 +2096,16 @@ export const categories: Category[] = [
     "title": "Lists",
     "group": "Data",
     "description": "A short, scannable feed of items that need a look.",
-    "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  /** A second gray line under the value, e.g. the date it renews. */\n  valueDetail?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A second gray line under the title, e.g. what changed or by how much. */\n  detail?: string\n  /** A short button label for this row, e.g. \"Call back\" or \"Fix\". */\n  action?: string\n  /** How much of a limit is used, 0 to 100, drawn as a thin bar under the meta. Full at 100. */\n  progress?: number\n  /** A group the item belongs to, e.g. its product. Variants that filter show \"All\" plus one choice per group. */\n  group?: string\n}\n\nexport type ListMenuOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n  /** Icon drawn before the action's label, e.g. a bell on \"Subscribe\". */\n  actionIcon?: IconSvgElement\n  /** Called with the item id when a row's own action is pressed. */\n  onItemAction?: (id: string) => void\n  /** A quiet line at the foot of the list, beside the action, e.g. \"Next bill dates, in order\". */\n  footnote?: string\n  /** Options in every row's ⋯ menu, e.g. Manage and Cancel renewal. No ⋯ when left out. */\n  itemMenu?: ListMenuOption[]\n  /** Called with the item id and the option id when a row's menu option is picked. */\n  onItemMenu?: (id: string, optionId: string) => void\n  /** Accessible name for the group filter, e.g. \"Product\". */\n  groupsLabel?: string\n}",
+    "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  /** A second gray line under the value, e.g. the date it renews. */\n  valueDetail?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A second gray line under the title, e.g. what changed or by how much. */\n  detail?: string\n  /** A short button label for this row, e.g. \"Call back\" or \"Fix\". */\n  action?: string\n  /** How much of a limit is used, 0 to 100, drawn as a thin bar under the meta. Full at 100. */\n  progress?: number\n  /** A group the item belongs to, e.g. its product. Variants that filter show \"All\" plus one choice per group. */\n  group?: string\n  /** How many things the row is about, e.g. 63 numbers. Variants that draw it show it as a picture and a badge. */\n  count?: number\n  /** A glyph for the row, for variants that draw an icon tile. */\n  icon?: IconSvgElement\n}\n\nexport type ListMenuOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n  /** Icon drawn before the action's label, e.g. a bell on \"Subscribe\". */\n  actionIcon?: IconSvgElement\n  /** Called with the item id when a row's own action is pressed. */\n  onItemAction?: (id: string) => void\n  /** A quiet line at the foot of the list, beside the action, e.g. \"Next bill dates, in order\". */\n  footnote?: string\n  /** Options in every row's ⋯ menu, e.g. Manage and Cancel renewal. No ⋯ when left out. */\n  itemMenu?: ListMenuOption[]\n  /** Called with the item id and the option id when a row's menu option is picked. */\n  onItemMenu?: (id: string, optionId: string) => void\n  /** Accessible name for the group filter, e.g. \"Product\". */\n  groupsLabel?: string\n  /** One headline count above the rows, e.g. 2,418 active numbers. */\n  lead?: { value: string; label: string }\n  /** Whether the list starts open, for variants that fold. Each such variant picks its own default. */\n  defaultOpen?: boolean\n}",
     "variants": [
       "list/airtime",
       "list/backhaul",
       "list/busylamp",
       "list/crossbar",
+      "list/dialplan",
+      "list/dialplan-links",
+      "list/dialplan-porting",
+      "list/dialplan-status",
       "list/dialtone",
       "list/graphite",
       "list/hookflash",
@@ -2068,6 +2161,7 @@ export const categories: Category[] = [
       "payment-card/busylamp",
       "payment-card/compass",
       "payment-card/crossbar",
+      "payment-card/dialplan",
       "payment-card/dialtone",
       "payment-card/graphite",
       "payment-card/hookflash",
@@ -2096,8 +2190,9 @@ export const categories: Category[] = [
     "title": "Alert boards",
     "group": "Data",
     "description": "Open alerts told by small pictures instead of sentences: urgent ones as wide bands, the rest as tiles, each with one action.",
-    "props": "export type AlertFact = { label: string; value: string }\n\nexport type AlertPicture =\n  /** Blocked traffic per time slot since the pattern started, one lane per blocked range (e.g. \"+880\"). */\n  | { kind: \"hourly\"; values: number[]; lanes: string[] }\n  /**\n   * Days from today to what fails: the payment card involved and the stops on the way. `day` counts from\n   * today (0). The card's `network` defaults to \"VISA\".\n   */\n  | {\n      kind: \"timeline\"\n      card: { last4: string; expires: string; network?: string }\n      stops: { date: string; label: string; day: number; state: \"now\" | \"ok\" | \"end\" | \"fail\" }[]\n    }\n  /** A rate out of 100 that fell from one value to another. */\n  | { kind: \"drop\"; from: number; to: number; fromLabel: string }\n  /** Items held at one step of an approval track; `current` is the index of the step they wait at. */\n  | { kind: \"steps\"; count: number; unit: string; steps: string[]; current: number }\n  /**\n   * An age against the age it should be renewed at. `overdueLabel` defaults to\n   * \"<value − limit> months overdue\".\n   */\n  | { kind: \"age\"; value: number; limit: number; unit: string; limitLabel: string; overdueLabel?: string }\n\nexport type AlertBoardItem = {\n  id: string\n  title: string\n  /** The full sentence: read out with the title and shown wherever the item opens. */\n  detail: string\n  /** The one action, e.g. \"Review block\". */\n  action: string\n  /** High items lead as wide bands; the rest sit in a row of small tiles. */\n  level: \"high\" | \"normal\"\n  /** A short name for a small tile, where the full title would not fit. Defaults to the title. */\n  short?: string\n  /** Two figures that carry the item at a glance, beside a wide band's picture where the variant draws them. */\n  facts?: [AlertFact, AlertFact]\n  picture?: AlertPicture\n}\n\nexport type AlertBoardProps = {\n  title: string\n  subtitle: string\n  /** Word after the live count at the end of the subtitle, e.g. \"open\" gives \"· 5 open\". Leave out to show the subtitle alone. */\n  countLabel?: string\n  items: AlertBoardItem[]\n  /** Accessible name for the row of tiles; the count is added, e.g. \"Also open\" gives \"Also open: 3\". Defaults to \"Also open\". */\n  tilesLabel?: string\n  /** Shown when there are no items. Defaults to \"Nothing needs you right now.\" */\n  emptyLabel?: string\n  /** Called with the item id when the item itself is pressed. */\n  onOpen?: (id: string) => void\n  /** Called with the item id when its action is pressed. */\n  onAction?: (id: string) => void\n}",
+    "props": "export type AlertFact = { label: string; value: string }\n\nexport type AlertPicture =\n  /** Blocked traffic per time slot since the pattern started, one lane per blocked range (e.g. \"+880\"). */\n  | { kind: \"hourly\"; values: number[]; lanes: string[] }\n  /**\n   * Days from today to what fails: the payment card involved and the stops on the way. `day` counts from\n   * today (0). The card's `network` defaults to \"VISA\".\n   */\n  | {\n      kind: \"timeline\"\n      card: { last4: string; expires: string; network?: string }\n      stops: { date: string; label: string; day: number; state: \"now\" | \"ok\" | \"end\" | \"fail\" }[]\n    }\n  /** A rate out of 100 that fell from one value to another. */\n  | { kind: \"drop\"; from: number; to: number; fromLabel: string }\n  /** Items held at one step of an approval track; `current` is the index of the step they wait at. */\n  | { kind: \"steps\"; count: number; unit: string; steps: string[]; current: number }\n  /**\n   * An age against the age it should be renewed at. `overdueLabel` defaults to\n   * \"<value − limit> months overdue\".\n   */\n  | { kind: \"age\"; value: number; limit: number; unit: string; limitLabel: string; overdueLabel?: string }\n  /** Weeks of cost against the funds left before each; where cost runs past the funds it is hatched. */\n  | { kind: \"weeks\"; weeks: { cost: number; funds: number }[] }\n  /** Totals per slot (e.g. per hour) against a limit line; the part above the limit is hatched. */\n  | { kind: \"bars\"; values: number[]; limit: number }\n  /** One dot per thing counted, stacked from the bottom; past the grid it reads as full. */\n  | { kind: \"dots\"; n: number }\n  /** A share of a limit, 0 to 100, as a half-ring. */\n  | { kind: \"meter\"; pct: number }\n  /** The payment card involved, by its last four digits. */\n  | { kind: \"card\"; last4: string }\n  /** Two versions on a timeline, e.g. the one in use and the latest, the gap between them dotted. */\n  | { kind: \"versions\"; from: string; to: string }\n\nexport type AlertBoardItem = {\n  id: string\n  title: string\n  /** The full sentence: read out with the title and shown wherever the item opens. */\n  detail: string\n  /** The one action, e.g. \"Review block\". */\n  action: string\n  /** High items lead as wide bands; the rest sit in a row of small tiles. */\n  level: \"high\" | \"normal\"\n  /** A short name for a small tile, where the full title would not fit. Defaults to the title. */\n  short?: string\n  /** Two figures that carry the item at a glance, beside a wide band's picture where the variant draws them. */\n  facts?: [AlertFact, AlertFact]\n  picture?: AlertPicture\n  /** When it bites, as a short label, e.g. \"Dec 22\", \"Now\", \"Last 24 h\". Variants that draw it put it in a pill. */\n  when?: string\n  /** The stake as one figure and its caption, e.g. { value: \"$2,140\", caption: \"short\" }. */\n  stake?: { value: string; caption: string }\n}\n\nexport type AlertBoardProps = {\n  title: string\n  subtitle: string\n  /** Word after the live count at the end of the subtitle, e.g. \"open\" gives \"· 5 open\". Leave out to show the subtitle alone. */\n  countLabel?: string\n  items: AlertBoardItem[]\n  /** Accessible name for the row of tiles; the count is added, e.g. \"Also open\" gives \"Also open: 3\". Defaults to \"Also open\". */\n  tilesLabel?: string\n  /** Shown when there are no items. Defaults to \"Nothing needs you right now.\" */\n  emptyLabel?: string\n  /** Called with the item id when the item itself is pressed. */\n  onOpen?: (id: string) => void\n  /** Called with the item id when its action is pressed. */\n  onAction?: (id: string) => void\n  /** Called with the item id when it is snoozed from its menu, in variants that offer snoozing. */\n  onSnooze?: (id: string) => void\n  /** Called with the item id to send it to a teammate; variants with an item menu add the entry when set. */\n  onShare?: (id: string) => void\n}",
     "variants": [
+      "alert-board/dialplan",
       "alert-board/tieline"
     ]
   },
@@ -2205,6 +2300,16 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "coverage-weeks",
+    "title": "Coverage weeks",
+    "group": "Charts",
+    "description": "Upcoming periods' bills set against the money left at the start of each, the uncovered part hatched, with one period picked for its facts and how much of it is covered.",
+    "props": "export type CoverageWeek = {\n  id: string\n  /** The period, e.g. \"Dec 22–28\". */\n  label: string\n  /** What renews or falls due in the period. */\n  cost: number\n  /** Money left at the start of the period. */\n  funds: number\n  /** How many items renew, e.g. numbers. */\n  count: number\n  /** A second count that renews alongside, e.g. channels. */\n  extra?: number\n}\n\nexport type CoverageWeeksProps = {\n  title: string\n  subtitle: string\n  weeks: CoverageWeek[]\n  /** Leading currency sign for amounts. Defaults to \"$\". */\n  currency?: string\n  /** The period picked first. Defaults to the first one that runs short, else the first. */\n  initialWeek?: number\n  onWeekChange?: (index: number) => void\n  /** One quiet rule in the footer, e.g. how renewals are charged. */\n  note?: string\n  /** Opens one period's detail, e.g. what renews that week. */\n  onOpen?: (index: number) => void\n  /** Offers to cover the picked period's shortfall; gets the amount missing. */\n  onAddFunds?: (shortBy: number) => void\n  /** Interface words. Each defaults to the English in the sample. */\n  labels?: {\n    count?: string\n    extra?: string\n    /** After the extra count in the column's count mode, e.g. \"ch\" → \"+380 ch\". */\n    extraShort?: string\n    cost?: string\n    funds?: string\n    covered?: string\n    short?: string\n    legendCost?: string\n    legendFunds?: string\n    legendShort?: string\n  }\n}",
+    "variants": [
+      "coverage-weeks/dialplan"
+    ]
+  },
+  {
     "id": "chart-stacked",
     "title": "Stacked charts",
     "group": "Charts",
@@ -2233,6 +2338,16 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "capacity-bars",
+    "title": "Capacity bars",
+    "group": "Charts",
+    "description": "Peak use per bucket against a fixed capacity line, the part past capacity stacked on top and hatched, with a switch to show only the part inside it.",
+    "props": "export type CapacityPoint = {\n  /** Bucket label, e.g. \"Dec 9\" or \"14:00\". */\n  label: string\n  /** Use inside the capacity, e.g. flat-rate channels in use. */\n  inside: number\n  /** Use past the capacity, e.g. metered overflow. */\n  over: number\n}\n\nexport type CapacityBarsProps = {\n  title: string\n  subtitle: string\n  /** The period the points cover, e.g. \"7 days\". Added after the subtitle. */\n  rangeLabel?: string\n  /** Names of the two parts, e.g. \"Flat-rate channels\" and \"Metered overflow\". */\n  series: { inside: string; over: string }\n  points: CapacityPoint[]\n  /** The capacity line, e.g. 380 \"Flat-rate channels owned\". */\n  limit?: { value: number; label: string }\n  /** Extra entries for the ⋯ menu, under the number-format choices. */\n  menu?: { id: string; label: string }[]\n  /** Names the menu, e.g. \"Chart\"; its button reads \"Chart options\". */\n  menuLabel?: string\n  onMenu?: (id: string) => void\n  /** Interface words. Each defaults to the English in the sample. */\n  labels?: { stacked?: string; insideOnly?: string; hint?: string }\n}\n\nconst CAP = 380",
+    "variants": [
+      "capacity-bars/dialplan"
+    ]
+  },
+  {
     "id": "breakdown",
     "title": "Breakdowns",
     "group": "Charts",
@@ -2249,10 +2364,21 @@ export const categories: Category[] = [
     "title": "Share bars",
     "group": "Charts",
     "description": "One total split into parts on a single bar, a row per part with its value and share, and a switch between cuts.",
-    "props": "export type SharePart = {\n  label: string\n  value: number\n  /** The value as written in the row, e.g. \"€3,410\". */\n  display: string\n  /** One quiet line under the label. */\n  note?: string\n}\n\nexport type ShareView = {\n  id: string\n  /** Switch label, e.g. \"By API\". */\n  label: string\n  /** The view's total, formatted. A leading currency sign is set smaller, e.g. \"€7,520\". */\n  total: string\n  /** In order. The first part takes the accent. */\n  parts: SharePart[]\n}\n\nexport type ShareMenuItem = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type ShareBarProps = {\n  title: string\n  subtitle: string\n  /** One or more cuts of the same total. With two or more, a switch picks between them; the first shows first. */\n  views: ShareView[]\n  /** Accessible name for the switch, e.g. \"Cut spend\". */\n  viewsLabel?: string\n  /** Entries for the ⋯ menu in the corner. No menu when left out. */\n  menu?: ShareMenuItem[]\n  /** Names the menu, e.g. \"Spend\"; its button reads \"Spend options\". */\n  menuLabel?: string\n  onMenu?: (id: string) => void\n  /** A part's row was picked, e.g. to filter the page to it. */\n  onPick?: (viewId: string, label: string) => void\n  /**\n   * How far through the period the total is, for variants that draw the bar against the last period:\n   * `previous` is the last period's total (the bar's full length), `elapsed` the share of the period gone,\n   * 0 to 1, marked on the bar; `pace` and `paceNote` are the projected total and its change.\n   */\n  period?: { previous: number; previousLabel: string; elapsed: number; elapsedLabel: string; pace?: string; paceNote?: string }\n}",
+    "props": "export type SharePart = {\n  label: string\n  value: number\n  /** The value as written in the row, e.g. \"€3,410\". */\n  display: string\n  /** One quiet line under the label. */\n  note?: string\n}\n\nexport type ShareView = {\n  id: string\n  /** Switch label, e.g. \"By API\". */\n  label: string\n  /** The view's total, formatted. A leading currency sign is set smaller, e.g. \"€7,520\". */\n  total: string\n  /** In order. The first part takes the accent. */\n  parts: SharePart[]\n}\n\nexport type ShareMenuItem = { id: string; label: string; detail?: string; icon?: IconSvgElement }\n\nexport type ShareBarProps = {\n  title: string\n  subtitle: string\n  /** One or more cuts of the same total. With two or more, a switch picks between them; the first shows first. */\n  views: ShareView[]\n  /** Accessible name for the switch, e.g. \"Cut spend\". */\n  viewsLabel?: string\n  /** Entries for the ⋯ menu in the corner. No menu when left out. */\n  menu?: ShareMenuItem[]\n  /** Names the menu, e.g. \"Spend\"; its button reads \"Spend options\". */\n  menuLabel?: string\n  onMenu?: (id: string) => void\n  /** A part's row was picked, e.g. to filter the page to it. */\n  onPick?: (viewId: string, label: string) => void\n  /** A caption under the total, e.g. \"Spent so far this month\". */\n  totalCaption?: string\n  /**\n   * How far through the period the total is, for variants that draw the bar against the last period:\n   * `previous` is the last period's total (the bar's full length), `elapsed` the share of the period gone,\n   * 0 to 1, marked on the bar; `pace` and `paceNote` are the projected total and its change.\n   */\n  period?: { previous: number; previousLabel: string; elapsed: number; elapsedLabel: string; pace?: string; paceNote?: string }\n}",
     "variants": [
+      "share-bar/dialplan",
       "share-bar/tieline",
       "share-bar/wirecenter"
+    ]
+  },
+  {
+    "id": "capacity-strip",
+    "title": "Capacity strips",
+    "group": "Charts",
+    "description": "Units owned as one strip of ticks colored by how they're used, a row per part, what failed for lack of them and the actions to assign or add more.",
+    "props": "export type CapacityStripPart = {\n  label: string\n  value: number\n  /** One quiet line under the label. */\n  note?: string\n}\n\nexport type CapacityStripView = {\n  id: string\n  /** Switch label, e.g. \"By use\". */\n  label: string\n  /** In order along the strip. */\n  parts: CapacityStripPart[]\n}\n\nexport type CapacityStripProps = {\n  title: string\n  subtitle: string\n  /** One or more cuts of the same units. With two or more, a switch picks between them; the first shows first. */\n  views: CapacityStripView[]\n  /** Accessible name for the switch, e.g. \"Group channels\". */\n  viewsLabel?: string\n  /** Units owned. Defaults to the sum of the shown view's parts. */\n  total?: number\n  /** Units per tick. Defaults to 10. */\n  perTick?: number\n  /** Words after the total, e.g. \"channels, one tick for every ten\". */\n  totalCaption?: string\n  /** The label of the part nothing runs on, e.g. \"Unassigned\"; variants draw it pale. */\n  idleLabel?: string\n  /** What failed for lack of capacity: a count and what it counts, e.g. \"calls failed for lack of capacity, last 24 hours\". */\n  failures?: { value: number; label: string }\n  onFailures?: () => void\n  /** Label of the action that hands out the idle units, e.g. \"Assign\"; the idle count follows it. Shown while the idle part has units. */\n  assignLabel?: string\n  onAssign?: () => void\n  /** Label of the action that buys more, e.g. \"Add channels\". */\n  addLabel?: string\n  onAdd?: () => void\n  /** A footnote under the actions. */\n  note?: string\n}",
+    "variants": [
+      "capacity-strip/dialplan"
     ]
   },
   {
@@ -2341,6 +2467,16 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "flow",
+    "title": "Flows",
+    "group": "Charts",
+    "description": "Traffic traced from where it comes in, through the pools that carry it, to how it ended, as bands as thick as their volume.",
+    "props": "export type FlowSource = {\n  id: string\n  label: string\n  /** Its volume, e.g. inbound calls. Sets the band's thickness. */\n  value: number\n  /** The share that ended well, 0 to 100, e.g. its answer rate. */\n  rate: number\n  /** Further counts for the facts row, in the order of `FlowProps.counts`, e.g. numbers and channels. */\n  counts?: number[]\n}\n\nexport type FlowPool = {\n  id: string\n  label: string\n  /** Its size, e.g. channels. Pools that carry split every source by their share of the carrying total. */\n  size: number\n  idle?: boolean\n}\n\nexport type FlowCount = { label: string; note?: string }\n\nexport type FlowProps = {\n  /** Names the flow for screen readers, e.g. \"Inbound calls by country, through the channel pools\". */\n  title: string\n  sources: FlowSource[]\n  pools: FlowPool[]\n  /** Short unit after a pool's size, e.g. \"ch\". */\n  poolUnit?: string\n  /** What a source is, singular, e.g. \"Country\". */\n  sourceLabel: string\n  /** What the volume is, e.g. \"Inbound calls\", with its period, e.g. \"last 30 days\". */\n  valueLabel: string\n  valueNote?: string\n  /** What the rate is, e.g. \"ASR\". */\n  rateLabel: string\n  /** The two ends: the good one and the rest, e.g. \"Answered\" and \"Not answered\". */\n  outcomes: { good: string; bad: string }\n  counts?: FlowCount[]\n  /** The action on an idle pool, e.g. \"Assign\". */\n  idleAction?: string\n  onIdleAction?: () => void\n  /** Called with a source id when one is picked, or null when cleared. */\n  onSelect?: (id: string | null) => void\n  /** Opens a picked source's details. */\n  onOpen?: (id: string) => void\n  /** Opens the full list, from a row that folds the long tail on phones. */\n  onMore?: () => void\n}",
+    "variants": [
+      "flow/dialplan"
+    ]
+  },
+  {
     "id": "route-map",
     "title": "Route maps",
     "group": "Charts",
@@ -2392,6 +2528,7 @@ export const categories: Category[] = [
     "variants": [
       "gauge/backhaul",
       "gauge/busylamp",
+      "gauge/dialplan",
       "gauge/hookflash",
       "gauge/huntgroup",
       "gauge/huntgroup-score",
@@ -2413,6 +2550,7 @@ export const categories: Category[] = [
       "meter/backhaul",
       "meter/busylamp",
       "meter/crossbar",
+      "meter/dialplan",
       "meter/dialtone",
       "meter/graphite",
       "meter/hookflash",
@@ -2475,6 +2613,7 @@ export const categories: Category[] = [
     "description": "Confirm a decision before it happens.",
     "props": "export type DialogProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  description: string\n  confirmLabel: string\n  cancelLabel?: string\n  tone?: \"default\" | \"critical\"\n  onConfirm?: () => void\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n  /** What happens if confirmed, one line each, drawn as a list under the description. */\n  points?: string[]\n}",
     "variants": [
+      "dialog/dialplan",
       "dialog/wirecenter"
     ]
   },
@@ -2506,6 +2645,7 @@ export const categories: Category[] = [
     "description": "A short label on top of content: a status, a change, or a callout like a peak.",
     "props": "export type TagProps = {\n  label: string\n  kind?: \"status\" | \"change\" | \"callout\"\n  /** For \"change\": which way the figure moved. Defaults to \"up\". */\n  direction?: \"up\" | \"down\"\n  /** For \"change\": whether the move is good news, bad news or neither. Good news is marked. */\n  tone?: \"good\" | \"bad\" | \"neutral\"\n  /** For \"status\": the state the mark draws. Defaults by `tone`: good is \"ok\", bad is \"stop\", neutral is \"watch\". */\n  status?: \"ok\" | \"watch\" | \"stop\" | \"off\"\n}",
     "variants": [
+      "tag/dialplan",
       "tag/tieline",
       "tag/wirecenter"
     ]
@@ -3301,6 +3441,52 @@ export const variants: Variant[] = [
     "source": "crossbar",
     "accents": [
       "#ff5401"
+    ]
+  },
+  {
+    "id": "top-bar/dialplan",
+    "category": "top-bar",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A light top bar straight on a soft gray canvas: a sunset mark and wordmark, the nav as frosted white icon squares with the current page opened into a white tile with its label, and one frosted capsule holding the account tools, a hairline and the owner in a thin sunset ring with first name and role.",
+    "useWhen": [
+      "Light dashboards whose main nav lives at the top as icons",
+      "Products with up to about ten sections"
+    ],
+    "avoidWhen": [
+      "Bars that need a search field or a scope switch (neither is drawn)",
+      "Action badges that must be visible (counts go to the label only)",
+      "Phones: the bar hides under 860 px"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "icon-nav",
+        "pill",
+        "sunset-gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1200,
+      "height": 120
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
     ]
   },
   {
@@ -4422,6 +4608,50 @@ export const variants: Variant[] = [
     "accents": []
   },
   {
+    "id": "header/dialplan",
+    "category": "header",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A light, airy page header on the canvas: a large light-weight title, the verdict in ink with the account's context trailing in gray, and one action as a peach pill with its icon in a small sunset disc. On phones the title turns medium and the action spans the width.",
+    "useWhen": [
+      "Overview pages that lead with one verdict and one action",
+      "Light dashboards in the sunset family"
+    ],
+    "avoidWhen": [
+      "Headers with several actions, a range switch, breadcrumbs or a back link (only the primary action is drawn)",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "airy",
+        "pill",
+        "sunset-gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1040,
+      "height": 140
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#fbd5c0",
+      "#e0438f",
+      "#f2556a"
+    ]
+  },
+  {
     "id": "header/dialtone",
     "category": "header",
     "slug": "dialtone",
@@ -5498,6 +5728,47 @@ export const variants: Variant[] = [
       "Outfit"
     ],
     "source": "crossbar",
+    "accents": []
+  },
+  {
+    "id": "card/dialplan",
+    "category": "card",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted card with no edge: translucent white over a luminous gray canvas, 24px blur, 20px corners, a 16px regular title over a muted subtitle, and a gray round button in the corner.",
+    "useWhen": [
+      "Light, airy dashboards on a soft gray canvas",
+      "Cards that sit side by side over a gradient or map"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Pages with no canvas wash behind, where the glass reads as flat gray"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "frosted",
+        "rounded",
+        "flat"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 428,
+      "height": 220
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
     "accents": []
   },
   {
@@ -6743,6 +7014,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "drawer/dialplan",
+    "category": "drawer",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted 440px drawer floating 12px in from the right with one hairline and 20px corners, an iOS bottom sheet with a grabber and two detents on phones; white fact tiles, a white grouped list with hairlines, the slider meter, and a peach primary with a gray quiet pill in the footer.",
+    "useWhen": [
+      "Light, frosted dashboards that open details beside the page",
+      "Phone-first flows where a bottom sheet beats a centered modal"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Details that need a callout or a colored status line"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "frosted",
+        "hairline",
+        "sheet"
+      ]
+    },
+    "dependencies": [
+      "react",
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 464,
+      "height": 820
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
+    ]
+  },
+  {
     "id": "drawer/hookflash",
     "category": "drawer",
     "slug": "hookflash",
@@ -7636,6 +7953,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "top-up/dialplan",
+    "category": "top-up",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "Dialplan's add funds sheet: a big light amount field over a hairline, presets as white tiles that turn pale peach with a rose edge when picked, white radio rows for how to pay, the auto top-up row with the sunset switch, and one peach button that names the amount.",
+    "useWhen": [
+      "A prepaid balance on a light, frosted dashboard",
+      "Phone-first top-ups in a bottom sheet"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Flows that need a separate custom amount choice"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "frosted",
+        "warm",
+        "sheet"
+      ]
+    },
+    "dependencies": [
+      "react",
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 464,
+      "height": 760
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
+    ]
+  },
+  {
     "id": "top-up/tieline",
     "category": "top-up",
     "slug": "tieline",
@@ -7859,6 +8222,51 @@ export const variants: Variant[] = [
     "source": "busylamp",
     "accents": [
       "#f2c46b"
+    ]
+  },
+  {
+    "id": "mobile-header/dialplan",
+    "category": "mobile-header",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "The phone's large-title header on a soft gray canvas: a sticky bar with only the owner's round photo, a large medium-weight title, the subtitle as one sentence and the action as a full-width peach pill with a plus in a sunset disc. Once the title scrolls under, the bar frosts over with a hairline and the compact title fades in.",
+    "useWhen": [
+      "Phone dashboards with one recommended action",
+      "Light pages that blend into a gray canvas"
+    ],
+    "avoidWhen": [
+      "Headers that need search, a workspace switch or icon buttons (not drawn)",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "large-title",
+        "glass",
+        "pill",
+        "sunset-gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 300
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#fbd5c0",
+      "#e0438f",
+      "#f2556a"
     ]
   },
   {
@@ -8705,6 +9113,47 @@ export const variants: Variant[] = [
     "accents": [
       "#e4f24a"
     ]
+  },
+  {
+    "id": "tab-bar/dialplan",
+    "category": "tab-bar",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A floating frosted capsule of tabs with a white hairline rim: icons over tiny gray labels, the current tab opened into a white pill with its icon and label side by side.",
+    "useWhen": [
+      "Light phone apps with four or five tabs",
+      "Pages on a soft gray canvas"
+    ],
+    "avoidWhen": [
+      "More than five tabs",
+      "Bars that need a round action or a status pill (not drawn)",
+      "Tab badges that must be visible (counts go to the label only)"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "pill",
+        "floating"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 200
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
   },
   {
     "id": "tab-bar/dialtone",
@@ -9640,6 +10089,45 @@ export const variants: Variant[] = [
       "Outfit"
     ],
     "source": "crossbar",
+    "accents": []
+  },
+  {
+    "id": "tabs/dialplan",
+    "category": "tabs",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A gray segmented track with 3px padding; the picked option lifts to a white pill in medium ink, the rest stay muted. 34px (44 on phones), a 28px size for card heads, and a stretched form that shares its row.",
+    "useWhen": [
+      "Switching a card's view or a page filter on a light, frosted dashboard",
+      "Two to five short options"
+    ],
+    "avoidWhen": [
+      "Tabs that need counts",
+      "Dark surfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "pill",
+        "segmented"
+      ]
+    },
+    "dependencies": [
+      "react",
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 260
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
     "accents": []
   },
   {
@@ -11445,6 +11933,47 @@ export const variants: Variant[] = [
     "accents": []
   },
   {
+    "id": "menu/dialplan",
+    "category": "menu",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A compact popover under a gray round button or gray pill: nearly opaque white over a 20px blur, one hairline, 14px corners, 36px rows that tint pale gray, muted detail lines and a check on the pick; 44px rows on phones.",
+    "useWhen": [
+      "A row's or card's more actions on a light, frosted dashboard",
+      "A short pick-one filter"
+    ],
+    "avoidWhen": [
+      "Phone-first flows that want an action sheet from the bottom",
+      "Dark surfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "glass",
+        "hairline",
+        "popover"
+      ]
+    },
+    "dependencies": [
+      "react",
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 484,
+      "height": 300
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
     "id": "menu/tieline",
     "category": "menu",
     "slug": "tieline",
@@ -11527,6 +12056,51 @@ export const variants: Variant[] = [
       "Inter"
     ],
     "accents": []
+  },
+  {
+    "id": "button/dialplan",
+    "category": "button",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A warm peach pill for the one recommended action with its icon in a small rose-to-tangerine disc, gray pills for quiet actions, and an underlined text action; 44px (48 on phones), presses to 97%.",
+    "useWhen": [
+      "Light, frosted dashboards with one warm sunset accent",
+      "A page or sheet that needs one clear main action beside quiet ones"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Toolbars full of equal-weight actions"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "pill",
+        "warm",
+        "gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 560,
+      "height": 300
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#fbd5c0",
+      "#e0438f",
+      "#f2556a"
+    ]
   },
   {
     "id": "button/tieline",
@@ -11614,6 +12188,46 @@ export const variants: Variant[] = [
     "accents": []
   },
   {
+    "id": "icon-button/dialplan",
+    "category": "icon-button",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "Flat round buttons with an ink glyph and no edge: gray on white cards, white on the canvas, a pale well tint on frosted cards; 36px, 44 on phones.",
+    "useWhen": [
+      "Card-head and row actions on a light, frosted dashboard",
+      "Stepper pairs (minus and plus) at 44px"
+    ],
+    "avoidWhen": [
+      "Dark surfaces",
+      "A strong brand action, which this look draws as the peach button"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "round",
+        "gray"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 140
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
     "id": "icon-button/tieline",
     "category": "icon-button",
     "slug": "tieline",
@@ -11696,6 +12310,47 @@ export const variants: Variant[] = [
       "Inter"
     ],
     "accents": []
+  },
+  {
+    "id": "switch/dialplan",
+    "category": "switch",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A gray pill track that fills with the rose-to-tangerine gradient when on, a white knob gliding over; 46 by 28, the iOS 51 by 31 on phones.",
+    "useWhen": [
+      "A setting that takes effect right away, in a white row on a light sheet"
+    ],
+    "avoidWhen": [
+      "Dark surfaces",
+      "Pages with no warm accent, where the gradient stands alone"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "gradient",
+        "ios"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 464,
+      "height": 220
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
+    ]
   },
   {
     "id": "switch/tieline",
@@ -12874,6 +13529,47 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "kpi-band/dialplan",
+    "category": "kpi-band",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted white card with a gray segmented date-range switch in the corner over a grid of soft white tiles: a gray label, a light numeral with a small \"$\" or \"%\", and the change with an arrow; a change in the bad direction is set lighter with a dotted underline, never in color. Three or six to a row; the tiles scroll sideways on the phone.",
+    "useWhen": [
+      "Six headline numbers that all follow one date range",
+      "Light, frosted dashboards that keep state out of color"
+    ],
+    "avoidWhen": [
+      "Numbers that need a picture each: this band draws no trends, rates or splits",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "frosted",
+        "flat",
+        "thin-type",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1200,
+      "height": 330
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
     "id": "kpi-band/tieline",
     "category": "kpi-band",
     "slug": "tieline",
@@ -12958,6 +13654,44 @@ export const variants: Variant[] = [
     "accents": [
       "#e3e65a"
     ]
+  },
+  {
+    "id": "figure/dialplan",
+    "category": "figure",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A light 300-weight numeral with tight tracking, a tiny raised muted unit, a half-size raised currency prefix and a muted caption under it; 26 to 56px.",
+    "useWhen": [
+      "A card's lead number on a light, airy dashboard",
+      "Money with a small $ before it"
+    ],
+    "avoidWhen": [
+      "Dark surfaces",
+      "Bold, heavy numeral looks"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "light-weight",
+        "editorial",
+        "tabular"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 160
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
   },
   {
     "id": "figure/wirecenter",
@@ -14204,6 +14938,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "runway/dialplan",
+    "category": "runway",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted white card: the funds available (balance plus credit) as a big light figure with a small raised currency sign, the runway in days with a tiny superscript unit, a rose → coral → tangerine bar on a pale peach track for how much of the renewals due the funds cover, hairline rows for balance, credit, pending and renewals, and an auto top-up row with a peach card icon and a sunset switch. A round white history button sits in the corner.",
+    "useWhen": [
+      "Prepaid wallets where the question is whether the funds cover what renews soon",
+      "Narrow side columns of light, luminous gray dashboards with a warm accent"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "When the projection day by day matters: this look writes the runway as a number and draws no days",
+      "When the low-balance alert must show: this look ignores `lowBalanceAlert`, `onEditAlert`, `today`, `horizon` and `primaryAction`"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "frosted",
+        "flat",
+        "sunset-gradient",
+        "hairline"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 335,
+      "height": 760
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
+    ]
+  },
+  {
     "id": "runway/tieline",
     "category": "runway",
     "slug": "tieline",
@@ -14463,6 +15243,47 @@ export const variants: Variant[] = [
     "accents": [
       "#ff5401"
     ]
+  },
+  {
+    "id": "table/dialplan",
+    "category": "table",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted white card with a gray pill search in the corner, hairline rows on a light glass, gray header labels that sort on press (the sorted one turns ink with an arrow) and an underlined \"Show all\" link under the top rows. On the phone it becomes a white list of rows with a quiet line, the sorted value and its short name, and a chevron, under a gray sort switch.",
+    "useWhen": [
+      "A ranked reference list such as numbers, channels and traffic by country",
+      "Light, frosted dashboards where the table sits in a card among others"
+    ],
+    "avoidWhen": [
+      "Tables that need status colors or row menus: this one draws statuses as plain text and has no ⋯",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "frosted",
+        "flat",
+        "hairline",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1200,
+      "height": 470
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
   },
   {
     "id": "table/dialtone",
@@ -15488,6 +16309,169 @@ export const variants: Variant[] = [
     "accents": [
       "#ff5401"
     ]
+  },
+  {
+    "id": "list/dialplan",
+    "category": "list",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted accordion of white rows, open by default: a headline count on a peach badge, then each row with a gray tile of sunset dots (one per thing it counts, gray past the count), a peach count badge on the tile's corner (white when nothing needs doing), the title, its meta and a chevron.",
+    "useWhen": [
+      "Health checklists where every count shows, zero included",
+      "Side columns of a light dashboard"
+    ],
+    "avoidWhen": [
+      "Rows that need a value or figure at their end",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "accordion",
+        "dot-matrix",
+        "badge",
+        "sunset-gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 388,
+      "height": 700
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "list/dialplan-links",
+    "category": "list",
+    "slug": "dialplan-links",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted accordion of shortcuts, folded by default: white rows each with a gray icon tile, the shortcut, what it covers and a chevron.",
+    "useWhen": [
+      "Quick links in the side column of a light dashboard"
+    ],
+    "avoidWhen": [
+      "Shortcuts that should always be visible (the card starts folded)",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "accordion",
+        "icon-tile"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 388,
+      "height": 500
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "list/dialplan-porting",
+    "category": "list",
+    "slug": "dialplan-porting",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted accordion of open requests: a gray segmented filter (All plus one pill per group) and a round sort button with its menu, then white rows with a dot-matrix tile and count badge, title, meta, a gray note line and a gray pill button when the row waits on you, and a text link at the foot.",
+    "useWhen": [
+      "Porting, orders or any requests with a stage, a note and an action",
+      "Lists filtered by one group, e.g. in and out"
+    ],
+    "avoidWhen": [
+      "Rows that need a value at their end",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "accordion",
+        "dot-matrix",
+        "segmented",
+        "menu"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 388,
+      "height": 960
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "list/dialplan-status",
+    "category": "list",
+    "slug": "dialplan-status",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted accordion of service states, folded by default: one white panel of hairline rows, each a small gray dot (a gray ring when the service has an issue), the service, and its state on the right, in ink when something is wrong.",
+    "useWhen": [
+      "Service or platform status in the side column of a light dashboard"
+    ],
+    "avoidWhen": [
+      "Status that must be seen without a click (the card starts folded)",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "accordion",
+        "hairline",
+        "status-dots"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 388,
+      "height": 400
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
   },
   {
     "id": "list/dialtone",
@@ -17118,6 +18102,50 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "payment-card/dialplan",
+    "category": "payment-card",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A tiny card tilted 8° to the left: flat sunset stock from rose through coral to tangerine, a pale peach chip, the last four digits in white at the bottom right and the brand mark small in white at the top right. No expiry is drawn; it is read out. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal, or a printed network name.",
+    "useWhen": [
+      "A small picture of the card on file inside an alert, a list row or an auto top-up rule",
+      "Light, luminous gray pages with a warm sunset accent"
+    ],
+    "avoidWhen": [
+      "When the expiry must be visible on the card itself",
+      "Large hero cards: the drawing is made for 80 to 200 px"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "sunset-gradient",
+        "tilted",
+        "card"
+      ]
+    },
+    "dependencies": [
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 720,
+      "height": 420
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
+    ]
+  },
+  {
     "id": "payment-card/dialtone",
     "category": "payment-card",
     "slug": "dialtone",
@@ -18037,6 +19065,54 @@ export const variants: Variant[] = [
     ],
     "accents": [
       "#2f7cf6"
+    ]
+  },
+  {
+    "id": "alert-board/dialplan",
+    "category": "alert-board",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A column of frosted white cards, one per alert, ordered by what goes offline first: when it bites in a small pill (peach with a sunset dot when urgent), the stake as a big light figure with its caption, a small picture of the item's own data in rose → coral → tangerine (renewal weeks against funds, hourly bars against a limit, a dot count, a half-ring, a tilted card, a version timeline) and the sentence in gray. One card opens at a time, solid white, with a gray action pill and a ⋯ menu. On the phone it becomes an inset grouped list with thumbnails and Show all.",
+    "useWhen": [
+      "A narrow side column of alerts that each carry one figure and one action",
+      "Light, luminous gray dashboards with a warm sunset accent",
+      "Telecom consoles: funds short of renewals, calls lost for capacity, rejected ports, trunk limits, an expiring card"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Alerts with no single figure to lead with",
+      "Long feeds that need sorting or filtering"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "frosted",
+        "flat",
+        "sunset-gradient",
+        "dot-matrix",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 378,
+      "height": 1100
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
     ]
   },
   {
@@ -19382,6 +20458,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "coverage-weeks/dialplan",
+    "category": "coverage-weeks",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A pure white card holding a gray well split into week columns: each week's funds as a peach block topped by a dashed rose line, its renewals as a rose → tangerine bar inside, any cost past the funds hatched above the line. The picked week lifts to white with round ↔ handles; below sit a key, the week's facts, a coverage slider in peach and rose with its light percentage, and a footer with the rule, an underlined \"Add $…\" link and a gray pill.",
+    "useWhen": [
+      "The money hero of a prepaid account: what renews in the next few weeks and where the balance stops covering it",
+      "Three to six periods compared on one scale"
+    ],
+    "avoidWhen": [
+      "Long time series: the columns get too narrow past six",
+      "Dark pages"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "gradient",
+        "hatched",
+        "pill",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 738,
+      "height": 560
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
+    ]
+  },
+  {
     "id": "chart-stacked/backhaul",
     "category": "chart-stacked",
     "slug": "backhaul",
@@ -20178,6 +21300,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "capacity-bars/dialplan",
+    "category": "capacity-bars",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted white card with a gray Stacked / inside-only switch and a round ⋯ (exact or short numbers, export): each bucket one column, rose at the foot warming to tangerine for use inside capacity, the overflow stacked on top in gray hatching under a white seam, a dashed gray capacity line with its label in a white pill, and a readout line that hover, drag or the arrow keys fill while the other columns dim.",
+    "useWhen": [
+      "Peak concurrent calls or channels against the flat-rate capacity you own",
+      "Any use-versus-limit series where the part past the limit costs extra"
+    ],
+    "avoidWhen": [
+      "More than about 40 buckets",
+      "Series with no fixed limit: a plain bar chart reads better"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "frosted",
+        "flat",
+        "gradient",
+        "hatched",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 738,
+      "height": 400
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
+    ]
+  },
+  {
     "id": "breakdown/graphite",
     "category": "breakdown",
     "slug": "graphite",
@@ -20300,6 +21468,51 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "share-bar/dialplan",
+    "category": "share-bar",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted white card on a luminous gray canvas: the total in a light numeral with a small \"$\" and a caption, one bar of rounded segments that share a rose → coral → tangerine gradient, a gray segmented switch with the picked cut lifted to white, a round ⋯ menu, and two columns of rows (gradient swatch, name, share, amount) that dim the other segments on hover.",
+    "useWhen": [
+      "Month-to-date spend split by product or by country on a light, frosted dashboard",
+      "Up to eight parts whose names and amounts should read at a glance"
+    ],
+    "avoidWhen": [
+      "Dark pages",
+      "Parts that need their own distinct colors: every segment is a slice of one gradient"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "frosted",
+        "flat",
+        "gradient",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 608,
+      "height": 420
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
+    ]
+  },
+  {
     "id": "share-bar/tieline",
     "category": "share-bar",
     "slug": "tieline",
@@ -20389,6 +21602,50 @@ export const variants: Variant[] = [
       "#ffb68e",
       "#a3aaff"
     ]
+  },
+  {
+    "id": "capacity-strip/dialplan",
+    "category": "capacity-strip",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted white card: a gray segmented switch between cuts, the total as a light figure, one strip of rounded ticks (ten units each) colored rose → coral → tangerine by part with the idle part in pale peach, a row per part on a white inset with its count and share, a row for what failed for lack of capacity, and gray Assign and Add pills. Hovering a row dims every other part's ticks.",
+    "useWhen": [
+      "Owned channels, seats or lines split by how they are used, in a narrow side column",
+      "When the failures for lack of capacity and the fix belong next to the split",
+      "Light, luminous gray dashboards with a warm sunset accent"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than five or six parts, where the tick strip gets too busy to read",
+      "Totals of a few units, where one tick per ten says nothing"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "frosted",
+        "flat",
+        "sunset-gradient",
+        "ticks",
+        "segmented"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 378,
+      "height": 640
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
   },
   {
     "id": "waterfall/linen",
@@ -21312,6 +22569,53 @@ export const variants: Variant[] = [
     "accents": []
   },
   {
+    "id": "flow/dialplan",
+    "category": "flow",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A routing loom blended into a soft gray canvas: each source is a band of fine sunset threads (rose to tangerine) as thick as its calls, running through white pool heddles to answered (threads turn emerald and fade to the edge) or not answered (warm, dashed, fraying out). Calls in flight run the threads as white beads. Picking a source pulls its threads forward and fills a row of frosted fact tiles below, each count with a thin bar split by source and the rate on a half ring.",
+    "useWhen": [
+      "The hero of a voice or routing dashboard: where calls come from, what carries them, how they end",
+      "Any volume that splits across a few pools and ends in two outcomes"
+    ],
+    "avoidWhen": [
+      "Dark pages",
+      "More than about 20 sources, or more than three pools",
+      "Flows with more than two outcomes"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "sankey",
+        "threads",
+        "sunset-gradient",
+        "glass",
+        "animated"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1040,
+      "height": 520
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#16b07e"
+    ]
+  },
+  {
     "id": "route-map/compass",
     "category": "route-map",
     "slug": "compass",
@@ -21688,6 +22992,49 @@ export const variants: Variant[] = [
     "accents": [
       "#e4f24a",
       "#f5a524"
+    ]
+  },
+  {
+    "id": "gauge/dialplan",
+    "category": "gauge",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A frosted fact tile with a small half ring on its right: 9px round-capped stroke in pale peach, filled with the rose-to-tangerine gradient to the value, beside a light 20px figure and a muted unit.",
+    "useWhen": [
+      "A percentage in a row of compact fact tiles",
+      "Light, frosted dashboards with one warm accent"
+    ],
+    "avoidWhen": [
+      "A score that needs a good-range band",
+      "A hero gauge that should lead a card"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "glass",
+        "gradient",
+        "ring"
+      ]
+    },
+    "dependencies": [
+      "react",
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 150
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
     ]
   },
   {
@@ -22187,6 +23534,48 @@ export const variants: Variant[] = [
     ],
     "source": "crossbar",
     "accents": []
+  },
+  {
+    "id": "meter/dialplan",
+    "category": "meter",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A slider-style meter: a 6px pale peach track filled with the rose-to-tangerine gradient up to a white knob with a light edge, 0% and 100% ticks, the share as a light 40px figure beside it and the reading as a small fact above.",
+    "useWhen": [
+      "How much of a cost the funds cover",
+      "Light dashboards with one warm accent"
+    ],
+    "avoidWhen": [
+      "Limits with threshold ticks or a planned pace marker",
+      "Dense rows of many meters"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "gradient",
+        "slider"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 880,
+      "height": 200
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
+    ]
   },
   {
     "id": "meter/dialtone",
@@ -23615,6 +25004,52 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "dialog/dialplan",
+    "category": "dialog",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "A question asked in Dialplan's frosted sheet: a 440px drawer with one hairline and 20px corners on desktop, an iOS bottom sheet on phones, a 22px light title, consequences in a white grouped list, an underlined way out and a peach answer.",
+    "useWhen": [
+      "Light dashboards that already open alerts in a side sheet",
+      "Switches whose consequences take a line or two"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Destructive actions that need a red confirm"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "frosted",
+        "hairline",
+        "sheet"
+      ]
+    },
+    "dependencies": [
+      "react",
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 464,
+      "height": 640
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#fbd5c0",
+      "#e0438f",
+      "#f2556a"
+    ]
+  },
+  {
     "id": "dialog/wirecenter",
     "category": "dialog",
     "slug": "wirecenter",
@@ -23789,6 +25224,48 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "tag/dialplan",
+    "category": "tag",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "Small pills with no edge: a dated alert pill that turns peach with a sunset dot when pressing and stays pale gray when calm, and a peach count badge pinned to a thumbnail (white when quiet).",
+    "useWhen": [
+      "When an alert bites, on top of its card",
+      "A count pinned to a list thumbnail"
+    ],
+    "avoidWhen": [
+      "Period-over-period deltas with arrows",
+      "Traffic-light status colors"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "pill",
+        "warm"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 200
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#e0438f",
+      "#f2556a",
+      "#f7712b"
+    ]
+  },
+  {
     "id": "tag/tieline",
     "category": "tag",
     "slug": "tieline",
@@ -23928,6 +25405,7 @@ export const examples: Record<string, ComponentType> = {
   "top-bar/airtime": Ex_top_bar_airtime,
   "top-bar/busylamp": Ex_top_bar_busylamp,
   "top-bar/crossbar": Ex_top_bar_crossbar,
+  "top-bar/dialplan": Ex_top_bar_dialplan,
   "top-bar/dialtone": Ex_top_bar_dialtone,
   "top-bar/graphite": Ex_top_bar_graphite,
   "top-bar/hookflash": Ex_top_bar_hookflash,
@@ -23954,6 +25432,7 @@ export const examples: Record<string, ComponentType> = {
   "header/backhaul": Ex_header_backhaul,
   "header/busylamp": Ex_header_busylamp,
   "header/crossbar": Ex_header_crossbar,
+  "header/dialplan": Ex_header_dialplan,
   "header/dialtone": Ex_header_dialtone,
   "header/graphite": Ex_header_graphite,
   "header/hookflash": Ex_header_hookflash,
@@ -23980,6 +25459,7 @@ export const examples: Record<string, ComponentType> = {
   "card/backhaul": Ex_card_backhaul,
   "card/busylamp": Ex_card_busylamp,
   "card/crossbar": Ex_card_crossbar,
+  "card/dialplan": Ex_card_dialplan,
   "card/dialtone": Ex_card_dialtone,
   "card/graphite": Ex_card_graphite,
   "card/hookflash": Ex_card_hookflash,
@@ -24010,6 +25490,7 @@ export const examples: Record<string, ComponentType> = {
   "drawer/backhaul": Ex_drawer_backhaul,
   "drawer/busylamp": Ex_drawer_busylamp,
   "drawer/crossbar": Ex_drawer_crossbar,
+  "drawer/dialplan": Ex_drawer_dialplan,
   "drawer/hookflash": Ex_drawer_hookflash,
   "drawer/huntgroup": Ex_drawer_huntgroup,
   "drawer/keepalive": Ex_drawer_keepalive,
@@ -24030,11 +25511,13 @@ export const examples: Record<string, ComponentType> = {
   "drawer/wallboard": Ex_drawer_wallboard,
   "drawer/whisper": Ex_drawer_whisper,
   "drawer/wirecenter": Ex_drawer_wirecenter,
+  "top-up/dialplan": Ex_top_up_dialplan,
   "top-up/tieline": Ex_top_up_tieline,
   "top-up/wirecenter": Ex_top_up_wirecenter,
   "mobile-header/airtime": Ex_mobile_header_airtime,
   "mobile-header/backhaul": Ex_mobile_header_backhaul,
   "mobile-header/busylamp": Ex_mobile_header_busylamp,
+  "mobile-header/dialplan": Ex_mobile_header_dialplan,
   "mobile-header/dialtone": Ex_mobile_header_dialtone,
   "mobile-header/graphite": Ex_mobile_header_graphite,
   "mobile-header/hookflash": Ex_mobile_header_hookflash,
@@ -24055,6 +25538,7 @@ export const examples: Record<string, ComponentType> = {
   "tab-bar/airtime": Ex_tab_bar_airtime,
   "tab-bar/backhaul": Ex_tab_bar_backhaul,
   "tab-bar/busylamp": Ex_tab_bar_busylamp,
+  "tab-bar/dialplan": Ex_tab_bar_dialplan,
   "tab-bar/dialtone": Ex_tab_bar_dialtone,
   "tab-bar/graphite": Ex_tab_bar_graphite,
   "tab-bar/hookflash": Ex_tab_bar_hookflash,
@@ -24077,6 +25561,7 @@ export const examples: Record<string, ComponentType> = {
   "tab-bar/wirecenter": Ex_tab_bar_wirecenter,
   "workspace-switcher/graphite": Ex_workspace_switcher_graphite,
   "tabs/crossbar": Ex_tabs_crossbar,
+  "tabs/dialplan": Ex_tabs_dialplan,
   "tabs/graphite": Ex_tabs_graphite,
   "tabs/hookflash": Ex_tabs_hookflash,
   "tabs/huntgroup": Ex_tabs_huntgroup,
@@ -24121,12 +25606,16 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/whisper": Ex_quick_actions_whisper,
   "quick-actions/wirecenter": Ex_quick_actions_wirecenter,
   "command-palette/linen": Ex_command_palette_linen,
+  "menu/dialplan": Ex_menu_dialplan,
   "menu/tieline": Ex_menu_tieline,
   "menu/wirecenter": Ex_menu_wirecenter,
+  "button/dialplan": Ex_button_dialplan,
   "button/tieline": Ex_button_tieline,
   "button/wirecenter": Ex_button_wirecenter,
+  "icon-button/dialplan": Ex_icon_button_dialplan,
   "icon-button/tieline": Ex_icon_button_tieline,
   "icon-button/wirecenter": Ex_icon_button_wirecenter,
+  "switch/dialplan": Ex_switch_dialplan,
   "switch/tieline": Ex_switch_tieline,
   "switch/wirecenter": Ex_switch_wirecenter,
   "range-slider/tieline": Ex_range_slider_tieline,
@@ -24155,8 +25644,10 @@ export const examples: Record<string, ComponentType> = {
   "kpi/trunkcall": Ex_kpi_trunkcall,
   "kpi/wallboard": Ex_kpi_wallboard,
   "kpi/whisper": Ex_kpi_whisper,
+  "kpi-band/dialplan": Ex_kpi_band_dialplan,
   "kpi-band/tieline": Ex_kpi_band_tieline,
   "kpi-band/wirecenter": Ex_kpi_band_wirecenter,
+  "figure/dialplan": Ex_figure_dialplan,
   "figure/wirecenter": Ex_figure_wirecenter,
   "stat-row/graphite": Ex_stat_row_graphite,
   "figure-strip/linen": Ex_figure_strip_linen,
@@ -24186,12 +25677,14 @@ export const examples: Record<string, ComponentType> = {
   "balance/ringback": Ex_balance_ringback,
   "balance/switchboard": Ex_balance_switchboard,
   "balance/trunkcall": Ex_balance_trunkcall,
+  "runway/dialplan": Ex_runway_dialplan,
   "runway/tieline": Ex_runway_tieline,
   "runway/wirecenter": Ex_runway_wirecenter,
   "table/airtime": Ex_table_airtime,
   "table/backhaul": Ex_table_backhaul,
   "table/busylamp": Ex_table_busylamp,
   "table/crossbar": Ex_table_crossbar,
+  "table/dialplan": Ex_table_dialplan,
   "table/dialtone": Ex_table_dialtone,
   "table/graphite": Ex_table_graphite,
   "table/hookflash": Ex_table_hookflash,
@@ -24216,6 +25709,10 @@ export const examples: Record<string, ComponentType> = {
   "list/backhaul": Ex_list_backhaul,
   "list/busylamp": Ex_list_busylamp,
   "list/crossbar": Ex_list_crossbar,
+  "list/dialplan": Ex_list_dialplan,
+  "list/dialplan-links": Ex_list_dialplan_links,
+  "list/dialplan-porting": Ex_list_dialplan_porting,
+  "list/dialplan-status": Ex_list_dialplan_status,
   "list/dialtone": Ex_list_dialtone,
   "list/graphite": Ex_list_graphite,
   "list/hookflash": Ex_list_hookflash,
@@ -24253,6 +25750,7 @@ export const examples: Record<string, ComponentType> = {
   "payment-card/busylamp": Ex_payment_card_busylamp,
   "payment-card/compass": Ex_payment_card_compass,
   "payment-card/crossbar": Ex_payment_card_crossbar,
+  "payment-card/dialplan": Ex_payment_card_dialplan,
   "payment-card/dialtone": Ex_payment_card_dialtone,
   "payment-card/graphite": Ex_payment_card_graphite,
   "payment-card/hookflash": Ex_payment_card_hookflash,
@@ -24274,6 +25772,7 @@ export const examples: Record<string, ComponentType> = {
   "payment-card/trunkcall": Ex_payment_card_trunkcall,
   "payment-card/wallboard": Ex_payment_card_wallboard,
   "payment-card/whisper": Ex_payment_card_whisper,
+  "alert-board/dialplan": Ex_alert_board_dialplan,
   "alert-board/tieline": Ex_alert_board_tieline,
   "action-queue/linen": Ex_action_queue_linen,
   "deadline-strip/linen": Ex_deadline_strip_linen,
@@ -24306,6 +25805,7 @@ export const examples: Record<string, ComponentType> = {
   "chart-bar/wallboard": Ex_chart_bar_wallboard,
   "chart-bar/whisper": Ex_chart_bar_whisper,
   "period-bars/tieline": Ex_period_bars_tieline,
+  "coverage-weeks/dialplan": Ex_coverage_weeks_dialplan,
   "chart-stacked/backhaul": Ex_chart_stacked_backhaul,
   "chart-stacked/busylamp": Ex_chart_stacked_busylamp,
   "chart-stacked/crossbar": Ex_chart_stacked_crossbar,
@@ -24325,11 +25825,14 @@ export const examples: Record<string, ComponentType> = {
   "chart-stacked/tandem": Ex_chart_stacked_tandem,
   "chart-stacked/trunkcall": Ex_chart_stacked_trunkcall,
   "chart-stacked/whisper": Ex_chart_stacked_whisper,
+  "capacity-bars/dialplan": Ex_capacity_bars_dialplan,
   "breakdown/graphite": Ex_breakdown_graphite,
   "breakdown/graphite-beds": Ex_breakdown_graphite_beds,
   "breakdown/graphite-rows": Ex_breakdown_graphite_rows,
+  "share-bar/dialplan": Ex_share_bar_dialplan,
   "share-bar/tieline": Ex_share_bar_tieline,
   "share-bar/wirecenter": Ex_share_bar_wirecenter,
+  "capacity-strip/dialplan": Ex_capacity_strip_dialplan,
   "waterfall/linen": Ex_waterfall_linen,
   "variance-bars/linen": Ex_variance_bars_linen,
   "target-dots/graphite": Ex_target_dots_graphite,
@@ -24352,6 +25855,7 @@ export const examples: Record<string, ComponentType> = {
   "tally/graphite": Ex_tally_graphite,
   "tally/tieline": Ex_tally_tieline,
   "waffle/wirecenter": Ex_waffle_wirecenter,
+  "flow/dialplan": Ex_flow_dialplan,
   "route-map/compass": Ex_route_map_compass,
   "heatmap/graphite": Ex_heatmap_graphite,
   "heatmap/partyline": Ex_heatmap_partyline,
@@ -24361,6 +25865,7 @@ export const examples: Record<string, ComponentType> = {
   "trail-board/graphite": Ex_trail_board_graphite,
   "gauge/backhaul": Ex_gauge_backhaul,
   "gauge/busylamp": Ex_gauge_busylamp,
+  "gauge/dialplan": Ex_gauge_dialplan,
   "gauge/hookflash": Ex_gauge_hookflash,
   "gauge/huntgroup": Ex_gauge_huntgroup,
   "gauge/huntgroup-score": Ex_gauge_huntgroup_score,
@@ -24373,6 +25878,7 @@ export const examples: Record<string, ComponentType> = {
   "meter/backhaul": Ex_meter_backhaul,
   "meter/busylamp": Ex_meter_busylamp,
   "meter/crossbar": Ex_meter_crossbar,
+  "meter/dialplan": Ex_meter_dialplan,
   "meter/dialtone": Ex_meter_dialtone,
   "meter/graphite": Ex_meter_graphite,
   "meter/hookflash": Ex_meter_hookflash,
@@ -24408,10 +25914,12 @@ export const examples: Record<string, ComponentType> = {
   "sparkline/wallboard": Ex_sparkline_wallboard,
   "sparkline/whisper": Ex_sparkline_whisper,
   "verdict/linen": Ex_verdict_linen,
+  "dialog/dialplan": Ex_dialog_dialplan,
   "dialog/wirecenter": Ex_dialog_wirecenter,
   "empty-state/linen": Ex_empty_state_linen,
   "empty-state/sidetone": Ex_empty_state_sidetone,
   "notifications/linen": Ex_notifications_linen,
+  "tag/dialplan": Ex_tag_dialplan,
   "tag/tieline": Ex_tag_tieline,
   "tag/wirecenter": Ex_tag_wirecenter,
   "tooltip/tieline": Ex_tooltip_tieline,

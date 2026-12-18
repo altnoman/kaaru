@@ -1,0 +1,34 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted accordion of service states, folded by default: one white panel of hairline rows, each a small gray dot (a gray ring when the service has an issue), the service, and its state on the right, in ink when something is wrong.",
+  "useWhen": [
+    "Service or platform status in the side column of a light dashboard"
+  ],
+  "avoidWhen": [
+    "Status that must be seen without a click (the card starts folded)",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "accordion",
+      "hairline",
+      "status-dots"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 388,
+    "height": 400
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

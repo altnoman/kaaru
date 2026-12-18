@@ -33,6 +33,12 @@ export type RunwayProps = {
   }
   /** Below `threshold`, send an email to `sendTo`. Leave out to hide its row and its level. */
   lowBalanceAlert?: { threshold: number; sendTo: string }
+  /** Credit on top of the balance; variants that show it add it to the funds available. */
+  credit?: number
+  /** Money on its way in, e.g. a wire waiting on confirmation, with one line on what it is. */
+  pending?: { amount: number; detail: string }
+  /** What falls due soon, e.g. { label: "Renewals in the next 30 days", amount: 14870 }; variants that show it draw how much of it the funds cover. */
+  due?: { label: string; amount: number }
   /** A footnote under the rules, e.g. who shares the wallet. */
   note?: string
   /** Label of the round corner button, e.g. "Payment history". */

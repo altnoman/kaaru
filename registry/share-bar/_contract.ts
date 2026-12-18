@@ -41,6 +41,8 @@ export type ShareBarProps = {
   onMenu?: (id: string) => void
   /** A part's row was picked, e.g. to filter the page to it. */
   onPick?: (viewId: string, label: string) => void
+  /** A caption under the total, e.g. "Spent so far this month". */
+  totalCaption?: string
   /**
    * How far through the period the total is, for variants that draw the bar against the last period:
    * `previous` is the last period's total (the bar's full length), `elapsed` the share of the period gone,

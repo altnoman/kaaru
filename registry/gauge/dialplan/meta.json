@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted fact tile with a small half ring on its right: 9px round-capped stroke in pale peach, filled with the rose-to-tangerine gradient to the value, beside a light 20px figure and a muted unit.",
+  "useWhen": ["A percentage in a row of compact fact tiles", "Light, frosted dashboards with one warm accent"],
+  "avoidWhen": ["A score that needs a good-range band", "A hero gauge that should lead a card"],
+  "tags": { "theme": "light", "density": "compact", "style": ["glass", "gradient", "ring"] },
+  "dependencies": ["react", "@stylexjs/stylex"],
+  "preview": { "width": 480, "height": 150 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

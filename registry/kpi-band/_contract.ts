@@ -30,6 +30,13 @@ export type KpiBandProps = {
   title: string
   subtitle: string
   items: BandItem[]
+  /** Date ranges offered as a switch in the corner. The items are the caller's to swap when one is picked. */
+  ranges?: { id: string; label: string; short?: string }[]
+  /** The picked range's id. Leave out to let the component keep its own choice, starting with the first. */
+  range?: string
+  onRangeChange?: (id: string) => void
+  /** Accessible name for the range switch. Defaults to "Date range". */
+  rangesLabel?: string
 }
 
 export const sample: KpiBandProps = {

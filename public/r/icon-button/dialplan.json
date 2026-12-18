@@ -1,0 +1,20 @@
+{
+  "id": "icon-button/dialplan",
+  "title": "Dialplan",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "files": [
+    {
+      "path": "icon-button/_contract.ts",
+      "content": "// icon-button props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport type { Ref } from \"react\"\nimport type { IconSvgElement } from \"@hugeicons/react\"\nimport { ArrowUpRight01Icon } from \"@hugeicons/core-free-icons\"\n\n/**\n * Every icon-button variant takes these props: a round button with one icon and an accessible name.\n * `tone`: \"ghost\" on cards, \"solid\" for a strong ink action, \"accent\" for the brand action,\n * \"glass\" when it sits on a page wash or glass card, \"tile\" on a colored gradient tile.\n */\nexport type IconButtonProps = {\n  icon: IconSvgElement\n  /** Accessible name, also the native title. */\n  label: string\n  tone?: \"ghost\" | \"solid\" | \"accent\" | \"glass\" | \"tile\"\n  onClick?: () => void\n  disabled?: boolean\n  ref?: Ref<HTMLButtonElement>\n  hasPopup?: \"menu\" | \"dialog\"\n  expanded?: boolean\n  controls?: string\n  /** Diameter in px. Defaults to the variant's own size. */\n  size?: number\n}\n\nexport const sample = {\n  icon: ArrowUpRight01Icon,\n  label: \"Payment history\",\n  tone: \"ghost\",\n} satisfies IconButtonProps\n"
+    },
+    {
+      "path": "icon-button/dialplan.tsx",
+      "content": "// icon-button/dialplan from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport * as stylex from \"@stylexjs/stylex\"\nimport { HugeiconsIcon } from \"@hugeicons/react\"\n\nimport type { IconButtonProps } from \"./_contract\"\n\nconst PHONE = \"@media (max-width: 860px)\"\n\n/**\n * Dialplan's round button: a flat gray disc with an ink glyph, no edge. \"ghost\" is the gray field fill\n * on cards; \"glass\" is a white disc for a frosted card or the canvas; \"tile\" is the pale well fill for\n * inner sections. 36px (44 on phones), or 32 and 44 by `size`; presses to 97%.\n * \"solid\" and \"accent\" are not drawn in this look and take the gray fill.\n */\nexport function IconButton({ icon, label, tone = \"ghost\", onClick, disabled, ref, hasPopup, expanded, controls, size = 36 }: IconButtonProps) {\n  return (\n    <button\n      ref={ref}\n      type=\"button\"\n      aria-label={label}\n      title={label}\n      disabled={disabled}\n      onClick={onClick}\n      aria-haspopup={hasPopup}\n      aria-expanded={expanded}\n      aria-controls={controls}\n      {...stylex.props(\n        s.round,\n        size === 32 && s.r32,\n        size === 44 && s.r44,\n        tone === \"glass\" && s.panel,\n        tone === \"tile\" && s.well,\n        disabled && s.disabled,\n      )}\n    >\n      <HugeiconsIcon icon={icon} size={size === 32 ? 16 : 18} strokeWidth={1.6} aria-hidden />\n    </button>\n  )\n}\n\nconst s = stylex.create({\n  round: {\n    appearance: \"none\",\n    borderWidth: 0,\n    padding: 0,\n    cursor: \"pointer\",\n    display: \"inline-grid\",\n    placeItems: \"center\",\n    flexShrink: 0,\n    width: { default: 36, [PHONE]: 44 },\n    height: { default: 36, [PHONE]: 44 },\n    borderRadius: 999,\n    backgroundColor: { default: \"#ECECEB\", \":hover\": \"#E2E2E1\" },\n    color: \"#232322\",\n    transitionProperty: \"background-color, transform\",\n    transitionDuration: \"140ms\",\n    \":active\": { transform: \"scale(0.97)\" },\n    outline: { default: \"none\", \":focus-visible\": \"2px solid #232322\" },\n    outlineOffset: 2,\n  },\n  r32: { width: 32, height: 32 },\n  r44: { width: 44, height: 44 },\n  panel: { backgroundColor: { default: \"#FFFFFF\", \":hover\": \"#F4F4F3\" } },\n  well: { backgroundColor: { default: \"#F4F4F3\", \":hover\": \"#ECECEB\" } },\n  disabled: { opacity: 0.45, cursor: \"default\", \":active\": { transform: \"none\" } },\n})\n"
+    }
+  ]
+}

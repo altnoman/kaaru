@@ -1,0 +1,18 @@
+{
+  "id": "switch/dialplan",
+  "title": "Dialplan",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "files": [
+    {
+      "path": "switch/_contract.ts",
+      "content": "// switch props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n/** Every switch variant takes these props: one setting turned on or off right away. Controlled. */\nexport type SwitchProps = {\n  checked: boolean\n  onChange: (checked: boolean) => void\n  /** Accessible name, e.g. \"Auto top-up\". */\n  label: string\n  disabled?: boolean\n  /** The surface it sits on: \"light\" (default) on white, \"dark\" on a glass or dark card. */\n  tone?: \"light\" | \"dark\"\n}\n\nexport const sample = {\n  label: \"Auto top-up when balance falls below $50\",\n  checked: true,\n} satisfies Omit<SwitchProps, \"onChange\">\n"
+    },
+    {
+      "path": "switch/dialplan.tsx",
+      "content": "// switch/dialplan from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n\"use client\"\n\nimport * as stylex from \"@stylexjs/stylex\"\n\nimport type { SwitchProps } from \"./_contract\"\n\nconst PHONE = \"@media (max-width: 860px)\"\n\n/**\n * Dialplan's switch: a 46 by 28 gray track (51 by 31 on phones, the iOS size) that fills with the\n * rose-to-tangerine gradient when on, a white 22px knob sliding over in 220ms. The hit area reaches 8px\n * past the track. It reads the same on white and on frosted glass, so `tone` changes nothing.\n */\nexport function Switch({ checked, onChange, label, disabled }: SwitchProps) {\n  return (\n    <button\n      type=\"button\"\n      role=\"switch\"\n      aria-checked={checked}\n      aria-label={label}\n      disabled={disabled}\n      onClick={() => onChange(!checked)}\n      {...stylex.props(s.track, checked && s.on, disabled && s.disabled)}\n    >\n      <span aria-hidden {...stylex.props(s.knob, checked && s.knobOn)} />\n    </button>\n  )\n}\n\nconst s = stylex.create({\n  track: {\n    appearance: \"none\",\n    borderWidth: 0,\n    cursor: \"pointer\",\n    position: \"relative\",\n    flexShrink: 0,\n    width: { default: 46, [PHONE]: 51 },\n    height: { default: 28, [PHONE]: 31 },\n    borderRadius: 999,\n    backgroundColor: \"#ECECEB\",\n    transitionProperty: \"background-color\",\n    transitionDuration: \"220ms\",\n    padding: 0,\n    \"::before\": { content: '\"\"', position: \"absolute\", inset: -8 },\n    outline: { default: \"none\", \":focus-visible\": \"2px solid #232322\" },\n    outlineOffset: 2,\n  },\n  on: { backgroundImage: \"linear-gradient(90deg, #E0438F 0%, #F2556A 55%, #F7712B 100%)\" },\n  knob: {\n    position: \"absolute\",\n    top: 3,\n    left: 3,\n    width: { default: 22, [PHONE]: 25 },\n    height: { default: 22, [PHONE]: 25 },\n    borderRadius: 999,\n    backgroundColor: \"#FFFFFF\",\n    transitionProperty: \"transform\",\n    transitionDuration: \"220ms\",\n    transitionTimingFunction: \"cubic-bezier(.32,.72,0,1)\",\n  },\n  knobOn: { transform: { default: \"translateX(18px)\", [PHONE]: \"translateX(20px)\" } },\n  disabled: { opacity: 0.45, cursor: \"default\" },\n})\n"
+    }
+  ]
+}

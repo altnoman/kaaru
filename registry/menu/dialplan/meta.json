@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "A compact popover under a gray round button or gray pill: nearly opaque white over a 20px blur, one hairline, 14px corners, 36px rows that tint pale gray, muted detail lines and a check on the pick; 44px rows on phones.",
+  "useWhen": ["A row's or card's more actions on a light, frosted dashboard", "A short pick-one filter"],
+  "avoidWhen": ["Phone-first flows that want an action sheet from the bottom", "Dark surfaces"],
+  "tags": { "theme": "light", "density": "compact", "style": ["glass", "hairline", "popover"] },
+  "dependencies": ["react", "@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 484, "height": 300 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

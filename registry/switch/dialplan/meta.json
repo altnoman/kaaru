@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "A gray pill track that fills with the rose-to-tangerine gradient when on, a white knob gliding over; 46 by 28, the iOS 51 by 31 on phones.",
+  "useWhen": ["A setting that takes effect right away, in a white row on a light sheet"],
+  "avoidWhen": ["Dark surfaces", "Pages with no warm accent, where the gradient stands alone"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "gradient", "ios"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 464, "height": 220 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

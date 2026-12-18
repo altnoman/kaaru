@@ -1,0 +1,35 @@
+{
+  "title": "Dialplan",
+  "description": "A floating frosted capsule of tabs with a white hairline rim: icons over tiny gray labels, the current tab opened into a white pill with its icon and label side by side.",
+  "useWhen": [
+    "Light phone apps with four or five tabs",
+    "Pages on a soft gray canvas"
+  ],
+  "avoidWhen": [
+    "More than five tabs",
+    "Bars that need a round action or a status pill (not drawn)",
+    "Tab badges that must be visible (counts go to the label only)"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "pill",
+      "floating"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 200
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

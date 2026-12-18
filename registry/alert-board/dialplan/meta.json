@@ -1,0 +1,23 @@
+{
+  "title": "Dialplan",
+  "description": "A column of frosted white cards, one per alert, ordered by what goes offline first: when it bites in a small pill (peach with a sunset dot when urgent), the stake as a big light figure with its caption, a small picture of the item's own data in rose → coral → tangerine (renewal weeks against funds, hourly bars against a limit, a dot count, a half-ring, a tilted card, a version timeline) and the sentence in gray. One card opens at a time, solid white, with a gray action pill and a ⋯ menu. On the phone it becomes an inset grouped list with thumbnails and Show all.",
+  "useWhen": [
+    "A narrow side column of alerts that each carry one figure and one action",
+    "Light, luminous gray dashboards with a warm sunset accent",
+    "Telecom consoles: funds short of renewals, calls lost for capacity, rejected ports, trunk limits, an expiring card"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Alerts with no single figure to lead with",
+    "Long feeds that need sorting or filtering"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": ["frosted", "flat", "sunset-gradient", "dot-matrix", "pill"]
+  },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 378, "height": 1100 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

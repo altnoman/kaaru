@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted card with no edge: translucent white over a luminous gray canvas, 24px blur, 20px corners, a 16px regular title over a muted subtitle, and a gray round button in the corner.",
+  "useWhen": ["Light, airy dashboards on a soft gray canvas", "Cards that sit side by side over a gradient or map"],
+  "avoidWhen": ["Dark interfaces", "Pages with no canvas wash behind, where the glass reads as flat gray"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "frosted", "rounded", "flat"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 428, "height": 220 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

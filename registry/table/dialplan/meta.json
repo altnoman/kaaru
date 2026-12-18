@@ -1,0 +1,35 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted white card with a gray pill search in the corner, hairline rows on a light glass, gray header labels that sort on press (the sorted one turns ink with an arrow) and an underlined \"Show all\" link under the top rows. On the phone it becomes a white list of rows with a quiet line, the sorted value and its short name, and a chevron, under a gray sort switch.",
+  "useWhen": [
+    "A ranked reference list such as numbers, channels and traffic by country",
+    "Light, frosted dashboards where the table sits in a card among others"
+  ],
+  "avoidWhen": [
+    "Tables that need status colors or row menus: this one draws statuses as plain text and has no ⋯",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "frosted",
+      "flat",
+      "hairline",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 470
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

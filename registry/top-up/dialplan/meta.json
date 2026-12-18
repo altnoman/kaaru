@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "Dialplan's add funds sheet: a big light amount field over a hairline, presets as white tiles that turn pale peach with a rose edge when picked, white radio rows for how to pay, the auto top-up row with the sunset switch, and one peach button that names the amount.",
+  "useWhen": ["A prepaid balance on a light, frosted dashboard", "Phone-first top-ups in a bottom sheet"],
+  "avoidWhen": ["Dark interfaces", "Flows that need a separate custom amount choice"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "frosted", "warm", "sheet"] },
+  "dependencies": ["react", "@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 464, "height": 760 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

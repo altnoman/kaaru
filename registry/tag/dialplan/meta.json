@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "Small pills with no edge: a dated alert pill that turns peach with a sunset dot when pressing and stays pale gray when calm, and a peach count badge pinned to a thumbnail (white when quiet).",
+  "useWhen": ["When an alert bites, on top of its card", "A count pinned to a list thumbnail"],
+  "avoidWhen": ["Period-over-period deltas with arrows", "Traffic-light status colors"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "pill", "warm"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 640, "height": 200 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

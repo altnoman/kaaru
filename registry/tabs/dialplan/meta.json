@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "A gray segmented track with 3px padding; the picked option lifts to a white pill in medium ink, the rest stay muted. 34px (44 on phones), a 28px size for card heads, and a stretched form that shares its row.",
+  "useWhen": ["Switching a card's view or a page filter on a light, frosted dashboard", "Two to five short options"],
+  "avoidWhen": ["Tabs that need counts", "Dark surfaces"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "segmented"] },
+  "dependencies": ["react", "@stylexjs/stylex"],
+  "preview": { "width": 640, "height": 260 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

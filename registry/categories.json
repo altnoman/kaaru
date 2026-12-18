@@ -240,10 +240,22 @@
     "description": "A few figures, each with this period's bar over the previous period's, on its own scale."
   },
   {
+    "id": "coverage-weeks",
+    "title": "Coverage weeks",
+    "group": "Charts",
+    "description": "Upcoming periods' bills set against the money left at the start of each, the uncovered part hatched, with one period picked for its facts and how much of it is covered."
+  },
+  {
     "id": "chart-stacked",
     "title": "Stacked charts",
     "group": "Charts",
     "description": "Bars split into two or three parts over time."
+  },
+  {
+    "id": "capacity-bars",
+    "title": "Capacity bars",
+    "group": "Charts",
+    "description": "Peak use per bucket against a fixed capacity line, the part past capacity stacked on top and hatched, with a switch to show only the part inside it."
   },
   {
     "id": "breakdown",
@@ -256,6 +268,12 @@
     "title": "Share bars",
     "group": "Charts",
     "description": "One total split into parts on a single bar, a row per part with its value and share, and a switch between cuts."
+  },
+  {
+    "id": "capacity-strip",
+    "title": "Capacity strips",
+    "group": "Charts",
+    "description": "Units owned as one strip of ticks colored by how they're used, a row per part, what failed for lack of them and the actions to assign or add more."
   },
   {
     "id": "waterfall",
@@ -298,6 +316,12 @@
     "title": "Waffles",
     "group": "Charts",
     "description": "One total as a field of dots, each an equal share filled by its part, with each part's share and count and a switch between cuts."
+  },
+  {
+    "id": "flow",
+    "title": "Flows",
+    "group": "Charts",
+    "description": "Traffic traced from where it comes in, through the pools that carry it, to how it ended, as bands as thick as their volume."
   },
   {
     "id": "route-map",

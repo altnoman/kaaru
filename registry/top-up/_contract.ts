@@ -1,3 +1,5 @@
+import type { IconSvgElement } from "@hugeicons/react"
+
 /**
  * Every top-up variant takes these props: the add-funds panel behind a wallet's main button, as a side
  * drawer (desktop) or bottom sheet (phone). An amount from presets or typed in, how to pay, the auto
@@ -9,6 +11,8 @@ export type TopUpPreset = {
   label: string
   /** The same amount in currency units. */
   amount: number
+  /** A quiet line under the amount on the preset, e.g. "Covers Dec 22–28". */
+  detail?: string
 }
 
 export type TopUpMethod = {
@@ -16,6 +20,8 @@ export type TopUpMethod = {
   label: string
   /** A note under the method, e.g. "This card expires on Dec 31." */
   note?: string
+  /** A glyph before the method's name, e.g. a card or bank icon. */
+  icon?: IconSvgElement
 }
 
 /** What the person chose, handed to onConfirm. */

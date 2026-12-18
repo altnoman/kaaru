@@ -1,0 +1,34 @@
+{
+  "title": "Dialplan",
+  "description": "A tiny card tilted 8° to the left: flat sunset stock from rose through coral to tangerine, a pale peach chip, the last four digits in white at the bottom right and the brand mark small in white at the top right. No expiry is drawn; it is read out. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal, or a printed network name.",
+  "useWhen": [
+    "A small picture of the card on file inside an alert, a list row or an auto top-up rule",
+    "Light, luminous gray pages with a warm sunset accent"
+  ],
+  "avoidWhen": [
+    "When the expiry must be visible on the card itself",
+    "Large hero cards: the drawing is made for 80 to 200 px"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "sunset-gradient",
+      "tilted",
+      "card"
+    ]
+  },
+  "dependencies": [
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 720,
+    "height": 420
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

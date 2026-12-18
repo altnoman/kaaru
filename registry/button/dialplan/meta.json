@@ -1,0 +1,17 @@
+{
+  "title": "Dialplan",
+  "description": "A warm peach pill for the one recommended action with its icon in a small rose-to-tangerine disc, gray pills for quiet actions, and an underlined text action; 44px (48 on phones), presses to 97%.",
+  "useWhen": [
+    "Light, frosted dashboards with one warm sunset accent",
+    "A page or sheet that needs one clear main action beside quiet ones"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Toolbars full of equal-weight actions"
+  ],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "warm", "gradient"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 560, "height": 300 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

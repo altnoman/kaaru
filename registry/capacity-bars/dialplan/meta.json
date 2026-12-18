@@ -1,0 +1,36 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted white card with a gray Stacked / inside-only switch and a round ⋯ (exact or short numbers, export): each bucket one column, rose at the foot warming to tangerine for use inside capacity, the overflow stacked on top in gray hatching under a white seam, a dashed gray capacity line with its label in a white pill, and a readout line that hover, drag or the arrow keys fill while the other columns dim.",
+  "useWhen": [
+    "Peak concurrent calls or channels against the flat-rate capacity you own",
+    "Any use-versus-limit series where the part past the limit costs extra"
+  ],
+  "avoidWhen": [
+    "More than about 40 buckets",
+    "Series with no fixed limit: a plain bar chart reads better"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "frosted",
+      "flat",
+      "gradient",
+      "hatched",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 738,
+    "height": 400
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

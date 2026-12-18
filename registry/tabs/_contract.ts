@@ -15,6 +15,8 @@ export type TabsProps = {
   label: string
   /** Fills its row, the items sharing the width. */
   stretch?: boolean
+  /** "s" for a card head, "m" (default) for a page row. */
+  size?: "s" | "m"
 }
 
 export const sample = {

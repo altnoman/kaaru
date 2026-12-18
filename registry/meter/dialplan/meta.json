@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "A slider-style meter: a 6px pale peach track filled with the rose-to-tangerine gradient up to a white knob with a light edge, 0% and 100% ticks, the share as a light 40px figure beside it and the reading as a small fact above.",
+  "useWhen": ["How much of a cost the funds cover", "Light dashboards with one warm accent"],
+  "avoidWhen": ["Limits with threshold ticks or a planned pace marker", "Dense rows of many meters"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "gradient", "slider"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 880, "height": 200 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

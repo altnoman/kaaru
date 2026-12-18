@@ -1,0 +1,18 @@
+{
+  "id": "tag/dialplan",
+  "title": "Dialplan",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "files": [
+    {
+      "path": "tag/_contract.ts",
+      "content": "// tag props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n/**\n * Every tag variant takes these props: a short label on top of content.\n * `kind`: \"status\" for a state badge (\"Rotate soon\"), \"change\" for a period-over-period chip\n * with an up or down arrow (\"6.1%\"), \"callout\" for a label pinned to a mark (\"Peak 38.5K\").\n */\nexport type TagProps = {\n  label: string\n  kind?: \"status\" | \"change\" | \"callout\"\n  /** For \"change\": which way the figure moved. Defaults to \"up\". */\n  direction?: \"up\" | \"down\"\n  /** For \"change\": whether the move is good news, bad news or neither. Good news is marked. */\n  tone?: \"good\" | \"bad\" | \"neutral\"\n  /** For \"status\": the state the mark draws. Defaults by `tone`: good is \"ok\", bad is \"stop\", neutral is \"watch\". */\n  status?: \"ok\" | \"watch\" | \"stop\" | \"off\"\n}\n\nexport const sample = {\n  label: \"Rotate soon\",\n  kind: \"status\",\n} satisfies TagProps\n\nexport const samples = [\n  { label: \"Rotate soon\", kind: \"status\" },\n  { label: \"6.1%\", kind: \"change\", direction: \"up\", tone: \"good\" },\n  { label: \"2.4%\", kind: \"change\", direction: \"down\", tone: \"bad\" },\n  { label: \"Peak 38.5K\", kind: \"callout\" },\n] satisfies TagProps[]\n"
+    },
+    {
+      "path": "tag/dialplan.tsx",
+      "content": "// tag/dialplan from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport * as stylex from \"@stylexjs/stylex\"\n\nimport type { TagProps } from \"./_contract\"\n\n/**\n * Dialplan's pills. \"status\" is the dated pill on an alert (\"Dec 22\"): when the status is pressing\n * (\"watch\" or \"stop\") it turns peach with a small sunset dot; otherwise it stays pale gray with muted text.\n * \"callout\" is the count badge pinned to a thumbnail: peach with ink text, white with muted text when\n * `tone` is \"neutral\". This look draws no arrows, so \"change\" shows its label in the quiet gray pill.\n */\nexport function Tag({ label, kind = \"status\", tone, status }: TagProps) {\n  if (kind === \"callout\") {\n    return <span {...stylex.props(s.badge, tone === \"neutral\" && s.badgeQuiet)}>{label}</span>\n  }\n  const st = status ?? (tone === \"good\" ? \"ok\" : tone === \"bad\" ? \"stop\" : \"watch\")\n  const high = kind === \"status\" && (st === \"watch\" || st === \"stop\")\n  return (\n    <span {...stylex.props(s.when, high && s.whenHigh)}>\n      {high && <i aria-hidden {...stylex.props(s.dot)} />}\n      {label}\n    </span>\n  )\n}\n\nconst s = stylex.create({\n  when: {\n    display: \"inline-flex\",\n    alignItems: \"center\",\n    gap: 6,\n    height: 22,\n    paddingInline: 9,\n    borderRadius: 999,\n    backgroundColor: \"#F4F4F3\",\n    color: \"#6B6B68\",\n    fontSize: 11,\n    fontWeight: 500,\n    whiteSpace: \"nowrap\",\n  },\n  whenHigh: { backgroundColor: \"#FDE3D3\", color: \"#232322\" },\n  dot: { width: 6, height: 6, borderRadius: 999, backgroundImage: \"linear-gradient(90deg, #E0438F 0%, #F2556A 55%, #F7712B 100%)\" },\n  badge: {\n    display: \"inline-flex\",\n    alignItems: \"center\",\n    justifyContent: \"center\",\n    minWidth: 26,\n    height: 20,\n    paddingInline: 7,\n    borderRadius: 999,\n    backgroundColor: \"#FDE3D3\",\n    color: \"#232322\",\n    fontSize: 11,\n    fontWeight: 500,\n    fontVariantNumeric: \"tabular-nums\",\n    lineHeight: 1,\n    boxSizing: \"border-box\",\n  },\n  badgeQuiet: { backgroundColor: \"#FFFFFF\", color: \"#6B6B68\" },\n})\n"
+    }
+  ]
+}

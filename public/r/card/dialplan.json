@@ -1,0 +1,20 @@
+{
+  "id": "card/dialplan",
+  "title": "Dialplan",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "files": [
+    {
+      "path": "card/_contract.ts",
+      "content": "// card props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport type { ReactNode } from \"react\"\n\n/** Every card variant takes these props. A card frames any content. */\nexport type CardProps = {\n  title: string\n  subtitle: string\n  /** Short text link or button label in the card's corner. */\n  action?: string\n  onAction?: () => void\n  children: ReactNode\n}\n\nexport const sample = {\n  title: \"Service level\",\n  subtitle: \"Calls answered within 20 seconds\",\n  action: \"Details\",\n  figure: \"87.6%\",\n  note: \"Target is 80%. The 4 pm dip recovered by 4:40.\",\n}\n"
+    },
+    {
+      "path": "card/dialplan.tsx",
+      "content": "// card/dialplan from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport * as stylex from \"@stylexjs/stylex\"\nimport { HugeiconsIcon } from \"@hugeicons/react\"\nimport { ArrowExpandDiagonal01Icon } from \"@hugeicons/core-free-icons\"\n\nimport type { CardProps } from \"./_contract\"\n\nconst PHONE = \"@media (max-width: 860px)\"\n\n/**\n * Dialplan's frosted card: translucent white over the luminous canvas with a 24px blur, 20px corners,\n * no edge and no shadow. The head is a 16px regular title (18 medium on phones) over a 12px muted\n * subtitle; the corner action is a 36px gray round button that names the action (44 on phones).\n */\nexport function Card({ title, subtitle, action, onAction, children }: CardProps) {\n  return (\n    <section {...stylex.props(s.card)}>\n      <header {...stylex.props(s.head)}>\n        <div {...stylex.props(s.titles)}>\n          <h2 {...stylex.props(s.title)}>{title}</h2>\n          {subtitle ? <p {...stylex.props(s.subtitle)}>{subtitle}</p> : null}\n        </div>\n        {action ? (\n          <button type=\"button\" aria-label={action} title={action} onClick={onAction} {...stylex.props(s.round)}>\n            <HugeiconsIcon icon={ArrowExpandDiagonal01Icon} size={18} strokeWidth={1.6} aria-hidden />\n          </button>\n        ) : null}\n      </header>\n      {children}\n    </section>\n  )\n}\n\nconst s = stylex.create({\n  card: {\n    boxSizing: \"border-box\",\n    position: \"relative\",\n    width: \"100%\",\n    minWidth: 0,\n    padding: { default: 20, [PHONE]: 16 },\n    borderRadius: 20,\n    backgroundColor: \"rgba(255,255,255,0.62)\",\n    backdropFilter: \"blur(24px) saturate(1.2)\",\n    WebkitBackdropFilter: \"blur(24px) saturate(1.2)\",\n    display: \"flex\",\n    flexDirection: \"column\",\n    gap: { default: 16, [PHONE]: 14 },\n    color: \"#232322\",\n  },\n  head: { display: \"flex\", alignItems: \"flex-start\", justifyContent: \"space-between\", gap: 12, minWidth: 0 },\n  titles: { display: \"grid\", gap: 3, minWidth: 0 },\n  title: { margin: 0, fontSize: { default: 16, [PHONE]: 18 }, fontWeight: { default: 400, [PHONE]: 500 }, lineHeight: 1.25, letterSpacing: \"-0.005em\" },\n  subtitle: { margin: 0, fontSize: { default: 12, [PHONE]: 13 }, color: \"#6B6B68\", lineHeight: 1.4 },\n  round: {\n    appearance: \"none\",\n    borderWidth: 0,\n    padding: 0,\n    cursor: \"pointer\",\n    display: \"inline-grid\",\n    placeItems: \"center\",\n    flexShrink: 0,\n    width: { default: 36, [PHONE]: 44 },\n    height: { default: 36, [PHONE]: 44 },\n    borderRadius: 999,\n    backgroundColor: { default: \"#ECECEB\", \":hover\": \"#E2E2E1\" },\n    color: \"#232322\",\n    transitionProperty: \"background-color, transform\",\n    transitionDuration: \"140ms\",\n    \":active\": { transform: \"scale(0.97)\" },\n    outline: { default: \"none\", \":focus-visible\": \"2px solid #232322\" },\n    outlineOffset: 2,\n  },\n})\n"
+    }
+  ]
+}

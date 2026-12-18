@@ -1,0 +1,35 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted white card on a luminous gray canvas: the total in a light numeral with a small \"$\" and a caption, one bar of rounded segments that share a rose → coral → tangerine gradient, a gray segmented switch with the picked cut lifted to white, a round ⋯ menu, and two columns of rows (gradient swatch, name, share, amount) that dim the other segments on hover.",
+  "useWhen": [
+    "Month-to-date spend split by product or by country on a light, frosted dashboard",
+    "Up to eight parts whose names and amounts should read at a glance"
+  ],
+  "avoidWhen": [
+    "Dark pages",
+    "Parts that need their own distinct colors: every segment is a slice of one gradient"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "frosted",
+      "flat",
+      "gradient",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 608,
+    "height": 420
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

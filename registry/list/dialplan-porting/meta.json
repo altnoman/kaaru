@@ -1,0 +1,36 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted accordion of open requests: a gray segmented filter (All plus one pill per group) and a round sort button with its menu, then white rows with a dot-matrix tile and count badge, title, meta, a gray note line and a gray pill button when the row waits on you, and a text link at the foot.",
+  "useWhen": [
+    "Porting, orders or any requests with a stage, a note and an action",
+    "Lists filtered by one group, e.g. in and out"
+  ],
+  "avoidWhen": [
+    "Rows that need a value at their end",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "accordion",
+      "dot-matrix",
+      "segmented",
+      "menu"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 388,
+    "height": 960
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Dialplan",
+  "description": "The phone's large-title header on a soft gray canvas: a sticky bar with only the owner's round photo, a large medium-weight title, the subtitle as one sentence and the action as a full-width peach pill with a plus in a sunset disc. Once the title scrolls under, the bar frosts over with a hairline and the compact title fades in.",
+  "useWhen": [
+    "Phone dashboards with one recommended action",
+    "Light pages that blend into a gray canvas"
+  ],
+  "avoidWhen": [
+    "Headers that need search, a workspace switch or icon buttons (not drawn)",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "large-title",
+      "glass",
+      "pill",
+      "sunset-gradient"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 300
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

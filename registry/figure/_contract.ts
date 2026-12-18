@@ -11,6 +11,10 @@ export type FigureProps = {
   size?: "s" | "m" | "l" | "xl"
   /** "light" (default) on white, "dark" on a glass card or colored tile. */
   tone?: "light" | "dark"
+  /** A small leading mark at half size, e.g. "$" before "2,140". */
+  prefix?: string
+  /** A quiet line under the figure, e.g. "short" or "covered". */
+  caption?: string
 }
 
 export const sample = {

@@ -1,0 +1,22 @@
+{
+  "title": "Dialplan",
+  "description": "A routing loom blended into a soft gray canvas: each source is a band of fine sunset threads (rose to tangerine) as thick as its calls, running through white pool heddles to answered (threads turn emerald and fade to the edge) or not answered (warm, dashed, fraying out). Calls in flight run the threads as white beads. Picking a source pulls its threads forward and fills a row of frosted fact tiles below, each count with a thin bar split by source and the rate on a half ring.",
+  "useWhen": [
+    "The hero of a voice or routing dashboard: where calls come from, what carries them, how they end",
+    "Any volume that splits across a few pools and ends in two outcomes"
+  ],
+  "avoidWhen": [
+    "Dark pages",
+    "More than about 20 sources, or more than three pools",
+    "Flows with more than two outcomes"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": ["sankey", "threads", "sunset-gradient", "glass", "animated"]
+  },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1040, "height": 520 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

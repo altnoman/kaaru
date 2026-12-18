@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "A light 300-weight numeral with tight tracking, a tiny raised muted unit, a half-size raised currency prefix and a muted caption under it; 26 to 56px.",
+  "useWhen": ["A card's lead number on a light, airy dashboard", "Money with a small $ before it"],
+  "avoidWhen": ["Dark surfaces", "Bold, heavy numeral looks"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["light-weight", "editorial", "tabular"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 640, "height": 160 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

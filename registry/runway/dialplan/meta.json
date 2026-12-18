@@ -1,0 +1,22 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted white card: the funds available (balance plus credit) as a big light figure with a small raised currency sign, the runway in days with a tiny superscript unit, a rose → coral → tangerine bar on a pale peach track for how much of the renewals due the funds cover, hairline rows for balance, credit, pending and renewals, and an auto top-up row with a peach card icon and a sunset switch. A round white history button sits in the corner.",
+  "useWhen": [
+    "Prepaid wallets where the question is whether the funds cover what renews soon",
+    "Narrow side columns of light, luminous gray dashboards with a warm accent"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "When the projection day by day matters: this look writes the runway as a number and draws no days",
+    "When the low-balance alert must show: this look ignores `lowBalanceAlert`, `onEditAlert`, `today`, `horizon` and `primaryAction`"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": ["frosted", "flat", "sunset-gradient", "hairline"]
+  },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 335, "height": 760 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

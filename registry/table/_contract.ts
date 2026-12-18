@@ -5,6 +5,12 @@ export type TableColumn = {
   key: string
   label: string
   kind?: "text" | "number" | "status" | "muted"
+  /** How a number cell reads: "int" → 18,420, "pct" → 67.1%, "usd" → $13,480. Variants that format numbers use it. */
+  format?: "int" | "pct" | "usd"
+  /** A short lowercase name written under the value on phone rows, e.g. "calls". */
+  short?: string
+  /** Write the value in short form on phone rows, e.g. 318.4K. */
+  compact?: boolean
 }
 
 export type TableStatus = "positive" | "warning" | "critical" | "neutral"
@@ -33,6 +39,16 @@ export type TableProps = {
   /** Options in every row's ⋯ menu. No ⋯ when left out. */
   rowMenu?: { id: string; label: string }[]
   onRowMenu?: (rowId: string, optionId: string) => void
+  /** Where sorting starts, for variants whose headers sort. */
+  sort?: { key: string; dir: "asc" | "desc" }
+  /** Rows shown before a "Show all" link. All rows when left out. */
+  limit?: number
+  /** A row field written under the name on phone rows, e.g. "140 channels · ASR 67.1%". Not a column. */
+  metaKey?: string
+  /** Column keys offered as a sort switch on the phone. */
+  phoneSort?: string[]
+  /** Opens one row, e.g. its detail sheet. */
+  onRowOpen?: (id: string) => void
 }
 
 export const sample: TableProps = {

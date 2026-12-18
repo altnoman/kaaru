@@ -14,7 +14,7 @@ Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/
 
 MCP: connect `https://kaaru.rakibulism.space/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru.rakibulism.space/connect
 
-Library version 2026.12.16: 505 variants in 63 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.18: 536 variants in 67 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -31,6 +31,7 @@ A look is a family of variants drawn in one style, named by the slug before the 
 
 - `tieline` Tieline: 34 variants, dark and light, 32 categories
 - `wirecenter` Wirecenter: 32 variants, dark and light, 24 categories
+- `dialplan` Dialplan: 31 variants, light, 28 categories
 - `linen` Linen: 27 variants, light, 27 categories
 - `graphite` Graphite: 25 variants, light, 23 categories
 - `switchboard` Switchboard: 22 variants, dark, 22 categories
@@ -337,6 +338,17 @@ Charcoal strip of pills: the workspace as a light-gray chosen pill, a frosted se
 - Use when: Dark consoles with very round, pill-shaped controls; Pairing with a slim icon rail
 - Avoid when: Light interfaces; Top bars that need a wide, always-open search field on tablets
 - Add: `npx kaaru add top-bar/crossbar`
+
+### top-bar/dialplan — Dialplan
+
+A light top bar straight on a soft gray canvas: a sunset mark and wordmark, the nav as frosted white icon squares with the current page opened into a white tile with its label, and one frosted capsule holding the account tools, a hairline and the owner in a thin sunset ring with first name and role.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, glass, icon-nav, pill, sunset-gradient
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light dashboards whose main nav lives at the top as icons; Products with up to about ten sections
+- Avoid when: Bars that need a search field or a scope switch (neither is drawn); Action badges that must be visible (counts go to the label only); Phones: the bar hides under 860 px
+- Add: `npx kaaru add top-bar/dialplan`
 
 ### top-bar/dialtone — Dialtone
 
@@ -668,6 +680,17 @@ Charcoal page header with a 56px light-weight title, a single meta line and pill
 - Avoid when: Light interfaces; Dense tools where vertical space is tight
 - Add: `npx kaaru add header/crossbar`
 
+### header/dialplan — Dialplan
+
+A light, airy page header on the canvas: a large light-weight title, the verdict in ink with the account's context trailing in gray, and one action as a peach pill with its icon in a small sunset disc. On phones the title turns medium and the action spans the width.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, airy, pill, sunset-gradient
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Overview pages that lead with one verdict and one action; Light dashboards in the sunset family
+- Avoid when: Headers with several actions, a range switch, breadcrumbs or a back link (only the primary action is drawn); Dark pages
+- Add: `npx kaaru add header/dialplan`
+
 ### header/dialtone — Dialtone
 
 Editorial page header: an oversized light title, a soft greeting line and a row of frosted pill actions on a cool gray canvas.
@@ -968,6 +991,17 @@ White panel with 32px corners, a 18px medium title over a gray lede, and a gray 
 - Use when: Dashboards on a dark charcoal page where cards are bright islands; Friendly, very round layouts
 - Avoid when: Dense, hairline-bordered admin grids; All-dark interfaces
 - Add: `npx kaaru add card/crossbar`
+
+### card/dialplan — Dialplan
+
+A frosted card with no edge: translucent white over a luminous gray canvas, 24px blur, 20px corners, a 16px regular title over a muted subtitle, and a gray round button in the corner.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, glass, frosted, rounded, flat
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light, airy dashboards on a soft gray canvas; Cards that sit side by side over a gradient or map
+- Avoid when: Dark interfaces; Pages with no canvas wash behind, where the glass reads as flat gray
+- Add: `npx kaaru add card/dialplan`
 
 ### card/dialtone — Dialtone
 
@@ -1358,6 +1392,17 @@ White side sheet with a 32px rounded leading edge, a gray close circle, a gray l
 - Avoid when: Long forms that need many inputs; All-dark interfaces
 - Add: `npx kaaru add drawer/crossbar`
 
+### drawer/dialplan — Dialplan
+
+A frosted 440px drawer floating 12px in from the right with one hairline and 20px corners, an iOS bottom sheet with a grabber and two detents on phones; white fact tiles, a white grouped list with hairlines, the slider meter, and a peach primary with a gray quiet pill in the footer.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, glass, frosted, hairline, sheet
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light, frosted dashboards that open details beside the page; Phone-first flows where a bottom sheet beats a centered modal
+- Avoid when: Dark interfaces; Details that need a callout or a colored status line
+- Add: `npx kaaru add drawer/dialplan`
+
 ### drawer/hookflash — Hookflash
 
 Frosted blush sheet floating 12px off the edge with 28px corners (an iOS bottom sheet with grabber on phones); rows on one white tile with small status pills and a burnt-black primary pill.
@@ -1589,6 +1634,8 @@ export type TopUpPreset = {
   label: string
   /** The same amount in currency units. */
   amount: number
+  /** A quiet line under the amount on the preset, e.g. "Covers Dec 22–28". */
+  detail?: string
 }
 
 export type TopUpMethod = {
@@ -1596,6 +1643,8 @@ export type TopUpMethod = {
   label: string
   /** A note under the method, e.g. "This card expires on Dec 31." */
   note?: string
+  /** A glyph before the method's name, e.g. a card or bank icon. */
+  icon?: IconSvgElement
 }
 
 export type TopUpValues = {
@@ -1647,6 +1696,17 @@ export type TopUpProps = {
   onMethodAction?: (methodId: string) => void
 }
 ```
+
+### top-up/dialplan — Dialplan
+
+Dialplan's add funds sheet: a big light amount field over a hairline, presets as white tiles that turn pale peach with a rose edge when picked, white radio rows for how to pay, the auto top-up row with the sunset switch, and one peach button that names the amount.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, glass, frosted, warm, sheet
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A prepaid balance on a light, frosted dashboard; Phone-first top-ups in a bottom sheet
+- Avoid when: Dark interfaces; Flows that need a separate custom amount choice
+- Add: `npx kaaru add top-up/dialplan`
 
 ### top-up/tieline — Tieline
 
@@ -1725,6 +1785,17 @@ Phone header on a cool gray canvas with a warm corner bloom: photo and round whi
 - Use when: Light phone apps that pair with a floating capsule tab bar; Home screens that greet with a big, friendly title
 - Avoid when: Dark phone apps; Inner screens that need a back button
 - Add: `npx kaaru add mobile-header/busylamp`
+
+### mobile-header/dialplan — Dialplan
+
+The phone's large-title header on a soft gray canvas: a sticky bar with only the owner's round photo, a large medium-weight title, the subtitle as one sentence and the action as a full-width peach pill with a plus in a sunset disc. Once the title scrolls under, the bar frosts over with a hairline and the compact title fades in.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, large-title, glass, pill, sunset-gradient
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Phone dashboards with one recommended action; Light pages that blend into a gray canvas
+- Avoid when: Headers that need search, a workspace switch or icon buttons (not drawn); Dark pages
+- Add: `npx kaaru add mobile-header/dialplan`
 
 ### mobile-header/dialtone — Dialtone
 
@@ -1968,6 +2039,17 @@ Floating frosted capsule tab bar; the active tab becomes a solid ink pill, badge
 - Use when: Light phone apps with four or five tabs; Pairs with the Busylamp sidebar on desktop
 - Avoid when: Dark phone apps; More than five tabs
 - Add: `npx kaaru add tab-bar/busylamp`
+
+### tab-bar/dialplan — Dialplan
+
+A floating frosted capsule of tabs with a white hairline rim: icons over tiny gray labels, the current tab opened into a white pill with its icon and label side by side.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, glass, pill, floating
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light phone apps with four or five tabs; Pages on a soft gray canvas
+- Avoid when: More than five tabs; Bars that need a round action or a status pill (not drawn); Tab badges that must be visible (counts go to the label only)
+- Add: `npx kaaru add tab-bar/dialplan`
 
 ### tab-bar/dialtone — Dialtone
 
@@ -2260,6 +2342,8 @@ export type TabsProps = {
   label: string
   /** Fills its row, the items sharing the width. */
   stretch?: boolean
+  /** "s" for a card head, "m" (default) for a page row. */
+  size?: "s" | "m"
 }
 ```
 
@@ -2273,6 +2357,17 @@ A gray pill track with the chosen tab filled ink and white; counts sit beside la
 - Use when: Switching a chart or table between two to five views; Very round, pill-shaped interfaces
 - Avoid when: Many tabs that would scroll; All-dark surfaces
 - Add: `npx kaaru add tabs/crossbar`
+
+### tabs/dialplan — Dialplan
+
+A gray segmented track with 3px padding; the picked option lifts to a white pill in medium ink, the rest stay muted. 34px (44 on phones), a 28px size for card heads, and a stretched form that shares its row.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, flat, pill, segmented
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Switching a card's view or a page filter on a light, frosted dashboard; Two to five short options
+- Avoid when: Tabs that need counts; Dark surfaces
+- Add: `npx kaaru add tabs/dialplan`
 
 ### tabs/graphite — Graphite
 
@@ -2883,6 +2978,17 @@ export type MenuProps = {
 }
 ```
 
+### menu/dialplan — Dialplan
+
+A compact popover under a gray round button or gray pill: nearly opaque white over a 20px blur, one hairline, 14px corners, 36px rows that tint pale gray, muted detail lines and a check on the pick; 44px rows on phones.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, compact, glass, hairline, popover
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A row's or card's more actions on a light, frosted dashboard; A short pick-one filter
+- Avoid when: Phone-first flows that want an action sheet from the bottom; Dark surfaces
+- Add: `npx kaaru add menu/dialplan`
+
 ### menu/tieline — Tieline
 
 A near-white panel with one hairline and 14px corners that pops 6px under its trigger, rows with an optional glyph well, a muted detail line and a check on the pick; under 861px it rises as a bottom action sheet over a dim scrim, titled by the menu's label.
@@ -2928,8 +3034,23 @@ export type ButtonProps = {
   controls?: string
   /** Fills the width of its row, e.g. the buttons in a sheet's footer. */
   stretch?: boolean
+  /** A smaller button for card heads and dense rows. Defaults to the variant's own size. */
+  size?: "s" | "m"
+  /** Draws the action as plain underlined text, for a low-weight choice next to a main button. Variants without a text look fall back to "quiet". */
+  plain?: boolean
 }
 ```
+
+### button/dialplan — Dialplan
+
+A warm peach pill for the one recommended action with its icon in a small rose-to-tangerine disc, gray pills for quiet actions, and an underlined text action; 44px (48 on phones), presses to 97%.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, flat, pill, warm, gradient
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light, frosted dashboards with one warm sunset accent; A page or sheet that needs one clear main action beside quiet ones
+- Avoid when: Dark interfaces; Toolbars full of equal-weight actions
+- Add: `npx kaaru add button/dialplan`
 
 ### button/tieline — Tieline
 
@@ -2974,6 +3095,17 @@ export type IconButtonProps = {
 }
 ```
 
+### icon-button/dialplan — Dialplan
+
+Flat round buttons with an ink glyph and no edge: gray on white cards, white on the canvas, a pale well tint on frosted cards; 36px, 44 on phones.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, flat, round, gray
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Card-head and row actions on a light, frosted dashboard; Stepper pairs (minus and plus) at 44px
+- Avoid when: Dark surfaces; A strong brand action, which this look draws as the peach button
+- Add: `npx kaaru add icon-button/dialplan`
+
 ### icon-button/tieline — Tieline
 
 A 40 px round button with a hairline (44 px on phones), in ghost, frosted glass, ink and pink tones.
@@ -3011,6 +3143,17 @@ export type SwitchProps = {
   tone?: "light" | "dark"
 }
 ```
+
+### switch/dialplan — Dialplan
+
+A gray pill track that fills with the rose-to-tangerine gradient when on, a white knob gliding over; 46 by 28, the iOS 51 by 31 on phones.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, flat, gradient, ios
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A setting that takes effect right away, in a white row on a light sheet
+- Avoid when: Dark surfaces; Pages with no warm accent, where the gradient stands alone
+- Add: `npx kaaru add switch/dialplan`
 
 ### switch/tieline — Tieline
 
@@ -3394,8 +3537,26 @@ export type KpiBandProps = {
   title: string
   subtitle: string
   items: BandItem[]
+  /** Date ranges offered as a switch in the corner. The items are the caller's to swap when one is picked. */
+  ranges?: { id: string; label: string; short?: string }[]
+  /** The picked range's id. Leave out to let the component keep its own choice, starting with the first. */
+  range?: string
+  onRangeChange?: (id: string) => void
+  /** Accessible name for the range switch. Defaults to "Date range". */
+  rangesLabel?: string
 }
 ```
+
+### kpi-band/dialplan — Dialplan
+
+A frosted white card with a gray segmented date-range switch in the corner over a grid of soft white tiles: a gray label, a light numeral with a small "$" or "%", and the change with an arrow; a change in the bad direction is set lighter with a dotted underline, never in color. Three or six to a row; the tiles scroll sideways on the phone.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, frosted, flat, thin-type, pill
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Six headline numbers that all follow one date range; Light, frosted dashboards that keep state out of color
+- Avoid when: Numbers that need a picture each: this band draws no trends, rates or splits; Dark pages
+- Add: `npx kaaru add kpi-band/dialplan`
 
 ### kpi-band/tieline — Tieline
 
@@ -3433,8 +3594,23 @@ export type FigureProps = {
   size?: "s" | "m" | "l" | "xl"
   /** "light" (default) on white, "dark" on a glass card or colored tile. */
   tone?: "light" | "dark"
+  /** A small leading mark at half size, e.g. "$" before "2,140". */
+  prefix?: string
+  /** A quiet line under the figure, e.g. "short" or "covered". */
+  caption?: string
 }
 ```
+
+### figure/dialplan — Dialplan
+
+A light 300-weight numeral with tight tracking, a tiny raised muted unit, a half-size raised currency prefix and a muted caption under it; 26 to 56px.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, light-weight, editorial, tabular
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A card's lead number on a light, airy dashboard; Money with a small $ before it
+- Avoid when: Dark surfaces; Bold, heavy numeral looks
+- Add: `npx kaaru add figure/dialplan`
 
 ### figure/wirecenter — Wirecenter
 
@@ -3913,6 +4089,12 @@ export type RunwayProps = {
   }
   /** Below `threshold`, send an email to `sendTo`. Leave out to hide its row and its level. */
   lowBalanceAlert?: { threshold: number; sendTo: string }
+  /** Credit on top of the balance; variants that show it add it to the funds available. */
+  credit?: number
+  /** Money on its way in, e.g. a wire waiting on confirmation, with one line on what it is. */
+  pending?: { amount: number; detail: string }
+  /** What falls due soon, e.g. { label: "Renewals in the next 30 days", amount: 14870 }; variants that show it draw how much of it the funds cover. */
+  due?: { label: string; amount: number }
   /** A footnote under the rules, e.g. who shares the wallet. */
   note?: string
   /** Label of the round corner button, e.g. "Payment history". */
@@ -3927,6 +4109,17 @@ export type RunwayProps = {
   onPrimaryAction?: () => void
 }
 ```
+
+### runway/dialplan — Dialplan
+
+A frosted white card: the funds available (balance plus credit) as a big light figure with a small raised currency sign, the runway in days with a tiny superscript unit, a rose → coral → tangerine bar on a pale peach track for how much of the renewals due the funds cover, hairline rows for balance, credit, pending and renewals, and an auto top-up row with a peach card icon and a sunset switch. A round white history button sits in the corner.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, compact, frosted, flat, sunset-gradient, hairline
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Prepaid wallets where the question is whether the funds cover what renews soon; Narrow side columns of light, luminous gray dashboards with a warm accent
+- Avoid when: Dark interfaces; When the projection day by day matters: this look writes the runway as a number and draws no days; When the low-balance alert must show: this look ignores `lowBalanceAlert`, `onEditAlert`, `today`, `horizon` and `primaryAction`
+- Add: `npx kaaru add runway/dialplan`
 
 ### runway/tieline — Tieline
 
@@ -3959,6 +4152,12 @@ export type TableColumn = {
   key: string
   label: string
   kind?: "text" | "number" | "status" | "muted"
+  /** How a number cell reads: "int" → 18,420, "pct" → 67.1%, "usd" → $13,480. Variants that format numbers use it. */
+  format?: "int" | "pct" | "usd"
+  /** A short lowercase name written under the value on phone rows, e.g. "calls". */
+  short?: string
+  /** Write the value in short form on phone rows, e.g. 318.4K. */
+  compact?: boolean
 }
 
 export type TableStatus = "positive" | "warning" | "critical" | "neutral"
@@ -3987,6 +4186,16 @@ export type TableProps = {
   /** Options in every row's ⋯ menu. No ⋯ when left out. */
   rowMenu?: { id: string; label: string }[]
   onRowMenu?: (rowId: string, optionId: string) => void
+  /** Where sorting starts, for variants whose headers sort. */
+  sort?: { key: string; dir: "asc" | "desc" }
+  /** Rows shown before a "Show all" link. All rows when left out. */
+  limit?: number
+  /** A row field written under the name on phone rows, e.g. "140 channels · ASR 67.1%". Not a column. */
+  metaKey?: string
+  /** Column keys offered as a sort switch on the phone. */
+  phoneSort?: string[]
+  /** Opens one row, e.g. its detail sheet. */
+  onRowOpen?: (id: string) => void
 }
 ```
 
@@ -4033,6 +4242,17 @@ White 32px-round panel with a gray pill-shaped header row, sortable columns, hai
 - Use when: Five to fifteen rows people want to re-sort; Very round, friendly dashboards
 - Avoid when: Very dense data grids; All-dark interfaces
 - Add: `npx kaaru add table/crossbar`
+
+### table/dialplan — Dialplan
+
+A frosted white card with a gray pill search in the corner, hairline rows on a light glass, gray header labels that sort on press (the sorted one turns ink with an arrow) and an underlined "Show all" link under the top rows. On the phone it becomes a white list of rows with a quiet line, the sorted value and its short name, and a chevron, under a gray sort switch.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, frosted, flat, hairline, pill
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A ranked reference list such as numbers, channels and traffic by country; Light, frosted dashboards where the table sits in a card among others
+- Avoid when: Tables that need status colors or row menus: this one draws statuses as plain text and has no ⋯; Dark pages
+- Add: `npx kaaru add table/dialplan`
 
 ### table/dialtone — Dialtone
 
@@ -4315,6 +4535,10 @@ export type ListItem = {
   progress?: number
   /** A group the item belongs to, e.g. its product. Variants that filter show "All" plus one choice per group. */
   group?: string
+  /** How many things the row is about, e.g. 63 numbers. Variants that draw it show it as a picture and a badge. */
+  count?: number
+  /** A glyph for the row, for variants that draw an icon tile. */
+  icon?: IconSvgElement
 }
 
 export type ListMenuOption = { id: string; label: string; detail?: string; icon?: IconSvgElement }
@@ -4337,6 +4561,10 @@ export type ListProps = {
   onItemMenu?: (id: string, optionId: string) => void
   /** Accessible name for the group filter, e.g. "Product". */
   groupsLabel?: string
+  /** One headline count above the rows, e.g. 2,418 active numbers. */
+  lead?: { value: string; label: string }
+  /** Whether the list starts open, for variants that fold. Each such variant picks its own default. */
+  defaultOpen?: boolean
 }
 ```
 
@@ -4383,6 +4611,50 @@ White panel of gray 24px-round tiles, each with an icon circle (orange for troub
 - Use when: Alerts that each deserve a moment and can be dismissed; Three to six items on a home page
 - Avoid when: Long feeds where tiles take too much height; All-dark interfaces
 - Add: `npx kaaru add list/crossbar`
+
+### list/dialplan — Dialplan
+
+A frosted accordion of white rows, open by default: a headline count on a peach badge, then each row with a gray tile of sunset dots (one per thing it counts, gray past the count), a peach count badge on the tile's corner (white when nothing needs doing), the title, its meta and a chevron.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, glass, accordion, dot-matrix, badge, sunset-gradient
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Health checklists where every count shows, zero included; Side columns of a light dashboard
+- Avoid when: Rows that need a value or figure at their end; Dark pages
+- Add: `npx kaaru add list/dialplan`
+
+### list/dialplan-links — Dialplan
+
+A frosted accordion of shortcuts, folded by default: white rows each with a gray icon tile, the shortcut, what it covers and a chevron.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, glass, accordion, icon-tile
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Quick links in the side column of a light dashboard
+- Avoid when: Shortcuts that should always be visible (the card starts folded); Dark pages
+- Add: `npx kaaru add list/dialplan-links`
+
+### list/dialplan-porting — Dialplan
+
+A frosted accordion of open requests: a gray segmented filter (All plus one pill per group) and a round sort button with its menu, then white rows with a dot-matrix tile and count badge, title, meta, a gray note line and a gray pill button when the row waits on you, and a text link at the foot.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, glass, accordion, dot-matrix, segmented, menu
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Porting, orders or any requests with a stage, a note and an action; Lists filtered by one group, e.g. in and out
+- Avoid when: Rows that need a value at their end; Dark pages
+- Add: `npx kaaru add list/dialplan-porting`
+
+### list/dialplan-status — Dialplan
+
+A frosted accordion of service states, folded by default: one white panel of hairline rows, each a small gray dot (a gray ring when the service has an issue), the service, and its state on the right, in ink when something is wrong.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, glass, accordion, hairline, status-dots
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Service or platform status in the side column of a light dashboard
+- Avoid when: Status that must be seen without a click (the card starts folded); Dark pages
+- Add: `npx kaaru add list/dialplan-status`
 
 ### list/dialtone — Dialtone
 
@@ -4855,6 +5127,17 @@ Crossbar's hero gradient as card stock, electric blue through cyan to pale yello
 - Avoid when: Pages that already have a colorful hero; Long lists of cards, where a text row per card is easier to scan
 - Add: `npx kaaru add payment-card/crossbar`
 
+### payment-card/dialplan — Dialplan
+
+A tiny card tilted 8° to the left: flat sunset stock from rose through coral to tangerine, a pale peach chip, the last four digits in white at the bottom right and the brand mark small in white at the top right. No expiry is drawn; it is read out. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal, or a printed network name.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, compact, flat, sunset-gradient, tilted, card
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A small picture of the card on file inside an alert, a list row or an auto top-up rule; Light, luminous gray pages with a warm sunset accent
+- Avoid when: When the expiry must be visible on the card itself; Large hero cards: the drawing is made for 80 to 200 px
+- Add: `npx kaaru add payment-card/dialplan`
+
 ### payment-card/dialtone — Dialtone
 
 A card in Dialtone's amber mesh gradient with its white line-art dial drawn across the top, a line-drawn chip, an ink contactless mark, the masked number in thin type, the expiry under its label and the brand mark in light, spaced capitals. Draws at any width; below 100px only the last group of dots stays. Draws Visa, Mastercard, Amex, Apple Pay, Google Pay and PayPal in the card's own ink, or a printed network name.
@@ -5114,6 +5397,18 @@ export type AlertPicture =
    * "<value − limit> months overdue".
    */
   | { kind: "age"; value: number; limit: number; unit: string; limitLabel: string; overdueLabel?: string }
+  /** Weeks of cost against the funds left before each; where cost runs past the funds it is hatched. */
+  | { kind: "weeks"; weeks: { cost: number; funds: number }[] }
+  /** Totals per slot (e.g. per hour) against a limit line; the part above the limit is hatched. */
+  | { kind: "bars"; values: number[]; limit: number }
+  /** One dot per thing counted, stacked from the bottom; past the grid it reads as full. */
+  | { kind: "dots"; n: number }
+  /** A share of a limit, 0 to 100, as a half-ring. */
+  | { kind: "meter"; pct: number }
+  /** The payment card involved, by its last four digits. */
+  | { kind: "card"; last4: string }
+  /** Two versions on a timeline, e.g. the one in use and the latest, the gap between them dotted. */
+  | { kind: "versions"; from: string; to: string }
 
 export type AlertBoardItem = {
   id: string
@@ -5129,6 +5424,10 @@ export type AlertBoardItem = {
   /** Two figures that carry the item at a glance, beside a wide band's picture where the variant draws them. */
   facts?: [AlertFact, AlertFact]
   picture?: AlertPicture
+  /** When it bites, as a short label, e.g. "Dec 22", "Now", "Last 24 h". Variants that draw it put it in a pill. */
+  when?: string
+  /** The stake as one figure and its caption, e.g. { value: "$2,140", caption: "short" }. */
+  stake?: { value: string; caption: string }
 }
 
 export type AlertBoardProps = {
@@ -5145,8 +5444,23 @@ export type AlertBoardProps = {
   onOpen?: (id: string) => void
   /** Called with the item id when its action is pressed. */
   onAction?: (id: string) => void
+  /** Called with the item id when it is snoozed from its menu, in variants that offer snoozing. */
+  onSnooze?: (id: string) => void
+  /** Called with the item id to send it to a teammate; variants with an item menu add the entry when set. */
+  onShare?: (id: string) => void
 }
 ```
+
+### alert-board/dialplan — Dialplan
+
+A column of frosted white cards, one per alert, ordered by what goes offline first: when it bites in a small pill (peach with a sunset dot when urgent), the stake as a big light figure with its caption, a small picture of the item's own data in rose → coral → tangerine (renewal weeks against funds, hourly bars against a limit, a dot count, a half-ring, a tilted card, a version timeline) and the sentence in gray. One card opens at a time, solid white, with a gray action pill and a ⋯ menu. On the phone it becomes an inset grouped list with thumbnails and Show all.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, compact, frosted, flat, sunset-gradient, dot-matrix, pill
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A narrow side column of alerts that each carry one figure and one action; Light, luminous gray dashboards with a warm sunset accent; Telecom consoles: funds short of renewals, calls lost for capacity, rejected ports, trunk limits, an expiring card
+- Avoid when: Dark interfaces; Alerts with no single figure to lead with; Long feeds that need sorting or filtering
+- Add: `npx kaaru add alert-board/dialplan`
 
 ### alert-board/tieline — Tieline
 
@@ -5760,6 +6074,68 @@ A frosted white glass card with a light-catching rim: each figure in light digit
 - Avoid when: Plain white pages, where the glass sheen has nothing to blur; More than three figures, or comparisons across more than two periods
 - Add: `npx kaaru add period-bars/tieline`
 
+## Coverage weeks (`coverage-weeks`)
+
+Upcoming periods' bills set against the money left at the start of each, the uncovered part hatched, with one period picked for its facts and how much of it is covered.
+
+```ts
+export type CoverageWeek = {
+  id: string
+  /** The period, e.g. "Dec 22–28". */
+  label: string
+  /** What renews or falls due in the period. */
+  cost: number
+  /** Money left at the start of the period. */
+  funds: number
+  /** How many items renew, e.g. numbers. */
+  count: number
+  /** A second count that renews alongside, e.g. channels. */
+  extra?: number
+}
+
+export type CoverageWeeksProps = {
+  title: string
+  subtitle: string
+  weeks: CoverageWeek[]
+  /** Leading currency sign for amounts. Defaults to "$". */
+  currency?: string
+  /** The period picked first. Defaults to the first one that runs short, else the first. */
+  initialWeek?: number
+  onWeekChange?: (index: number) => void
+  /** One quiet rule in the footer, e.g. how renewals are charged. */
+  note?: string
+  /** Opens one period's detail, e.g. what renews that week. */
+  onOpen?: (index: number) => void
+  /** Offers to cover the picked period's shortfall; gets the amount missing. */
+  onAddFunds?: (shortBy: number) => void
+  /** Interface words. Each defaults to the English in the sample. */
+  labels?: {
+    count?: string
+    extra?: string
+    /** After the extra count in the column's count mode, e.g. "ch" → "+380 ch". */
+    extraShort?: string
+    cost?: string
+    funds?: string
+    covered?: string
+    short?: string
+    legendCost?: string
+    legendFunds?: string
+    legendShort?: string
+  }
+}
+```
+
+### coverage-weeks/dialplan — Dialplan
+
+A pure white card holding a gray well split into week columns: each week's funds as a peach block topped by a dashed rose line, its renewals as a rose → tangerine bar inside, any cost past the funds hatched above the line. The picked week lifts to white with round ↔ handles; below sit a key, the week's facts, a coverage slider in peach and rose with its light percentage, and a footer with the rule, an underlined "Add $…" link and a gray pill.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, flat, gradient, hatched, pill, thin-type
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: The money hero of a prepaid account: what renews in the next few weeks and where the balance stops covering it; Three to six periods compared on one scale
+- Avoid when: Long time series: the columns get too narrow past six; Dark pages
+- Add: `npx kaaru add coverage-weeks/dialplan`
+
 ## Stacked charts (`chart-stacked`)
 
 Bars split into two or three parts over time.
@@ -5994,6 +6370,53 @@ Stems instead of stacks: a thin ink stem per period for the first series, topped
 - Avoid when: Three-part splits, since only the first two series are drawn; Readers who need to compare part sizes exactly
 - Add: `npx kaaru add chart-stacked/whisper`
 
+## Capacity bars (`capacity-bars`)
+
+Peak use per bucket against a fixed capacity line, the part past capacity stacked on top and hatched, with a switch to show only the part inside it.
+
+```ts
+export type CapacityPoint = {
+  /** Bucket label, e.g. "Dec 9" or "14:00". */
+  label: string
+  /** Use inside the capacity, e.g. flat-rate channels in use. */
+  inside: number
+  /** Use past the capacity, e.g. metered overflow. */
+  over: number
+}
+
+export type CapacityBarsProps = {
+  title: string
+  subtitle: string
+  /** The period the points cover, e.g. "7 days". Added after the subtitle. */
+  rangeLabel?: string
+  /** Names of the two parts, e.g. "Flat-rate channels" and "Metered overflow". */
+  series: { inside: string; over: string }
+  points: CapacityPoint[]
+  /** The capacity line, e.g. 380 "Flat-rate channels owned". */
+  limit?: { value: number; label: string }
+  /** Extra entries for the ⋯ menu, under the number-format choices. */
+  menu?: { id: string; label: string }[]
+  /** Names the menu, e.g. "Chart"; its button reads "Chart options". */
+  menuLabel?: string
+  onMenu?: (id: string) => void
+  /** Interface words. Each defaults to the English in the sample. */
+  labels?: { stacked?: string; insideOnly?: string; hint?: string }
+}
+
+const CAP = 380
+```
+
+### capacity-bars/dialplan — Dialplan
+
+A frosted white card with a gray Stacked / inside-only switch and a round ⋯ (exact or short numbers, export): each bucket one column, rose at the foot warming to tangerine for use inside capacity, the overflow stacked on top in gray hatching under a white seam, a dashed gray capacity line with its label in a white pill, and a readout line that hover, drag or the arrow keys fill while the other columns dim.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, frosted, flat, gradient, hatched, pill
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Peak concurrent calls or channels against the flat-rate capacity you own; Any use-versus-limit series where the part past the limit costs extra
+- Avoid when: More than about 40 buckets; Series with no fixed limit: a plain bar chart reads better
+- Add: `npx kaaru add capacity-bars/dialplan`
+
 ## Breakdowns (`breakdown`)
 
 Rows or columns split into named parts, as shares or as counts, with one part called out.
@@ -6105,6 +6528,8 @@ export type ShareBarProps = {
   onMenu?: (id: string) => void
   /** A part's row was picked, e.g. to filter the page to it. */
   onPick?: (viewId: string, label: string) => void
+  /** A caption under the total, e.g. "Spent so far this month". */
+  totalCaption?: string
   /**
    * How far through the period the total is, for variants that draw the bar against the last period:
    * `previous` is the last period's total (the bar's full length), `elapsed` the share of the period gone,
@@ -6113,6 +6538,17 @@ export type ShareBarProps = {
   period?: { previous: number; previousLabel: string; elapsed: number; elapsedLabel: string; pace?: string; paceNote?: string }
 }
 ```
+
+### share-bar/dialplan — Dialplan
+
+A frosted white card on a luminous gray canvas: the total in a light numeral with a small "$" and a caption, one bar of rounded segments that share a rose → coral → tangerine gradient, a gray segmented switch with the picked cut lifted to white, a round ⋯ menu, and two columns of rows (gradient swatch, name, share, amount) that dim the other segments on hover.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, frosted, flat, gradient, pill
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Month-to-date spend split by product or by country on a light, frosted dashboard; Up to eight parts whose names and amounts should read at a glance
+- Avoid when: Dark pages; Parts that need their own distinct colors: every segment is a slice of one gradient
+- Add: `npx kaaru add share-bar/dialplan`
 
 ### share-bar/tieline — Tieline
 
@@ -6135,6 +6571,66 @@ A periwinkle glass tile over a night city photo: the period's total in a big lig
 - Use when: Month-to-date spend split by product or by account, read against last month and today's point in the month; A column of a dark, glassy first screen over a photo or deep backdrop
 - Avoid when: Light pages: the white text and translucent tile need a dark ground behind them; More than eight parts: the pastel hues and white steps run out and the rail segments get too thin to point at
 - Add: `npx kaaru add share-bar/wirecenter`
+
+## Capacity strips (`capacity-strip`)
+
+Units owned as one strip of ticks colored by how they're used, a row per part, what failed for lack of them and the actions to assign or add more.
+
+```ts
+export type CapacityStripPart = {
+  label: string
+  value: number
+  /** One quiet line under the label. */
+  note?: string
+}
+
+export type CapacityStripView = {
+  id: string
+  /** Switch label, e.g. "By use". */
+  label: string
+  /** In order along the strip. */
+  parts: CapacityStripPart[]
+}
+
+export type CapacityStripProps = {
+  title: string
+  subtitle: string
+  /** One or more cuts of the same units. With two or more, a switch picks between them; the first shows first. */
+  views: CapacityStripView[]
+  /** Accessible name for the switch, e.g. "Group channels". */
+  viewsLabel?: string
+  /** Units owned. Defaults to the sum of the shown view's parts. */
+  total?: number
+  /** Units per tick. Defaults to 10. */
+  perTick?: number
+  /** Words after the total, e.g. "channels, one tick for every ten". */
+  totalCaption?: string
+  /** The label of the part nothing runs on, e.g. "Unassigned"; variants draw it pale. */
+  idleLabel?: string
+  /** What failed for lack of capacity: a count and what it counts, e.g. "calls failed for lack of capacity, last 24 hours". */
+  failures?: { value: number; label: string }
+  onFailures?: () => void
+  /** Label of the action that hands out the idle units, e.g. "Assign"; the idle count follows it. Shown while the idle part has units. */
+  assignLabel?: string
+  onAssign?: () => void
+  /** Label of the action that buys more, e.g. "Add channels". */
+  addLabel?: string
+  onAdd?: () => void
+  /** A footnote under the actions. */
+  note?: string
+}
+```
+
+### capacity-strip/dialplan — Dialplan
+
+A frosted white card: a gray segmented switch between cuts, the total as a light figure, one strip of rounded ticks (ten units each) colored rose → coral → tangerine by part with the idle part in pale peach, a row per part on a white inset with its count and share, a row for what failed for lack of capacity, and gray Assign and Add pills. Hovering a row dims every other part's ticks.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, compact, frosted, flat, sunset-gradient, ticks, segmented
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Owned channels, seats or lines split by how they are used, in a narrow side column; When the failures for lack of capacity and the fix belong next to the split; Light, luminous gray dashboards with a warm sunset accent
+- Avoid when: Dark interfaces; More than five or six parts, where the tick strip gets too busy to read; Totals of a few units, where one tick per ten says nothing
+- Add: `npx kaaru add capacity-strip/dialplan`
 
 ## Waterfalls (`waterfall`)
 
@@ -6573,6 +7069,72 @@ A dot field on a translucent white panel over a night photo: 144 round dots, eac
 - Avoid when: Parts under about 0.5% of the total; every part still gets at least one dot; More than five or six parts, where the strip cells get too narrow; Light pages, where the pale dots and white panel disappear
 - Add: `npx kaaru add waffle/wirecenter`
 
+## Flows (`flow`)
+
+Traffic traced from where it comes in, through the pools that carry it, to how it ended, as bands as thick as their volume.
+
+```ts
+export type FlowSource = {
+  id: string
+  label: string
+  /** Its volume, e.g. inbound calls. Sets the band's thickness. */
+  value: number
+  /** The share that ended well, 0 to 100, e.g. its answer rate. */
+  rate: number
+  /** Further counts for the facts row, in the order of `FlowProps.counts`, e.g. numbers and channels. */
+  counts?: number[]
+}
+
+export type FlowPool = {
+  id: string
+  label: string
+  /** Its size, e.g. channels. Pools that carry split every source by their share of the carrying total. */
+  size: number
+  idle?: boolean
+}
+
+export type FlowCount = { label: string; note?: string }
+
+export type FlowProps = {
+  /** Names the flow for screen readers, e.g. "Inbound calls by country, through the channel pools". */
+  title: string
+  sources: FlowSource[]
+  pools: FlowPool[]
+  /** Short unit after a pool's size, e.g. "ch". */
+  poolUnit?: string
+  /** What a source is, singular, e.g. "Country". */
+  sourceLabel: string
+  /** What the volume is, e.g. "Inbound calls", with its period, e.g. "last 30 days". */
+  valueLabel: string
+  valueNote?: string
+  /** What the rate is, e.g. "ASR". */
+  rateLabel: string
+  /** The two ends: the good one and the rest, e.g. "Answered" and "Not answered". */
+  outcomes: { good: string; bad: string }
+  counts?: FlowCount[]
+  /** The action on an idle pool, e.g. "Assign". */
+  idleAction?: string
+  onIdleAction?: () => void
+  /** Called with a source id when one is picked, or null when cleared. */
+  onSelect?: (id: string | null) => void
+  /** Opens a picked source's details. */
+  onOpen?: (id: string) => void
+  /** Opens the full list, from a row that folds the long tail on phones. */
+  onMore?: () => void
+}
+```
+
+### flow/dialplan — Dialplan
+
+A routing loom blended into a soft gray canvas: each source is a band of fine sunset threads (rose to tangerine) as thick as its calls, running through white pool heddles to answered (threads turn emerald and fade to the edge) or not answered (warm, dashed, fraying out). Calls in flight run the threads as white beads. Picking a source pulls its threads forward and fills a row of frosted fact tiles below, each count with a thin bar split by source and the rate on a half ring.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, sankey, threads, sunset-gradient, glass, animated
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: The hero of a voice or routing dashboard: where calls come from, what carries them, how they end; Any volume that splits across a few pools and ends in two outcomes
+- Avoid when: Dark pages; More than about 20 sources, or more than three pools; Flows with more than two outcomes
+- Add: `npx kaaru add flow/dialplan`
+
 ## Route maps (`route-map`)
 
 A hub and every route out of it, on a map that keeps distance and bearing true.
@@ -6870,6 +7432,17 @@ Near-black card with a thick lime half-ring, a dotted outer scale that lights up
 - Avoid when: All-light pages with no dark section; Scores with letters, since the dot numerals draw digits only
 - Add: `npx kaaru add gauge/busylamp`
 
+### gauge/dialplan — Dialplan
+
+A frosted fact tile with a small half ring on its right: 9px round-capped stroke in pale peach, filled with the rose-to-tangerine gradient to the value, beside a light 20px figure and a muted unit.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, compact, glass, gradient, ring
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: A percentage in a row of compact fact tiles; Light, frosted dashboards with one warm accent
+- Avoid when: A score that needs a good-range band; A hero gauge that should lead a card
+- Add: `npx kaaru add gauge/dialplan`
+
 ### gauge/hookflash — Hookflash
 
 Frosted glass score card: a 240° hairline dial inside a dotted ring, a solid ink arc ending in a flame knob with two dot eyes, a big thin number in the middle and the good line ticked.
@@ -7024,6 +7597,17 @@ Gray 24px-round tile with a 12px ink meter, threshold ticks cut through it in th
 - Use when: Spend or minutes against a cap with alert lines; Inside a white or gradient card as a sub-tile
 - Avoid when: Many meters stacked in a dense list; All-dark interfaces
 - Add: `npx kaaru add meter/crossbar`
+
+### meter/dialplan — Dialplan
+
+A slider-style meter: a 6px pale peach track filled with the rose-to-tangerine gradient up to a white knob with a light edge, 0% and 100% ticks, the share as a light 40px figure beside it and the reading as a small fact above.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, flat, gradient, slider
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: How much of a cost the funds cover; Light dashboards with one warm accent
+- Avoid when: Limits with threshold ticks or a planned pace marker; Dense rows of many meters
+- Add: `npx kaaru add meter/dialplan`
 
 ### meter/dialtone — Dialtone
 
@@ -7468,6 +8052,17 @@ export type DialogProps = {
 }
 ```
 
+### dialog/dialplan — Dialplan
+
+A question asked in Dialplan's frosted sheet: a 440px drawer with one hairline and 20px corners on desktop, an iOS bottom sheet on phones, a 22px light title, consequences in a white grouped list, an underlined way out and a peach answer.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, glass, frosted, hairline, sheet
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light dashboards that already open alerts in a side sheet; Switches whose consequences take a line or two
+- Avoid when: Dark interfaces; Destructive actions that need a red confirm
+- Add: `npx kaaru add dialog/dialplan`
+
 ### dialog/wirecenter — Wirecenter
 
 A question asked in Wirecenter's white sheet: a 460px drawer with one hairline and 28px corners on desktop, an iOS bottom sheet with a grabber on phones, a 24px Urbanist title, the consequences as a bulleted list, and two stretched pills where the safe answer leads in the dark tint.
@@ -7569,6 +8164,17 @@ export type TagProps = {
   status?: "ok" | "watch" | "stop" | "off"
 }
 ```
+
+### tag/dialplan — Dialplan
+
+Small pills with no edge: a dated alert pill that turns peach with a sunset dot when pressing and stays pale gray when calm, and a peach count badge pinned to a thumbnail (white when quiet).
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, compact, flat, pill, warm
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: When an alert bites, on top of its card; A count pinned to a list thumbnail
+- Avoid when: Period-over-period deltas with arrows; Traffic-light status colors
+- Add: `npx kaaru add tag/dialplan`
 
 ### tag/tieline — Tieline
 

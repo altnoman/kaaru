@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "Flat round buttons with an ink glyph and no edge: gray on white cards, white on the canvas, a pale well tint on frosted cards; 36px, 44 on phones.",
+  "useWhen": ["Card-head and row actions on a light, frosted dashboard", "Stepper pairs (minus and plus) at 44px"],
+  "avoidWhen": ["Dark surfaces", "A strong brand action, which this look draws as the peach button"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "round", "gray"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 640, "height": 140 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

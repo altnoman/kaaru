@@ -1,0 +1,36 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted accordion of white rows, open by default: a headline count on a peach badge, then each row with a gray tile of sunset dots (one per thing it counts, gray past the count), a peach count badge on the tile's corner (white when nothing needs doing), the title, its meta and a chevron.",
+  "useWhen": [
+    "Health checklists where every count shows, zero included",
+    "Side columns of a light dashboard"
+  ],
+  "avoidWhen": [
+    "Rows that need a value or figure at their end",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "accordion",
+      "dot-matrix",
+      "badge",
+      "sunset-gradient"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 388,
+    "height": 700
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted white card with a gray segmented date-range switch in the corner over a grid of soft white tiles: a gray label, a light numeral with a small \"$\" or \"%\", and the change with an arrow; a change in the bad direction is set lighter with a dotted underline, never in color. Three or six to a row; the tiles scroll sideways on the phone.",
+  "useWhen": [
+    "Six headline numbers that all follow one date range",
+    "Light, frosted dashboards that keep state out of color"
+  ],
+  "avoidWhen": [
+    "Numbers that need a picture each: this band draws no trends, rates or splits",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "frosted",
+      "flat",
+      "thin-type",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 330
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

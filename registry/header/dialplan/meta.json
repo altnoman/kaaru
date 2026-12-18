@@ -1,0 +1,34 @@
+{
+  "title": "Dialplan",
+  "description": "A light, airy page header on the canvas: a large light-weight title, the verdict in ink with the account's context trailing in gray, and one action as a peach pill with its icon in a small sunset disc. On phones the title turns medium and the action spans the width.",
+  "useWhen": [
+    "Overview pages that lead with one verdict and one action",
+    "Light dashboards in the sunset family"
+  ],
+  "avoidWhen": [
+    "Headers with several actions, a range switch, breadcrumbs or a back link (only the primary action is drawn)",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "airy",
+      "pill",
+      "sunset-gradient"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1040,
+    "height": 140
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

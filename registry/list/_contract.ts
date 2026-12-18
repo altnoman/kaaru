@@ -1,5 +1,14 @@
 import type { IconSvgElement } from "@hugeicons/react"
-import { Cancel01Icon, Notification01Icon, Settings02Icon } from "@hugeicons/core-free-icons"
+import {
+  Add01Icon,
+  Cancel01Icon,
+  Download01Icon,
+  Exchange01Icon,
+  Notification01Icon,
+  Route01Icon,
+  Settings02Icon,
+  SmartPhone01Icon,
+} from "@hugeicons/core-free-icons"
 
 /** Every list variant takes these props. */
 export type ListItem = {
@@ -18,6 +27,10 @@ export type ListItem = {
   progress?: number
   /** A group the item belongs to, e.g. its product. Variants that filter show "All" plus one choice per group. */
   group?: string
+  /** How many things the row is about, e.g. 63 numbers. Variants that draw it show it as a picture and a badge. */
+  count?: number
+  /** A glyph for the row, for variants that draw an icon tile. */
+  icon?: IconSvgElement
 }
 
 /** One option in a row's ⋯ menu. */
@@ -41,6 +54,10 @@ export type ListProps = {
   onItemMenu?: (id: string, optionId: string) => void
   /** Accessible name for the group filter, e.g. "Product". */
   groupsLabel?: string
+  /** One headline count above the rows, e.g. 2,418 active numbers. */
+  lead?: { value: string; label: string }
+  /** Whether the list starts open, for variants that fold. Each such variant picks its own default. */
+  defaultOpen?: boolean
 }
 
 export const sample: ListProps = {
@@ -89,5 +106,63 @@ export const sampleStatus: ListProps = {
     { id: "s4", title: "Verify API", meta: "Operational", tone: "positive" },
     { id: "s5", title: "Video API", meta: "Operational", tone: "positive" },
     { id: "s6", title: "Dashboard", meta: "Operational", tone: "positive" },
+  ],
+}
+
+/** Number health: a headline count, then every state with its count, zero included. */
+export const sampleHealth: ListProps = {
+  title: "Number health",
+  subtitle: "118 numbers need a look · Every count shows, including zero",
+  lead: { value: "2,418", label: "Active: in 14 countries" },
+  items: [
+    { id: "expiring", title: "Expiring in 7 days", meta: "63 numbers, renewal turned off", count: 63, tone: "warning" },
+    { id: "expired", title: "Expired, blocking soon", meta: "4 numbers, blocked Dec 19", count: 4, tone: "critical" },
+    { id: "registration", title: "Awaiting registration", meta: "37 numbers (UK 29, Germany 8)", count: 37, tone: "warning" },
+    { id: "unconfigured", title: "Not configured", meta: "12 numbers with no inbound trunk", count: 12, tone: "warning" },
+    { id: "rejected", title: "Rejected verifications", meta: "2 in the last 7 days", count: 2, tone: "critical" },
+    { id: "orders", title: "Pending orders", meta: "3 orders, $412, waiting on stock", count: 3, tone: "neutral" },
+    { id: "blocked", title: "Voice OUT trunks blocked", meta: "None in the last 24 hours", count: 0, tone: "positive" },
+  ],
+}
+
+/** Open ports in and out: each with its stage, a note, and its action when it waits on you. */
+export const samplePorting: ListProps = {
+  title: "Porting",
+  subtitle: "6 open · Every open port in and out, with its stage and FOC date",
+  groupsLabel: "Show ports",
+  action: "Create new porting request",
+  items: [
+    { id: "PR-20871", title: "PR-20871 · Germany", meta: "Mobile carrier · Changes required", detail: "Rejected: LOA signature doesn’t match the account holder", count: 42, tone: "critical", action: "Resubmit", group: "Port in" },
+    { id: "PO-1187", title: "PO-1187 · Netherlands", meta: "To another carrier · Port out, confirm", detail: "Confirm or reject by Dec 17", count: 3, tone: "warning", action: "Review", group: "Port out" },
+    { id: "PR-20844", title: "PR-20844 · United Kingdom", meta: "Incumbent carrier · Customer action required", detail: "Upload a carrier invoice dated in the last 30 days", count: 120, tone: "neutral", group: "Port in" },
+    { id: "PR-20812", title: "PR-20812 · Sweden", meta: "Mobile carrier · FOC date set · FOC date Dec 18", detail: "Ports at 06:00 CET", count: 18, tone: "neutral", group: "Port in" },
+    { id: "PR-20790", title: "PR-20790 · United States", meta: "Fixed-line carrier · FOC date set · FOC date Dec 22", detail: "Ports at 09:00 ET", count: 260, tone: "neutral", group: "Port in" },
+    { id: "PR-20903", title: "PR-20903 · Belgium", meta: "Regional carrier · In review", detail: "Submitted Dec 13", count: 6, tone: "neutral", group: "Port in" },
+  ],
+}
+
+/** The shortcuts people use most, each with what it covers. */
+export const sampleLinks: ListProps = {
+  title: "Quick links",
+  subtitle: "5 shortcuts",
+  items: [
+    { id: "dids", title: "Add new DIDs", meta: "Geographic, national, toll-free and UIFN in 90+ countries", icon: SmartPhone01Icon },
+    { id: "channels", title: "Add new channels", meta: "Standard pool, $15 a channel a month, prorated", icon: Add01Icon },
+    { id: "port", title: "Create new porting request", meta: "Free, in every country we cover", icon: Exchange01Icon },
+    { id: "trunks", title: "Create new trunks", meta: "Inbound or outbound", icon: Route01Icon },
+    { id: "pricelist", title: "Download price list", meta: "Tier 3, updated Dec 1", icon: Download01Icon },
+  ],
+}
+
+/** Each service and its state; the one with an issue reads in ink. */
+export const sampleService: ListProps = {
+  title: "Service status",
+  subtitle: "1 issue · Checked 2 minutes ago",
+  items: [
+    { id: "voice-in", title: "Voice IN", meta: "Operational", tone: "positive" },
+    { id: "voice-out", title: "Voice OUT", meta: "Operational", tone: "positive" },
+    { id: "sms", title: "SMS", meta: "Delayed delivery to Brazil", tone: "warning" },
+    { id: "api", title: "REST API 3", meta: "Operational", tone: "positive" },
+    { id: "porting", title: "Porting desk", meta: "Replies within 1 business day", tone: "positive" },
   ],
 }

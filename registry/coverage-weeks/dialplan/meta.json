@@ -1,0 +1,36 @@
+{
+  "title": "Dialplan",
+  "description": "A pure white card holding a gray well split into week columns: each week's funds as a peach block topped by a dashed rose line, its renewals as a rose → tangerine bar inside, any cost past the funds hatched above the line. The picked week lifts to white with round ↔ handles; below sit a key, the week's facts, a coverage slider in peach and rose with its light percentage, and a footer with the rule, an underlined \"Add $…\" link and a gray pill.",
+  "useWhen": [
+    "The money hero of a prepaid account: what renews in the next few weeks and where the balance stops covering it",
+    "Three to six periods compared on one scale"
+  ],
+  "avoidWhen": [
+    "Long time series: the columns get too narrow past six",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "gradient",
+      "hatched",
+      "pill",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 738,
+    "height": 560
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

@@ -26,6 +26,18 @@ export type AlertPicture =
    * "<value − limit> months overdue".
    */
   | { kind: "age"; value: number; limit: number; unit: string; limitLabel: string; overdueLabel?: string }
+  /** Weeks of cost against the funds left before each; where cost runs past the funds it is hatched. */
+  | { kind: "weeks"; weeks: { cost: number; funds: number }[] }
+  /** Totals per slot (e.g. per hour) against a limit line; the part above the limit is hatched. */
+  | { kind: "bars"; values: number[]; limit: number }
+  /** One dot per thing counted, stacked from the bottom; past the grid it reads as full. */
+  | { kind: "dots"; n: number }
+  /** A share of a limit, 0 to 100, as a half-ring. */
+  | { kind: "meter"; pct: number }
+  /** The payment card involved, by its last four digits. */
+  | { kind: "card"; last4: string }
+  /** Two versions on a timeline, e.g. the one in use and the latest, the gap between them dotted. */
+  | { kind: "versions"; from: string; to: string }
 
 export type AlertBoardItem = {
   id: string
@@ -41,6 +53,10 @@ export type AlertBoardItem = {
   /** Two figures that carry the item at a glance, beside a wide band's picture where the variant draws them. */
   facts?: [AlertFact, AlertFact]
   picture?: AlertPicture
+  /** When it bites, as a short label, e.g. "Dec 22", "Now", "Last 24 h". Variants that draw it put it in a pill. */
+  when?: string
+  /** The stake as one figure and its caption, e.g. { value: "$2,140", caption: "short" }. */
+  stake?: { value: string; caption: string }
 }
 
 export type AlertBoardProps = {
@@ -57,6 +73,10 @@ export type AlertBoardProps = {
   onOpen?: (id: string) => void
   /** Called with the item id when its action is pressed. */
   onAction?: (id: string) => void
+  /** Called with the item id when it is snoozed from its menu, in variants that offer snoozing. */
+  onSnooze?: (id: string) => void
+  /** Called with the item id to send it to a teammate; variants with an item menu add the entry when set. */
+  onShare?: (id: string) => void
 }
 
 export const sample: AlertBoardProps = {

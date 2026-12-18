@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted 440px drawer floating 12px in from the right with one hairline and 20px corners, an iOS bottom sheet with a grabber and two detents on phones; white fact tiles, a white grouped list with hairlines, the slider meter, and a peach primary with a gray quiet pill in the footer.",
+  "useWhen": ["Light, frosted dashboards that open details beside the page", "Phone-first flows where a bottom sheet beats a centered modal"],
+  "avoidWhen": ["Dark interfaces", "Details that need a callout or a colored status line"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "frosted", "hairline", "sheet"] },
+  "dependencies": ["react", "@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 464, "height": 820 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

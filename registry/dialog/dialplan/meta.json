@@ -1,0 +1,11 @@
+{
+  "title": "Dialplan",
+  "description": "A question asked in Dialplan's frosted sheet: a 440px drawer with one hairline and 20px corners on desktop, an iOS bottom sheet on phones, a 22px light title, consequences in a white grouped list, an underlined way out and a peach answer.",
+  "useWhen": ["Light dashboards that already open alerts in a side sheet", "Switches whose consequences take a line or two"],
+  "avoidWhen": ["Dark interfaces", "Destructive actions that need a red confirm"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "frosted", "hairline", "sheet"] },
+  "dependencies": ["react", "@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 464, "height": 640 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

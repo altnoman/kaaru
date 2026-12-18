@@ -1,0 +1,18 @@
+{
+  "id": "figure/dialplan",
+  "title": "Dialplan",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "files": [
+    {
+      "path": "figure/_contract.ts",
+      "content": "// figure props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n/**\n * Every figure variant takes these props: one big number with a small trailing unit, the readout at the\n * head of a card. `size` sets its weight; `tone` the surface it sits on.\n */\nexport type FigureProps = {\n  /** The number as written, e.g. \"$1,498.20\" or \"4.41\". */\n  value: string\n  /** A small trailing unit, e.g. \"MOS\" or \"calls\". */\n  unit?: string\n  /** \"s\" for a figure in a row, \"m\" for a tile, \"l\" for a card's lead, \"xl\" for the page's one hero number. */\n  size?: \"s\" | \"m\" | \"l\" | \"xl\"\n  /** \"light\" (default) on white, \"dark\" on a glass card or colored tile. */\n  tone?: \"light\" | \"dark\"\n  /** A small leading mark at half size, e.g. \"$\" before \"2,140\". */\n  prefix?: string\n  /** A quiet line under the figure, e.g. \"short\" or \"covered\". */\n  caption?: string\n}\n\nexport const sample = {\n  value: \"$1,498.20\",\n  size: \"xl\",\n  tone: \"dark\",\n} satisfies FigureProps\n\nexport const samples = [\n  { value: \"$1,498.20\", size: \"xl\", tone: \"dark\" },\n  { value: \"$5,105\", size: \"l\", tone: \"dark\" },\n  { value: \"4.41\", unit: \"MOS\", size: \"m\" },\n  { value: \"68,940\", unit: \"calls\", size: \"s\" },\n] satisfies FigureProps[]\n"
+    },
+    {
+      "path": "figure/dialplan.tsx",
+      "content": "// figure/dialplan from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\nimport * as stylex from \"@stylexjs/stylex\"\n\nimport type { FigureProps } from \"./_contract\"\n\nconst PHONE = \"@media (max-width: 860px)\"\n\n/**\n * Dialplan's figure: a light 300-weight numeral, tight tracking and tabular digits, a tiny 11px unit set\n * up high in muted gray (\"72 %\"), a `prefix` at half size raised before the number (\"$\"), and an\n * optional muted caption under it. s 26, m 40, l 48, xl 56 (24, 40, 44, 48 on phones). One ink on every\n * surface, so `tone` changes nothing.\n */\nexport function Figure({ value, unit, size = \"m\", prefix, caption }: FigureProps) {\n  return (\n    <span {...stylex.props(s.wrap)}>\n      <span {...stylex.props(s.fig, size === \"s\" && s.sm, size === \"l\" && s.lg, size === \"xl\" && s.xl)}>\n        {prefix && <span {...stylex.props(s.prefix)}>{prefix}</span>}\n        {value}\n        {unit && <sup {...stylex.props(s.unit)}>{unit}</sup>}\n      </span>\n      {caption && <span {...stylex.props(s.caption)}>{caption}</span>}\n    </span>\n  )\n}\n\nconst s = stylex.create({\n  wrap: { display: \"inline-grid\", gap: 2, minWidth: 0 },\n  fig: {\n    fontWeight: 300,\n    fontSize: 40,\n    lineHeight: 1,\n    letterSpacing: \"-0.035em\",\n    fontVariantNumeric: \"tabular-nums\",\n    whiteSpace: \"nowrap\",\n    color: \"#232322\",\n  },\n  sm: { fontSize: { default: 26, [PHONE]: 24 }, letterSpacing: \"-0.025em\" },\n  lg: { fontSize: { default: 48, [PHONE]: 44 } },\n  xl: { fontSize: { default: 56, [PHONE]: 48 }, letterSpacing: \"-0.04em\" },\n  prefix: { fontSize: \"0.5em\", verticalAlign: \"0.55em\", marginRight: 2, letterSpacing: 0 },\n  unit: { fontSize: 11, fontWeight: 400, verticalAlign: \"top\", position: \"relative\", top: \"0.15em\", marginLeft: 3, letterSpacing: 0, color: \"#6B6B68\" },\n  caption: { fontSize: 12, color: \"#6B6B68\", lineHeight: 1.3 },\n})\n"
+    }
+  ]
+}

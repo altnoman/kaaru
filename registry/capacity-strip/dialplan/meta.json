@@ -1,0 +1,23 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted white card: a gray segmented switch between cuts, the total as a light figure, one strip of rounded ticks (ten units each) colored rose → coral → tangerine by part with the idle part in pale peach, a row per part on a white inset with its count and share, a row for what failed for lack of capacity, and gray Assign and Add pills. Hovering a row dims every other part's ticks.",
+  "useWhen": [
+    "Owned channels, seats or lines split by how they are used, in a narrow side column",
+    "When the failures for lack of capacity and the fix belong next to the split",
+    "Light, luminous gray dashboards with a warm sunset accent"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than five or six parts, where the tick strip gets too busy to read",
+    "Totals of a few units, where one tick per ten says nothing"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": ["frosted", "flat", "sunset-gradient", "ticks", "segmented"]
+  },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 378, "height": 640 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}

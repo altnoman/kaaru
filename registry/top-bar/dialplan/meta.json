@@ -1,0 +1,36 @@
+{
+  "title": "Dialplan",
+  "description": "A light top bar straight on a soft gray canvas: a sunset mark and wordmark, the nav as frosted white icon squares with the current page opened into a white tile with its label, and one frosted capsule holding the account tools, a hairline and the owner in a thin sunset ring with first name and role.",
+  "useWhen": [
+    "Light dashboards whose main nav lives at the top as icons",
+    "Products with up to about ten sections"
+  ],
+  "avoidWhen": [
+    "Bars that need a search field or a scope switch (neither is drawn)",
+    "Action badges that must be visible (counts go to the label only)",
+    "Phones: the bar hides under 860 px"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "icon-nav",
+      "pill",
+      "sunset-gradient"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 120
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

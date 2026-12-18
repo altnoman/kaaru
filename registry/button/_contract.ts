@@ -25,6 +25,10 @@ export type ButtonProps = {
   controls?: string
   /** Fills the width of its row, e.g. the buttons in a sheet's footer. */
   stretch?: boolean
+  /** A smaller button for card heads and dense rows. Defaults to the variant's own size. */
+  size?: "s" | "m"
+  /** Draws the action as plain underlined text, for a low-weight choice next to a main button. Variants without a text look fall back to "quiet". */
+  plain?: boolean
 }
 
 export const sample = {

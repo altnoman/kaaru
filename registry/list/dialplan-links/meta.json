@@ -1,0 +1,33 @@
+{
+  "title": "Dialplan",
+  "description": "A frosted accordion of shortcuts, folded by default: white rows each with a gray icon tile, the shortcut, what it covers and a chevron.",
+  "useWhen": [
+    "Quick links in the side column of a light dashboard"
+  ],
+  "avoidWhen": [
+    "Shortcuts that should always be visible (the card starts folded)",
+    "Dark pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "accordion",
+      "icon-tile"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 388,
+    "height": 500
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}
