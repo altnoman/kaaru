@@ -4,11 +4,12 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } f
 import { createPortal } from "react-dom"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Cancel01Icon, ImageUpload01Icon, ScanImageIcon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { Cancel01Icon, ScanImageIcon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
 import { warmUp } from "@/lib/visual-search"
 import { hexToHsv, hsvToHex, imageColors, isHex, isImage, readImage, SWATCHES } from "@/lib/colors"
 import { setDocked, useDockSlot } from "@/lib/hero-dock"
+import { GlassArt } from "./glass-art"
 
 const PHONE = "@media (max-width: 639px)"
 const COMPACT = "@media (max-width: 1039px)"
@@ -588,34 +589,11 @@ function ColorPanel({
 }
 
 /**
- * Two small pictures, one tilted behind the other: a screenshot of a dashboard in front and a
- * color swatch behind, the two things the search reads from an image.
+ * A photo print in front of a paint swatch card: what the search reads from an image, the thing it
+ * shows and its color.
  */
 function DropArt() {
-  return (
-    <span aria-hidden {...stylex.props(styles.art)}>
-      <span {...stylex.props(styles.artBack)} />
-      <span {...stylex.props(styles.artFront)}>
-        <span {...stylex.props(styles.artSide)}>
-          <span {...stylex.props(styles.artDot)} />
-          <span {...stylex.props(styles.artLine)} />
-          <span {...stylex.props(styles.artLine)} />
-          <span {...stylex.props(styles.artLine)} />
-        </span>
-        <span {...stylex.props(styles.artMain)}>
-          <span {...stylex.props(styles.artHead)} />
-          <span {...stylex.props(styles.artBars)}>
-            {[40, 70, 55, 90, 64].map((h, i) => (
-              <span key={i} {...stylex.props(styles.artBar, i === 3 && styles.artBarOn)} style={{ height: `${h}%` }} />
-            ))}
-          </span>
-        </span>
-      </span>
-      <span {...stylex.props(styles.artBadge)}>
-        <HugeiconsIcon icon={ImageUpload01Icon} size={14} strokeWidth={1.8} />
-      </span>
-    </span>
-  )
+  return <GlassArt name="photo" size={96} {...stylex.props(styles.art)} />
 }
 
 /** Drop, paste or choose an image; its main color and light or dark become the filters. */
@@ -1133,51 +1111,5 @@ const styles = stylex.create({
   },
   dropNote: { margin: 0, marginTop: 6, fontSize: 12, color: "var(--k-faint)" },
   dropError: { margin: 0, marginTop: 6, fontSize: 13, color: "var(--k-text)" },
-  art: { position: "relative", display: "block", width: 132, height: 96, marginBottom: 18 },
-  artBack: {
-    position: "absolute",
-    right: 8,
-    top: 2,
-    width: 68,
-    height: 68,
-    borderRadius: 14,
-    transform: "rotate(9deg)",
-    backgroundImage: "linear-gradient(135deg, #ff8a3d 0%, #e5484d 55%, #ab4aba 100%)",
-  },
-  artFront: {
-    position: "absolute",
-    left: 6,
-    bottom: 0,
-    width: 84,
-    height: 70,
-    display: "flex",
-    gap: 4,
-    padding: 5,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: "var(--k-line-strong)",
-    backgroundColor: "var(--k-canvas)",
-    transform: "rotate(-7deg)",
-  },
-  artSide: { display: "flex", flexDirection: "column", gap: 4, width: 18, padding: 3, borderRadius: 6, backgroundColor: "var(--k-fill)" },
-  artDot: { width: 7, height: 7, borderRadius: 999, backgroundColor: "#3e63dd", marginBottom: 2 },
-  artLine: { height: 3, borderRadius: 2, backgroundColor: "var(--k-line-strong)" },
-  artMain: { flex: 1, display: "flex", flexDirection: "column", gap: 5, minWidth: 0 },
-  artHead: { height: 6, width: "60%", borderRadius: 3, backgroundColor: "var(--k-line-strong)" },
-  artBars: { flex: 1, display: "flex", alignItems: "flex-end", gap: 3, paddingInline: 2 },
-  artBar: { flex: 1, borderRadius: 2, backgroundColor: "var(--k-line-strong)" },
-  artBarOn: { backgroundColor: "#3e63dd" },
-  artBadge: {
-    position: "absolute",
-    right: 0,
-    bottom: 4,
-    display: "grid",
-    placeItems: "center",
-    width: 28,
-    height: 28,
-    borderRadius: 999,
-    backgroundColor: "var(--k-text)",
-    color: "var(--k-canvas)",
-  },
+  art: { marginBottom: 18 },
 })

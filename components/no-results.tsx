@@ -2,7 +2,9 @@
 
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowUpRight01Icon, GithubIcon, Search01Icon } from "@hugeicons/core-free-icons"
+import { ArrowUpRight01Icon, GithubIcon } from "@hugeicons/core-free-icons"
+
+import { GlassArt } from "./glass-art"
 
 const REPO = "https://github.com/rakibulism/kaaru"
 
@@ -54,32 +56,11 @@ function nearby(query: string, vocabulary: string[]) {
 }
 
 /**
- * The shelf with a gap: two parts in place and an empty, dashed slot where the search would be,
- * so "not here" reads before any words do.
+ * A row of books with one taken out, the book beside the gap leaning into it, so "not here" reads
+ * before any words do. The title under it names the search.
  */
-function EmptyShelf({ query }: { query: string }) {
-  return (
-    <div aria-hidden {...stylex.props(styles.shelf)}>
-      <span {...stylex.props(styles.tile)}>
-        <span {...stylex.props(styles.tileHead)} />
-        <span {...stylex.props(styles.tileBars)}>
-          {[50, 80, 64, 92].map((h, i) => (
-            <span key={i} {...stylex.props(styles.tileBar)} style={{ height: `${h}%` }} />
-          ))}
-        </span>
-      </span>
-      <span {...stylex.props(styles.slot)}>
-        <span {...stylex.props(styles.slotText)}>{query.length > 10 ? `${query.slice(0, 10)}…` : query}</span>
-        <span {...stylex.props(styles.lens)}>
-          <HugeiconsIcon icon={Search01Icon} size={16} strokeWidth={1.8} />
-        </span>
-      </span>
-      <span {...stylex.props(styles.tile)}>
-        <span {...stylex.props(styles.tileHead)} />
-        <span {...stylex.props(styles.tileRing)} />
-      </span>
-    </div>
-  )
+function EmptyShelf() {
+  return <GlassArt name="shelf" size={96} {...stylex.props(styles.shelf)} />
 }
 
 /**
@@ -130,7 +111,7 @@ export function NoResults({ query, vocabulary, countFor, withoutFilters, filters
 
   return (
     <div {...stylex.props(styles.panel)}>
-      <EmptyShelf query={q} />
+      <EmptyShelf />
       <p {...stylex.props(styles.title)}>Nothing called “{q}” yet</p>
       <p {...stylex.props(styles.text)}>
         {close.length ? "Maybe a spelling away from something here." : "Kaaru names parts by what they are, like sidebars or gauges, and looks by name."}
@@ -243,49 +224,8 @@ const styles = stylex.create({
   },
   chipStrong: { fontWeight: 500 },
   count: { fontSize: 12, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
-  shelf: { display: "flex", alignItems: "flex-end", gap: 10, marginBottom: 20 },
-  tile: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 6,
-    width: 64,
-    height: 56,
-    padding: 8,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: "var(--k-line)",
-    backgroundColor: "var(--k-canvas)",
-    opacity: 0.7,
-  },
-  tileHead: { width: "55%", height: 5, borderRadius: 3, backgroundColor: "var(--k-line-strong)" },
-  tileBars: { flex: 1, display: "flex", alignItems: "flex-end", gap: 3 },
-  tileBar: { flex: 1, borderRadius: 2, backgroundColor: "var(--k-line-strong)" },
-  tileRing: { alignSelf: "center", width: 22, height: 22, borderRadius: 999, borderWidth: 4, borderStyle: "solid", borderColor: "var(--k-line-strong)" },
-  slot: {
-    position: "relative",
-    display: "grid",
-    placeItems: "center",
-    width: 84,
-    height: 72,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderStyle: "dashed",
-    borderColor: "var(--k-faint)",
-  },
-  slotText: { maxWidth: 68, fontSize: 11, color: "var(--k-faint)", fontFamily: "ui-monospace, monospace", overflow: "hidden", whiteSpace: "nowrap" },
-  lens: {
-    position: "absolute",
-    right: -10,
-    top: -10,
-    display: "grid",
-    placeItems: "center",
-    width: 30,
-    height: 30,
-    borderRadius: 999,
-    backgroundColor: "var(--k-text)",
-    color: "var(--k-canvas)",
-  },
+  // The books start 46px into the drawing's canvas: pulled left by that, they line up with the title.
+  shelf: { marginLeft: -46, marginBottom: 8 },
   // The way forward when nothing fits: inverted, so it is the one thing the eye lands on last.
   request: {
     alignSelf: "stretch",
