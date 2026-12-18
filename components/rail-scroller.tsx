@@ -121,7 +121,7 @@ export function RailScroller({ children }: { children: ReactNode }) {
   const label = !below || below.length === 0 ? "More below" : below.length === 1 ? `${below[0]} below` : `${below[0]} and ${below.length - 1} more`
 
   return (
-    <div {...stylex.props(styles.frame)}>
+    <div {...stylex.props(styles.frame, stylex.defaultMarker())}>
       <div ref={box} {...stylex.props(styles.box, below && styles.fade, scrolled && styles.fadeTop, below && scrolled && styles.fadeBoth)}>
         {children}
       </div>
@@ -136,7 +136,7 @@ export function RailScroller({ children }: { children: ReactNode }) {
           onBlur={stop}
           aria-label="Scroll the list back to the top"
           data-tip="Back to the top · rest here to scroll up"
-          {...stylex.props(styles.up, rolling === -1 && styles.hintRolling)}
+          {...stylex.props(styles.up, styles.reveal, rolling === -1 && styles.hintRolling)}
         >
           <HugeiconsIcon icon={ArrowUp01Icon} size={16} strokeWidth={1.6} />
         </button>
@@ -149,7 +149,7 @@ export function RailScroller({ children }: { children: ReactNode }) {
           onPointerLeave={stop}
           onBlur={stop}
           aria-label={`Scroll the list down. ${label}`}
-          {...stylex.props(styles.hint, rolling === 1 && styles.hintRolling)}
+          {...stylex.props(styles.hint, styles.reveal, rolling === 1 && styles.hintRolling)}
         >
           <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.6} {...stylex.props(styles.arrow, rolling === 1 && styles.arrowStill)} />
           <span {...stylex.props(styles.hintText)}>{label}</span>
@@ -228,7 +228,7 @@ const styles = stylex.create({
     backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-tint)" },
     color: { default: "var(--k-muted)", ":hover": "var(--k-text)" },
     cursor: "pointer",
-    transitionProperty: "background-color, color",
+    transitionProperty: "background-color, color, opacity",
     transitionDuration: "120ms",
     ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
   },
@@ -250,11 +250,22 @@ const styles = stylex.create({
     font: "inherit",
     fontSize: 13,
     cursor: "pointer",
-    transitionProperty: "background-color, color",
+    transitionProperty: "background-color, color, opacity",
     transitionDuration: "120ms",
     ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
   },
-  hintRolling: { backgroundColor: "var(--k-tint)", color: "var(--k-text)" },
+  // Shown while the pointer is over the rail or focus is in it; always on screens without hover.
+  reveal: {
+    opacity: {
+      default: 1,
+      "@media (hover: hover)": {
+        default: 0,
+        [stylex.when.ancestor(":hover")]: 1,
+        [stylex.when.ancestor(":focus-within")]: 1,
+      },
+    },
+  },
+  hintRolling: { backgroundColor: "var(--k-tint)", color: "var(--k-text)", opacity: 1 },
   hintText: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   arrow: {
     flexShrink: 0,
