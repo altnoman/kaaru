@@ -5,6 +5,8 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { AlertCircleIcon, Tick02Icon } from "@hugeicons/core-free-icons"
 
+import { play } from "@/lib/sound"
+
 const PHONE = "@media (max-width: 639px)"
 const REDUCED = "@media (prefers-reduced-motion: reduce)"
 
@@ -31,6 +33,7 @@ const listeners = new Set<(message: string, tone: Tone, action?: Action, topic?:
  * or the same words takes the older one's place, so saving and removing in a row shows one note.
  */
 export function toast(message: string, tone: Tone = "done", action?: Action, topic?: string) {
+  if (tone === "error") play("error")
   listeners.forEach((l) => l(message, tone, action, topic))
 }
 

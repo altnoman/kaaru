@@ -1,0 +1,67 @@
+"use client"
+
+import { useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { signOut } from "next-auth/react"
+import * as stylex from "@stylexjs/stylex"
+
+import { confirmAction } from "@/components/confirm"
+import { PageHead } from "@/components/page-head"
+import { toast } from "@/components/toast"
+import { deleteAccount } from "@/lib/actions/account"
+import { displayName, refreshAccount, signInHref, useAccount } from "@/lib/account"
+import { ActivitySection } from "./activity-section"
+import { MethodsSection } from "./methods-section"
+import { PrefsSection } from "./prefs-section"
+import { ProfileSection, PublicSection } from "./profile-section"
+import { Row, Section, SmallButton } from "./settings-ui"
+
+const PHONE = "@media (max-width: 639px)"
+
+export function AccountPage({ githubTaken }: { githubTaken?: boolean }) {
+  const me = useAccount()
+  const router = useRouter()
+
+  useEffect(() => {
+    if (me === null) router.replace(signInHref("/account"))
+  }, [me, router])
+
+  if (!me) return <p {...stylex.props(st.loading)}>Loading your account…</p>
+
+  const remove = async () => {
+    const yes = await confirmAction({
+      title: "Delete your account?",
+      body: "Your profile, saved parts, folders, sign-in methods and activity are deleted for good. This can't be undone.",
+      confirm: "Delete account",
+    })
+    if (!yes) return
+    const r = await deleteAccount()
+    if (!r.ok) return toast(r.error, "error")
+    await signOut({ redirect: false })
+    await refreshAccount()
+    toast("Your account is deleted")
+    router.replace("/")
+  }
+
+  return (
+    <div {...stylex.props(st.page)}>
+      <PageHead title="Account" subtitle={`Signed in as ${displayName(me)}. Change your profile, how you sign in, and how Kaaru behaves.`} />
+      <div {...stylex.props(st.sections)}>
+        <ProfileSection me={me} />
+        <PublicSection me={me} />
+        <MethodsSection me={me} githubTaken={githubTaken} />
+        <PrefsSection />
+        <ActivitySection />
+        <Section id="delete" title="Delete account" subtitle="Removes everything tied to your account. Components you copied stay in your projects.">
+          <Row title="Delete this account" value="There's no undo." actions={<SmallButton onClick={remove}>Delete account</SmallButton>} />
+        </Section>
+      </div>
+    </div>
+  )
+}
+
+const st = stylex.create({
+  page: { width: "100%", maxWidth: 760, marginInline: "auto" },
+  sections: { display: "flex", flexDirection: "column", gap: { default: 40, [PHONE]: 28 } },
+  loading: { textAlign: "center", color: "var(--k-muted)", paddingTop: 80 },
+})

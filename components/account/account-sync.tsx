@@ -5,6 +5,8 @@ import { useEffect, useRef } from "react"
 import { useAccount, type Prefs } from "@/lib/account"
 import { mergeSaved, onSavedChange, readSaved, replaceSaved } from "@/lib/collection"
 import { setThemeChoice } from "@/lib/theme"
+import { resendSubscription } from "@/lib/notify"
+import { setSoundPrefs } from "@/lib/sound"
 import { PENDING_SAVE } from "@/components/save-button"
 import { toast } from "@/components/toast"
 
@@ -82,6 +84,11 @@ export function AccountSync() {
     if (!me || prefsApplied.current === me.id) return
     prefsApplied.current = me.id
     if (me.prefs.theme) setThemeChoice(me.prefs.theme, { fromAccount: true })
+    const { sounds, clickSounds, notifySound } = me.prefs
+    const sound = Object.fromEntries(Object.entries({ sounds, clickSounds, notifySound }).filter(([, v]) => typeof v === "boolean"))
+    if (Object.keys(sound).length) setSoundPrefs(sound)
+    // This browser's notification subscription now belongs to the account.
+    resendSubscription()
   }, [me])
   useEffect(() => {
     if (!me) return

@@ -21,7 +21,7 @@ export function SaveButton({ id, name, variant = "tile" }: Props) {
     <button
       type="button"
       aria-pressed={saved}
-      data-sound="save"
+      data-sound={saved ? "delete" : "save"}
       data-tip={variant === "tile" ? (saved ? "Remove from collection" : "Save to collection") : undefined}
       aria-label={variant === "tile" ? (saved ? `Remove ${name} from your collection` : `Save ${name} to your collection`) : undefined}
       onClick={async (e) => {
