@@ -263,14 +263,15 @@ def fingerprint():
 
 def face():
     """Face scan. A face in front of a phone's camera window: the dark camera
-    window behind, the glass face in front of it, and its two eyes."""
+    window behind, the glass face in front of it, and its eyes and smile."""
     window = rpoly(rect(9.5, 1.5, 22.5, 15.5), 3.2)
     head = oval(10.5, 13, 7.6, 8.8)
     return 24, [
         ("dark", window),
         ("glass", head),
-        ("front", oval(7.8, 12.2, 1.2, 1.5)),
-        ("front", oval(13.2, 12.2, 1.2, 1.5)),
+        ("front", oval(7.8, 11.6, 1.2, 1.5)),
+        ("front", oval(13.2, 11.6, 1.2, 1.5)),
+        ("front", rpoly([(7.4, 16), (13.6, 16), (12.4, 18.2), (8.6, 18.2)], [0.8, 0.8, 1.0, 1.0])),
     ], None
 
 
