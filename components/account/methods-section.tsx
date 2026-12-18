@@ -19,9 +19,9 @@ import {
   setPhone,
   startAuthenticator,
   startLink,
-  unlinkGithub,
-  unlinkGoogle,
+  unlink,
 } from "@/lib/actions/account"
+import { OAUTH, OAUTH_NAME, type OAuthId } from "@/lib/oauth-providers"
 import { refreshAccount, type Me } from "@/lib/account"
 import { Field, FormError, guessCountry, Note, PhoneField } from "./form"
 import { Row, Section, SmallButton } from "./settings-ui"
@@ -32,7 +32,7 @@ type Open = null | "email" | "phone" | "password" | "authenticator"
 
 const when = (t: number) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(t)
 
-export function MethodsSection({ me, taken, google }: { me: Me; taken?: "github" | "google"; google: boolean }) {
+export function MethodsSection({ me, taken, providers }: { me: Me; taken?: OAuthId; providers: OAuthId[] }) {
   const [open, setOpen] = useState<Open>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<Record<string, string>>({})
@@ -50,7 +50,10 @@ export function MethodsSection({ me, taken, google }: { me: Me; taken?: "github"
     setCanPasskey(passkeysWork())
   }, [])
   useEffect(() => {
-    if (taken) toast(`That ${taken === "github" ? "GitHub" : "Google"} account already belongs to another Kaaru account.`, "error")
+    if (!taken) return
+    toast(`That ${OAUTH_NAME[taken]} account already belongs to another Kaaru account.`, "error")
+    // Said once; a refresh shouldn't say it again.
+    history.replaceState(null, "", `${location.pathname}#methods`)
   }, [taken])
 
   const toggle = (o: Open) => {
@@ -147,7 +150,7 @@ export function MethodsSection({ me, taken, google }: { me: Me; taken?: "github"
     else toast(r.error ?? "That didn't work.", "error")
   }
 
-  const link = async (provider: "github" | "google") => {
+  const link = async (provider: OAuthId) => {
     setBusy(provider)
     const r = await startLink(provider)
     if (!r.ok) return fail(r)
@@ -290,39 +293,35 @@ export function MethodsSection({ me, taken, google }: { me: Me; taken?: "github"
         ) : null}
       </Row>
 
-      <Row
-        title="GitHub"
-        value={me.github ? `Linked as @${me.github.login}. Your Kaaru requests and submissions show on your profile.` : "Link it to sign in with GitHub and show what you requested or submitted."}
-        actions={
-          me.github ? (
-            <SmallButton kind="plain" onClick={() => ask("Unlink GitHub?", "You won't sign in with GitHub, and your profile stops showing your requests.", "Unlink", unlinkGithub, "GitHub unlinked")}>
-              Unlink
-            </SmallButton>
-          ) : (
-            <SmallButton onClick={() => link("github")} disabled={busy === "github"}>
-              Link GitHub
-            </SmallButton>
-          )
-        }
-      />
-
-      {google || me.google ? (
-        <Row
-          title="Google"
-          value={me.google ? `Linked${me.google.email ? ` as ${me.google.email}` : ""}. Sign in with Google in one tap.` : "Link it to sign in with your Google account."}
-          actions={
-            me.google ? (
-              <SmallButton kind="plain" onClick={() => ask("Unlink Google?", "You won't be able to sign in with Google until you link it again.", "Unlink", unlinkGoogle, "Google unlinked")}>
-                Unlink
-              </SmallButton>
-            ) : (
-              <SmallButton onClick={() => link("google")} disabled={busy === "google"}>
-                Link Google
-              </SmallButton>
-            )
-          }
-        />
-      ) : null}
+      {OAUTH.filter((p) => providers.includes(p) || me.linked[p] !== undefined).map((p) => {
+        const name = OAUTH_NAME[p]
+        const label = me.linked[p]
+        const linked = label !== undefined
+        const value = linked
+          ? `Linked${label ? ` as ${label}` : ""}.${p === "github" ? " Your Kaaru requests and submissions show on your profile." : ""}`
+          : p === "github"
+            ? "Link it to sign in with GitHub and show what you requested or submitted."
+            : `Link it to sign in with your ${name} account.`
+        const after = p === "github" ? "You won't sign in with GitHub, and your profile stops showing your requests." : `You won't be able to sign in with ${name} until you link it again.`
+        return (
+          <Row
+            key={p}
+            title={name}
+            value={value}
+            actions={
+              linked ? (
+                <SmallButton kind="plain" onClick={() => ask(`Unlink ${name}?`, after, "Unlink", () => unlink(p), `${name} unlinked`)}>
+                  Unlink
+                </SmallButton>
+              ) : (
+                <SmallButton onClick={() => link(p)} disabled={busy === p}>
+                  Link {name}
+                </SmallButton>
+              )
+            }
+          />
+        )
+      })}
     </Section>
   )
 }

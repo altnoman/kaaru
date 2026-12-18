@@ -7,14 +7,15 @@ import { FaceIdIcon, FingerPrintIcon, Key01Icon, SecurityCheckIcon } from "@huge
 
 import { passkeySignInOptions } from "@/lib/actions/auth"
 import { useAccount } from "@/lib/account"
-import { AuthFrame, Button, Field, FormError, Methods, Note, Or, TextLink } from "./form"
+import { AuthFrame, Button, Field, FormError, Methods, Note, TextLink } from "./form"
+import type { OAuthId } from "@/lib/oauth-providers"
 import { oauthMessage, ProviderButtons } from "./provider-buttons"
 import { credentialSignIn, passkeyError, passkeysWork, safeNext } from "./shared"
 import { guessCountry } from "./form"
 
 type Method = "password" | "fingerprint" | "face" | "authenticator"
 
-export function SignIn({ next: rawNext, error: oauthError, provider, google, art }: { next?: string; error?: string; provider?: string; google: boolean; art?: React.ReactNode }) {
+export function SignIn({ next: rawNext, error: oauthError, provider, providers, art }: { next?: string; error?: string; provider?: string; providers: OAuthId[]; art?: React.ReactNode }) {
   const next = safeNext(rawNext)
   const router = useRouter()
   const me = useAccount()
@@ -141,8 +142,7 @@ export function SignIn({ next: rawNext, error: oauthError, provider, google, art
           {device ? `Sign in with ${method === "face" ? "face" : "fingerprint"}` : "Sign in"}
         </Button>
       </form>
-      <Or />
-      <ProviderButtons next={next} google={google} />
+      <ProviderButtons next={next} providers={providers} />
     </AuthFrame>
   )
 }

@@ -21,7 +21,10 @@ import {
   usernameProblem,
   type UserRow,
 } from "@/lib/server/users"
+import { detach, linkedOf } from "@/lib/server/identities"
 import { LINK_COOKIE } from "@/lib/server/link"
+import { oauthReady } from "@/lib/server/oauth"
+import { isOAuth, type OAuthId } from "@/lib/oauth-providers"
 import { registrationOptions, storePasskey, verifyRegistration } from "@/lib/server/webauthn"
 import { lastNameField, nameField, passwordField, problem, type Result } from "./validate"
 
@@ -208,32 +211,23 @@ export async function removeAuthenticator(): Promise<Result> {
   return { ok: true }
 }
 
-/** Marks the next GitHub or Google sign-in as linking to this account. The page then starts that sign-in. */
-export async function startLink(provider: "github" | "google"): Promise<Result> {
-  if (provider !== "github" && provider !== "google") return { ok: false, error: "Pick GitHub or Google." }
+/** Marks the next sign-in with this service as linking to this account. The page then starts that sign-in. */
+export async function startLink(provider: OAuthId): Promise<Result> {
+  if (!isOAuth(provider) || !oauthReady(provider)) return { ok: false, error: "That service isn't available." }
   const u = await me()
   if (!u) return SIGN_IN_FIRST
   ;(await cookies()).set(LINK_COOKIE, sign({ uid: u.id, provider }, 10 * 60 * 1000, "link"), { ...cookieOpts(600), sameSite: "lax" })
   return { ok: true }
 }
 
-export async function unlinkGithub(): Promise<Result> {
+export async function unlink(provider: OAuthId): Promise<Result> {
+  if (!isOAuth(provider)) return { ok: false, error: "That service isn't available." }
   const u = await me()
   if (!u) return SIGN_IN_FIRST
-  if (!u.github_id) return { ok: true }
+  if (!(await linkedOf(u))[provider]) return { ok: true }
   if ((await signInMethodCount(u)) <= 1) return { ok: false, error: LAST_WAY }
-  await updateUser(u.id, { github_id: null, github_login: null })
-  await log(u.id, "github-unlinked", { login: u.github_login })
-  return { ok: true }
-}
-
-export async function unlinkGoogle(): Promise<Result> {
-  const u = await me()
-  if (!u) return SIGN_IN_FIRST
-  if (!u.google_id) return { ok: true }
-  if ((await signInMethodCount(u)) <= 1) return { ok: false, error: LAST_WAY }
-  await updateUser(u.id, { google_id: null, google_email: null })
-  await log(u.id, "google-unlinked", { email: u.google_email })
+  await detach(u.id, provider)
+  await log(u.id, "account-unlinked", { provider })
   return { ok: true }
 }
 
@@ -242,6 +236,7 @@ export async function deleteAccount(): Promise<Result> {
   const u = await me()
   if (!u) return SIGN_IN_FIRST
   await run("DELETE FROM passkeys WHERE user_id = ?", [u.id])
+  await run("DELETE FROM identities WHERE user_id = ?", [u.id])
   await run("DELETE FROM activity WHERE user_id = ?", [u.id])
   await run("UPDATE push_subscriptions SET user_id = NULL WHERE user_id = ?", [u.id])
   await run("DELETE FROM users WHERE id = ?", [u.id])

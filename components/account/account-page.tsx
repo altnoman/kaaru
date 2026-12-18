@@ -4,6 +4,7 @@ import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { signOut } from "next-auth/react"
 import * as stylex from "@stylexjs/stylex"
+import type { OAuthId } from "@/lib/oauth-providers"
 
 import { confirmAction } from "@/components/confirm"
 import { PageHead } from "@/components/page-head"
@@ -18,7 +19,7 @@ import { Row, Section, SmallButton } from "./settings-ui"
 
 const PHONE = "@media (max-width: 639px)"
 
-export function AccountPage({ taken, google }: { taken?: "github" | "google"; google: boolean }) {
+export function AccountPage({ taken, providers }: { taken?: OAuthId; providers: OAuthId[] }) {
   const me = useAccount()
   const router = useRouter()
 
@@ -60,7 +61,7 @@ export function AccountPage({ taken, google }: { taken?: "github" | "google"; go
       <div {...stylex.props(st.sections)}>
         <ProfileSection me={me} />
         <PublicSection me={me} />
-        <MethodsSection me={me} taken={taken} google={google} />
+        <MethodsSection me={me} taken={taken} providers={providers} />
         <PrefsSection />
         <ActivitySection />
         <Section id="delete" title="Delete account" subtitle="Removes everything tied to your account. Components you copied stay in your projects.">

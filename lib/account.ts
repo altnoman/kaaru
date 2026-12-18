@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react"
 
+import type { OAuthId } from "./oauth-providers"
+
 /** The signed-in person, as /api/me returns it. Mirrors lib/server/users.ts `Me`. */
 export type Me = {
   id: string
@@ -14,7 +16,7 @@ export type Me = {
   isPublic: boolean
   avatar: unknown
   github: { login: string } | null
-  google: { email: string } | null
+  linked: Partial<Record<OAuthId, string>>
   hasPassword: boolean
   totpEnabled: boolean
   passkeys: { id: string; label: string; createdAt: number; lastUsedAt: number | null }[]

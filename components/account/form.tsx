@@ -123,11 +123,11 @@ export function Methods<T extends string>({ label, value, onChange, options }: {
 }
 
 /** "or", between two ways of doing the same thing. */
-export function Or() {
+export function Or({ children = "or" }: { children?: ReactNode }) {
   return (
     <div role="separator" {...stylex.props(styles.or)}>
       <span {...stylex.props(styles.orLine)} />
-      <span>or</span>
+      <span>{children}</span>
       <span {...stylex.props(styles.orLine)} />
     </div>
   )

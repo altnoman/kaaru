@@ -9,18 +9,17 @@ const db = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN })
 const sql = readFileSync(new URL("../db/schema.sql", import.meta.url), "utf8")
 await db.executeMultiple(sql)
 
-// Columns added after the first release: SQLite can't add a UNIQUE column, so a unique index stands in.
-const ADDED = [
-  ["users", "google_id", "TEXT", "CREATE UNIQUE INDEX IF NOT EXISTS users_google_id ON users(google_id)"],
-  ["users", "google_email", "TEXT", null],
-]
-for (const [table, column, type, index] of ADDED) {
-  const cols = (await db.execute(`PRAGMA table_info(${table})`)).rows.map((r) => r.name)
-  if (!cols.includes(column)) {
-    await db.execute(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`)
-    console.log(`added ${table}.${column}`)
-  }
-  if (index) await db.execute(index)
+// Google briefly had its own columns on users; linked accounts now live in identities. Moves any
+// that exist, then drops the columns.
+const cols = (await db.execute("PRAGMA table_info(users)")).rows.map((r) => r.name)
+if (cols.includes("google_id")) {
+  await db.execute(
+    "INSERT OR IGNORE INTO identities (provider, subject, user_id, label, created_at) SELECT 'google', google_id, id, google_email, updated_at FROM users WHERE google_id IS NOT NULL",
+  )
+  await db.execute("DROP INDEX IF EXISTS users_google_id")
+  await db.execute("ALTER TABLE users DROP COLUMN google_id")
+  if (cols.includes("google_email")) await db.execute("ALTER TABLE users DROP COLUMN google_email")
+  console.log("moved users.google_* into identities")
 }
 const { rows } = await db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")
 console.log("tables:", rows.map((r) => r.name).join(", "))

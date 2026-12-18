@@ -16,13 +16,23 @@ CREATE TABLE IF NOT EXISTS users (
   avatar TEXT,
   github_id TEXT UNIQUE,
   github_login TEXT,
-  google_id TEXT UNIQUE,
-  google_email TEXT,
   prefs TEXT NOT NULL DEFAULT '{}',
   collection TEXT NOT NULL DEFAULT '[]',
   folders TEXT NOT NULL DEFAULT '[]',
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
+);
+
+-- Accounts on other services that sign in to a Kaaru account (Google, Microsoft, X…). GitHub
+-- lives on users itself, since its username shows on the public profile.
+CREATE TABLE IF NOT EXISTS identities (
+  provider TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  label TEXT,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (provider, subject),
+  UNIQUE (user_id, provider)
 );
 
 CREATE TABLE IF NOT EXISTS passkeys (

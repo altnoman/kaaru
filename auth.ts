@@ -1,7 +1,13 @@
 import NextAuth, { CredentialsSignin, type DefaultSession } from "next-auth"
 import Credentials from "next-auth/providers/credentials"
 import GitHub from "next-auth/providers/github"
+import Discord from "next-auth/providers/discord"
+import Facebook from "next-auth/providers/facebook"
+import GitLab from "next-auth/providers/gitlab"
 import Google from "next-auth/providers/google"
+import LinkedIn from "next-auth/providers/linkedin"
+import MicrosoftEntraID from "next-auth/providers/microsoft-entra-id"
+import Twitter from "next-auth/providers/twitter"
 import { cookies } from "next/headers"
 
 import { log } from "@/lib/server/activity"
@@ -9,9 +15,12 @@ import { cleared, failed, locked } from "@/lib/server/attempts"
 import { one } from "@/lib/server/db"
 import { verifyPassword, verifySigned } from "@/lib/server/secrets"
 import { checkCode } from "@/lib/server/totp"
-import { createUser, findByIdentifier, getUser, updateUser, type UserRow } from "@/lib/server/users"
+import { createUser, findByIdentifier, getUser, type UserRow } from "@/lib/server/users"
 import { verifyAuthentication } from "@/lib/server/webauthn"
 import { LINK_COOKIE } from "@/lib/server/link"
+import { attach, ownerOf } from "@/lib/server/identities"
+import { identity, oauthKeys, oauthReady } from "@/lib/server/oauth"
+import { isOAuth, type OAuthId } from "@/lib/oauth-providers"
 
 declare module "next-auth" {
   interface Session {
@@ -31,43 +40,27 @@ export const TICKET = "ticket"
 
 const asUser = (u: UserRow) => ({ id: u.id, name: `${u.first_name} ${u.last_name}`.trim() })
 
-/** Google signs in only once its keys are set, so the button and provider appear together. */
-export const googleReady = () => !!(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET)
-
-type OAuth = "github" | "google"
-const isOAuth = (p: string | undefined): p is OAuth => p === "github" || p === "google"
-const COLUMN = { github: "github_id", google: "google_id" } as const
-
-/** Who the provider says this is. An email counts only when the provider has verified it. */
-function identity(provider: OAuth, p: Record<string, unknown>) {
-  const str = (v: unknown) => (typeof v === "string" ? v.trim() : "")
-  if (provider === "google") {
-    const email = p.email_verified === true ? str(p.email).toLowerCase() : ""
-    const name = str(p.name) || email.split("@")[0] || "Kaaru"
-    return {
-      id: str(p.sub),
-      email: email || null,
-      first: str(p.given_name) || name.split(/\s+/)[0],
-      last: str(p.given_name) ? str(p.family_name) : name.split(/\s+/).slice(1).join(" "),
-      fields: { google_id: str(p.sub), google_email: email || null },
-      detail: { email },
-    }
-  }
-  const login = str(p.login)
-  const [first, ...rest] = (str(p.name) || login).split(/\s+/)
-  return {
-    id: p.id == null ? "" : String(p.id),
-    email: str(p.email).toLowerCase() || null,
-    first: first || login,
-    last: rest.join(" "),
-    fields: { github_id: p.id == null ? "" : String(p.id), github_login: login },
-    detail: { login },
-  }
-}
-
-async function linkFor(provider: OAuth) {
+async function linkFor(provider: OAuthId) {
   const link = verifySigned<{ uid: string; provider?: string }>((await cookies()).get(LINK_COOKIE)?.value, "link")
   return link && (link.provider ?? "github") === provider ? link : null
+}
+
+// Only the profile fields Kaaru reads. Microsoft's default also downloads a photo into the token.
+const minimal = (id: unknown, name: unknown, email: unknown) => ({ id: String(id ?? ""), name: typeof name === "string" ? name : null, email: typeof email === "string" ? email : null })
+
+/** Every sign-in service whose keys are set. */
+function oauthProviders() {
+  const on = (p: OAuthId) => oauthReady(p)
+  return [
+    on("github") && GitHub(oauthKeys("github")),
+    on("google") && Google(oauthKeys("google")),
+    on("microsoft-entra-id") && MicrosoftEntraID({ ...oauthKeys("microsoft-entra-id"), profile: (p) => minimal(p.sub, p.name, p.email) }),
+    on("linkedin") && LinkedIn(oauthKeys("linkedin")),
+    on("facebook") && Facebook(oauthKeys("facebook")),
+    on("twitter") && Twitter(oauthKeys("twitter")),
+    on("discord") && Discord({ ...oauthKeys("discord"), profile: (p) => minimal(p.id, p.global_name ?? p.username, p.email) }),
+    on("gitlab") && GitLab(oauthKeys("gitlab")),
+  ].filter((x) => !!x)
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -75,8 +68,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "jwt", maxAge: 60 * 60 * 24 * 30 },
   pages: { signIn: "/sign-in", error: "/sign-in" },
   providers: [
-    GitHub({ clientId: process.env.GITHUB_CLIENT_ID, clientSecret: process.env.GITHUB_CLIENT_SECRET }),
-    ...(googleReady() ? [Google({ clientId: process.env.AUTH_GOOGLE_ID, clientSecret: process.env.AUTH_GOOGLE_SECRET })] : []),
+    ...oauthProviders(),
     Credentials({
       id: "password",
       credentials: { identifier: {}, password: {}, country: {} },
@@ -152,13 +144,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (!isOAuth(provider)) return true
       const who = identity(provider, (profile ?? {}) as Record<string, unknown>)
       if (!who.id) return false
-      const owner = await one<{ id: string }>(`SELECT id FROM users WHERE ${COLUMN[provider]} = ?`, [who.id])
+      const owner = await ownerOf(provider, who.id)
       const link = await linkFor(provider)
-      if (link) return owner && owner.id !== link.uid ? `/account?${provider}=taken` : true
+      if (link) return owner && owner !== link.uid ? `/account?taken=${provider}` : true
       if (owner) return true
-      // A new account from GitHub or Google. If its email already has a Kaaru account, that person
-      // signs in first and adds the provider from Account: matching on email alone could hand an
-      // account to whoever controls a provider login with the same address.
+      // A new account from a service. If its email already has a Kaaru account, that person signs
+      // in first and adds the service from Account: matching on email alone could hand an account
+      // to whoever controls a login with the same address.
       if (who.email && (await one("SELECT id FROM users WHERE email = ?", [who.email]))) return `/sign-in?error=email-taken&provider=${provider}`
       return true
     },
@@ -170,31 +162,29 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const link = await linkFor(provider)
         jar.delete(LINK_COOKIE)
         if (link) {
-          await updateUser(link.uid, who.fields)
-          await log(link.uid, `${provider}-linked`, who.detail)
+          await attach(link.uid, provider, who.id, who.label)
+          await log(link.uid, "account-linked", { provider, label: who.label })
           token.uid = link.uid
         } else {
-          const existing = await one<UserRow>(`SELECT * FROM users WHERE ${COLUMN[provider]} = ?`, [who.id])
+          const existing = await ownerOf(provider, who.id)
           if (existing) {
-            await updateUser(existing.id, who.fields)
-            await log(existing.id, "signed-in", { method: provider })
-            token.uid = existing.id
+            await attach(existing, provider, who.id, who.label)
+            await log(existing, "signed-in", { method: provider })
+            token.uid = existing
           } else {
-            const id = await createUser({
-              firstName: who.first,
-              lastName: who.last,
-              email: who.email,
-              ...(provider === "github"
-                ? { githubId: who.id, githubLogin: who.fields.github_login }
-                : { googleId: who.id, googleEmail: who.fields.google_email }),
-            })
-            await log(id, "signed-up", { method: provider, ...who.detail })
+            const id = await createUser({ firstName: who.first, lastName: who.last, email: who.email })
+            await attach(id, provider, who.id, who.label)
+            await log(id, "signed-up", { method: provider, label: who.label })
             token.uid = id
           }
         }
       } else if (user?.id) {
         token.uid = user.id
       }
+      // The cookie carries only the account id; names, emails and pictures come from /api/me.
+      delete token.name
+      delete token.email
+      delete token.picture
       return token
     },
     session({ session, token }) {

@@ -15,7 +15,8 @@ import {
 } from "@/lib/actions/auth"
 import { useAccount } from "@/lib/account"
 import { AccountId } from "./account-id"
-import { AuthFrame, Button, Field, FormError, guessCountry, Methods, Note, Or, PhoneField, TextLink } from "./form"
+import { AuthFrame, Button, Field, FormError, guessCountry, Methods, Note, PhoneField, TextLink } from "./form"
+import type { OAuthId } from "@/lib/oauth-providers"
 import { ProviderButtons } from "./provider-buttons"
 import { credentialSignIn, passkeyError, passkeysWork, safeNext } from "./shared"
 import { TotpSetup } from "./totp-setup"
@@ -23,7 +24,7 @@ import { TotpSetup } from "./totp-setup"
 type Method = "email" | "phone" | "fingerprint" | "face" | "authenticator"
 type Errors = Partial<Record<"firstName" | "lastName" | "email" | "phone" | "password" | "code" | "form", string>>
 
-export function SignUp({ next: rawNext, google, art }: { next?: string; google: boolean; art?: React.ReactNode }) {
+export function SignUp({ next: rawNext, providers, art }: { next?: string; providers: OAuthId[]; art?: React.ReactNode }) {
   const next = safeNext(rawNext)
   const router = useRouter()
   const me = useAccount()
@@ -207,8 +208,7 @@ export function SignUp({ next: rawNext, google, art }: { next?: string; google: 
           {cta}
         </Button>
       </form>
-      <Or />
-      <ProviderButtons next={next} google={google} />
+      <ProviderButtons next={next} providers={providers} />
     </AuthFrame>
   )
 }

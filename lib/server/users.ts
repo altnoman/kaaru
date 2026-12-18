@@ -2,7 +2,9 @@ import "server-only"
 import { randomInt, randomUUID } from "node:crypto"
 import { parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js"
 
+import type { OAuthId } from "@/lib/oauth-providers"
 import { all, now, one, run } from "./db"
+import { identityCount, linkedOf } from "./identities"
 
 export type Prefs = {
   theme?: "light" | "dark" | "system"
@@ -31,8 +33,6 @@ export type UserRow = {
   avatar: string | null
   github_id: string | null
   github_login: string | null
-  google_id: string | null
-  google_email: string | null
   prefs: string
   collection: string
   folders: string
@@ -63,7 +63,8 @@ export type Me = {
   isPublic: boolean
   avatar: unknown
   github: { login: string } | null
-  google: { email: string } | null
+  /** Label per linked sign-in service (GitHub username, Google email…). */
+  linked: Partial<Record<OAuthId, string>>
   hasPassword: boolean
   totpEnabled: boolean
   passkeys: { id: string; label: string; createdAt: number; lastUsedAt: number | null }[]
@@ -96,7 +97,7 @@ export async function toMe(u: UserRow): Promise<Me> {
     isPublic: !!u.is_public,
     avatar: parse(u.avatar, null),
     github: u.github_login ? { login: u.github_login } : null,
-    google: u.google_id ? { email: u.google_email ?? "" } : null,
+    linked: await linkedOf(u),
     hasPassword: !!u.password_hash,
     totpEnabled: !!u.totp_enabled,
     passkeys: keys.map((k) => ({ id: k.id, label: k.label, createdAt: k.created_at, lastUsedAt: k.last_used_at })),
@@ -165,8 +166,6 @@ export async function createUser(fields: {
   totpSecret?: string | null
   githubId?: string | null
   githubLogin?: string | null
-  googleId?: string | null
-  googleEmail?: string | null
   prefs?: Prefs
 }) {
   const id = fields.id ?? randomUUID()
@@ -175,7 +174,7 @@ export async function createUser(fields: {
     try {
       await run(
         `INSERT INTO users (id, first_name, last_name, email, phone, handle, password_hash, totp_secret, totp_enabled,
-           github_id, github_login, google_id, google_email, prefs, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+           github_id, github_login, prefs, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
         [
           id,
           fields.firstName,
@@ -188,8 +187,6 @@ export async function createUser(fields: {
           fields.totpSecret ? 1 : 0,
           fields.githubId ?? null,
           fields.githubLogin ?? null,
-          fields.googleId ?? null,
-          fields.googleEmail ?? null,
           JSON.stringify(fields.prefs ?? {}),
           t,
           t,
@@ -217,7 +214,7 @@ export async function updateUser(id: string, fields: Partial<Record<keyof UserRo
 /** How many ways this account has to sign in; the last one can't be removed. */
 export async function signInMethodCount(u: UserRow) {
   const keys = await getPasskeys(u.id)
-  return keys.length + (u.totp_enabled ? 1 : 0) + (u.password_hash && (u.email || u.phone) ? 1 : 0) + (u.github_id ? 1 : 0) + (u.google_id ? 1 : 0)
+  return keys.length + (u.totp_enabled ? 1 : 0) + (u.password_hash && (u.email || u.phone) ? 1 : 0) + (u.github_id ? 1 : 0) + (await identityCount(u.id))
 }
 
 export const isUniqueError = (e: unknown, column: string) => String(e).includes(`UNIQUE constraint failed: users.${column}`)
