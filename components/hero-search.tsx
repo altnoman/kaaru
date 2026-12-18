@@ -291,6 +291,32 @@ function Controls({
     setMac(/Mac|iPhone|iPad/.test(navigator.platform))
   }, [])
 
+  // Delete or Backspace takes the searched image away when nothing else would use the key: away
+  // from any field, menu or dialog. In the search field itself, onInputKey below handles it.
+  useEffect(() => {
+    if (!image || hidden) return
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.key !== "Delete" && e.key !== "Backspace") || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return
+      const t = e.target as HTMLElement | null
+      if (t?.closest("input, textarea, select, [contenteditable], [role=dialog], [role=menu], [role=listbox]")) return
+      e.preventDefault()
+      onColor("all")
+    }
+    document.addEventListener("keydown", onKey)
+    return () => document.removeEventListener("keydown", onKey)
+  }, [image, hidden, onColor])
+
+  // In the field, Delete or Backspace with the caret at the very start takes the chip before it
+  // away (an image or a color), as in any field that holds tokens.
+  const onInputKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if ((e.key !== "Delete" && e.key !== "Backspace") || !chosen) return
+    const el = e.currentTarget
+    if (el.selectionStart !== 0 || el.selectionEnd !== 0) return
+    if (e.key === "Delete" && el.value) return
+    e.preventDefault()
+    onColor("all")
+  }
+
   const toggle = (p: "color" | "image") => setPanel((o) => (o === p ? null : p))
 
   return (
@@ -355,6 +381,7 @@ function Controls({
             enterKeyHint="search"
             value={query}
             onChange={(e) => onQuery(e.target.value)}
+            onKeyDown={onInputKey}
             placeholder={example ? "" : placeholder}
             aria-keyshortcuts="Meta+K Control+K /"
             autoComplete="off"
