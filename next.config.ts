@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
           { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },
         ],
       },
+      // The service worker must never be cached, so a new one reaches browsers on the next visit.
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] },
     ]
   },
   // The tab shows app/icon.svg. Outside production it is swapped for public/icon.<env>.svg.

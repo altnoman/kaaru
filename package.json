@@ -8,7 +8,7 @@
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
     "dev": "node scripts/build-registry.mjs && (node scripts/stylex-css.mjs --watch & next dev --turbopack -p 3272)",
-    "build": "node scripts/build-registry.mjs && node scripts/stylex-css.mjs && next build",
+    "build": "node scripts/build-registry.mjs && node scripts/build-announce.mjs && node scripts/stylex-css.mjs && next build",
     "start": "next start -p 3272",
     "typecheck": "node scripts/build-registry.mjs && node scripts/stylex-css.mjs && tsc --noEmit",
     "brand": "node scripts/build-brand.mjs",
@@ -17,7 +17,8 @@
     "visual:shoot": "node scripts/shoot-previews.mjs",
     "visual:index": "node scripts/build-visual-index.mjs && node scripts/build-world-index.mjs",
     "visual:train": "node scripts/embed-augmented.mjs && node scripts/train-part-probe.mjs",
-    "visual:eval": "node scripts/eval-visual-search.mjs"
+    "visual:eval": "node scripts/eval-visual-search.mjs",
+    "db:migrate": "node --env-file=.env.local scripts/db-migrate.mjs"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.4.0",
