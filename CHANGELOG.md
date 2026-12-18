@@ -36,6 +36,14 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- Kaaru accounts: sign up with your name and an email or phone number, a fingerprint, your face, an authenticator app or GitHub, then add the rest from your account. Any of them signs you in next time, and a password resets with a fingerprint, face or authenticator code instead of an emailed code.
+- Saving needs an account, so what you save and your folders follow you to every device. Your theme, sounds and notification choices are kept with it too.
+- Your account page: edit your name, build an avatar in the new avatar engine (face, hair, eyes, brows, nose, mouth, facial hair, glasses, top, accessory, background and their colors; no photo uploads), make your profile public under a unique username, manage every sign-in method, and read your activity log (sign-ins, changes, saves, searches, requests).
+- Public profiles at /u/username show the components you requested and submitted on GitHub.
+- The theme button now cycles light, dark and device default.
+- Every kind of control has its own soft sound, and Kaaru can send a browser notification, with a chime, when new components or updates land. Both are on/off in your account.
+- Delete or Backspace removes the image from search.
+- Empty states and errors now use glass objects instead of flat drawings.
 - Image search names what an image shows even when Kaaru doesn't have it: 178 interface names (search bar, pagination, date picker, sign-in form…), each mapped to the Kaaru part it is or the parts that contain one. It also reads the text in the image with a free open model (Florence-2) on the device, so words like "Previous 1 2 3 Next" or "Search…" name the piece, and a screen's blocks are named by their own text. Nothing is sent anywhere.
 - When Kaaru lacks the piece, image search says so plainly, lists the parts that include one, and offers Request it (a GitHub issue named for it). When unsure, it shows "Could be" guesses to pick from.
 - Image search models load in a worker and use every core (the site is now cross-origin isolated), so the page keeps scrolling while an image is read.
