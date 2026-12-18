@@ -1,7 +1,8 @@
 /**
  * Image search in the browser: reads a pasted image with CLIP, entirely on this device.
- * The model (about 90MB) and the catalog's fingerprints load on the first image search and are
- * cached by the browser after that; the image itself never leaves the page.
+ * The model (about 90MB) and the catalog's fingerprints are fetched in the background as soon as
+ * a page has loaded (see prefetchModel), and cached by the browser after that; the model only
+ * starts on the first image search. The image itself never leaves the page.
  */
 
 import { analyze, DTYPE, fromInt8, MODEL, nearest, normalize, padSquare, singular } from "./visual-shared.mjs"
@@ -46,10 +47,63 @@ export function onModelProgress(fn: (share: number) => void) {
   }
 }
 
+/**
+ * The model's files, fetched ahead into the same browser cache the model loader reads
+ * ("transformers-cache", keyed by each file's address), without starting the model. Runs on
+ * every visit once the page has loaded; files already cached are skipped.
+ */
+const DTYPE_SUFFIX: Record<string, string> = { fp32: "", q8: "_quantized" }
+const MODEL_FILES = ["config.json", "preprocessor_config.json", `onnx/vision_model${DTYPE_SUFFIX[DTYPE as string] ?? `_${DTYPE}`}.onnx`]
+const fileUrl = (file: string) => `https://huggingface.co/${MODEL}/resolve/main/${file}`
+let prefetchP: Promise<void> | null = null
+export function prefetchModel(): Promise<void> {
+  prefetchP ??= (async () => {
+    if (typeof caches === "undefined") return
+    const cache = await caches.open("transformers-cache")
+    const missing: string[] = []
+    for (const f of MODEL_FILES) if (!(await cache.match(fileUrl(f)))) missing.push(f)
+    if (!missing.length) return
+    const got = new Map<string, { loaded: number; total: number }>()
+    const report = () => {
+      let loaded = 0
+      let total = 0
+      for (const f of got.values()) {
+        loaded += f.loaded
+        total += f.total
+      }
+      progressListeners.forEach((fn) => fn(total ? loaded / total : 0))
+    }
+    await Promise.all(
+      missing.map(async (f) => {
+        const res = await fetch(fileUrl(f))
+        if (!res.ok || !res.body) throw new Error(`${f}: ${res.status}`)
+        const total = Number(res.headers.get("content-length")) || 0
+        const chunks: Uint8Array[] = []
+        const reader = res.body.getReader()
+        let loaded = 0
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          chunks.push(value)
+          loaded += value.length
+          got.set(f, { loaded, total: Math.max(total, loaded) })
+          report()
+        }
+        // Stored only once whole, so a closed tab never leaves half a file behind.
+        await cache.put(fileUrl(f), new Response(new Blob(chunks as BlobPart[]), { headers: res.headers }))
+      }),
+    )
+  })()
+  prefetchP.catch(() => (prefetchP = null))
+  return prefetchP
+}
+
 type Embed = (data: Uint8ClampedArray, width: number, height: number) => Promise<Float32Array>
 let embedP: Promise<Embed> | null = null
 function loadModel(): Promise<Embed> {
   embedP ??= (async () => {
+    // A download already under way finishes first, so the files are never fetched twice.
+    await prefetchModel().catch(() => {})
     const t = await import("@huggingface/transformers")
     t.env.allowLocalModels = false
     const processor = await t.AutoProcessor.from_pretrained(MODEL)

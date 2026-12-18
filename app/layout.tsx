@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 import Script from "next/script"
+import { ModelPrefetch } from "@/components/model-prefetch"
 import { THEME_SCRIPT } from "@/lib/theme-script"
 
 import "./globals.css"
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {THEME_SCRIPT}
         </Script>
         {children}
+        <ModelPrefetch />
       </body>
     </html>
   )
