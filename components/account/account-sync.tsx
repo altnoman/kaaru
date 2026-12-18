@@ -105,7 +105,15 @@ export function AccountSync() {
   // Page views, for the activity log.
   const pathname = usePathname()
   useEffect(() => {
-    if (me) track("viewed", { path: pathname })
+    if (!me) return
+    // The same page again within ten minutes isn't news; keep the log readable.
+    try {
+      const seen = JSON.parse(sessionStorage.getItem("kaaru-viewed") ?? "{}") as Record<string, number>
+      if (Date.now() - (seen[pathname] ?? 0) < 10 * 60 * 1000) return
+      seen[pathname] = Date.now()
+      sessionStorage.setItem("kaaru-viewed", JSON.stringify(seen))
+    } catch {}
+    track("viewed", { path: pathname })
   }, [me, pathname])
 
   return null

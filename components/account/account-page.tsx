@@ -26,6 +26,17 @@ export function AccountPage({ githubTaken }: { githubTaken?: boolean }) {
     if (me === null) router.replace(signInHref("/account"))
   }, [me, router])
 
+  // The sections draw once the account arrives, after the browser looked for #activity and the
+  // like; jump there now. Also when the menu's Activity link is used on this page.
+  const ready = !!me
+  useEffect(() => {
+    if (!ready) return
+    const jump = () => location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: "start" })
+    jump()
+    window.addEventListener("hashchange", jump)
+    return () => window.removeEventListener("hashchange", jump)
+  }, [ready])
+
   if (!me) return <p {...stylex.props(st.loading)}>Loading your account…</p>
 
   const remove = async () => {
