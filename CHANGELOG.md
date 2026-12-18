@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- Saved page has one home per job: the pinned row holds the Folder pill, a ⋯ menu (New folder, Rename, Delete with Undo, Remove empty folders, Clear all with a confirm), the count and Copy; the folder cards and the gray command box are gone, and the grid starts right under the row.
 - The sidebar no longer slides up under the top bar at the bottom of a page or on short pages like Saved: it keeps its place and gets shorter instead.
 - Saved page scrolls like the component pages: the same frosted pinned row, with a Folder pill to switch folders and the part count and Copy at its end; the old solid pinned box is gone.
 - Saved holds up at a hundred folders: latest used first everywhere, a part's checklist lists its folders first and keeps rows still while you tick, a folder name that exists opens that folder instead of a twin, Delete and a new Remove empty folders both have Undo, and the Saved page gets a folder search with New folder always in reach.

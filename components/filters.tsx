@@ -25,6 +25,7 @@ export function FilterSelect({
   groups,
   search,
   keepEmpty,
+  labelOffPhone,
 }: {
   label: string
   allLabel: string
@@ -37,6 +38,8 @@ export function FilterSelect({
   search?: string
   /** Leave options with a zero count choosable, as for an empty folder. */
   keepEmpty?: boolean
+  /** Drop the label on phones, where the row needs the room and the value says enough. */
+  labelOffPhone?: boolean
 }) {
   const on = value !== ALL
   const toList = (o: Option): ListOption => ({ ...o, disabled: !keepEmpty && !o.count && o.value !== value })
@@ -48,7 +51,7 @@ export function FilterSelect({
     <Listbox label={label} value={value} onChange={onChange} groups={list} search={search} triggerStyle={[styles.pill, styles.selectPill, on && styles.pillOn]}>
       {({ open, selected }) => (
         <>
-          <span aria-hidden {...stylex.props(styles.selectLabel, on && styles.selectLabelOn)}>
+          <span aria-hidden {...stylex.props(styles.selectLabel, on && styles.selectLabelOn, labelOffPhone && styles.offPhone)}>
             {label}
           </span>
           <span {...stylex.props(styles.selectValue)}>{selected?.label ?? allLabel}</span>
@@ -138,6 +141,7 @@ const styles = stylex.create({
   pillOn: { backgroundColor: { default: "var(--k-tint)", ":hover": "var(--k-tint)" }, color: "var(--k-text)" },
   selectPill: { paddingLeft: 14, paddingRight: 10, cursor: "pointer", maxWidth: "100%", minWidth: 0 },
   selectLabel: { color: "var(--k-faint)", flexShrink: 0 },
+  offPhone: { display: { default: "inline", "@media (max-width: 639px)": "none" } },
   selectLabelOn: { color: "var(--k-muted)" },
   selectValue: { minWidth: 0, maxWidth: 200, overflow: "hidden", textOverflow: "ellipsis" },
   chevron: {
