@@ -4,11 +4,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Bookmark01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon } from "@hugeicons/core-free-icons"
+import { ArrowDown01Icon, Bookmark01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon } from "@hugeicons/core-free-icons"
 
 import { collectionCommand, useCollection, useFolders } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
 import { FolderChecklist } from "./folder-checklist"
+import { Listbox } from "./listbox"
 import { toast } from "./toast"
 
 const PHONE = "@media (max-width: 639px)"
@@ -215,6 +216,8 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
         </button>
       ) : null}
 
+      {/* Pinned under the top bar on a solid backdrop, so the folder switch and Copy stay in reach. */}
+      <div {...stylex.props(styles.pin)}>
       <div {...stylex.props(styles.bar)}>
         <div {...stylex.props(styles.barHead)}>
           {folder && naming === "rename" ? (
@@ -227,7 +230,29 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
               }}
             />
           ) : (
-            <h2 {...stylex.props(styles.barTitle)}>{folder ? folder.name : "All saved"}</h2>
+            <Listbox
+              label="Folder"
+              value={view}
+              onChange={(v) => {
+                setView(v)
+                setNaming(null)
+              }}
+              search={folders.length >= 6 ? `Search ${folders.length} folders` : undefined}
+              groups={[
+                { options: [{ value: "all", label: "All saved", count: ids.length }] },
+                ...(folders.length
+                  ? [{ label: "Folders", options: folders.map((f) => ({ value: f.id, label: f.name, count: f.ids.filter((id) => ids.includes(id)).length })) }]
+                  : []),
+              ]}
+              triggerStyle={styles.barTitle}
+            >
+              {({ open }) => (
+                <>
+                  <span {...stylex.props(styles.barTitleText)}>{folder ? folder.name : "All saved"}</span>
+                  <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.8} {...stylex.props(styles.chevron, open && styles.chevronOpen)} />
+                </>
+              )}
+            </Listbox>
           )}
           <span {...stylex.props(styles.barActions)}>
             {folder ? (
@@ -265,6 +290,7 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
             />
           </div>
         ) : null}
+      </div>
       </div>
 
       {folder && list.length === 0 ? (
@@ -358,9 +384,37 @@ const styles = stylex.create({
     outline: "none",
     boxSizing: "border-box",
   },
-  bar: { display: "flex", flexDirection: "column", gap: 12, padding: 16, borderRadius: 18, backgroundColor: "var(--k-fill)" },
+  bar: { display: "flex", flexDirection: "column", gap: { default: 12, [PHONE]: 6 }, padding: { default: 16, [PHONE]: 12 }, borderRadius: 18, backgroundColor: "var(--k-fill)" },
   barHead: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  barTitle: { margin: 0, fontSize: 18, fontWeight: 500 },
+  pin: {
+    position: "sticky",
+    // Just under the sticky top bar (72px, 56px on phones), and under it in stacking order.
+    top: { default: 72, [PHONE]: 56 },
+    zIndex: 10,
+    marginBlock: -8,
+    paddingBlock: 8,
+    backgroundColor: "var(--k-canvas)",
+  },
+  barTitle: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
+    minWidth: 0,
+    height: 36,
+    marginLeft: -10,
+    paddingInline: 10,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "transparent", ":hover": "var(--k-fill-hover)" },
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 18,
+    fontWeight: 500,
+    cursor: "pointer",
+  },
+  barTitleText: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  chevron: { flexShrink: 0, color: "var(--k-muted)", transitionProperty: "transform", transitionDuration: "150ms" },
+  chevronOpen: { transform: "rotate(180deg)" },
   barActions: { display: "inline-flex", alignItems: "center", gap: 2, marginRight: -8 },
   textButton: {
     height: 32,
@@ -374,7 +428,7 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
     cursor: "pointer",
   },
-  command: { display: "flex", flexWrap: { default: "nowrap", [PHONE]: "wrap" }, alignItems: "center", gap: 12 },
+  command: { display: "flex", flexWrap: "nowrap", alignItems: "center", gap: { default: 12, [PHONE]: 8 } },
   code: {
     flex: "1 1 auto",
     minWidth: 0,
@@ -383,7 +437,7 @@ const styles = stylex.create({
     lineHeight: "20px",
     overflowX: "auto",
     whiteSpace: "nowrap",
-    scrollbarWidth: "thin",
+    scrollbarWidth: "none",
   },
   grid: {
     listStyle: "none",

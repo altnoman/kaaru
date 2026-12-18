@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- Saved page: the folder bar pins under the top bar while you scroll, its title is a folder picker, and the command and Copy stay on one line on phones.
 - Saved scales to many folders: past four, the sheet's pills become one searchable folder list; a part's folder checklist gets a search, scrolls, and can create a folder from what you typed; the Saved page shows two rows of folders until Show all; rows show one folder name and a count.
 - The Saved sheet is calmer: folders as one row of pills, the add command on one line with Copy, readable part names, a labeled folder checklist per part, Clear all behind a confirm, and a button to the Saved page.
 - The empty Saved page shows a drawing of a folder with two parts tucked in and a bookmark.
