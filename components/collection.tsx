@@ -323,6 +323,9 @@ export function Collection() {
                 <p {...stylex.props(styles.label)}>{folder ? `${folder.name} · ${shown.length}` : `${ids.length} saved`}</p>
               )}
               <span {...stylex.props(styles.headActions)}>
+                <Link href="/saved" onClick={() => setOpen(false)} {...stylex.props(styles.clear, styles.pageLink)}>
+                  Open the Saved page
+                </Link>
                 {folder ? (
                   <>
                     <button type="button" onClick={() => setNaming("rename")} {...stylex.props(styles.clear)}>
@@ -610,6 +613,7 @@ const styles = stylex.create({
   rowActions: { display: "flex", alignItems: "center", gap: 2 },
   rowMain: { minWidth: 0, display: "flex", flexDirection: "column", gap: 2 },
   rowFolders: { fontSize: 12, color: "var(--k-faint)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  pageLink: { display: "inline-flex", alignItems: "center", color: "var(--k-text)", textDecoration: "none" },
   headActions: { display: "inline-flex", alignItems: "center", gap: 2, marginRight: -10, marginLeft: "auto", whiteSpace: "nowrap" },
   // Folders sit in one row that scrolls sideways, so the list below keeps its room.
   folders: {

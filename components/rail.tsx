@@ -5,6 +5,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 
+import { useCollection } from "@/lib/collection"
+
 export type RailCategory = { id: string; title: string; group: string; count: number }
 export type RailFamily = { id: string; title: string; count: number }
 
@@ -13,6 +15,7 @@ type Props = { categories: RailCategory[]; families: RailFamily[]; total: number
 /** The left rail: every category by group and every look, each with its count. Agent links live in the top bar. */
 export function Rail({ categories, families, total }: Props) {
   const pathname = usePathname()
+  const { ids: saved } = useCollection()
   // The rail renders twice (beside the grid and in the phone sheet), so ids need a prefix.
   const uid = useId()
   const groups = [...new Set(categories.map((c) => c.group))]
@@ -44,6 +47,7 @@ export function Rail({ categories, families, total }: Props) {
             <span {...stylex.props(styles.count)}>{families.length}</span>
           </Link>
         </li>
+        {item("/saved", "Saved", saved.length)}
       </ul>
 
       {groups.map((g) => (

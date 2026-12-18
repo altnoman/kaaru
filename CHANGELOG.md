@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- A Saved page (/saved), linked in the sidebar with a live count: folder cards, one add command for the open folder, and every saved part as a full preview with its own folder menu.
 - The sidebar's "more below" hint and up button show only while the pointer is over the sidebar or focus is in it; touch screens keep them on.
 - Folders in your collection: one per project, each with its own add command. Save toasts offer Add to folder, and every saved part can sit in several folders.
 - Image search reads up to three main colors, keeps light or dark only when that leaves matches, and shows the image and its colors in the search field.
