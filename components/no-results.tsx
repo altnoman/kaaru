@@ -13,7 +13,7 @@ export const CONTRIBUTE = `${REPO}/blob/main/CONTRIBUTING.md#send-in-a-component
 
 // Searches known to land on plenty, offered when a search finds nothing. Shown only if they
 // still find something under the current filters.
-const TRIES = ["sidebars", "line charts", "dark gauges", "payment cards", "tables", "tab bars", "kpi", "drawers"]
+export const TRIES = ["sidebars", "line charts", "dark gauges", "payment cards", "tables", "tab bars", "kpi", "drawers"]
 
 type Props = {
   query: string
@@ -43,7 +43,7 @@ function distance(a: string, b: string) {
 }
 
 /** Close spellings of the search among the names Kaaru knows, best first. */
-function nearby(query: string, vocabulary: string[]) {
+export function nearby(query: string, vocabulary: string[]) {
   const q = query.toLowerCase().trim()
   if (q.length < 2) return []
   const scored = vocabulary

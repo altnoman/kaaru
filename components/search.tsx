@@ -5,9 +5,12 @@ import { useRouter } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Search01Icon } from "@hugeicons/core-free-icons"
+import { ArrowUpRight01Icon, Search01Icon } from "@hugeicons/core-free-icons"
 
 import { loadEntries, OPEN_SEARCH, rank, type Entry } from "@/lib/search-index"
+import { track } from "@/lib/account"
+import { GlassArt } from "./glass-art"
+import { nearby, requestHref, TRIES } from "./no-results"
 
 // Below this the top bar has no room for the pill, so search becomes an icon button.
 const NARROW = "@media (max-width: 1039px)"
@@ -156,7 +159,9 @@ export function Search() {
               : !entries
                 ? "Loading…"
                 : query.trim()
-                  ? loose
+                  ? !results.length
+                    ? "No results"
+                    : loose
                     ? "No exact match · closest results"
                     : `${results.length === LIMIT ? `Top ${LIMIT}` : results.length} ${results.length === 1 ? "result" : "results"}`
                   : "Looks and categories · type to search every component"}
@@ -184,13 +189,89 @@ export function Search() {
             ))}
           </ul>
           {entries && query.trim() && !results.length ? (
-            <p {...stylex.props(styles.empty)}>
-              No components match “{query.trim()}”. Try a category like “gauge”, a look like “graphite”, or a theme like “dark”.
-            </p>
+            <Empty
+              query={query.trim()}
+              entries={entries}
+              onQuery={(q) => {
+                setQuery(q)
+                inputRef.current?.focus()
+              }}
+            />
           ) : null}
         </div>
       </dialog>
     </>
+  )
+}
+
+/**
+ * A search with no matches, inside the modal: the empty shelf says "not here" first, then names
+ * close to what was typed, searches that do find something, and a way to
+ * ask for the part. Picking a name types it in, so the arrow keys and Enter work on at once.
+ */
+function Empty({ query, entries, onQuery }: { query: string; entries: Entry[]; onQuery: (q: string) => void }) {
+  const { close, tries } = useMemo(() => {
+    const count = (q: string) => rank(entries, q).results.length
+    const vocabulary = entries.filter((e) => e.kind !== "variant").map((e) => e.title)
+    const close = nearby(query, vocabulary)
+      .map((t) => ({ t, n: count(t) }))
+      .filter((x) => x.n > 0)
+      .slice(0, 3)
+    const tries = TRIES.map((t) => ({ t, n: count(t) }))
+      .filter((x) => x.n > 0 && !close.some((c) => c.t.toLowerCase() === x.t))
+      .slice(0, close.length ? 3 : 6)
+    return { close, tries }
+  }, [query, entries])
+  const shown = query.length > 32 ? `${query.slice(0, 32)}…` : query
+
+  return (
+    <div {...stylex.props(styles.empty)}>
+      <GlassArt name="shelf" size={72} {...stylex.props(styles.shelf)} />
+      <p {...stylex.props(styles.emptyTitle)}>Nothing called “{shown}” yet</p>
+      <p {...stylex.props(styles.emptyText)}>
+        {close.length ? "Maybe a spelling away from something here." : "Kaaru names parts by what they are, like sidebars or gauges, and looks by name."}
+      </p>
+
+      {close.length ? (
+        <div {...stylex.props(styles.group)}>
+          <p {...stylex.props(styles.groupLabel)}>Did you mean</p>
+          <div {...stylex.props(styles.chips)}>
+            {close.map(({ t }) => (
+              <button key={t} type="button" onClick={() => onQuery(t)} {...stylex.props(styles.chip, styles.chipStrong)}>
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {tries.length ? (
+        <div {...stylex.props(styles.group)}>
+          <p {...stylex.props(styles.groupLabel)}>{close.length ? "Or try" : "Try one of these"}</p>
+          <div {...stylex.props(styles.chips)}>
+            {tries.map(({ t }) => (
+              <button key={t} type="button" onClick={() => onQuery(t)} {...stylex.props(styles.chip)}>
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      <p {...stylex.props(styles.ask)}>
+        Need it in Kaaru?{" "}
+        <a
+          href={requestHref(query, `Searched Kaaru for “${query}” and found nothing.`)}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => track("requested", { what: query.slice(0, 100) })}
+          {...stylex.props(styles.askLink)}
+        >
+          Request it
+          <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={1.8} />
+        </a>
+      </p>
+    </div>
   )
 }
 
@@ -300,5 +381,53 @@ const styles = stylex.create({
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   },
-  empty: { margin: 0, paddingInline: 18, paddingBottom: 18, fontSize: 13, color: "var(--k-muted)", textWrap: "pretty" },
+  empty: { display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, paddingInline: 18, paddingTop: 4, paddingBottom: 20, overflowY: "auto", minHeight: 0 },
+  // The books start partway into the drawing's canvas: pulled left, they line up with the title.
+  shelf: { marginLeft: -34, marginBottom: 6, flexShrink: 0 },
+  emptyTitle: { margin: 0, fontSize: 17, lineHeight: "24px", fontWeight: 500, letterSpacing: "-0.01em", overflowWrap: "anywhere" },
+  emptyText: { margin: 0, fontSize: 13, lineHeight: "19px", color: "var(--k-muted)", textWrap: "pretty" },
+  group: { display: "flex", flexDirection: "column", gap: 8, marginTop: 12, alignSelf: "stretch" },
+  groupLabel: { margin: 0, fontSize: 12, lineHeight: "16px", color: "var(--k-faint)" },
+  chips: { display: "flex", flexWrap: "wrap", gap: 8 },
+  chip: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 8,
+    height: 32,
+    paddingInline: 12,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: { default: "var(--k-line)", ":hover": "var(--k-line-strong)" },
+    borderRadius: 999,
+    backgroundColor: "transparent",
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 13,
+    cursor: "pointer",
+    transitionProperty: "border-color",
+    transitionDuration: "120ms",
+    ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
+  },
+  chipStrong: { fontWeight: 500 },
+  ask: {
+    margin: 0,
+    marginTop: 16,
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: "var(--k-line)",
+    alignSelf: "stretch",
+    fontSize: 13,
+    color: "var(--k-muted)",
+  },
+  askLink: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 4,
+    color: "var(--k-text)",
+    fontWeight: 500,
+    textDecoration: { default: "none", ":hover": "underline" },
+    textUnderlineOffset: 3,
+    ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2, borderRadius: 4 },
+  },
 })
