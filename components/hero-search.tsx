@@ -836,9 +836,10 @@ const styles = stylex.create({
   chipLabelDock: { display: { default: "inline-block", [COMPACT]: "none" } },
   chipDot: { width: 12, height: 12, borderRadius: 999 },
   chipDotSmall: { width: 8, height: 8, marginLeft: -2 },
-  // The image chip: the same tinted frame, holding only the picture.
-  chipImage: { position: "relative", padding: 3, gap: 0, borderRadius: 10 },
-  chipImageDock: { padding: 2, borderRadius: 8 },
+  // The image chip: the same tinted frame, holding only the picture. Longhands, so the chip's
+  // own left and right padding don't win over an even frame.
+  chipImage: { position: "relative", paddingBlock: 3, paddingLeft: 3, paddingRight: 3, gap: 0, borderRadius: 10 },
+  chipImageDock: { paddingBlock: 2, paddingLeft: 2, paddingRight: 2, borderRadius: 8 },
   imageThumb: { display: "block", height: "100%", aspectRatio: "4 / 3", borderRadius: { default: 7 }, objectFit: "cover" },
   imageXDock: { inset: 2, borderRadius: 6 },
   imageDots: { display: "inline-flex", alignItems: "center", gap: 4, height: "100%", paddingInline: 6 },
