@@ -49,7 +49,8 @@ export function CopyButton({ text, label, done = "Copied", variant = "quiet", to
 }
 
 const styles = stylex.create({
-  iconOnPhone: { width: { default: "auto", [PHONE]: 36 }, paddingInline: { default: 14, [PHONE]: 0 }, justifyContent: "center" },
+  // 32px on phones, the size of the other icon buttons in a toolbar row.
+  iconOnPhone: { width: { default: "auto", [PHONE]: 32 }, height: { default: 36, [PHONE]: 32 }, paddingInline: { default: 14, [PHONE]: 0 }, justifyContent: "center" },
   phoneHidden: { display: { default: "inline", [PHONE]: "none" } },
   button: {
     display: "inline-flex",

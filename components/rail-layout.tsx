@@ -170,7 +170,7 @@ const styles = stylex.create({
     maskImage: "linear-gradient(to bottom, #000 calc(100% - 32px), transparent 100%)",
     pointerEvents: "none",
   },
-  toolbarEnd: { display: "flex", alignItems: "center", gap: 16, flexShrink: 0, marginLeft: "auto", paddingLeft: 8 },
+  toolbarEnd: { display: "flex", alignItems: "center", gap: 16, flexShrink: 0, marginLeft: "auto", paddingLeft: { default: 8, [PHONE]: 0 } },
   toolbarNarrowOnly: { display: { default: "block", [WIDE]: "none" } },
   browse: {
     display: { default: "none", [NARROW]: "inline-flex" },

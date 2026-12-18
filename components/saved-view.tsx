@@ -137,16 +137,19 @@ function FolderActions({ view, setView }: { view: string; setView: (v: string) =
   const [mode, setMode] = useState<Mode>("list")
   const [at, setAt] = useState({ top: 0, left: 0 })
   const button = useRef<HTMLButtonElement>(null)
+  const newButton = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
 
   const close = () => {
     setOpen(false)
     setMode("list")
   }
-  const toggle = () => {
-    if (open) return close()
-    const r = button.current?.getBoundingClientRect()
+  // Both buttons open the same panel under themselves: New folder straight at the name field.
+  const toggle = (start: Mode, from: HTMLButtonElement | null) => {
+    if (open && mode === start) return close()
+    const r = from?.getBoundingClientRect()
     if (r) setAt({ top: r.bottom + 8, left: Math.max(12, Math.min(r.left, window.innerWidth - 292)) })
+    setMode(start)
     setOpen(true)
   }
 
@@ -154,7 +157,7 @@ function FolderActions({ view, setView }: { view: string; setView: (v: string) =
     if (!open) return
     const onDown = (e: PointerEvent) => {
       const t = e.target as Node
-      if (!panel.current?.contains(t) && !button.current?.contains(t)) close()
+      if (!panel.current?.contains(t) && !button.current?.contains(t) && !newButton.current?.contains(t)) close()
     }
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close()
     // The panel is pinned to where the button was; scrolling the page would leave it behind.
@@ -179,14 +182,26 @@ function FolderActions({ view, setView }: { view: string; setView: (v: string) =
   return (
     <>
       <button
+        ref={newButton}
+        type="button"
+        onClick={() => toggle("new", newButton.current)}
+        aria-expanded={open && mode === "new"}
+        aria-label="New folder"
+        data-tip="New folder"
+        {...stylex.props(styles.newButton, open && mode === "new" && styles.moreButtonOn)}
+      >
+        <HugeiconsIcon icon={FolderAddIcon} size={16} strokeWidth={1.7} />
+        <span {...stylex.props(styles.newLabel)}>New folder</span>
+      </button>
+      <button
         ref={button}
         type="button"
-        onClick={toggle}
+        onClick={() => toggle("list", button.current)}
         aria-haspopup="menu"
-        aria-expanded={open}
+        aria-expanded={open && mode !== "new"}
         aria-label="Folder actions"
         data-tip="Folder actions"
-        {...stylex.props(styles.moreButton, open && styles.moreButtonOn)}
+        {...stylex.props(styles.moreButton, open && mode !== "new" && styles.moreButtonOn)}
       >
         <HugeiconsIcon icon={MoreHorizontalIcon} size={18} strokeWidth={1.8} />
       </button>
@@ -231,7 +246,6 @@ function FolderActions({ view, setView }: { view: string; setView: (v: string) =
             </div>
           ) : (
             <>
-              {item(Add01Icon, "New folder", () => setMode("new"))}
               {folder ? (
                 <>
                   {item(PencilEdit01Icon, `Rename ${folder.name}`, () => setMode("rename"))}
@@ -385,6 +399,27 @@ const styles = stylex.create({
     color: "var(--k-text)",
     cursor: "pointer",
   },
+  newButton: {
+    flexShrink: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    height: 32,
+    minWidth: 32,
+    paddingInline: { default: 12, [PHONE]: 0 },
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" },
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 13,
+    fontWeight: 500,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+  },
+  // Phones keep the icon; the tooltip and the field's own heading name it.
+  newLabel: { display: { default: "inline", [PHONE]: "none" } },
   moreButtonOn: { backgroundColor: { default: "var(--k-tint)", ":hover": "var(--k-tint)" } },
   actions: {
     position: "fixed",
