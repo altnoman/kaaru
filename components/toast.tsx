@@ -16,13 +16,17 @@ const MAX = 3
 
 type Tone = "done" | "error"
 type Action = { label: string; run: () => void }
-type Item = { id: number; message: string; tone: Tone; leaving: boolean; action?: Action }
+type Item = { id: number; message: string; tone: Tone; leaving: boolean; action?: Action; topic?: string }
 
-const listeners = new Set<(message: string, tone: Tone, action?: Action) => void>()
+const listeners = new Set<(message: string, tone: Tone, action?: Action, topic?: string) => void>()
 
-/** Shows a short note at the bottom of the screen: a confirmation such as "Copied", or an error. */
-export function toast(message: string, tone: Tone = "done", action?: Action) {
-  listeners.forEach((l) => l(message, tone, action))
+/**
+ * Shows a short note at the bottom of the screen: a confirmation such as "Copied", or an error.
+ * Toasts never stack up about one thing: a newer one with the same `topic` (say, one saved part)
+ * or the same words takes the older one's place, so saving and removing in a row shows one note.
+ */
+export function toast(message: string, tone: Tone = "done", action?: Action, topic?: string) {
+  listeners.forEach((l) => l(message, tone, action, topic))
 }
 
 const rise = stylex.keyframes({
@@ -53,11 +57,17 @@ export function Toaster() {
       }, ms)
       timers.add(t)
     }
-    const add = (message: string, tone: Tone, action?: Action) => {
+    const add = (message: string, tone: Tone, action?: Action, topic?: string) => {
       const id = next.current++
       // One with a button stays longer, long enough to reach it.
       const stay = action ? SHOW_MS * 2 : SHOW_MS
-      setItems((list) => [...list.slice(-(MAX - 1)), { id, message, tone, leaving: false, action }])
+      setItems((list) => {
+        const fresh = { id, message, tone, leaving: false, action, topic }
+        // Same topic or same words: the new note takes the old one's spot instead of piling on.
+        const at = list.findIndex((x) => (topic && x.topic === topic) || x.message === message)
+        if (at >= 0) return list.map((x, i) => (i === at ? fresh : x)).filter((x, i) => i === at || !((topic && x.topic === topic) || x.message === message))
+        return [...list.slice(-(MAX - 1)), fresh]
+      })
       // Re-show the popover so it lands above anything opened since, like a sheet.
       const el = ref.current
       if (el && "showPopover" in el) {

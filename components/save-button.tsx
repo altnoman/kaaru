@@ -23,8 +23,8 @@ export function SaveButton({ id, name, variant = "tile" }: Props) {
         e.preventDefault()
         e.stopPropagation()
         toggle(id)
-        if (saved) toast(`Removed ${name} from your collection`)
-        else toast(`Saved ${name}`, "done", { label: "Add to folder", run: () => openCollection(id) })
+        if (saved) toast(`Removed ${name} from your collection`, "done", undefined, `part:${id}`)
+        else toast(`Saved ${name}`, "done", { label: "Add to folder", run: () => openCollection(id) }, `part:${id}`)
       }}
       {...stylex.props(variant === "tile" ? styles.tile : styles.pill, variant === "tile" && saved && styles.tileSaved)}
     >
