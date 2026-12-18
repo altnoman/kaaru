@@ -23,6 +23,7 @@ export function FilterSelect({
   onChange,
   options,
   groups,
+  search,
 }: {
   label: string
   allLabel: string
@@ -31,6 +32,8 @@ export function FilterSelect({
   onChange: (v: string) => void
   options?: Option[]
   groups?: OptionGroup[]
+  /** Placeholder of a search field at the top of the list. */
+  search?: string
 }) {
   const on = value !== ALL
   const toList = (o: Option): ListOption => ({ ...o, disabled: !o.count && o.value !== value })
@@ -39,7 +42,7 @@ export function FilterSelect({
     ...(groups ?? []).map((g) => ({ label: g.label, options: g.options.map(toList) })),
   ]
   return (
-    <Listbox label={label} value={value} onChange={onChange} groups={list} triggerStyle={[styles.pill, styles.selectPill, on && styles.pillOn]}>
+    <Listbox label={label} value={value} onChange={onChange} groups={list} search={search} triggerStyle={[styles.pill, styles.selectPill, on && styles.pillOn]}>
       {({ open, selected }) => (
         <>
           <span aria-hidden {...stylex.props(styles.selectLabel, on && styles.selectLabelOn)}>

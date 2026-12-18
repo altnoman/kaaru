@@ -31,6 +31,8 @@ type Props = {
   /** What the trigger shows; `selected` is the chosen option. */
   children: (state: { open: boolean; selected?: ListOption }) => ReactNode
   triggerStyle?: StyleXStyles
+  /** A search field at the top of the open list, with this placeholder; for long lists. */
+  search?: string
 }
 
 /**
@@ -39,10 +41,12 @@ type Props = {
  * typing jumps to a match, Enter, Space or Tab chooses, Esc closes without a change. The list
  * opens in the top layer, so the pill row's sideways scroll or a sticky bar never clips it.
  */
-export function Listbox({ label, value, onChange, groups, children, triggerStyle }: Props) {
+export function Listbox({ label, value, onChange, groups: allGroups, children, triggerStyle, search }: Props) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
   const [place, setPlace] = useState<Place | null>(null)
+  const [query, setQuery] = useState("")
+  const field = useRef<HTMLInputElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -51,6 +55,11 @@ export function Listbox({ label, value, onChange, groups, children, triggerStyle
   const listId = `${id}-list`
   const optionId = (i: number) => `${id}-o${i}`
 
+  // With a search, only the options whose name holds what was typed; groups left empty drop out.
+  const q = query.trim().toLowerCase()
+  const groups = q
+    ? allGroups.map((g) => ({ ...g, options: g.options.filter((o) => o.label.toLowerCase().includes(q)) })).filter((g) => g.options.length)
+    : allGroups
   const flat = groups.flatMap((g) => g.options)
   const selectedIndex = flat.findIndex((o) => o.value === value)
   const selected = flat[selectedIndex]
@@ -66,8 +75,11 @@ export function Listbox({ label, value, onChange, groups, children, triggerStyle
     setOpen(true)
   }
   const close = () => {
+    // Closing from the search field hands the focus back to the pill it opened from.
+    if (field.current && document.activeElement === field.current) trigger.current?.focus({ preventScroll: true })
     setOpen(false)
     setPlace(null)
+    setQuery("")
   }
   const choose = (i: number) => {
     if (usable(i) && flat[i].value !== value) onChange(flat[i].value)
@@ -120,7 +132,10 @@ export function Listbox({ label, value, onChange, groups, children, triggerStyle
         show(k === "Home" ? first() : last())
       } else if (printable) {
         e.preventDefault()
-        show(find(k))
+        if (search) {
+          setQuery(k)
+          show(-1)
+        } else show(find(k))
       }
       return
     }
@@ -171,6 +186,36 @@ export function Listbox({ label, value, onChange, groups, children, triggerStyle
         }
     }
   }
+
+  // Keys in the search field: arrows, Enter, Tab and Esc work the list; letters type.
+  const onFieldKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    const k = e.key
+    if (k === "ArrowDown" || k === "ArrowUp" || k === "PageDown" || k === "PageUp") {
+      e.preventDefault()
+      const by = k === "ArrowDown" ? 1 : k === "ArrowUp" ? -1 : k === "PageDown" ? PAGE : -PAGE
+      setActive((a) => step(a, by))
+    } else if (k === "Enter") {
+      e.preventDefault()
+      choose(active)
+    } else if (k === "Escape") {
+      e.preventDefault()
+      if (query) setQuery("")
+      else close()
+    } else if (k === "Tab") {
+      choose(active)
+    }
+  }
+
+  // Each new search starts at its first match.
+  useEffect(() => {
+    if (open && search) setActive(first())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query])
+
+  // The field takes the focus once the list is placed, so typing searches straight away.
+  useEffect(() => {
+    if (open && search && place) field.current?.focus({ preventScroll: true })
+  }, [open, search, place !== null])
 
   // Place the panel under the trigger, or above it when there's more room there, kept on screen.
   // It goes into the top layer first (where the browser supports it, above sticky bars and
@@ -281,7 +326,11 @@ export function Listbox({ label, value, onChange, groups, children, triggerStyle
         }}
         onKeyDown={onKeyDown}
         onBlur={(e) => {
-          if (!panel.current?.contains(e.relatedTarget as Node | null)) close()
+          if (!panel.current?.contains(e.relatedTarget as Node | null)) {
+            setOpen(false)
+            setPlace(null)
+            setQuery("")
+          }
         }}
         {...stylex.props(styles.trigger, triggerStyle)}
       >
@@ -300,14 +349,39 @@ export function Listbox({ label, value, onChange, groups, children, triggerStyle
                 place ? ("top" in place ? styles.below(place.top, place.left, place.minWidth) : styles.above(place.bottom, place.left, place.minWidth)) : styles.measuring,
               )}
             >
+              {search ? (
+                <input
+                  ref={field}
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={onFieldKey}
+                  onBlur={(e) => {
+                    const n = e.relatedTarget as Node | null
+                    if (!panel.current?.contains(n) && n !== trigger.current) {
+                      setOpen(false)
+                      setPlace(null)
+                      setQuery("")
+                    }
+                  }}
+                  placeholder={search}
+                  aria-label={search}
+                  aria-controls={listId}
+                  aria-activedescendant={active >= 0 ? optionId(active) : undefined}
+                  autoComplete="off"
+                  spellCheck={false}
+                  {...stylex.props(styles.search)}
+                />
+              ) : null}
               <div
                 ref={list}
                 id={listId}
                 role="listbox"
                 aria-label={label}
                 tabIndex={-1}
-                {...stylex.props(styles.list, place && styles.listHeight(place.maxHeight - 14))}
+                {...stylex.props(styles.list, place && styles.listHeight(place.maxHeight - 14 - (search ? 42 : 0)))}
               >
+                {q && flat.length === 0 ? <div {...stylex.props(styles.none)}>Nothing called “{query.trim()}”</div> : null}
                 {groups.map((g, gi) => (
                   <div key={g.label ?? gi} role={g.label ? "group" : "presentation"} aria-labelledby={g.label ? `${id}-g${gi}` : undefined}>
                     {g.label ? (
@@ -398,6 +472,25 @@ const styles = stylex.create({
     outline: "none",
   },
   listHeight: (maxHeight: number) => ({ maxHeight }),
+  search: {
+    display: "block",
+    width: "100%",
+    boxSizing: "border-box",
+    height: 36,
+    marginBottom: 6,
+    paddingInline: 10,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: { default: "var(--k-line)", ":focus": "var(--k-line-strong)" },
+    borderRadius: 10,
+    backgroundColor: "var(--k-fill)",
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 14,
+    outline: "none",
+    "::placeholder": { color: "var(--k-faint)" },
+  },
+  none: { paddingBlock: 10, paddingInline: 10, fontSize: 13, color: "var(--k-muted)" },
   groupLabel: {
     paddingInline: 10,
     paddingTop: 12,

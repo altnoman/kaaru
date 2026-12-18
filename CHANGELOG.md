@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- The Type filter is now Part, and the Look and Part lists open with a search field: type to narrow, arrows and Enter to pick.
 - Saving or removing a component shows a toast that says which one.
 - Image and color search panels open under the whole search row; the image panel shows what it reads, a screenshot and a color, as a small drawing.
 - No results shows a shelf with an empty, dashed slot for what was searched, and the request is now its own inverted card.

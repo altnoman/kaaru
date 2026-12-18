@@ -210,10 +210,10 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
     <>
       {clearAll("start")}
       {facets.includes("look") ? (
-        <FilterSelect label="Look" allLabel="All looks" total={count("look", () => true)} value={state.look} onChange={(v) => update("look", v)} options={looks} />
+        <FilterSelect label="Look" allLabel="All looks" search="Search looks" total={count("look", () => true)} value={state.look} onChange={(v) => update("look", v)} options={looks} />
       ) : null}
       {facets.includes("type") ? (
-        <FilterSelect label="Type" allLabel="All types" total={count("type", () => true)} value={state.type} onChange={(v) => update("type", v)} groups={types} />
+        <FilterSelect label="Part" allLabel="All parts" search="Search parts" total={count("type", () => true)} value={state.type} onChange={(v) => update("type", v)} groups={types} />
       ) : null}
       {facets.includes("theme") && themes.length > 1 ? (
         <FilterPills label="Theme" value={state.theme} onChange={(v) => update("theme", v)} options={themes} />
