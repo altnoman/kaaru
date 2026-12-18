@@ -52,8 +52,14 @@ export function RailLayout({ rail, toolbar, toolbarEnd, children }: Props) {
       setStuck(el.getBoundingClientRect().top + gap < offset - 0.5)
       // The rail ends at the bottom of the screen wherever it starts, so its "more below" hint is
       // on screen before the page is scrolled too, not only once the rail is pinned at 92px.
+      // Near the foot of the page it also stops where the layout ends, so the layout's bottom never
+      // pushes it up under the top bar; it gets shorter instead and keeps its place at 92px.
       const rail = side.current
-      if (rail && rail.offsetParent) rail.style.maxHeight = `${Math.max(160, window.innerHeight - Math.max(92, rail.getBoundingClientRect().top) - 20)}px`
+      if (rail && rail.offsetParent) {
+        const top = Math.max(92, rail.getBoundingClientRect().top)
+        const end = rail.parentElement?.getBoundingClientRect().bottom ?? window.innerHeight
+        rail.style.maxHeight = `${Math.max(160, Math.min(window.innerHeight - 20, end) - top)}px`
+      }
       // Where the pinned row ends, plus 8px of air, so a card that takes keyboard focus scrolls
       // clear of the row (globals.css turns it into scroll-margin under [data-rail-content]).
       document.documentElement.style.setProperty("--k-sticky", `${Math.round(offset + tb.offsetHeight + 8)}px`)
@@ -116,7 +122,9 @@ const styles = stylex.create({
     top: 92,
     maxHeight: "calc(100dvh - 112px)",
   },
-  content: { minWidth: 0, display: "flex", flexDirection: "column", gap: 24 },
+  // At least a screen tall beside the rail, so a short page (a few saved parts, a narrow filter)
+  // still gives the pinned rail room, and the layout's height never follows the rail's.
+  content: { minWidth: 0, minHeight: { default: "calc(100dvh - 112px)", [NARROW]: 0 }, display: "flex", flexDirection: "column", gap: 24 },
   // A zero-height line right above the toolbar: once it leaves the top of the screen, the
   // toolbar is pinned.
   marker: { height: 0, marginBottom: -24 },
