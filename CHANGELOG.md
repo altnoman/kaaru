@@ -36,6 +36,9 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- The search field cycles through examples, Search ‘dark gauges’, with a band of light crossing each one before the next.
+- Search by color takes any color: a saturation square, a hue slider and a hex field, with a live count. The quick colors stay as a row of dots.
+- Search by image: drop, paste or choose an image, and the grid shows components in its main color and its light or dark.
 - Searching a look's name (such as "dialplan") shows that look's card first, above its components.
 - The side list scrolls itself to the page you're on, so the current link is always in view.
 - The side list's "more below" hint shows before the page is scrolled, too.

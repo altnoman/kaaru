@@ -4,9 +4,9 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } f
 import { createPortal } from "react-dom"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Cancel01Icon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { Cancel01Icon, ImageUpload01Icon, ScanImageIcon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
-import { SWATCHES } from "@/lib/colors"
+import { hexToHsv, hsvToHex, isHex, readImage, SWATCHES } from "@/lib/colors"
 import { setDocked, useDockSlot } from "@/lib/hero-dock"
 
 const PHONE = "@media (max-width: 639px)"
@@ -25,9 +25,20 @@ type Shared = {
   onColor: (c: string) => void
   /** How many components each swatch would show, given the other filters. */
   colorCounts: Record<string, number>
+  /** The same count for any #rrggbb, for the free color picker. */
+  countColor: (c: string) => number
+  /** An image was read: search its main color (null: mostly gray) and its light or dark. */
+  onImage: (r: { hex: string | null; theme: "light" | "dark" }) => void
 }
 
 type Props = Shared & { title: string; subtitle: string }
+
+// A band of light crosses the example word from its start to its end.
+const sweep = stylex.keyframes({
+  "0%": { backgroundPosition: "100% 0" },
+  "70%": { backgroundPosition: "0% 0" },
+  "100%": { backgroundPosition: "0% 0" },
+})
 
 const rise = stylex.keyframes({
   from: { opacity: 0, transform: "translateY(16px)" },
@@ -58,11 +69,14 @@ export function HeroSearch({ title, subtitle, ...shared }: Props) {
   const searching = useRef(false)
   searching.current = !!query || (!!color && color !== "all")
 
+  // With motion, each example moves on when its light sweep ends (onExampleDone); with reduced
+  // motion there is no sweep, so a timer moves them on.
   useEffect(() => {
-    if (query || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const t = setInterval(() => setExample((i) => (i + 1) % EXAMPLES.length), 2600)
+    if (query || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const t = setInterval(() => setExample((i) => (i + 1) % EXAMPLES.length), 3000)
     return () => clearInterval(t)
   }, [query])
+  const nextExample = () => setExample((i) => (i + 1) % EXAMPLES.length)
 
   // Docked once the hero field has gone under the bar. While someone types in the docked field it
   // stays put if fewer results make the page too short to keep the hero under the bar; scrolled
@@ -165,7 +179,15 @@ export function HeroSearch({ title, subtitle, ...shared }: Props) {
       {/* While docked, the hero copy fades out, so it doesn't show through the frosted bar as a
           second field: the search reads as having moved up into the bar. */}
       <div ref={row} {...stylex.props(styles.heroRow, docked && slot && styles.heroRowDocked)}>
-        <Controls {...shared} size="hero" placeholder={placeholder} inputRef={heroInput} hidden={docked && !!slot} />
+        <Controls
+          {...shared}
+          size="hero"
+          placeholder={placeholder}
+          inputRef={heroInput}
+          hidden={docked && !!slot}
+          example={EXAMPLES[example]}
+          onExampleDone={nextExample}
+        />
       </div>
 
       {docked && slot
@@ -201,40 +223,61 @@ type ControlsProps = Shared & {
   /** The hero copy, while the docked one stands in for it: out of the tab order. */
   hidden?: boolean
   onFocusChange?: (focused: boolean) => void
+  /** Hero only: the example word in "Search ‘example’", lit from start to end, then the next. */
+  example?: string
+  onExampleDone?: () => void
 }
 
-/** The field, the color button and its swatches, at hero size or at top-bar size. */
-function Controls({ size, placeholder, inputRef, hidden, onFocusChange, query, onQuery, color, onColor, colorCounts }: ControlsProps) {
-  const [open, setOpen] = useState(false)
+/** The field, the image and color buttons and their panels, at hero size or at top-bar size. */
+function Controls({
+  size,
+  placeholder,
+  inputRef,
+  hidden,
+  onFocusChange,
+  query,
+  onQuery,
+  color,
+  onColor,
+  colorCounts,
+  countColor,
+  onImage,
+  example,
+  onExampleDone,
+}: ControlsProps) {
+  const [panel, setPanel] = useState<null | "color" | "image">(null)
   const [focused, setFocused] = useState(false)
   const [mac, setMac] = useState(true)
   const wrap = useRef<HTMLDivElement>(null)
   const popId = useId()
   const inputId = useId()
-  const chosen = SWATCHES.find((s) => s.id === color)
+  const swatch = SWATCHES.find((s) => s.id === color)
+  const chosen = swatch ? { label: swatch.label, hex: swatch.hex } : isHex(color) ? { label: color.toUpperCase(), hex: color } : null
   const dock = size === "dock"
 
   useEffect(() => {
-    if (!open) return
+    if (!panel) return
     const onDown = (e: PointerEvent) => {
-      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false)
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setPanel(null)
     }
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanel(null)
     document.addEventListener("pointerdown", onDown)
     document.addEventListener("keydown", onKey)
     return () => {
       document.removeEventListener("pointerdown", onDown)
       document.removeEventListener("keydown", onKey)
     }
-  }, [open])
+  }, [panel])
 
   useEffect(() => {
-    if (hidden) setOpen(false)
+    if (hidden) setPanel(null)
   }, [hidden])
 
   useEffect(() => {
     setMac(/Mac|iPhone|iPad/.test(navigator.platform))
   }, [])
+
+  const toggle = (p: "color" | "image") => setPanel((o) => (o === p ? null : p))
 
   return (
     <div
@@ -265,21 +308,32 @@ function Controls({ size, placeholder, inputRef, hidden, onFocusChange, query, o
             </button>
           </span>
         ) : null}
-        <input
-          id={inputId}
-          ref={inputRef}
-          aria-label="Search components"
-          type="text"
-          inputMode="search"
-          enterKeyHint="search"
-          value={query}
-          onChange={(e) => onQuery(e.target.value)}
-          placeholder={placeholder}
-          aria-keyshortcuts="Meta+K Control+K /"
-          autoComplete="off"
-          spellCheck={false}
-          {...stylex.props(styles.input, dock && styles.inputDock)}
-        />
+        <span {...stylex.props(styles.inputWrap)}>
+          <input
+            id={inputId}
+            ref={inputRef}
+            aria-label="Search components"
+            type="text"
+            inputMode="search"
+            enterKeyHint="search"
+            value={query}
+            onChange={(e) => onQuery(e.target.value)}
+            placeholder={example ? "" : placeholder}
+            aria-keyshortcuts="Meta+K Control+K /"
+            autoComplete="off"
+            spellCheck={false}
+            {...stylex.props(styles.input, dock && styles.inputDock)}
+          />
+          {example && !query ? (
+            <span aria-hidden {...stylex.props(styles.hint)}>
+              Search ‘
+              <span key={example} onAnimationEnd={onExampleDone} {...stylex.props(styles.shine)}>
+                {example}
+              </span>
+              ’
+            </span>
+          ) : null}
+        </span>
         {query ? (
           <button type="button" onClick={() => onQuery("")} aria-label="Clear search" {...stylex.props(styles.clear, dock && styles.clearDock)}>
             <HugeiconsIcon icon={Cancel01Icon} size={dock ? 15 : 16} strokeWidth={1.7} />
@@ -294,46 +348,244 @@ function Controls({ size, placeholder, inputRef, hidden, onFocusChange, query, o
 
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
+        onClick={() => toggle("image")}
+        aria-expanded={panel === "image"}
+        aria-controls={popId}
+        aria-label="Search by image"
+        {...stylex.props(styles.colorButton, dock && styles.colorButtonDock, dock && styles.imageButtonDock, panel === "image" && styles.buttonOn)}
+      >
+        <HugeiconsIcon icon={ScanImageIcon} size={dock ? 18 : 22} strokeWidth={1.6} />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => toggle("color")}
+        aria-expanded={panel === "color"}
         aria-controls={popId}
         aria-label="Search by color"
-        {...stylex.props(styles.colorButton, dock && styles.colorButtonDock)}
+        {...stylex.props(styles.colorButton, dock && styles.colorButtonDock, panel === "color" && styles.buttonOn)}
       >
         <span {...stylex.props(styles.wheel, dock && styles.wheelDock)} />
       </button>
 
-      {open ? (
+      {panel === "color" ? (
         <div id={popId} role="group" aria-label="Search by color" {...stylex.props(styles.popover, dock && styles.popoverDock)}>
-          <p {...stylex.props(styles.popTitle)}>Search by color</p>
-          <div {...stylex.props(styles.swatches)}>
-            {SWATCHES.map((s) => {
-              const n = colorCounts[s.id] ?? 0
-              const on = s.id === color
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  disabled={!n && !on}
-                  aria-pressed={on}
-                  aria-label={`${s.label}, ${n} ${n === 1 ? "component" : "components"}`}
-                  onClick={() => {
-                    onColor(on ? "all" : s.id)
-                    setOpen(false)
-                  }}
-                  {...stylex.props(styles.swatch)}
-                >
-                  <span {...stylex.props(styles.disc, s.id === "neutral" && styles.discNeutral)} style={{ backgroundColor: s.hex }}>
-                    {on ? <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2} color="#fff" /> : null}
-                  </span>
-                  <span {...stylex.props(styles.swatchLabel)}>{s.label}</span>
-                  <span {...stylex.props(styles.swatchCount)}>{n}</span>
-                </button>
-              )
-            })}
-          </div>
+          <ColorPanel
+            color={color}
+            colorCounts={colorCounts}
+            countColor={countColor}
+            onPick={(c) => {
+              onColor(c)
+              setPanel(null)
+            }}
+          />
         </div>
       ) : null}
+
+      {panel === "image" ? (
+        <div id={popId} role="group" aria-label="Search by image" {...stylex.props(styles.popover, styles.popoverWide, dock && styles.popoverDock)}>
+          <ImagePanel
+            onImage={(r) => {
+              onImage(r)
+              setPanel(null)
+            }}
+          />
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+/** Quick colors as a row of dots, then a free picker: saturation and brightness, hue, hex. */
+function ColorPanel({
+  color,
+  colorCounts,
+  countColor,
+  onPick,
+}: {
+  color: string
+  colorCounts: Record<string, number>
+  countColor: (c: string) => number
+  onPick: (c: string) => void
+}) {
+  const start = hexToHsv(isHex(color) ? color : SWATCHES.find((s) => s.id === color)?.hex ?? "#e5484d")
+  const [hsv, setHsv] = useState(start)
+  const [typed, setTyped] = useState<string | null>(null)
+  const area = useRef<HTMLDivElement>(null)
+  const hex = hsvToHex(hsv.h, hsv.s, hsv.v)
+  const n = countColor(hex)
+
+  const fromPointer = (e: React.PointerEvent) => {
+    const r = area.current?.getBoundingClientRect()
+    if (!r) return
+    const s = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
+    const v = 1 - Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))
+    setHsv((p) => ({ ...p, s, v }))
+    setTyped(null)
+  }
+
+  const onAreaKey = (e: React.KeyboardEvent) => {
+    const step = e.shiftKey ? 0.1 : 0.02
+    const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key]
+    if (!d) return
+    e.preventDefault()
+    setHsv((p) => ({ ...p, s: Math.min(1, Math.max(0, p.s + d[0])), v: Math.min(1, Math.max(0, p.v + d[1])) }))
+    setTyped(null)
+  }
+
+  return (
+    <>
+      <p {...stylex.props(styles.popTitle)}>Search by color</p>
+      <div {...stylex.props(styles.dots)}>
+        {SWATCHES.map((s) => {
+          const count = colorCounts[s.id] ?? 0
+          const on = s.id === color
+          return (
+            <button
+              key={s.id}
+              type="button"
+              disabled={!count && !on}
+              aria-pressed={on}
+              title={`${s.label} · ${count}`}
+              aria-label={`${s.label}, ${count} ${count === 1 ? "component" : "components"}`}
+              onClick={() => onPick(on ? "all" : s.id)}
+              {...stylex.props(styles.dot)}
+            >
+              <span {...stylex.props(styles.dotFill, s.id === "neutral" && styles.discNeutral)} style={{ backgroundColor: s.hex }}>
+                {on ? <HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={2} color="#fff" /> : null}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div
+        ref={area}
+        role="slider"
+        tabIndex={0}
+        aria-label="Saturation and brightness"
+        aria-valuetext={hex}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId)
+          fromPointer(e)
+        }}
+        onPointerMove={(e) => e.buttons && fromPointer(e)}
+        onKeyDown={onAreaKey}
+        {...stylex.props(styles.area)}
+        style={{ backgroundColor: `hsl(${hsv.h} 100% 50%)` }}
+      >
+        <span {...stylex.props(styles.areaWhite)} />
+        <span {...stylex.props(styles.areaBlack)} />
+        <span {...stylex.props(styles.knob)} style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, backgroundColor: hex }} />
+      </div>
+
+      <input
+        type="range"
+        min={0}
+        max={359}
+        value={Math.round(hsv.h)}
+        aria-label="Hue"
+        onChange={(e) => {
+          setHsv((p) => ({ ...p, h: Number(e.target.value) }))
+          setTyped(null)
+        }}
+        {...stylex.props(styles.hue)}
+      />
+
+      <div {...stylex.props(styles.pickRow)}>
+        <label {...stylex.props(styles.hexField)}>
+          <span {...stylex.props(styles.hexDot)} style={{ backgroundColor: hex }} />
+          <input
+            aria-label="Hex color"
+            value={typed ?? hex.toUpperCase()}
+            maxLength={7}
+            spellCheck={false}
+            onChange={(e) => {
+              const v = e.target.value.trim()
+              setTyped(v)
+              const full = v.startsWith("#") ? v : `#${v}`
+              if (isHex(full)) setHsv(hexToHsv(full.toLowerCase()))
+            }}
+            onKeyDown={(e) => e.key === "Enter" && n > 0 && onPick(hex)}
+            {...stylex.props(styles.hexInput)}
+          />
+        </label>
+        <span {...stylex.props(styles.pickCount)}>
+          {n} {n === 1 ? "component" : "components"}
+        </span>
+        <button type="button" disabled={n === 0} onClick={() => onPick(hex)} {...stylex.props(styles.add)}>
+          Search
+        </button>
+      </div>
+    </>
+  )
+}
+
+/** Drop, paste or choose an image; its main color and light or dark become the filters. */
+function ImagePanel({ onImage }: { onImage: (r: { hex: string | null; theme: "light" | "dark" }) => void }) {
+  const [over, setOver] = useState(false)
+  const [error, setError] = useState("")
+  const file = useRef<HTMLInputElement>(null)
+
+  const read = (f: File | null | undefined) => {
+    if (!f || !f.type.startsWith("image/")) {
+      setError("That isn't an image. Try a PNG, JPG, WebP or GIF.")
+      return
+    }
+    const url = URL.createObjectURL(f)
+    const img = new Image()
+    img.onload = () => {
+      onImage(readImage(img))
+      URL.revokeObjectURL(url)
+    }
+    img.onerror = () => {
+      setError("That image couldn't be opened.")
+      URL.revokeObjectURL(url)
+    }
+    img.src = url
+  }
+
+  // Pasting an image anywhere works while the panel is open.
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const item = [...(e.clipboardData?.items ?? [])].find((i) => i.type.startsWith("image/"))
+      if (!item) return
+      e.preventDefault()
+      read(item.getAsFile())
+    }
+    document.addEventListener("paste", onPaste)
+    return () => document.removeEventListener("paste", onPaste)
+  })
+
+  return (
+    <div
+      onDragOver={(e) => {
+        e.preventDefault()
+        setOver(true)
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => {
+        e.preventDefault()
+        setOver(false)
+        read(e.dataTransfer.files[0])
+      }}
+      {...stylex.props(styles.drop, over && styles.dropOver)}
+    >
+      <HugeiconsIcon icon={ImageUpload01Icon} size={28} strokeWidth={1.4} {...stylex.props(styles.dropIcon)} />
+      <p {...stylex.props(styles.dropTitle)}>Find components that look like an image</p>
+      <p {...stylex.props(styles.dropText)}>
+        Drag and drop or paste an image here, or{" "}
+        <button type="button" onClick={() => file.current?.click()} {...stylex.props(styles.dropLink)}>
+          choose a file
+        </button>
+      </p>
+      <p {...stylex.props(styles.dropNote)}>Matches its main color and whether it is light or dark.</p>
+      {error ? (
+        <p role="alert" {...stylex.props(styles.dropError)}>
+          {error}
+        </p>
+      ) : null}
+      <input ref={file} type="file" accept="image/*" hidden onChange={(e) => read(e.target.files?.[0])} />
     </div>
   )
 }
@@ -554,4 +806,167 @@ const styles = stylex.create({
   discNeutral: { backgroundImage: "linear-gradient(135deg, #f1f1f0 0%, #f1f1f0 50%, #2a2a2a 50%, #2a2a2a 100%)" },
   swatchLabel: { fontSize: 12, lineHeight: "16px" },
   swatchCount: { fontSize: 11, lineHeight: "14px", color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
+  inputWrap: { position: "relative", flex: 1, minWidth: 0, height: "100%", display: "flex" },
+  hint: {
+    position: "absolute",
+    inset: 0,
+    display: "flex",
+    alignItems: "center",
+    pointerEvents: "none",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    color: "var(--k-faint)",
+    fontSize: { default: 17, [PHONE]: 16 },
+  },
+  shine: {
+    color: "transparent",
+    backgroundImage: "linear-gradient(90deg, var(--k-faint) 0%, var(--k-faint) 38%, var(--k-text) 50%, var(--k-faint) 62%, var(--k-faint) 100%)",
+    backgroundSize: "300% 100%",
+    backgroundPosition: "100% 0",
+    backgroundClip: "text",
+    WebkitBackgroundClip: "text",
+    animationName: { default: sweep, [REDUCED]: "none" },
+    animationDuration: "2.4s",
+    animationTimingFunction: "ease-in-out",
+    animationFillMode: "both",
+  },
+  buttonOn: { backgroundColor: "var(--k-fill-hover)", borderColor: "var(--k-line-strong)" },
+  // In the bar, image search waits for a wider screen; the hero always has it.
+  imageButtonDock: { display: { default: "inline-grid", [COMPACT]: "none" } },
+  popoverWide: { width: "min(680px, calc(100vw - 24px))", padding: 8 },
+  dots: { display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 14 },
+  dot: {
+    display: "inline-grid",
+    placeItems: "center",
+    width: 32,
+    height: 32,
+    padding: 0,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    cursor: { default: "pointer", ":disabled": "default" },
+    opacity: { default: 1, ":disabled": 0.3 },
+  },
+  dotFill: { display: "inline-grid", placeItems: "center", width: 24, height: 24, borderRadius: 999 },
+  area: {
+    position: "relative",
+    height: 180,
+    borderRadius: 14,
+    overflow: "hidden",
+    cursor: "crosshair",
+    touchAction: "none",
+    ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
+  },
+  areaWhite: { position: "absolute", inset: 0, backgroundImage: "linear-gradient(to right, #fff, rgba(255,255,255,0))" },
+  areaBlack: { position: "absolute", inset: 0, backgroundImage: "linear-gradient(to top, #000, rgba(0,0,0,0))" },
+  knob: {
+    position: "absolute",
+    width: 18,
+    height: 18,
+    marginLeft: -9,
+    marginTop: -9,
+    borderRadius: 999,
+    borderWidth: 2,
+    borderStyle: "solid",
+    borderColor: "#fff",
+    pointerEvents: "none",
+  },
+  hue: {
+    appearance: "none",
+    width: "100%",
+    height: 14,
+    marginTop: 12,
+    marginBottom: 0,
+    borderRadius: 999,
+    backgroundImage: "linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)",
+    cursor: "pointer",
+    outline: { default: "none", ":focus-visible": "2px solid var(--k-focus)" },
+    outlineOffset: 2,
+    "::-webkit-slider-thumb": {
+      appearance: "none",
+      width: 10,
+      height: 18,
+      borderRadius: 999,
+      borderWidth: 2,
+      borderStyle: "solid",
+      borderColor: "#fff",
+      backgroundColor: "transparent",
+    },
+    "::-moz-range-thumb": {
+      width: 10,
+      height: 18,
+      borderRadius: 999,
+      borderWidth: 2,
+      borderStyle: "solid",
+      borderColor: "#fff",
+      backgroundColor: "transparent",
+    },
+  },
+  pickRow: { display: "flex", alignItems: "center", gap: 8, marginTop: 14 },
+  hexField: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 8,
+    height: 40,
+    paddingInline: 8,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "var(--k-line)",
+    borderRadius: 999,
+  },
+  hexDot: { width: 22, height: 22, borderRadius: 999, flexShrink: 0 },
+  hexInput: {
+    width: 76,
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 14,
+    fontVariantNumeric: "tabular-nums",
+    outline: "none",
+  },
+  pickCount: { flex: 1, minWidth: 0, fontSize: 12, color: "var(--k-muted)", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" },
+  add: {
+    height: 40,
+    paddingInline: 18,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: "var(--k-text)",
+    color: "var(--k-canvas)",
+    font: "inherit",
+    fontSize: 14,
+    fontWeight: 500,
+    cursor: { default: "pointer", ":disabled": "default" },
+    opacity: { default: 1, ":disabled": 0.4 },
+  },
+  drop: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    textAlign: "center",
+    gap: 6,
+    paddingBlock: 48,
+    paddingInline: 20,
+    borderWidth: 1.5,
+    borderStyle: "dashed",
+    borderColor: "var(--k-line-strong)",
+    borderRadius: 16,
+  },
+  dropOver: { backgroundColor: "var(--k-fill)", borderColor: "var(--k-text)" },
+  dropIcon: { color: "var(--k-muted)", marginBottom: 8 },
+  dropTitle: { margin: 0, fontSize: 16, fontWeight: 500, color: "var(--k-text)" },
+  dropText: { margin: 0, fontSize: 14, color: "var(--k-muted)" },
+  dropLink: {
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: "var(--k-text)",
+    font: "inherit",
+    textDecoration: "underline",
+    textUnderlineOffset: 3,
+    cursor: "pointer",
+  },
+  dropNote: { margin: 0, marginTop: 6, fontSize: 12, color: "var(--k-faint)" },
+  dropError: { margin: 0, marginTop: 6, fontSize: 13, color: "var(--k-text)" },
 })

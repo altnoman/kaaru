@@ -236,6 +236,11 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
           color={state.color}
           onColor={(c) => update("color", c)}
           colorCounts={colorCounts}
+          countColor={(c) => items.filter((i) => matches(i, state, "color") && matchesColor(i.accents, c)).length}
+          onImage={({ hex, theme }) => {
+            setState((st) => ({ ...st, color: hex ?? "neutral", theme }))
+            setLimit(PAGE)
+          }}
         />
       ) : (
       <PageHead
