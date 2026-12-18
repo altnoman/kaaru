@@ -126,10 +126,7 @@ export function NoResults({ query, vocabulary, countFor, withoutFilters, filters
   const tries = TRIES.map((t) => ({ t, n: countFor(t) }))
     .filter((x) => x.n > 0 && !close.some((c) => c.t.toLowerCase() === x.t))
     .slice(0, 6)
-  const issue = `${REPO}/issues/new?${new URLSearchParams({
-    title: `Component request: ${q}`,
-    body: `I searched Kaaru for “${q}” and found nothing.\n\nWhat I need it for:\n\nA screenshot or link of something like it:\n`,
-  })}`
+  const issue = requestHref(q, `I searched Kaaru for “${q}” and found nothing.\n\nWhat I need it for:\n\nA screenshot or link of something like it:\n`)
 
   return (
     <div {...stylex.props(styles.panel)}>
@@ -167,23 +164,42 @@ export function NoResults({ query, vocabulary, countFor, withoutFilters, filters
         </div>
       ) : null}
 
-      <div {...stylex.props(styles.request)}>
-        <span aria-hidden {...stylex.props(styles.requestIcon)}>
-          <HugeiconsIcon icon={GithubIcon} size={22} strokeWidth={1.6} />
-        </span>
-        <div {...stylex.props(styles.requestBody)}>
-          <p {...stylex.props(styles.requestTitle)}>Need “{q.length > 28 ? `${q.slice(0, 28)}…` : q}”? Ask for it.</p>
-          <p {...stylex.props(styles.requestText)}>Kaaru is open source. A request opens a GitHub issue with your search filled in; add what it&apos;s for.</p>
-        </div>
-        <div {...stylex.props(styles.requestActions)}>
-          <a href={issue} target="_blank" rel="noreferrer" data-tip="Opens a new GitHub issue" {...stylex.props(styles.requestButton)}>
-            Request it
-            <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.8} />
-          </a>
-          <button type="button" onClick={() => onQuery("")} {...stylex.props(styles.requestLink)}>
-            Clear search
+      <RequestCard
+        title={`Need “${q.length > 28 ? `${q.slice(0, 28)}…` : q}”? Ask for it.`}
+        text="Kaaru is open source. A request opens a GitHub issue with your search filled in; add what it's for."
+        href={issue}
+        secondary={{ label: "Clear search", onClick: () => onQuery("") }}
+      />
+    </div>
+  )
+}
+
+/** A GitHub issue link for a part Kaaru doesn't have, so the library grows from what people look for. */
+export function requestHref(what: string, body: string) {
+  return `${REPO}/issues/new?${new URLSearchParams({ title: `Component request: ${what}`, body })}`
+}
+
+/** The way forward when Kaaru lacks something: ask for it, as a GitHub issue. */
+export function RequestCard({ title, text, href, secondary, flush = false }: { title: string; text: string; href: string; secondary?: { label: string; onClick: () => void }; flush?: boolean }) {
+  return (
+    <div {...stylex.props(styles.request, flush && styles.requestFlush)}>
+      <span aria-hidden {...stylex.props(styles.requestIcon)}>
+        <HugeiconsIcon icon={GithubIcon} size={22} strokeWidth={1.6} />
+      </span>
+      <div {...stylex.props(styles.requestBody)}>
+        <p {...stylex.props(styles.requestTitle)}>{title}</p>
+        <p {...stylex.props(styles.requestText)}>{text}</p>
+      </div>
+      <div {...stylex.props(styles.requestActions)}>
+        <a href={href} target="_blank" rel="noreferrer" data-tip="Opens a new GitHub issue" {...stylex.props(styles.requestButton)}>
+          Request it
+          <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.8} />
+        </a>
+        {secondary ? (
+          <button type="button" onClick={secondary.onClick} {...stylex.props(styles.requestLink)}>
+            {secondary.label}
           </button>
-        </div>
+        ) : null}
       </div>
     </div>
   )
@@ -283,6 +299,7 @@ const styles = stylex.create({
     backgroundColor: "var(--k-text)",
     color: "var(--k-canvas)",
   },
+  requestFlush: { marginTop: 0 },
   requestIcon: {
     display: "grid",
     placeItems: "center",

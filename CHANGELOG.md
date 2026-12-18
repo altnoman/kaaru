@@ -36,6 +36,9 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- Image search names what an image shows even when Kaaru doesn't have it: 178 interface names (search bar, pagination, date picker, sign-in form…), each mapped to the Kaaru part it is or the parts that contain one. It also reads the text in the image with a free open model (Florence-2) on the device, so words like "Previous 1 2 3 Next" or "Search…" name the piece, and a screen's blocks are named by their own text. Nothing is sent anywhere.
+- When Kaaru lacks the piece, image search says so plainly, lists the parts that include one, and offers Request it (a GitHub issue named for it). When unsure, it shows "Could be" guesses to pick from.
+- Image search models load in a worker and use every core (the site is now cross-origin isolated), so the page keeps scrolling while an image is read.
 - The image search model now downloads in the background as soon as any page has loaded, so the first pasted image doesn't wait for it. It's saved on the device, so later visits skip the download.
 - Image search reads what the picture shows. It names the part and puts that name in the search bar as text you can edit, then lists the closest look-alikes first. A full screenshot is split into its parts ("Found in your image: Sidebar · Gauge · Table"), and tapping one shows its matches. This runs in the browser with a small image model that loads once per device. When unsure, it says so and falls back to the closest looks across every part.
 - Image search chip shows only the picture in its frame, no label; hovering or focusing it dims the picture and shows a ✕ to remove it (always shown on touch screens).

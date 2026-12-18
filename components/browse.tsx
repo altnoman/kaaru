@@ -6,11 +6,11 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
 import { IMAGE, isImage, matchesColor, SWATCHES } from "@/lib/colors"
-import { onModelProgress, readVisual, setPartTitles, type Reading } from "@/lib/visual-search"
+import { onModelProgress, partName, readVisual, setPartTitles, type Named, type Reading } from "@/lib/visual-search"
 import { singular } from "@/lib/visual-shared.mjs"
 import { ColumnToggle, FilterPills, FilterSelect, type Option, type OptionGroup } from "./filters"
 import { HeroSearch, type ImageRead } from "./hero-search"
-import { NoResults } from "./no-results"
+import { NoResults, RequestCard, requestHref } from "./no-results"
 import { PageHead } from "./page-head"
 import { RailLayout } from "./rail-layout"
 
@@ -52,7 +52,15 @@ type Props = {
   looks?: { id: string; text: string; node: ReactNode }[]
 }
 
-type Visual = { status: "reading" | "done" | "failed"; reading?: Reading; pick: number; progress: number | null }
+type Visual = {
+  status: "reading" | "done" | "failed"
+  reading?: Reading
+  pick: number
+  guess: number | null
+  /** One-time download progress of the picture model, then of the text reader. */
+  progress: number | null
+  textProgress?: number | null
+}
 
 const ALL = "all"
 const EMPTY: State = { look: ALL, type: ALL, theme: ALL, density: ALL, color: ALL, q: ALL }
@@ -197,7 +205,13 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
     autoQ.current = name
     setLimit(PAGE)
   }, [])
-  useEffect(() => onModelProgress((share) => setVisual((v) => (v?.status === "reading" ? { ...v, progress: share } : v))), [])
+  useEffect(
+    () =>
+      onModelProgress((share, which) =>
+        setVisual((v) => (which === "image" ? (v?.status === "reading" ? { ...v, progress: share } : v) : v ? { ...v, textProgress: share } : v)),
+      ),
+    [],
+  )
   // The image chip removed: its reading and its words go too.
   useEffect(() => {
     if (isImage(state.color)) return
@@ -217,17 +231,16 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
     const ratio = img.naturalHeight / Math.max(1, img.naturalWidth)
     setAutoQuery(ratio > 2.4 ? "sidebar" : ratio < 0.16 ? "top bar" : null)
     const token = ++readToken.current
-    setVisual({ status: "reading", pick: 0, progress: null })
-    readVisual(img)
-      .then((reading) => {
-        if (token !== readToken.current) return
-        setVisual({ status: "done", reading, pick: 0, progress: null })
-        setAutoQuery(reading.found[0]?.name ?? null)
-      })
-      .catch(() => {
-        if (token !== readToken.current) return
-        setVisual({ status: "failed", pick: 0, progress: null })
-      })
+    setVisual({ status: "reading", pick: 0, guess: null, progress: null })
+    // First from the picture alone, then again once its text is read.
+    readVisual(img, (reading) => {
+      if (token !== readToken.current) return
+      setVisual((v) => ({ status: "done", reading, pick: 0, guess: null, progress: null, textProgress: v?.textProgress ?? null }))
+      setAutoQuery(reading.found[0]?.name ?? null)
+    }).catch(() => {
+      if (token !== readToken.current) return
+      setVisual({ status: "failed", pick: 0, guess: null, progress: null })
+    })
   }
 
   const pickFound = (k: number) => {
@@ -235,6 +248,14 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
     if (!f) return
     setVisual((v) => (v ? { ...v, pick: k } : v))
     setAutoQuery(f.name)
+  }
+
+  // A "Could be" guess: a Kaaru part searches for it; anything else says Kaaru lacks it.
+  const pickGuess = (k: number) => {
+    const g = visual?.reading?.guesses[k]
+    if (!g) return
+    setVisual((v) => (v ? { ...v, guess: k } : v))
+    setAutoQuery(g.part ? partName(g.part) : null)
   }
 
   // Likeness to the picked part of the image (or the whole image), once read.
@@ -400,7 +421,7 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
         }
       >
         <div ref={resultsTop} aria-hidden data-results-top="" {...stylex.props(styles.resultsTop)} />
-        {visual && isImage(state.color) ? <VisualStatus visual={visual} onPick={pickFound} /> : null}
+        {visual && isImage(state.color) ? <VisualStatus visual={visual} onPick={pickFound} onGuess={pickGuess} onPart={(id) => setAutoQuery(partName(id))} /> : null}
         {lookHits.length > 0 ? (
           <section aria-labelledby="look-hits" {...stylex.props(styles.section)}>
             <h2 id="look-hits" {...stylex.props(styles.sectionTitle)}>
@@ -458,12 +479,54 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
   )
 }
 
+/** "a search bar", "an avatar", "radio buttons", "pagination". */
+const plural = (n: Named) => /[^s]s$/.test(n.name)
+function withArticle(n: Named) {
+  if (n.mass || plural(n)) return n.name
+  const acronym = /^[A-Z]{2}/.test(n.name)
+  return `${(acronym ? /^[AEFHILMNORSX]/ : /^[aeiou]/i).test(n.name) ? "an" : "a"} ${n.name}`
+}
+
+/**
+ * Says honestly that Kaaru doesn't have what the image shows, names the parts that contain one,
+ * and offers to ask for it, so the library grows from what people look for.
+ */
+function NotInKaaru({ named, onPart }: { named: Named; onPart: (id: string) => void }) {
+  const what = withArticle(named)
+  const body = `Image search read my image as ${what}, and Kaaru doesn't have one.\n\nWhat I need it for:\n\nA link to something like it:\n`
+  return (
+    <div {...stylex.props(styles.notIn)}>
+      <p {...stylex.props(styles.notInTitle)}>
+        This looks like {what}. Kaaru doesn&apos;t have {named.mass ? "it" : plural(named) ? "these" : "one"} yet.
+      </p>
+      {named.parts.length ? (
+        <div {...stylex.props(styles.visual, styles.visualFlush)}>
+          <span {...stylex.props(styles.visualText)}>Parts with one in them</span>
+          <span {...stylex.props(styles.foundPills)}>
+            {named.parts.map((id) => (
+              <button key={id} type="button" onClick={() => onPart(id)} {...stylex.props(styles.foundPill)}>
+                {cap(partName(id))}
+              </button>
+            ))}
+          </span>
+        </div>
+      ) : null}
+      <RequestCard
+        flush
+        title={`Want ${what} in Kaaru? Ask for it.`}
+        text="A request opens a GitHub issue named for it; add what it's for. Your image stays on your device."
+        href={requestHref(named.name, body)}
+      />
+    </div>
+  )
+}
+
 /**
  * What image search is doing, above the results: reading (with the one-time model download), the
- * parts found in a whole screen to pick from, or why it fell back to colors.
+ * parts found in a whole screen to pick from, an honest "Kaaru doesn't have this" with a way to
+ * ask for it, a few guesses when unsure, or why it fell back to colors.
  */
-function VisualStatus({ visual, onPick }: { visual: Visual; onPick: (k: number) => void }) {
-  const found = visual.reading?.found ?? []
+function VisualStatus({ visual, onPick, onGuess, onPart }: { visual: Visual; onPick: (k: number) => void; onGuess: (k: number) => void; onPart: (id: string) => void }) {
   if (visual.status === "reading") {
     const pct = visual.progress != null && visual.progress < 1 ? Math.round(visual.progress * 100) : null
     return (
@@ -477,35 +540,92 @@ function VisualStatus({ visual, onPick }: { visual: Visual; onPick: (k: number) 
       </div>
     )
   }
-  if (visual.status === "failed") {
+  if (visual.status === "failed" || !visual.reading) {
     return (
       <p role="status" {...stylex.props(styles.visual, styles.visualText)}>
         The image couldn&apos;t be read closely here, so these match its colors.
       </p>
     )
   }
-  if (visual.reading?.screen && found.length > 1) {
+  const r = visual.reading
+  const textPct = visual.textProgress != null && visual.textProgress < 1 ? Math.round(visual.textProgress * 100) : null
+  // The text reading comes a moment after the picture; until then, say so quietly.
+  const reading =
+    r.text === "reading" ? (
+      <div role="status" {...stylex.props(styles.visual)}>
+        <span {...stylex.props(styles.visualText)}>
+          {textPct != null ? `Getting text reading ready, ${textPct}%. This happens once on this device.` : "Reading the text in it…"}
+        </span>
+        <span aria-hidden {...stylex.props(styles.visualTrack)}>
+          <span {...stylex.props(textPct != null ? styles.visualFill(textPct) : styles.visualSweep)} />
+        </span>
+      </div>
+    ) : null
+
+  if (r.screen) {
+    const missing = r.missing.map((m) => m.name)
     return (
-      <div role="group" aria-label="Parts found in your image" {...stylex.props(styles.visual)}>
-        <span {...stylex.props(styles.visualText)}>Found in your image</span>
+      <>
+        {r.found.length > 1 ? (
+          <div role="group" aria-label="Parts found in your image" {...stylex.props(styles.visual)}>
+            <span {...stylex.props(styles.visualText)}>Found in your image</span>
+            <span {...stylex.props(styles.foundPills)}>
+              {r.found.map((f, k) => (
+                <button key={f.part} type="button" aria-pressed={k === visual.pick} onClick={() => onPick(k)} {...stylex.props(styles.foundPill, k === visual.pick && styles.foundPillOn)}>
+                  {cap(f.name)}
+                </button>
+              ))}
+            </span>
+          </div>
+        ) : r.found.length === 0 ? (
+          <p role="status" {...stylex.props(styles.visual, styles.visualText)}>
+            No Kaaru part stood out in this screen, so these are the closest looks.
+          </p>
+        ) : null}
+        {missing.length ? (
+          <p {...stylex.props(styles.visual, styles.visualText)}>
+            Also in it, not in Kaaru yet: {missing.join(", ")}.{" "}
+            <a
+              href={requestHref(missing.join(", "), `Image search found these in my screen, and Kaaru doesn't have them: ${missing.join(", ")}.\n\nWhat I need them for:\n`)}
+              target="_blank"
+              rel="noreferrer"
+              {...stylex.props(styles.inlineLink)}
+            >
+              Request {missing.length > 1 ? "them" : "it"}
+            </a>
+          </p>
+        ) : null}
+        {reading}
+      </>
+    )
+  }
+
+  if (r.named) {
+    return r.named.part ? reading : (
+      <>
+        <NotInKaaru named={r.named} onPart={onPart} />
+        {reading}
+      </>
+    )
+  }
+
+  const picked = visual.guess != null ? r.guesses[visual.guess] : null
+  return (
+    <>
+      <div role="group" aria-label="What your image could be" {...stylex.props(styles.visual)}>
+        <span {...stylex.props(styles.visualText)}>Not sure what this is. Could be</span>
         <span {...stylex.props(styles.foundPills)}>
-          {found.map((f, k) => (
-            <button key={f.part} type="button" aria-pressed={k === visual.pick} onClick={() => onPick(k)} {...stylex.props(styles.foundPill, k === visual.pick && styles.foundPillOn)}>
-              {cap(f.name)}
+          {r.guesses.map((g, k) => (
+            <button key={g.id} type="button" aria-pressed={k === visual.guess} onClick={() => onGuess(k)} {...stylex.props(styles.foundPill, k === visual.guess && styles.foundPillOn)}>
+              {cap(g.name)}
             </button>
           ))}
         </span>
       </div>
-    )
-  }
-  if (!found.length) {
-    return (
-      <p role="status" {...stylex.props(styles.visual, styles.visualText)}>
-        Not sure which part this is, so these are the closest looks across every part.
-      </p>
-    )
-  }
-  return null
+      {picked && !picked.part ? <NotInKaaru named={picked} onPart={onPart} /> : null}
+      {reading}
+    </>
+  )
 }
 
 const sweep = stylex.keyframes({
@@ -515,7 +635,11 @@ const sweep = stylex.keyframes({
 
 const styles = stylex.create({
   visual: { display: "flex", alignItems: "center", flexWrap: "wrap", gap: "8px 12px", margin: 0, marginBottom: 16 },
+  visualFlush: { marginBottom: 0 },
   visualText: { fontSize: 14, color: "var(--k-muted)" },
+  notIn: { display: "flex", flexDirection: "column", gap: 16, marginBottom: 24 },
+  notInTitle: { margin: 0, fontSize: 18, lineHeight: "26px", fontWeight: 500, color: "var(--k-text)", textWrap: "balance" },
+  inlineLink: { color: "var(--k-text)", textDecoration: "underline", textUnderlineOffset: 3 },
   visualTrack: { position: "relative", width: 120, height: 4, borderRadius: 999, overflow: "hidden", backgroundColor: "var(--k-fill)" },
   visualFill: (pct: number) => ({ position: "absolute", inset: 0, width: `${pct}%`, borderRadius: 999, backgroundColor: "var(--k-text)" }),
   visualSweep: {

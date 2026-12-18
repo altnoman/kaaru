@@ -15,7 +15,7 @@
     "release:cli": "bash scripts/release-cli.sh",
     "visual:model": "bash scripts/fetch-model.sh",
     "visual:shoot": "node scripts/shoot-previews.mjs",
-    "visual:index": "node scripts/build-visual-index.mjs",
+    "visual:index": "node scripts/build-visual-index.mjs && node scripts/build-world-index.mjs",
     "visual:train": "node scripts/embed-augmented.mjs && node scripts/train-part-probe.mjs",
     "visual:eval": "node scripts/eval-visual-search.mjs"
   },
