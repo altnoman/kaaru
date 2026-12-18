@@ -9,7 +9,7 @@ import { Section, SmallButton } from "./settings-ui"
 
 type Item = { id: number; kind: string; detail: Record<string, unknown>; at: number }
 
-const METHOD: Record<string, string> = { password: "password", passkey: "fingerprint or face", authenticator: "authenticator code", github: "GitHub", email: "email", phone: "phone" }
+const METHOD: Record<string, string> = { password: "password", passkey: "fingerprint or face", authenticator: "authenticator code", github: "GitHub", google: "Google", email: "email", phone: "phone" }
 const str = (v: unknown) => (typeof v === "string" ? v : "")
 
 /** Plain words for each kind of event. */
@@ -40,6 +40,10 @@ function describe(i: Item): string {
       return `Linked GitHub${d.login ? ` as @${str(d.login)}` : ""}`
     case "github-unlinked":
       return "Unlinked GitHub"
+    case "google-linked":
+      return `Linked Google${d.email ? ` as ${str(d.email)}` : ""}`
+    case "google-unlinked":
+      return "Unlinked Google"
     case "profile-changed":
       return d.what === "profile" ? (d.public ? "Made the profile public" : "Made the profile private") : `Changed the ${str(d.what) || "profile"}`
     case "avatar-changed":

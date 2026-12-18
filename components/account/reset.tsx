@@ -119,7 +119,7 @@ export function Reset({ art }: { art?: React.ReactNode }) {
         !step.passkey && !step.authenticator ? (
           <Note>
             This account has no fingerprint, face or authenticator to prove it&apos;s you, so its password can&apos;t be reset here. If you
-            signed up with GitHub, sign in with GitHub. Once you&apos;re in, add a passkey or an authenticator under Account so this never
+            signed up with GitHub or Google, sign in with it. Once you&apos;re in, add a passkey or an authenticator under Account so this never
             locks you out.
           </Note>
         ) : (

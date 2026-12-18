@@ -18,7 +18,7 @@ import { Row, Section, SmallButton } from "./settings-ui"
 
 const PHONE = "@media (max-width: 639px)"
 
-export function AccountPage({ githubTaken }: { githubTaken?: boolean }) {
+export function AccountPage({ taken, google }: { taken?: "github" | "google"; google: boolean }) {
   const me = useAccount()
   const router = useRouter()
 
@@ -60,7 +60,7 @@ export function AccountPage({ githubTaken }: { githubTaken?: boolean }) {
       <div {...stylex.props(st.sections)}>
         <ProfileSection me={me} />
         <PublicSection me={me} />
-        <MethodsSection me={me} githubTaken={githubTaken} />
+        <MethodsSection me={me} taken={taken} google={google} />
         <PrefsSection />
         <ActivitySection />
         <Section id="delete" title="Delete account" subtitle="Removes everything tied to your account. Components you copied stay in your projects.">

@@ -208,11 +208,12 @@ export async function removeAuthenticator(): Promise<Result> {
   return { ok: true }
 }
 
-/** Marks the next GitHub sign-in as linking to this account. The page then starts GitHub sign-in. */
-export async function startGithubLink(): Promise<Result> {
+/** Marks the next GitHub or Google sign-in as linking to this account. The page then starts that sign-in. */
+export async function startLink(provider: "github" | "google"): Promise<Result> {
+  if (provider !== "github" && provider !== "google") return { ok: false, error: "Pick GitHub or Google." }
   const u = await me()
   if (!u) return SIGN_IN_FIRST
-  ;(await cookies()).set(LINK_COOKIE, sign({ uid: u.id }, 10 * 60 * 1000, "link"), { ...cookieOpts(600), sameSite: "lax" })
+  ;(await cookies()).set(LINK_COOKIE, sign({ uid: u.id, provider }, 10 * 60 * 1000, "link"), { ...cookieOpts(600), sameSite: "lax" })
   return { ok: true }
 }
 
@@ -223,6 +224,16 @@ export async function unlinkGithub(): Promise<Result> {
   if ((await signInMethodCount(u)) <= 1) return { ok: false, error: LAST_WAY }
   await updateUser(u.id, { github_id: null, github_login: null })
   await log(u.id, "github-unlinked", { login: u.github_login })
+  return { ok: true }
+}
+
+export async function unlinkGoogle(): Promise<Result> {
+  const u = await me()
+  if (!u) return SIGN_IN_FIRST
+  if (!u.google_id) return { ok: true }
+  if ((await signInMethodCount(u)) <= 1) return { ok: false, error: LAST_WAY }
+  await updateUser(u.id, { google_id: null, google_email: null })
+  await log(u.id, "google-unlinked", { email: u.google_email })
   return { ok: true }
 }
 

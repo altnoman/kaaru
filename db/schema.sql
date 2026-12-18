@@ -16,6 +16,8 @@ CREATE TABLE IF NOT EXISTS users (
   avatar TEXT,
   github_id TEXT UNIQUE,
   github_login TEXT,
+  google_id TEXT UNIQUE,
+  google_email TEXT,
   prefs TEXT NOT NULL DEFAULT '{}',
   collection TEXT NOT NULL DEFAULT '[]',
   folders TEXT NOT NULL DEFAULT '[]',

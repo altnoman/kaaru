@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { startRegistration } from "@simplewebauthn/browser"
-import { signIn } from "next-auth/react"
 import type { CountryCode } from "libphonenumber-js"
-import { FaceIdIcon, FingerPrintIcon, GithubIcon, Mail01Icon, SecurityCheckIcon, SmartPhone01Icon } from "@hugeicons/core-free-icons"
+import { FaceIdIcon, FingerPrintIcon, Mail01Icon, SecurityCheckIcon, SmartPhone01Icon } from "@hugeicons/core-free-icons"
 
 import {
   authenticatorSignUpFinish,
@@ -17,13 +16,14 @@ import {
 import { useAccount } from "@/lib/account"
 import { AccountId } from "./account-id"
 import { AuthFrame, Button, Field, FormError, guessCountry, Methods, Note, Or, PhoneField, TextLink } from "./form"
+import { ProviderButtons } from "./provider-buttons"
 import { credentialSignIn, passkeyError, passkeysWork, safeNext } from "./shared"
 import { TotpSetup } from "./totp-setup"
 
 type Method = "email" | "phone" | "fingerprint" | "face" | "authenticator"
 type Errors = Partial<Record<"firstName" | "lastName" | "email" | "phone" | "password" | "code" | "form", string>>
 
-export function SignUp({ next: rawNext, art }: { next?: string; art?: React.ReactNode }) {
+export function SignUp({ next: rawNext, google, art }: { next?: string; google: boolean; art?: React.ReactNode }) {
   const next = safeNext(rawNext)
   const router = useRouter()
   const me = useAccount()
@@ -208,9 +208,7 @@ export function SignUp({ next: rawNext, art }: { next?: string; art?: React.Reac
         </Button>
       </form>
       <Or />
-      <Button kind="quiet" icon={GithubIcon} onClick={() => signIn("github", { redirectTo: next })} data-sound="button">
-        Continue with GitHub
-      </Button>
+      <ProviderButtons next={next} google={google} />
     </AuthFrame>
   )
 }

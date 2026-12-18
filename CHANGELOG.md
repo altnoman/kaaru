@@ -36,9 +36,9 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
-- Kaaru accounts: sign up with your name and an email or phone number, a fingerprint, your face, an authenticator app or GitHub, then add the rest from your account. Any of them signs you in next time, and a password resets with a fingerprint, face or authenticator code instead of an emailed code.
+- Kaaru accounts: sign up with your name and an email or phone number, a fingerprint, your face, an authenticator app, GitHub or Google, then add the rest from your account. Any of them signs you in next time, and a password resets with a fingerprint, face or authenticator code instead of an emailed code.
 - Saving needs an account, so what you save and your folders follow you to every device. Your theme, sounds and notification choices are kept with it too.
-- Your account page: edit your name, build an avatar in the new avatar engine (face, hair, eyes, brows, nose, mouth, facial hair, glasses, top, accessory, background and their colors; no photo uploads), make your profile public under a unique username, manage every sign-in method, and read your activity log (sign-ins, changes, saves, searches, requests).
+- Your account page: edit your name, build an avatar in the new avatar engine (face, hair, eyes, brows, nose, mouth, facial hair, glasses, top, accessory, background and their colors; no photo uploads), make your profile public under a unique username, manage every sign-in method (GitHub and Google included), and read your activity log (sign-ins, changes, saves, searches, requests).
 - Public profiles at /u/username show the components you requested and submitted on GitHub.
 - The theme button now cycles light, dark and device default.
 - Every kind of control has its own soft sound, and Kaaru can send a browser notification, with a chime, when new components or updates land. Both are on/off in your account.

@@ -14,6 +14,8 @@ export type ActivityKind =
   | "authenticator-removed"
   | "github-linked"
   | "github-unlinked"
+  | "google-linked"
+  | "google-unlinked"
   | "profile-changed"
   | "avatar-changed"
   | "settings-changed"

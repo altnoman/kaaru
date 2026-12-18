@@ -18,8 +18,9 @@ import {
   setPassword,
   setPhone,
   startAuthenticator,
-  startGithubLink,
+  startLink,
   unlinkGithub,
+  unlinkGoogle,
 } from "@/lib/actions/account"
 import { refreshAccount, type Me } from "@/lib/account"
 import { Field, FormError, guessCountry, Note, PhoneField } from "./form"
@@ -31,7 +32,7 @@ type Open = null | "email" | "phone" | "password" | "authenticator"
 
 const when = (t: number) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(t)
 
-export function MethodsSection({ me, githubTaken }: { me: Me; githubTaken?: boolean }) {
+export function MethodsSection({ me, taken, google }: { me: Me; taken?: "github" | "google"; google: boolean }) {
   const [open, setOpen] = useState<Open>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<Record<string, string>>({})
@@ -49,8 +50,8 @@ export function MethodsSection({ me, githubTaken }: { me: Me; githubTaken?: bool
     setCanPasskey(passkeysWork())
   }, [])
   useEffect(() => {
-    if (githubTaken) toast("That GitHub account already belongs to another Kaaru account.", "error")
-  }, [githubTaken])
+    if (taken) toast(`That ${taken === "github" ? "GitHub" : "Google"} account already belongs to another Kaaru account.`, "error")
+  }, [taken])
 
   const toggle = (o: Open) => {
     setError({})
@@ -146,11 +147,11 @@ export function MethodsSection({ me, githubTaken }: { me: Me; githubTaken?: bool
     else toast(r.error ?? "That didn't work.", "error")
   }
 
-  const linkGithub = async () => {
-    setBusy("github")
-    const r = await startGithubLink()
+  const link = async (provider: "github" | "google") => {
+    setBusy(provider)
+    const r = await startLink(provider)
     if (!r.ok) return fail(r)
-    await signIn("github", { redirectTo: "/account#methods" })
+    await signIn(provider, { redirectTo: "/account#methods" })
   }
 
   return (
@@ -298,12 +299,30 @@ export function MethodsSection({ me, githubTaken }: { me: Me; githubTaken?: bool
               Unlink
             </SmallButton>
           ) : (
-            <SmallButton onClick={linkGithub} disabled={busy === "github"}>
+            <SmallButton onClick={() => link("github")} disabled={busy === "github"}>
               Link GitHub
             </SmallButton>
           )
         }
       />
+
+      {google || me.google ? (
+        <Row
+          title="Google"
+          value={me.google ? `Linked${me.google.email ? ` as ${me.google.email}` : ""}. Sign in with Google in one tap.` : "Link it to sign in with your Google account."}
+          actions={
+            me.google ? (
+              <SmallButton kind="plain" onClick={() => ask("Unlink Google?", "You won't be able to sign in with Google until you link it again.", "Unlink", unlinkGoogle, "Google unlinked")}>
+                Unlink
+              </SmallButton>
+            ) : (
+              <SmallButton onClick={() => link("google")} disabled={busy === "google"}>
+                Link Google
+              </SmallButton>
+            )
+          }
+        />
+      ) : null}
     </Section>
   )
 }

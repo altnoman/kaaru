@@ -3,18 +3,18 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { startAuthentication } from "@simplewebauthn/browser"
-import { signIn } from "next-auth/react"
-import { FaceIdIcon, FingerPrintIcon, GithubIcon, Key01Icon, SecurityCheckIcon } from "@hugeicons/core-free-icons"
+import { FaceIdIcon, FingerPrintIcon, Key01Icon, SecurityCheckIcon } from "@hugeicons/core-free-icons"
 
 import { passkeySignInOptions } from "@/lib/actions/auth"
 import { useAccount } from "@/lib/account"
 import { AuthFrame, Button, Field, FormError, Methods, Note, Or, TextLink } from "./form"
+import { oauthMessage, ProviderButtons } from "./provider-buttons"
 import { credentialSignIn, passkeyError, passkeysWork, safeNext } from "./shared"
 import { guessCountry } from "./form"
 
 type Method = "password" | "fingerprint" | "face" | "authenticator"
 
-export function SignIn({ next: rawNext, error: oauthError, art }: { next?: string; error?: string; art?: React.ReactNode }) {
+export function SignIn({ next: rawNext, error: oauthError, provider, google, art }: { next?: string; error?: string; provider?: string; google: boolean; art?: React.ReactNode }) {
   const next = safeNext(rawNext)
   const router = useRouter()
   const me = useAccount()
@@ -23,7 +23,7 @@ export function SignIn({ next: rawNext, error: oauthError, art }: { next?: strin
   const [password, setPassword] = useState("")
   const [code, setCode] = useState("")
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(oauthError ? "GitHub didn't sign you in. Try again." : null)
+  const [error, setError] = useState<string | null>(() => oauthMessage(oauthError, provider))
   const [canPasskey, setCanPasskey] = useState(true)
 
   useEffect(() => setCanPasskey(passkeysWork()), [])
@@ -142,9 +142,7 @@ export function SignIn({ next: rawNext, error: oauthError, art }: { next?: strin
         </Button>
       </form>
       <Or />
-      <Button kind="quiet" icon={GithubIcon} onClick={() => signIn("github", { redirectTo: next })} data-sound="button">
-        Continue with GitHub
-      </Button>
+      <ProviderButtons next={next} google={google} />
     </AuthFrame>
   )
 }

@@ -14,6 +14,7 @@ export type Me = {
   isPublic: boolean
   avatar: unknown
   github: { login: string } | null
+  google: { email: string } | null
   hasPassword: boolean
   totpEnabled: boolean
   passkeys: { id: string; label: string; createdAt: number; lastUsedAt: number | null }[]
