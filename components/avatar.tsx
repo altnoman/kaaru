@@ -6,10 +6,11 @@ import { avatarColor, avatarKey, avatarNodes, frameRadius, type AvatarShape, typ
 // SVG attribute names React spells in camelCase.
 const REACT_NAMES: Record<string, string> = { "fill-rule": "fillRule", "clip-rule": "clipRule", "clip-path": "clipPath", "fill-opacity": "fillOpacity" }
 
-function toReact(node: SvgNode, key: number): ReactElement {
+/** One engine node as a React element. */
+export function svgToReact(node: SvgNode, key: number): ReactElement {
   const props: Record<string, string | number> = { key }
   for (const [k, v] of Object.entries(node.attrs)) props[REACT_NAMES[k] ?? k] = v
-  return createElement(node.tag, props, node.children?.map(toReact))
+  return createElement(node.tag, props, node.children?.map(svgToReact))
 }
 
 type Props = {
@@ -41,7 +42,7 @@ export function Avatar({ spec, size = 40, label, shape = "rounded" }: Props) {
       ) : null}
       <g clipPath={r > 0 ? `url(#${clip})` : undefined}>
         <rect width="64" height="64" fill={avatarColor("background", spec.background)} />
-        {avatarNodes(spec).map(toReact)}
+        {avatarNodes(spec).map(svgToReact)}
       </g>
     </svg>
   )
