@@ -4,14 +4,17 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Add01Icon, Bookmark01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { Bookmark01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon } from "@hugeicons/core-free-icons"
 
 import { collectionCommand, useCollection, useFolders } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
+import { FolderChecklist } from "./folder-checklist"
 import { toast } from "./toast"
 
 const PHONE = "@media (max-width: 639px)"
 const TABLET = "@media (min-width: 640px) and (max-width: 1099px)"
+// Past this many folders the cards show two rows until "Show all".
+const MANY_FOLDERS = 8
 
 /** One-line name field: Enter keeps it, Esc or an empty blur drops it. */
 function NameField({ initial = "", label, onDone }: { initial?: string; label: string; onDone: (name: string | null) => void }) {
@@ -35,20 +38,16 @@ function NameField({ initial = "", label, onDone }: { initial?: string; label: s
 }
 
 /** The folder button on a saved tile: a short list of folders to tick, and a new one. */
-function FolderMenu({ id }: { id: string }) {
-  const { folders, create, toggleIn } = useFolders()
+function FolderMenu({ id, name }: { id: string; name: string }) {
+  const { folders } = useFolders()
   const [open, setOpen] = useState(false)
-  const [naming, setNaming] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const inAny = folders.some((f) => f.ids.includes(id))
 
   useEffect(() => {
     if (!open) return
     const onDown = (e: PointerEvent) => {
-      if (!ref.current?.contains(e.target as Node)) {
-        setOpen(false)
-        setNaming(false)
-      }
+      if (!ref.current?.contains(e.target as Node)) setOpen(false)
     }
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
     document.addEventListener("pointerdown", onDown)
@@ -65,52 +64,15 @@ function FolderMenu({ id }: { id: string }) {
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        aria-label={`Folders for ${id}`}
-        data-tip="Add to folder"
+        aria-label={`Folders for ${name}`}
+        data-tip="Choose its folders"
         {...stylex.props(styles.menuButton, (open || inAny) && styles.menuButtonOn)}
       >
         <HugeiconsIcon icon={inAny ? Folder01Icon : FolderAddIcon} size={17} strokeWidth={1.6} />
       </button>
       {open ? (
-        <div role="group" aria-label={`Folders for ${id}`} {...stylex.props(styles.menu)}>
-          {folders.map((f) => {
-            const on = f.ids.includes(id)
-            return (
-              <button
-                key={f.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => {
-                  toggleIn(f.id, id)
-                  toast(on ? `Took ${id} out of ${f.name}` : `Added ${id} to ${f.name}`)
-                }}
-                {...stylex.props(styles.menuItem)}
-              >
-                <span {...stylex.props(styles.menuName)}>{f.name}</span>
-                <span aria-hidden {...stylex.props(styles.menuTick)}>
-                  {on ? <HugeiconsIcon icon={Tick02Icon} size={15} strokeWidth={2} /> : null}
-                </span>
-              </button>
-            )
-          })}
-          {naming ? (
-            <div {...stylex.props(styles.menuField)}>
-              <NameField
-                label="New folder name"
-                onDone={(name) => {
-                  setNaming(false)
-                  if (!name) return
-                  create(name, id)
-                  toast(`Added ${id} to ${name}`)
-                }}
-              />
-            </div>
-          ) : (
-            <button type="button" onClick={() => setNaming(true)} {...stylex.props(styles.menuItem, styles.menuNew)}>
-              <HugeiconsIcon icon={Add01Icon} size={15} strokeWidth={2} />
-              New folder
-            </button>
-          )}
+        <div {...stylex.props(styles.menu)}>
+          <FolderChecklist id={id} name={name} />
         </div>
       ) : null}
     </div>
@@ -151,7 +113,7 @@ function EmptyFolder() {
  * The Saved page: folders across the top, one add command for what's open, and the saved parts
  * as full tiles. Everything lives in this browser, so it renders after the page loads.
  */
-export function SavedView({ tiles }: { tiles: { id: string; node: ReactNode }[] }) {
+export function SavedView({ tiles }: { tiles: { id: string; name: string; node: ReactNode }[] }) {
   const { ids, clear } = useCollection()
   const { folders, create, rename, remove } = useFolders()
   const [view, setView] = useState("all")
@@ -162,6 +124,8 @@ export function SavedView({ tiles }: { tiles: { id: string; node: ReactNode }[] 
   const folder = folders.find((f) => f.id === view)
   const shown = folder ? folder.ids.filter((id) => ids.includes(id)) : ids
   const byId = new Map(tiles.map((t) => [t.id, t.node]))
+  const names = new Map(tiles.map((t) => [t.id, t.name]))
+  const [allFolders, setAllFolders] = useState(false)
   // Newest first, as a saved list is read.
   const list = [...shown].reverse().filter((id) => byId.has(id))
 
@@ -186,7 +150,7 @@ export function SavedView({ tiles }: { tiles: { id: string; node: ReactNode }[] 
 
   return (
     <div {...stylex.props(styles.root)}>
-      <div role="tablist" aria-label="Folders" {...stylex.props(styles.folders)}>
+      <div role="tablist" aria-label="Folders" {...stylex.props(styles.folders, folders.length > MANY_FOLDERS && !allFolders && styles.foldersShort)}>
         <button
           type="button"
           role="tab"
@@ -244,6 +208,12 @@ export function SavedView({ tiles }: { tiles: { id: string; node: ReactNode }[] 
           </button>
         )}
       </div>
+
+      {folders.length > MANY_FOLDERS ? (
+        <button type="button" onClick={() => setAllFolders(!allFolders)} {...stylex.props(styles.moreFolders)}>
+          {allFolders ? "Show fewer folders" : `Show all ${folders.length} folders`}
+        </button>
+      ) : null}
 
       <div {...stylex.props(styles.bar)}>
         <div {...stylex.props(styles.barHead)}>
@@ -307,7 +277,7 @@ export function SavedView({ tiles }: { tiles: { id: string; node: ReactNode }[] 
           {list.map((id) => (
             <li key={id} {...stylex.props(styles.cell)}>
               {byId.get(id)}
-              <FolderMenu id={id} />
+              <FolderMenu id={id} name={names.get(id) ?? id} />
             </li>
           ))}
         </ul>
@@ -319,14 +289,26 @@ export function SavedView({ tiles }: { tiles: { id: string; node: ReactNode }[] 
 const styles = stylex.create({
   root: { display: "flex", flexDirection: "column", gap: 24 },
   placeholder: { minHeight: 400 },
+  // Folder cards wrap into rows, as many to a row as fit.
   folders: {
-    display: "flex",
+    display: "grid",
+    gridTemplateColumns: { default: "repeat(auto-fill, minmax(180px, 1fr))", [PHONE]: "repeat(2, minmax(0, 1fr))" },
     gap: 12,
-    overflowX: "auto",
-    overscrollBehaviorX: "contain",
-    scrollbarWidth: "none",
-    padding: 4,
-    margin: -4,
+  },
+  // Two rows (112px cards, 12px gap) until the visitor asks for all.
+  foldersShort: { maxHeight: 236, overflow: "hidden", padding: 3, margin: -3 },
+  moreFolders: {
+    alignSelf: "flex-start",
+    marginTop: -12,
+    height: 32,
+    paddingInline: 12,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    color: "var(--k-muted)",
+    font: "inherit",
+    fontSize: 13,
+    cursor: "pointer",
   },
   folderCard: {
     flexShrink: 0,
@@ -335,7 +317,8 @@ const styles = stylex.create({
     alignItems: "flex-start",
     justifyContent: "space-between",
     gap: 12,
-    width: { default: 200, [PHONE]: 160 },
+    width: "100%",
+    minWidth: 0,
     height: 112,
     padding: 16,
     borderWidth: 0,
@@ -433,36 +416,14 @@ const styles = stylex.create({
     position: "absolute",
     top: "calc(100% + 6px)",
     right: 0,
-    minWidth: 200,
-    maxWidth: 260,
-    display: "flex",
-    flexDirection: "column",
-    padding: 6,
+    zIndex: 4,
+    width: 260,
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: "var(--k-line-strong)",
-    borderRadius: 14,
+    borderRadius: 15,
     backgroundColor: "var(--k-canvas)",
   },
-  menuItem: {
-    display: "flex",
-    alignItems: "center",
-    gap: 8,
-    minHeight: 34,
-    paddingInline: 10,
-    borderWidth: 0,
-    borderRadius: 10,
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
-    color: "var(--k-text)",
-    font: "inherit",
-    fontSize: 14,
-    textAlign: "left",
-    cursor: "pointer",
-  },
-  menuName: { flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-  menuTick: { display: "inline-grid", placeItems: "center", width: 16 },
-  menuNew: { color: "var(--k-muted)" },
-  menuField: { padding: 4 },
   empty: { display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, padding: 40, borderRadius: 24, backgroundColor: "var(--k-fill)" },
   // With nothing saved: the drawing beside the words, above them on phones.
   emptyWide: {

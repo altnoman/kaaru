@@ -4,7 +4,7 @@ import { CatalogRail } from "@/components/catalog-rail"
 import { PageHead } from "@/components/page-head"
 import { RailLayout } from "@/components/rail-layout"
 import { SavedView } from "@/components/saved-view"
-import { VariantTile } from "@/components/variant-tile"
+import { captionOf, VariantTile } from "@/components/variant-tile"
 import { variants } from "@/lib/catalog"
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function SavedPage() {
       />
       <RailLayout rail={<CatalogRail />}>
         {/* Every tile is drawn here once; the page shows the saved ones. */}
-        <SavedView tiles={variants.map((v) => ({ id: v.id, node: <VariantTile variant={v} /> }))} />
+        <SavedView tiles={variants.map((v) => ({ id: v.id, name: captionOf(v, "all").name, node: <VariantTile variant={v} /> }))} />
       </RailLayout>
     </>
   )

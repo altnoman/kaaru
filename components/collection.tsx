@@ -7,6 +7,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   Add01Icon,
+  ArrowDown01Icon,
   ArrowRight01Icon,
   Bookmark01Icon,
   Cancel01Icon,
@@ -18,6 +19,8 @@ import {
 
 import { collectionCommand, OPEN_COLLECTION, useCollection, useFolders } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
+import { FolderChecklist } from "./folder-checklist"
+import { Listbox } from "./listbox"
 import { Sheet } from "./sheet"
 import { toast } from "./toast"
 
@@ -28,6 +31,8 @@ const PHONE = "@media (max-width: 639px)"
 const THUMB_W = 88
 const THUMB_H = 56
 const PAD = 24
+// Up to this many folders show as pills; more open from one searchable list.
+const FEW = 4
 
 /** Copies one item's add command; the icon turns into a tick for a moment. */
 function CopyOne({ id }: { id: string }) {
@@ -200,6 +205,18 @@ export function Collection() {
     else setView(id)
   }
 
+  const newFolderControl =
+    naming === "new" ? (
+      <span {...stylex.props(styles.pillField)}>
+        <NameField label="New folder name" onDone={makeFolder} />
+      </span>
+    ) : (
+      <button type="button" onClick={() => setNaming("new")} {...stylex.props(styles.pill, styles.pillNew)}>
+        <HugeiconsIcon icon={Add01Icon} size={14} strokeWidth={2} />
+        New folder
+      </button>
+    )
+
   return (
     <>
       <button
@@ -226,39 +243,58 @@ export function Collection() {
         ) : (
           <div {...stylex.props(styles.body)}>
             {/* Folders: one row of pills, the open one tinted. */}
-            <div role="tablist" aria-label="Folders" {...stylex.props(styles.pills)}>
-              <button type="button" role="tab" aria-selected={!folder} onClick={() => show("all")} {...stylex.props(styles.pill, !folder && styles.pillOn)}>
-                All saved
-                <span {...stylex.props(styles.pillCount)}>{ids.length}</span>
-              </button>
-              {folders.map((f) => {
-                const n = f.ids.filter((id) => ids.includes(id)).length
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={view === f.id}
-                    onClick={() => show(f.id)}
-                    {...stylex.props(styles.pill, view === f.id && styles.pillOn)}
-                  >
-                    <HugeiconsIcon icon={Folder01Icon} size={15} strokeWidth={1.6} />
-                    {f.name}
-                    {n ? <span {...stylex.props(styles.pillCount)}>{n}</span> : null}
-                  </button>
-                )
-              })}
-              {naming === "new" ? (
-                <span {...stylex.props(styles.pillField)}>
-                  <NameField label="New folder name" onDone={makeFolder} />
-                </span>
-              ) : (
-                <button type="button" onClick={() => setNaming("new")} {...stylex.props(styles.pill, styles.pillNew)}>
-                  <HugeiconsIcon icon={Add01Icon} size={14} strokeWidth={2} />
-                  New folder
+            {/* Folders: a row of pills while there are a few; past that, one searchable list. */}
+            {folders.length <= FEW ? (
+              <div role="tablist" aria-label="Folders" {...stylex.props(styles.pills)}>
+                <button type="button" role="tab" aria-selected={!folder} onClick={() => show("all")} {...stylex.props(styles.pill, !folder && styles.pillOn)}>
+                  All saved
+                  <span {...stylex.props(styles.pillCount)}>{ids.length}</span>
                 </button>
-              )}
-            </div>
+                {folders.map((f) => {
+                  const n = f.ids.filter((id) => ids.includes(id)).length
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={view === f.id}
+                      onClick={() => show(f.id)}
+                      {...stylex.props(styles.pill, view === f.id && styles.pillOn)}
+                    >
+                      <HugeiconsIcon icon={Folder01Icon} size={15} strokeWidth={1.6} />
+                      {f.name}
+                      {n ? <span {...stylex.props(styles.pillCount)}>{n}</span> : null}
+                    </button>
+                  )
+                })}
+                {newFolderControl}
+              </div>
+            ) : (
+              <div {...stylex.props(styles.pickerRow)}>
+                <Listbox
+                  label="Folder"
+                  value={view}
+                  onChange={show}
+                  search={`Search ${folders.length} folders`}
+                  groups={[
+                    { options: [{ value: "all", label: "All saved", count: ids.length }] },
+                    { label: "Folders", options: folders.map((f) => ({ value: f.id, label: f.name, count: f.ids.filter((id) => ids.includes(id)).length })) },
+                  ]}
+                  triggerStyle={[styles.pill, styles.pillOn, styles.folderSelect]}
+                >
+                  {({ open: listOpen }) => (
+                    <>
+                      <HugeiconsIcon icon={folder ? Folder01Icon : Bookmark01Icon} size={15} strokeWidth={1.6} />
+                      <span {...stylex.props(styles.selectLabel)}>{folder ? folder.name : "All saved"}</span>
+                      <span {...stylex.props(styles.pillCount)}>{shown.length}</span>
+                      <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={1.8} {...stylex.props(styles.chevron, listOpen && styles.chevronOpen)} />
+                    </>
+                  )}
+                </Listbox>
+                <span {...stylex.props(styles.folderTotal)}>{folders.length} folders</span>
+                {newFolderControl}
+              </div>
+            )}
 
             {/* The open folder's own tools, in one quiet line. */}
             {folder ? (
@@ -333,7 +369,8 @@ export function Collection() {
                           {inFolders.length ? (
                             <span {...stylex.props(styles.rowFolders)}>
                               <HugeiconsIcon icon={Folder01Icon} size={12} strokeWidth={1.8} />
-                              {inFolders.map((f) => f.name).join(", ")}
+                              <span {...stylex.props(styles.rowFolderName)}>{inFolders[0].name}</span>
+                              {inFolders.length > 1 ? <span {...stylex.props(styles.rowFolderMore)}>+{inFolders.length - 1}</span> : null}
                             </span>
                           ) : null}
                         </div>
@@ -366,38 +403,8 @@ export function Collection() {
 
                       {/* Its folders as a checklist: a tick for each it is in. */}
                       {picking ? (
-                        <div role="group" aria-label={`Folders for ${nameOf(id)}`} {...stylex.props(styles.checklist)}>
-                          <p {...stylex.props(styles.checkHead)}>Keep {nameOf(id)} in</p>
-                          {folders.map((f) => {
-                            const on = f.ids.includes(id)
-                            return (
-                              <button
-                                key={f.id}
-                                type="button"
-                                role="checkbox"
-                                aria-checked={on}
-                                onClick={() => toggleIn(f.id, id)}
-                                {...stylex.props(styles.check)}
-                              >
-                                <span aria-hidden {...stylex.props(styles.box, on && styles.boxOn)}>
-                                  {on ? <HugeiconsIcon icon={Tick02Icon} size={12} strokeWidth={2.4} /> : null}
-                                </span>
-                                <span {...stylex.props(styles.checkName)}>{f.name}</span>
-                              </button>
-                            )
-                          })}
-                          {naming === "new-pick" ? (
-                            <div {...stylex.props(styles.checkField)}>
-                              <NameField label="New folder name" onDone={makeFolder} />
-                            </div>
-                          ) : (
-                            <button type="button" onClick={() => setNaming("new-pick")} {...stylex.props(styles.check, styles.checkNew)}>
-                              <span aria-hidden {...stylex.props(styles.box, styles.boxNew)}>
-                                <HugeiconsIcon icon={Add01Icon} size={12} strokeWidth={2.2} />
-                              </span>
-                              New folder
-                            </button>
-                          )}
+                        <div {...stylex.props(styles.checklist)}>
+                          <FolderChecklist id={id} name={nameOf(id)} />
                         </div>
                       ) : null}
                     </li>
@@ -518,6 +525,12 @@ const styles = stylex.create({
     color: "var(--k-muted)",
   },
   pillField: { flexShrink: 0, width: 180 },
+  pickerRow: { flexShrink: 0, display: "flex", alignItems: "center", gap: 8, minWidth: 0 },
+  folderSelect: { minWidth: 0, maxWidth: "60%" },
+  selectLabel: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  folderTotal: { flex: "1 1 auto", fontSize: 13, color: "var(--k-faint)", whiteSpace: "nowrap" },
+  chevron: { flexShrink: 0, transitionProperty: "transform", transitionDuration: "150ms" },
+  chevronOpen: { transform: "rotate(180deg)" },
   folderBar: { flexShrink: 0, display: "flex", alignItems: "center", gap: 2, marginTop: -4, minHeight: 32 },
   folderNote: { flex: "1 1 auto", minWidth: 0, fontSize: 13, color: "var(--k-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   textButton: {
@@ -614,7 +627,8 @@ const styles = stylex.create({
   },
   rowId: { fontFamily: mono, fontSize: 12, color: "var(--k-faint)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   rowFolders: {
-    display: "inline-flex",
+    display: "flex",
+    minWidth: 0,
     alignItems: "center",
     gap: 4,
     fontSize: 12,
@@ -623,6 +637,8 @@ const styles = stylex.create({
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
   },
+  rowFolderName: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  rowFolderMore: { flexShrink: 0, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
   rowActions: { flexShrink: 0, display: "flex", alignItems: "center", gap: 2 },
   folderToggle: {
     display: "inline-flex",
@@ -659,50 +675,7 @@ const styles = stylex.create({
   // Phones copy from the command line at the top; the row keeps its room for the name.
   notPhone: { display: { default: "inline-grid", [PHONE]: "none" } },
   // Opens under the row, lined up with its text.
-  checklist: {
-    display: "flex",
-    flexDirection: "column",
-    marginTop: 10,
-    marginLeft: { default: 102, [PHONE]: 0 },
-    padding: 6,
-    borderRadius: 14,
-    backgroundColor: "var(--k-fill)",
-  },
-  checkHead: { margin: 0, paddingInline: 10, paddingTop: 6, paddingBottom: 4, fontSize: 12, color: "var(--k-muted)" },
-  check: {
-    display: "flex",
-    alignItems: "center",
-    gap: 10,
-    minHeight: 36,
-    paddingInline: 10,
-    borderWidth: 0,
-    borderRadius: 10,
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill-hover)" },
-    color: "var(--k-text)",
-    font: "inherit",
-    fontSize: 14,
-    textAlign: "left",
-    cursor: "pointer",
-  },
-  checkName: { flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-  checkNew: { color: "var(--k-muted)" },
-  checkField: { padding: 4 },
-  box: {
-    flexShrink: 0,
-    display: "inline-grid",
-    placeItems: "center",
-    width: 18,
-    height: 18,
-    borderRadius: 5,
-    borderWidth: 1.5,
-    borderStyle: "solid",
-    borderColor: "var(--k-line-strong)",
-    backgroundColor: "var(--k-canvas)",
-    color: "var(--k-canvas)",
-    boxSizing: "border-box",
-  },
-  boxOn: { borderColor: "var(--k-text)", backgroundColor: "var(--k-text)" },
-  boxNew: { borderStyle: "dashed", color: "var(--k-muted)", backgroundColor: "transparent" },
+  checklist: { marginTop: 10, marginLeft: { default: 102, [PHONE]: 0 } },
   nameField: {
     width: "100%",
     minWidth: 0,
