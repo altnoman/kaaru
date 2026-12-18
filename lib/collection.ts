@@ -186,3 +186,37 @@ export function openCollection(pick?: string) {
 }
 
 export const collectionCommand = (ids: string[]) => `npx kaaru add ${ids.join(" ")}`
+
+// Account sync (components/account/account-sync.tsx): the account holds the truth once signed in;
+// this browser keeps a copy so pages draw saved state at once.
+export function readSaved() {
+  return { collection: read(), folders: readFolders() }
+}
+
+/** Replaces this browser's copy, as when the account's saved list arrives. */
+export function replaceSaved(next: { collection: string[]; folders: Folder[] }) {
+  write(next.collection)
+  writeFolders(next.folders)
+}
+
+/** Calls `fn` after any change to the saved list or the folders, in this tab. */
+export function onSavedChange(fn: () => void) {
+  listeners.add(fn)
+  folderListeners.add(fn)
+  return () => {
+    listeners.delete(fn)
+    folderListeners.delete(fn)
+  }
+}
+
+/** Two saved lists as one: every part from both, folders joined by name. */
+export function mergeSaved(a: { collection: string[]; folders: Folder[] }, b: { collection: string[]; folders: Folder[] }) {
+  const collection = [...new Set([...a.collection, ...b.collection])]
+  const folders = [...a.folders]
+  for (const f of b.folders) {
+    const same = folders.findIndex((x) => sameName(x.name, f.name))
+    if (same === -1) folders.push(f)
+    else folders[same] = { ...folders[same], ids: [...new Set([...folders[same].ids, ...f.ids])], used: Math.max(folders[same].used ?? 0, f.used ?? 0) }
+  }
+  return { collection, folders }
+}

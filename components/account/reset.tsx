@@ -2,12 +2,11 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import Link from "next/link"
 import { startAuthentication } from "@simplewebauthn/browser"
 import { FingerPrintIcon, SecurityCheckIcon } from "@hugeicons/core-free-icons"
 
 import { resetMethods, resetPasskeyOptions, resetSetPassword, resetWithAuthenticator, resetWithPasskey } from "@/lib/actions/auth"
-import { AuthFrame, Button, Field, FormError, guessCountry, Note, Or } from "./form"
+import { AuthFrame, Button, Field, FormError, guessCountry, Note, Or, TextLink } from "./form"
 import { credentialSignIn, passkeyError, passkeysWork } from "./shared"
 
 type Step = { at: "who" } | { at: "prove"; passkey: boolean; authenticator: boolean } | { at: "code" } | { at: "password" }
@@ -92,7 +91,7 @@ export function Reset({ art }: { art?: React.ReactNode }) {
       }
       foot={
         <>
-          Remembered it? <Link href="/sign-in">Sign in</Link>
+          Remembered it? <TextLink href="/sign-in">Sign in</TextLink>
         </>
       }
     >

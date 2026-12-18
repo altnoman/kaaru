@@ -1,6 +1,7 @@
 "use client"
 
 import { forwardRef, useId, useMemo, useState, type InputHTMLAttributes, type ReactNode } from "react"
+import Link from "next/link"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
 import { AlertCircleIcon, ArrowDown01Icon, ViewIcon, ViewOffSlashIcon } from "@hugeicons/core-free-icons"
@@ -227,6 +228,8 @@ export const styles = stylex.create({
   subtitle: { marginTop: 10, marginBottom: 0, fontSize: 15, lineHeight: "22px", color: "var(--k-muted)", textWrap: "pretty" },
   body: { display: "flex", flexDirection: "column", gap: 16, marginTop: 28 },
   foot: { marginTop: 28, marginBottom: 0, fontSize: 14, lineHeight: "21px", color: "var(--k-muted)" },
+  linkSmall: { fontSize: 13, color: "var(--k-muted)" },
+  link: { color: "var(--k-text)", textDecoration: "underline", textDecorationColor: "var(--k-line-strong)", textUnderlineOffset: 3 },
   field: { display: "flex", flexDirection: "column", gap: 8, minWidth: 0 },
   labelRow: { display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 },
   label: { fontSize: 14, fontWeight: 500, lineHeight: "20px" },
@@ -339,3 +342,12 @@ export const styles = stylex.create({
   },
   phoneInput: { flex: 1 },
 })
+
+/** An inline text link in ink, for the line under a form. */
+export function TextLink({ href, children, small }: { href: string; children: ReactNode; small?: boolean }) {
+  return (
+    <Link href={href} data-sound="link" {...stylex.props(styles.link, small && styles.linkSmall)}>
+      {children}
+    </Link>
+  )
+}

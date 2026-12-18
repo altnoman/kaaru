@@ -100,6 +100,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       },
     }),
   ],
+  events: {
+    async signOut(message) {
+      const uid = "token" in message ? message.token?.uid : null
+      if (uid) await log(String(uid), "signed-out")
+    },
+  },
   callbacks: {
     async signIn({ account, profile }) {
       if (account?.provider !== "github") return true

@@ -2,14 +2,13 @@
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-import Link from "next/link"
 import { startAuthentication } from "@simplewebauthn/browser"
 import { signIn } from "next-auth/react"
 import { FaceIdIcon, FingerPrintIcon, GithubIcon, Key01Icon, SecurityCheckIcon } from "@hugeicons/core-free-icons"
 
 import { passkeySignInOptions } from "@/lib/actions/auth"
 import { useAccount } from "@/lib/account"
-import { AuthFrame, Button, Field, FormError, Methods, Note, Or } from "./form"
+import { AuthFrame, Button, Field, FormError, Methods, Note, Or, TextLink } from "./form"
 import { credentialSignIn, passkeyError, passkeysWork, safeNext } from "./shared"
 import { guessCountry } from "./form"
 
@@ -70,7 +69,7 @@ export function SignIn({ next: rawNext, error: oauthError, art }: { next?: strin
       subtitle="Your saved parts, folders and settings follow you to any device."
       foot={
         <>
-          New here? <Link href={`/sign-up${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`}>Make an account</Link>
+          New here? <TextLink href={`/sign-up${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`}>Make an account</TextLink>
         </>
       }
     >
@@ -119,9 +118,9 @@ export function SignIn({ next: rawNext, error: oauthError, art }: { next?: strin
                 autoComplete="current-password"
                 required
                 side={
-                  <Link href="/reset" style={{ fontSize: 13, color: "var(--k-muted)" }}>
+                  <TextLink href="/reset" small>
                     Forgot it?
-                  </Link>
+                  </TextLink>
                 }
               />
             ) : (

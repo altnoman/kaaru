@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-import Link from "next/link"
 import { startRegistration } from "@simplewebauthn/browser"
 import { signIn } from "next-auth/react"
 import type { CountryCode } from "libphonenumber-js"
@@ -17,7 +16,7 @@ import {
 } from "@/lib/actions/auth"
 import { useAccount } from "@/lib/account"
 import { AccountId } from "./account-id"
-import { AuthFrame, Button, Field, FormError, guessCountry, Methods, Note, Or, PhoneField } from "./form"
+import { AuthFrame, Button, Field, FormError, guessCountry, Methods, Note, Or, PhoneField, TextLink } from "./form"
 import { credentialSignIn, passkeyError, passkeysWork, safeNext } from "./shared"
 import { TotpSetup } from "./totp-setup"
 
@@ -130,7 +129,7 @@ export function SignUp({ next: rawNext, art }: { next?: string; art?: React.Reac
       subtitle="Save parts into folders, keep your settings, and pick up on any device. Sign up one way now; add the others later."
       foot={
         <>
-          Have an account? <Link href={`/sign-in${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`}>Sign in</Link>
+          Have an account? <TextLink href={`/sign-in${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`}>Sign in</TextLink>
         </>
       }
     >

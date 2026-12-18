@@ -9,6 +9,7 @@ import { Menu01Icon } from "@hugeicons/core-free-icons"
 
 import { setDockSlot, useDocked } from "@/lib/hero-dock"
 
+import { AccountMenu } from "./account/account-menu"
 import { AGENT_FILES, AgentsMenu } from "./agents-menu"
 import { Collection } from "./collection"
 import { KaaruLogo, KaaruMark } from "./logo"
@@ -108,6 +109,7 @@ export function TopBar({ section }: Props = {}) {
         </div>
         <Collection />
         <ThemeToggle />
+        <AccountMenu />
         <button
           type="button"
           onClick={() => setMenu(true)}
