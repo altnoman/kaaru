@@ -1,8 +1,9 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { usePathname } from "next/navigation"
 
-import { useAccount, type Prefs } from "@/lib/account"
+import { track, useAccount, type Prefs } from "@/lib/account"
 import { mergeSaved, onSavedChange, readSaved, replaceSaved } from "@/lib/collection"
 import { setThemeChoice } from "@/lib/theme"
 import { resendSubscription } from "@/lib/notify"
@@ -100,6 +101,12 @@ export function AccountSync() {
     window.addEventListener("kaaru-theme", onTheme)
     return () => window.removeEventListener("kaaru-theme", onTheme)
   }, [me])
+
+  // Page views, for the activity log.
+  const pathname = usePathname()
+  useEffect(() => {
+    if (me) track("viewed", { path: pathname })
+  }, [me, pathname])
 
   return null
 }

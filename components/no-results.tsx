@@ -1,6 +1,7 @@
 "use client"
 
 import * as stylex from "@stylexjs/stylex"
+import { track } from "@/lib/account"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon, GithubIcon } from "@hugeicons/core-free-icons"
 
@@ -172,7 +173,7 @@ export function RequestCard({ title, text, href, secondary, flush = false }: { t
         <p {...stylex.props(styles.requestText)}>{text}</p>
       </div>
       <div {...stylex.props(styles.requestActions)}>
-        <a href={href} target="_blank" rel="noreferrer" data-tip="Opens a new GitHub issue" {...stylex.props(styles.requestButton)}>
+        <a href={href} target="_blank" rel="noreferrer" data-tip="Opens a new GitHub issue" onClick={() => track("requested", { what: title.slice(0, 100) })} {...stylex.props(styles.requestButton)}>
           Request it
           <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.8} />
         </a>

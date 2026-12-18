@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react"
 
+import { track } from "./account"
+
 // The visitor's own set of saved components, kept in this browser only (no account).
 const KEY = "kaaru-collection"
 const EMPTY: string[] = []
@@ -155,6 +157,7 @@ export function useFolders() {
         return taken.id
       }
       const id = `f${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
+      track("folder", { action: "Made", name: name.trim() || "Untitled" })
       writeFolders([...readFolders(), { id, name: name.trim() || "Untitled", ids: first ? [first] : [], used: Date.now() }])
       return id
     },
@@ -164,9 +167,13 @@ export function useFolders() {
       if (!n) return true
       if (readFolders().some((f) => f.id !== id && sameName(f.name, n))) return false
       touch(id, (f) => ({ ...f, name: n }))
+      track("folder", { action: "Renamed", name: n })
       return true
     },
-    remove: (id: string) => writeFolders(readFolders().filter((f) => f.id !== id)),
+    remove: (id: string) => {
+      track("folder", { action: "Deleted", name: readFolders().find((f) => f.id === id)?.name ?? "" })
+      writeFolders(readFolders().filter((f) => f.id !== id))
+    },
     /** Removes several folders at once, as for clearing out the empty ones. */
     removeMany: (ids: string[]) => writeFolders(readFolders().filter((f) => !ids.includes(f.id))),
     /** Puts back folders that were just removed, for Undo. */

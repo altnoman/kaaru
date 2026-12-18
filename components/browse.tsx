@@ -5,6 +5,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
+import { track } from "@/lib/account"
 import { IMAGE, isImage, matchesColor, SWATCHES } from "@/lib/colors"
 import { onModelProgress, partName, readVisual, setPartTitles, type Named, type Reading } from "@/lib/visual-search"
 import { singular } from "@/lib/visual-shared.mjs"
@@ -237,11 +238,21 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
       if (token !== readToken.current) return
       setVisual((v) => ({ status: "done", reading, pick: 0, guess: null, progress: null, textProgress: v?.textProgress ?? null }))
       setAutoQuery(reading.found[0]?.name ?? null)
+      // Only what was found goes in the activity log, never the picture.
+      if (reading.text !== "reading") track("image-searched", { found: reading.found[0]?.name ?? reading.named?.name ?? "" })
     }).catch(() => {
       if (token !== readToken.current) return
       setVisual({ status: "failed", pick: 0, guess: null, progress: null })
     })
   }
+
+  // A search goes in the activity log once typing stops.
+  useEffect(() => {
+    const q = state.q === ALL ? "" : state.q.trim()
+    if (q.length < 2) return
+    const t = setTimeout(() => track("searched", { q: q.slice(0, 100) }), 1500)
+    return () => clearTimeout(t)
+  }, [state.q])
 
   const pickFound = (k: number) => {
     const f = visual?.reading?.found[k]
