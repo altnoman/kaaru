@@ -5,6 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Bookmark01Icon, BookmarkCheck01Icon } from "@hugeicons/core-free-icons"
 
 import { useCollection } from "@/lib/collection"
+import { toast } from "./toast"
 
 type Props = { id: string; name: string; variant?: "tile" | "pill" }
 
@@ -22,6 +23,7 @@ export function SaveButton({ id, name, variant = "tile" }: Props) {
         e.preventDefault()
         e.stopPropagation()
         toggle(id)
+        toast(saved ? `Removed ${name} from your collection` : `Saved ${name} to your collection`)
       }}
       {...stylex.props(variant === "tile" ? styles.tile : styles.pill, variant === "tile" && saved && styles.tileSaved)}
     >
