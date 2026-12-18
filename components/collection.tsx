@@ -5,9 +5,9 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Bookmark01Icon, Cancel01Icon, Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { Add01Icon, Bookmark01Icon, Cancel01Icon, Copy01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon, Tick02Icon } from "@hugeicons/core-free-icons"
 
-import { collectionCommand, useCollection } from "@/lib/collection"
+import { collectionCommand, OPEN_COLLECTION, useCollection, useFolders } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
 import { Sheet } from "./sheet"
 import { toast } from "./toast"
@@ -124,17 +124,80 @@ function Thumb({ id, size }: { id: string; size?: { width: number; height: numbe
   )
 }
 
+/** A one-line name field for a new or renamed folder: Enter keeps it, Esc or an empty blur drops it. */
+function NameField({ initial = "", label, onDone }: { initial?: string; label: string; onDone: (name: string | null) => void }) {
+  const [value, setValue] = useState(initial)
+  return (
+    <input
+      autoFocus
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") onDone(value.trim() || null)
+        if (e.key === "Escape") {
+          // Esc closes the field, not the sheet around it.
+          e.preventDefault()
+          e.stopPropagation()
+          onDone(null)
+        }
+      }}
+      onBlur={() => onDone(value.trim() || null)}
+      onClick={(e) => e.stopPropagation()}
+      placeholder="Folder name"
+      aria-label={label}
+      maxLength={40}
+      {...stylex.props(styles.nameField)}
+    />
+  )
+}
+
 /** The top bar's "Saved" button and the sheet with the saved parts and one add command. */
 export function Collection() {
   const { ids, remove, clear } = useCollection()
+  const { folders, create, rename, remove: removeFolder, toggleIn } = useFolders()
   const [open, setOpen] = useState(false)
+  // Which folder is open ("all" for everything saved), whose folder choice is showing, and
+  // which name is being typed.
+  const [view, setView] = useState("all")
+  const [pick, setPick] = useState<string | null>(null)
+  const [naming, setNaming] = useState<null | "new" | "new-pick" | "rename">(null)
   const [previews, setPreviews] = usePref(PREVIEWS_KEY)
   const [wrap, setWrap] = usePref(WRAP_KEY)
   const sizes = useSizes(open && previews && ids.length > 0)
   const pathname = usePathname()
   useEffect(() => setOpen(false), [pathname])
 
-  const command = collectionCommand(ids)
+  // "Add to folder" on a save toast opens the sheet at that part's folder choice.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const want = (e as CustomEvent<{ pick?: string }>).detail?.pick ?? null
+      setView("all")
+      setNaming(null)
+      setPick(want)
+      setOpen(true)
+    }
+    window.addEventListener(OPEN_COLLECTION, onOpen)
+    return () => window.removeEventListener(OPEN_COLLECTION, onOpen)
+  }, [])
+  useEffect(() => {
+    if (!open || !pick) return
+    const t = window.setTimeout(() => document.getElementById(`saved-${pick}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 450)
+    return () => window.clearTimeout(t)
+  }, [open, pick])
+
+  const folder = folders.find((f) => f.id === view)
+  const shown = folder ? folder.ids.filter((id) => ids.includes(id)) : ids
+  const command = collectionCommand(shown)
+
+  const makeFolder = (name: string | null) => {
+    setNaming(null)
+    if (!name) return
+    // Made from a part's folder choice, the part goes straight in and the list stays put.
+    const fromPick = naming === "new-pick" && pick
+    const id = create(name, fromPick ? pick : undefined)
+    if (fromPick) toast(`Added ${pick} to ${name}`)
+    else setView(id)
+  }
 
   return (
     <>
@@ -161,56 +224,209 @@ export function Collection() {
           </div>
         ) : (
           <div {...stylex.props(styles.body)}>
-            <div {...stylex.props(styles.commandBox)}>
-              <div {...stylex.props(styles.boxHead)}>
-                <p {...stylex.props(styles.label)}>Add all {ids.length} to your project</p>
-                <Switch label="Wrap" on={wrap} onChange={setWrap} />
-              </div>
-              {/* Each id is kept whole, so a wrapped command breaks only between ids, never at the
-                  hyphen in "mobile-header". Unwrapped, it is one line that scrolls sideways. */}
-              <code {...stylex.props(styles.code, wrap ? styles.codeWrap : styles.codeLine)}>
-                <span {...stylex.props(styles.token)}>npx kaaru add</span>
-                {ids.map((id) => (
-                  <span key={id}>
-                    {" "}
-                    <span {...stylex.props(styles.token)}>{id}</span>
-                  </span>
-                ))}
-              </code>
-              <div {...stylex.props(styles.actions)}>
-                <CopyButton
-                  text={command}
-                  label="Copy command"
-                  variant="solid"
-                  toastMessage={`Copied the command for all ${ids.length}`}
-                />
-                <button type="button" onClick={clear} {...stylex.props(styles.clear)}>
-                  Clear all
+            <div role="tablist" aria-label="Folders" {...stylex.props(styles.folders)}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!folder}
+                onClick={() => {
+                  setView("all")
+                  setPick(null)
+                }}
+                {...stylex.props(styles.folderCard, !folder && styles.folderOn)}
+              >
+                <HugeiconsIcon icon={FolderLibraryIcon} size={18} strokeWidth={1.6} />
+                <span {...stylex.props(styles.folderName)}>All saved</span>
+                <span {...stylex.props(styles.folderCount)}>{ids.length}</span>
+              </button>
+              {folders.map((f) => {
+                const n = f.ids.filter((id) => ids.includes(id)).length
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={view === f.id}
+                    onClick={() => {
+                      setView(f.id)
+                      setNaming(null)
+                      setPick(null)
+                    }}
+                    {...stylex.props(styles.folderCard, view === f.id && styles.folderOn)}
+                  >
+                    <HugeiconsIcon icon={Folder01Icon} size={18} strokeWidth={1.6} />
+                    <span {...stylex.props(styles.folderName)}>{f.name}</span>
+                    <span {...stylex.props(styles.folderCount)}>{n}</span>
+                  </button>
+                )
+              })}
+              {naming === "new" ? (
+                <span {...stylex.props(styles.folderCard, styles.folderNew)}>
+                  <HugeiconsIcon icon={FolderAddIcon} size={18} strokeWidth={1.6} />
+                  <NameField label="New folder name" onDone={makeFolder} />
+                </span>
+              ) : (
+                <button type="button" onClick={() => setNaming("new")} {...stylex.props(styles.folderCard, styles.folderNew)}>
+                  <HugeiconsIcon icon={FolderAddIcon} size={18} strokeWidth={1.6} />
+                  <span {...stylex.props(styles.folderName)}>New folder</span>
+                  <span {...stylex.props(styles.folderCount)}>One per project</span>
                 </button>
-              </div>
+              )}
             </div>
-            <div {...stylex.props(styles.listHead)}>
-              <p {...stylex.props(styles.label)}>
-                {ids.length} saved
-              </p>
-              <Switch label="Previews" on={previews} onChange={setPreviews} />
-            </div>
-            <ul {...stylex.props(styles.list)}>
-              {ids.map((id) => (
-                <li key={id} {...stylex.props(styles.row, previews && styles.rowWithThumb)}>
-                  {previews ? <Thumb id={id} size={sizes?.[id]} /> : null}
-                  <Link href={`/${id}`} onClick={() => setOpen(false)} {...stylex.props(styles.rowLink)}>
-                    {id}
-                  </Link>
-                  <span {...stylex.props(styles.rowActions)}>
-                    <CopyOne id={id} />
-                    <button type="button" onClick={() => remove(id)} aria-label={`Remove ${id}`} data-tip="Remove" {...stylex.props(styles.iconButton)}>
-                      <HugeiconsIcon icon={Cancel01Icon} size={15} strokeWidth={1.6} />
+
+            {shown.length ? (
+              <div {...stylex.props(styles.commandBox)}>
+                <div {...stylex.props(styles.boxHead)}>
+                  <p {...stylex.props(styles.label)}>
+                    {folder ? `Add all ${shown.length} in ${folder.name}` : `Add all ${shown.length} to your project`}
+                  </p>
+                  <Switch label="Wrap" on={wrap} onChange={setWrap} />
+                </div>
+                {/* Each id is kept whole, so a wrapped command breaks only between ids, never at the
+                    hyphen in "mobile-header". Unwrapped, it is one line that scrolls sideways. */}
+                <code {...stylex.props(styles.code, wrap ? styles.codeWrap : styles.codeLine)}>
+                  <span {...stylex.props(styles.token)}>npx kaaru add</span>
+                  {shown.map((id) => (
+                    <span key={id}>
+                      {" "}
+                      <span {...stylex.props(styles.token)}>{id}</span>
+                    </span>
+                  ))}
+                </code>
+                <div {...stylex.props(styles.actions)}>
+                  <CopyButton
+                    text={command}
+                    label="Copy command"
+                    variant="solid"
+                    toastMessage={folder ? `Copied the command for ${folder.name}` : `Copied the command for all ${shown.length}`}
+                  />
+                  {folder ? null : (
+                    <button type="button" onClick={clear} {...stylex.props(styles.clear)}>
+                      Clear all
                     </button>
-                  </span>
-                </li>
-              ))}
-            </ul>
+                  )}
+                </div>
+              </div>
+            ) : null}
+
+            <div {...stylex.props(styles.listHead)}>
+              {folder && naming === "rename" ? (
+                <NameField
+                  initial={folder.name}
+                  label="Folder name"
+                  onDone={(name) => {
+                    setNaming(null)
+                    if (name) rename(folder.id, name)
+                  }}
+                />
+              ) : (
+                <p {...stylex.props(styles.label)}>{folder ? `${folder.name} · ${shown.length}` : `${ids.length} saved`}</p>
+              )}
+              <span {...stylex.props(styles.headActions)}>
+                {folder ? (
+                  <>
+                    <button type="button" onClick={() => setNaming("rename")} {...stylex.props(styles.clear)}>
+                      Rename
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        removeFolder(folder.id)
+                        setView("all")
+                        toast(`Deleted ${folder.name}. Its parts are still saved.`)
+                      }}
+                      {...stylex.props(styles.clear)}
+                    >
+                      Delete folder
+                    </button>
+                  </>
+                ) : null}
+                <Switch label="Previews" on={previews} onChange={setPreviews} />
+              </span>
+            </div>
+
+            {folder && shown.length === 0 ? (
+              <div {...stylex.props(styles.empty)}>
+                <p {...stylex.props(styles.emptyTitle)}>Nothing in {folder.name} yet</p>
+                <p {...stylex.props(styles.emptyText)}>
+                  Open All saved and use the folder button on a part, or choose Add to folder when you save one.
+                </p>
+              </div>
+            ) : (
+              <ul {...stylex.props(styles.list)}>
+                {shown.map((id) => {
+                  const inFolders = folders.filter((f) => f.ids.includes(id))
+                  const picking = pick === id
+                  return (
+                    <li key={id} id={`saved-${id}`} {...stylex.props(styles.row, previews && styles.rowWithThumb)}>
+                      {previews ? <Thumb id={id} size={sizes?.[id]} /> : null}
+                      <span {...stylex.props(styles.rowMain)}>
+                        <Link href={`/${id}`} onClick={() => setOpen(false)} {...stylex.props(styles.rowLink)}>
+                          {id}
+                        </Link>
+                        {!folder && inFolders.length ? (
+                          <span {...stylex.props(styles.rowFolders)}>{inFolders.map((f) => f.name).join(", ")}</span>
+                        ) : null}
+                      </span>
+                      <span {...stylex.props(styles.rowActions)}>
+                        <button
+                          type="button"
+                          onClick={() => setPick(picking ? null : id)}
+                          aria-expanded={picking}
+                          aria-label={`Folders for ${id}`}
+                          data-tip="Add to folder"
+                          {...stylex.props(styles.iconButton, (picking || inFolders.length > 0) && styles.iconDone)}
+                        >
+                          <HugeiconsIcon icon={inFolders.length ? Folder01Icon : FolderAddIcon} size={15} strokeWidth={1.6} />
+                        </button>
+                        <CopyOne id={id} />
+                        <button
+                          type="button"
+                          onClick={() => (folder ? toggleIn(folder.id, id) : remove(id))}
+                          aria-label={folder ? `Take ${id} out of ${folder.name}` : `Remove ${id}`}
+                          data-tip={folder ? "Take out of folder" : "Remove"}
+                          {...stylex.props(styles.iconButton)}
+                        >
+                          <HugeiconsIcon icon={Cancel01Icon} size={15} strokeWidth={1.6} />
+                        </button>
+                      </span>
+                      {picking ? (
+                        <div role="group" aria-label={`Folders for ${id}`} {...stylex.props(styles.picker)}>
+                          {folders.map((f) => {
+                            const on = f.ids.includes(id)
+                            return (
+                              <button
+                                key={f.id}
+                                type="button"
+                                aria-pressed={on}
+                                onClick={() => {
+                                  toggleIn(f.id, id)
+                                  toast(on ? `Took ${id} out of ${f.name}` : `Added ${id} to ${f.name}`)
+                                }}
+                                {...stylex.props(styles.pickChip, on && styles.pickChipOn)}
+                              >
+                                {on ? <HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={2} /> : null}
+                                {f.name}
+                              </button>
+                            )
+                          })}
+                          {naming === "new-pick" ? (
+                            <span {...stylex.props(styles.pickChip)}>
+                              <NameField label="New folder name" onDone={makeFolder} />
+                            </span>
+                          ) : (
+                            <button type="button" onClick={() => setNaming("new-pick")} {...stylex.props(styles.pickChip, styles.pickNew)}>
+                              <HugeiconsIcon icon={Add01Icon} size={14} strokeWidth={2} />
+                              New folder
+                            </button>
+                          )}
+                        </div>
+                      ) : null}
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
           </div>
         )}
       </Sheet>
@@ -293,6 +509,7 @@ const styles = stylex.create({
     color: "var(--k-muted)",
     font: "inherit",
     fontSize: 13,
+    whiteSpace: "nowrap",
     cursor: "pointer",
   },
   list: {
@@ -309,7 +526,7 @@ const styles = stylex.create({
     overscrollBehavior: "contain",
     scrollbarWidth: "thin",
   },
-  listHead: { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: -8 },
+  listHead: { flexShrink: 0, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: 8, rowGap: 2, marginBottom: -8 },
   switchRow: {
     display: "inline-flex",
     alignItems: "center",
@@ -391,6 +608,85 @@ const styles = stylex.create({
     borderRadius: 6,
   },
   rowActions: { display: "flex", alignItems: "center", gap: 2 },
+  rowMain: { minWidth: 0, display: "flex", flexDirection: "column", gap: 2 },
+  rowFolders: { fontSize: 12, color: "var(--k-faint)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  headActions: { display: "inline-flex", alignItems: "center", gap: 2, marginRight: -10, marginLeft: "auto", whiteSpace: "nowrap" },
+  // Folders sit in one row that scrolls sideways, so the list below keeps its room.
+  folders: {
+    flexShrink: 0,
+    display: "flex",
+    gap: 8,
+    overflowX: "auto",
+    overscrollBehaviorX: "contain",
+    scrollbarWidth: "none",
+    padding: 4,
+    margin: -4,
+  },
+  folderCard: {
+    flexShrink: 0,
+    display: "grid",
+    gridTemplateColumns: "auto minmax(0, 1fr)",
+    gridTemplateRows: "auto auto",
+    columnGap: 8,
+    rowGap: 2,
+    alignItems: "center",
+    width: 160,
+    height: 64,
+    paddingInline: 14,
+    borderWidth: 0,
+    borderRadius: 14,
+    backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" },
+    color: "var(--k-text)",
+    font: "inherit",
+    textAlign: "left",
+    cursor: "pointer",
+    boxSizing: "border-box",
+    ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
+  },
+  folderOn: { backgroundColor: { default: "var(--k-tint)", ":hover": "var(--k-tint)" } },
+  folderNew: {
+    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    borderWidth: 1.5,
+    borderStyle: "dashed",
+    borderColor: "var(--k-line-strong)",
+    color: "var(--k-muted)",
+  },
+  folderName: { gridColumn: 2, fontSize: 14, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  folderCount: { gridColumn: 2, fontSize: 12, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
+  nameField: {
+    gridColumn: 2,
+    minWidth: 0,
+    width: "100%",
+    height: 30,
+    paddingInline: 8,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "var(--k-line-strong)",
+    borderRadius: 8,
+    backgroundColor: "var(--k-canvas)",
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 13,
+    outline: "none",
+  },
+  // The folder choice opens under the row, across its full width.
+  picker: { gridColumn: "1 / -1", display: "flex", flexWrap: "wrap", gap: 6, paddingTop: 10 },
+  pickChip: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
+    height: 32,
+    paddingInline: 12,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "var(--k-fill)", ":hover": "var(--k-fill-hover)" },
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 13,
+    cursor: "pointer",
+  },
+  pickChipOn: { backgroundColor: { default: "var(--k-tint)", ":hover": "var(--k-tint)" }, fontWeight: 500 },
+  pickNew: { color: "var(--k-muted)", backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" } },
   iconButton: {
     flexShrink: 0,
     display: "inline-grid",

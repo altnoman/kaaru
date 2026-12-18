@@ -15,13 +15,14 @@ const LEAVE_MS = 200
 const MAX = 3
 
 type Tone = "done" | "error"
-type Item = { id: number; message: string; tone: Tone; leaving: boolean }
+type Action = { label: string; run: () => void }
+type Item = { id: number; message: string; tone: Tone; leaving: boolean; action?: Action }
 
-const listeners = new Set<(message: string, tone: Tone) => void>()
+const listeners = new Set<(message: string, tone: Tone, action?: Action) => void>()
 
 /** Shows a short note at the bottom of the screen: a confirmation such as "Copied", or an error. */
-export function toast(message: string, tone: Tone = "done") {
-  listeners.forEach((l) => l(message, tone))
+export function toast(message: string, tone: Tone = "done", action?: Action) {
+  listeners.forEach((l) => l(message, tone, action))
 }
 
 const rise = stylex.keyframes({
@@ -52,9 +53,11 @@ export function Toaster() {
       }, ms)
       timers.add(t)
     }
-    const add = (message: string, tone: Tone) => {
+    const add = (message: string, tone: Tone, action?: Action) => {
       const id = next.current++
-      setItems((list) => [...list.slice(-(MAX - 1)), { id, message, tone, leaving: false }])
+      // One with a button stays longer, long enough to reach it.
+      const stay = action ? SHOW_MS * 2 : SHOW_MS
+      setItems((list) => [...list.slice(-(MAX - 1)), { id, message, tone, leaving: false, action }])
       // Re-show the popover so it lands above anything opened since, like a sheet.
       const el = ref.current
       if (el && "showPopover" in el) {
@@ -63,8 +66,8 @@ export function Toaster() {
           el.showPopover()
         } catch {}
       }
-      later(() => setItems((list) => list.map((x) => (x.id === id ? { ...x, leaving: true } : x))), SHOW_MS)
-      later(() => setItems((list) => list.filter((x) => x.id !== id)), SHOW_MS + LEAVE_MS)
+      later(() => setItems((list) => list.map((x) => (x.id === id ? { ...x, leaving: true } : x))), stay)
+      later(() => setItems((list) => list.filter((x) => x.id !== id)), stay + LEAVE_MS)
     }
     listeners.add(add)
     return () => {
@@ -88,6 +91,18 @@ export function Toaster() {
           <li key={t.id} {...stylex.props(styles.toast, t.leaving && styles.leaving)}>
             <HugeiconsIcon icon={t.tone === "error" ? AlertCircleIcon : Tick02Icon} size={15} strokeWidth={t.tone === "error" ? 1.8 : 2} />
             <span {...stylex.props(styles.message)}>{t.message}</span>
+            {t.action ? (
+              <button
+                type="button"
+                onClick={() => {
+                  t.action?.run()
+                  setItems((list) => list.filter((x) => x.id !== t.id))
+                }}
+                {...stylex.props(styles.action)}
+              >
+                {t.action.label}
+              </button>
+            ) : null}
           </li>
         ))}
       </ol>
@@ -146,4 +161,21 @@ const styles = stylex.create({
   },
   leaving: { opacity: 0, transform: { default: "translateY(4px)", [REDUCED]: "none" } },
   message: { minWidth: 0, lineHeight: "20px", textWrap: "balance" },
+  action: {
+    flexShrink: 0,
+    marginLeft: 4,
+    marginRight: -8,
+    height: 28,
+    paddingInline: 12,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: "var(--k-canvas)",
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 13,
+    fontWeight: 500,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    pointerEvents: "auto",
+  },
 })

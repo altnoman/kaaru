@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- Folders in your collection: one per project, each with its own add command. Save toasts offer Add to folder, and every saved part can sit in several folders.
 - Image search reads up to three main colors, keeps light or dark only when that leaves matches, and shows the image and its colors in the search field.
 - The Type filter is now Part, and the Look and Part lists open with a search field: type to narrow, arrows and Enter to pick.
 - Saving or removing a component shows a toast that says which one.
