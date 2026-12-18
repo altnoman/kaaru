@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Account or privacy question
+    url: https://kaaru.rakibulism.space/privacy-policy
+    about: Issues are public, so email kaaru@rakibulism.space about your account or your data.
+  - name: Browse the components
+    url: https://kaaru.rakibulism.space
+    about: Search by words, color or image before asking; it may already be there.

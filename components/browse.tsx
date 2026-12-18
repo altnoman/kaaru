@@ -504,7 +504,7 @@ function withArticle(n: Named) {
  */
 function NotInKaaru({ named, onPart }: { named: Named; onPart: (id: string) => void }) {
   const what = withArticle(named)
-  const body = `Image search read my image as ${what}, and Kaaru doesn't have one.\n\nWhat I need it for:\n\nA link to something like it:\n`
+  const body = `Image search read my image as ${what}, and Kaaru doesn't have one.`
   return (
     <div {...stylex.props(styles.notIn)}>
       <p {...stylex.props(styles.notInTitle)}>
@@ -597,7 +597,7 @@ function VisualStatus({ visual, onPick, onGuess, onPart }: { visual: Visual; onP
           <p {...stylex.props(styles.visual, styles.visualText)}>
             Also in it, not in Kaaru yet: {missing.join(", ")}.{" "}
             <a
-              href={requestHref(missing.join(", "), `Image search found these in my screen, and Kaaru doesn't have them: ${missing.join(", ")}.\n\nWhat I need them for:\n`)}
+              href={requestHref(missing.join(", "), `Image search found these in my screen, and Kaaru doesn't have them: ${missing.join(", ")}.`)}
               target="_blank"
               rel="noreferrer"
               {...stylex.props(styles.inlineLink)}

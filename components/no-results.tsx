@@ -108,7 +108,7 @@ export function NoResults({ query, vocabulary, countFor, withoutFilters, filters
   const tries = TRIES.map((t) => ({ t, n: countFor(t) }))
     .filter((x) => x.n > 0 && !close.some((c) => c.t.toLowerCase() === x.t))
     .slice(0, 6)
-  const issue = requestHref(q, `I searched Kaaru for “${q}” and found nothing.\n\nWhat I need it for:\n\nA screenshot or link of something like it:\n`)
+  const issue = requestHref(q, `Searched Kaaru for “${q}” and found nothing.`)
 
   return (
     <div {...stylex.props(styles.panel)}>
@@ -156,9 +156,13 @@ export function NoResults({ query, vocabulary, countFor, withoutFilters, filters
   )
 }
 
-/** A GitHub issue link for a part Kaaru doesn't have, so the library grows from what people look for. */
-export function requestHref(what: string, body: string) {
-  return `${REPO}/issues/new?${new URLSearchParams({ title: `Component request: ${what}`, body })}`
+/**
+ * A GitHub issue link for a part Kaaru doesn't have, so the library grows from what people look for.
+ * Opens the repo's component request form (.github/ISSUE_TEMPLATE) with the part and how the gap was
+ * found already filled in; fields are matched by their ids there.
+ */
+export function requestHref(part: string, foundBy: string) {
+  return `${REPO}/issues/new?${new URLSearchParams({ template: "component-request.yml", title: `Component request: ${part}`, part, context: foundBy })}`
 }
 
 /** The way forward when Kaaru lacks something: ask for it, as a GitHub issue. */
