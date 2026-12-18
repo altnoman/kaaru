@@ -2,7 +2,7 @@
 
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
+import { ArrowUpRight01Icon, GithubIcon, Search01Icon } from "@hugeicons/core-free-icons"
 
 const REPO = "https://github.com/rakibulism/kaaru"
 
@@ -51,6 +51,35 @@ function nearby(query: string, vocabulary: string[]) {
     .filter((x) => x.d <= Math.max(1, Math.floor(q.length / 3)) + 0.5 && x.term.toLowerCase() !== q)
     .sort((a, b) => a.d - b.d || a.term.length - b.term.length)
   return [...new Set(scored.map((x) => x.term))].slice(0, 5)
+}
+
+/**
+ * The shelf with a gap: two parts in place and an empty, dashed slot where the search would be,
+ * so "not here" reads before any words do.
+ */
+function EmptyShelf({ query }: { query: string }) {
+  return (
+    <div aria-hidden {...stylex.props(styles.shelf)}>
+      <span {...stylex.props(styles.tile)}>
+        <span {...stylex.props(styles.tileHead)} />
+        <span {...stylex.props(styles.tileBars)}>
+          {[50, 80, 64, 92].map((h, i) => (
+            <span key={i} {...stylex.props(styles.tileBar)} style={{ height: `${h}%` }} />
+          ))}
+        </span>
+      </span>
+      <span {...stylex.props(styles.slot)}>
+        <span {...stylex.props(styles.slotText)}>{query.length > 10 ? `${query.slice(0, 10)}…` : query}</span>
+        <span {...stylex.props(styles.lens)}>
+          <HugeiconsIcon icon={Search01Icon} size={16} strokeWidth={1.8} />
+        </span>
+      </span>
+      <span {...stylex.props(styles.tile)}>
+        <span {...stylex.props(styles.tileHead)} />
+        <span {...stylex.props(styles.tileRing)} />
+      </span>
+    </div>
+  )
 }
 
 /**
@@ -104,6 +133,7 @@ export function NoResults({ query, vocabulary, countFor, withoutFilters, filters
 
   return (
     <div {...stylex.props(styles.panel)}>
+      <EmptyShelf query={q} />
       <p {...stylex.props(styles.title)}>Nothing called “{q}” yet</p>
       <p {...stylex.props(styles.text)}>
         {close.length ? "Maybe a spelling away from something here." : "Kaaru names parts by what they are, like sidebars or gauges, and looks by name."}
@@ -138,15 +168,19 @@ export function NoResults({ query, vocabulary, countFor, withoutFilters, filters
       ) : null}
 
       <div {...stylex.props(styles.request)}>
-        <p {...stylex.props(styles.requestText)}>
-          <span {...stylex.props(styles.requestLead)}>Still missing?</span> Kaaru is open source. Ask for “{q}” and it can be drawn into a look.
-        </p>
+        <span aria-hidden {...stylex.props(styles.requestIcon)}>
+          <HugeiconsIcon icon={GithubIcon} size={22} strokeWidth={1.6} />
+        </span>
+        <div {...stylex.props(styles.requestBody)}>
+          <p {...stylex.props(styles.requestTitle)}>Need “{q.length > 28 ? `${q.slice(0, 28)}…` : q}”? Ask for it.</p>
+          <p {...stylex.props(styles.requestText)}>Kaaru is open source. A request opens a GitHub issue with your search filled in; add what it&apos;s for.</p>
+        </div>
         <div {...stylex.props(styles.requestActions)}>
-          <a href={issue} target="_blank" rel="noreferrer" {...stylex.props(styles.primary)}>
-            Request “{q.length > 24 ? `${q.slice(0, 24)}…` : q}”
+          <a href={issue} target="_blank" rel="noreferrer" data-tip="Opens a new GitHub issue" {...stylex.props(styles.requestButton)}>
+            Request it
             <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.8} />
           </a>
-          <button type="button" onClick={() => onQuery("")} {...stylex.props(styles.textLink)}>
+          <button type="button" onClick={() => onQuery("")} {...stylex.props(styles.requestLink)}>
             Clear search
           </button>
         </div>
@@ -193,22 +227,101 @@ const styles = stylex.create({
   },
   chipStrong: { fontWeight: 500 },
   count: { fontSize: 12, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
+  shelf: { display: "flex", alignItems: "flex-end", gap: 10, marginBottom: 20 },
+  tile: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 6,
+    width: 64,
+    height: 56,
+    padding: 8,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "var(--k-line)",
+    backgroundColor: "var(--k-canvas)",
+    opacity: 0.7,
+  },
+  tileHead: { width: "55%", height: 5, borderRadius: 3, backgroundColor: "var(--k-line-strong)" },
+  tileBars: { flex: 1, display: "flex", alignItems: "flex-end", gap: 3 },
+  tileBar: { flex: 1, borderRadius: 2, backgroundColor: "var(--k-line-strong)" },
+  tileRing: { alignSelf: "center", width: 22, height: 22, borderRadius: 999, borderWidth: 4, borderStyle: "solid", borderColor: "var(--k-line-strong)" },
+  slot: {
+    position: "relative",
+    display: "grid",
+    placeItems: "center",
+    width: 84,
+    height: 72,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderStyle: "dashed",
+    borderColor: "var(--k-faint)",
+  },
+  slotText: { maxWidth: 68, fontSize: 11, color: "var(--k-faint)", fontFamily: "ui-monospace, monospace", overflow: "hidden", whiteSpace: "nowrap" },
+  lens: {
+    position: "absolute",
+    right: -10,
+    top: -10,
+    display: "grid",
+    placeItems: "center",
+    width: 30,
+    height: 30,
+    borderRadius: 999,
+    backgroundColor: "var(--k-text)",
+    color: "var(--k-canvas)",
+  },
+  // The way forward when nothing fits: inverted, so it is the one thing the eye lands on last.
   request: {
     alignSelf: "stretch",
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    justifyContent: "space-between",
     gap: 16,
     marginTop: 28,
-    paddingTop: 20,
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: "var(--k-line)",
+    padding: { default: 20, "@media (max-width: 639px)": 16 },
+    borderRadius: 18,
+    backgroundColor: "var(--k-text)",
+    color: "var(--k-canvas)",
   },
-  requestText: { margin: 0, flex: "1 1 280px", fontSize: 14, lineHeight: "21px", color: "var(--k-muted)" },
-  requestLead: { color: "var(--k-text)", fontWeight: 500 },
+  requestIcon: {
+    display: "grid",
+    placeItems: "center",
+    flexShrink: 0,
+    width: 44,
+    height: 44,
+    borderRadius: 999,
+    backgroundColor: "color-mix(in srgb, var(--k-canvas) 14%, transparent)",
+  },
+  requestBody: { flex: "1 1 260px", minWidth: 0, display: "flex", flexDirection: "column", gap: 2 },
+  requestTitle: { margin: 0, fontSize: 16, lineHeight: "22px", fontWeight: 500, overflowWrap: "anywhere" },
+  requestText: { margin: 0, fontSize: 13, lineHeight: "19px", opacity: 0.72 },
   requestActions: { display: "flex", alignItems: "center", gap: 16 },
+  requestButton: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
+    height: 40,
+    paddingInline: 18,
+    borderRadius: 999,
+    backgroundColor: "var(--k-canvas)",
+    color: "var(--k-text)",
+    fontSize: 14,
+    fontWeight: 500,
+    textDecoration: "none",
+    whiteSpace: "nowrap",
+    ":focus-visible": { outline: "2px solid var(--k-canvas)", outlineOffset: 2 },
+  },
+  requestLink: {
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: "inherit",
+    opacity: { default: 0.72, ":hover": 1 },
+    font: "inherit",
+    fontSize: 14,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+  },
   primary: {
     display: "inline-flex",
     alignItems: "center",

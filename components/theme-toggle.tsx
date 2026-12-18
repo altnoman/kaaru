@@ -18,7 +18,7 @@ export function ThemeToggle() {
     } catch {}
   }
   return (
-    <button type="button" onClick={toggle} data-hover-item="" aria-label="Switch light or dark" {...stylex.props(styles.button)}>
+    <button type="button" onClick={toggle} data-hover-item="" aria-label="Switch light or dark" data-tip="" {...stylex.props(styles.button)}>
       <span {...stylex.props(styles.sun)}>
         <HugeiconsIcon icon={Moon02Icon} size={18} strokeWidth={1.6} />
       </span>

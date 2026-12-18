@@ -36,6 +36,10 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- Image and color search panels open under the whole search row; the image panel shows what it reads, a screenshot and a color, as a small drawing.
+- No results shows a shelf with an empty, dashed slot for what was searched, and the request is now its own inverted card.
+- Clear filters is a solid pill that says how many are on, beside the count on wide screens and first in the row on narrow ones.
+- Icon-only buttons have tooltips on hover and keyboard focus.
 - A search that finds nothing now helps: it says when your filters are hiding matches (with one button to show them), offers close spellings (“dilplan” → Dialplan), lists searches that work with their counts, and links a ready-made GitHub request for the missing part.
 - The side list's up button sits centered, and resting the pointer on it scrolls the list up slowly, as the hint at the bottom does going down.
 - The search docked in the top bar shows the same lit, cycling examples.

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import * as stylex from "@stylexjs/stylex"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
 import { matchesColor, SWATCHES } from "@/lib/colors"
 import { ColumnToggle, FilterPills, FilterSelect, type Option, type OptionGroup } from "./filters"
@@ -186,8 +188,27 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
     return () => io.disconnect()
   }, [more])
 
+  // How many of the row's own filters are on, for the clear button's label.
+  const onCount = facets.filter((f) => f !== "q" && f !== "color" && state[f] !== ALL).length
+  const clearAll = (where: "start" | "end") =>
+    active ? (
+      <button
+        type="button"
+        onClick={() => {
+          for (const f of facets) if (f !== "q" && f !== "color") update(f, ALL)
+        }}
+        aria-label={`Clear ${onCount} ${onCount === 1 ? "filter" : "filters"}`}
+        data-tip="Show every component again"
+        {...stylex.props(styles.clear, where === "start" ? styles.clearStart : styles.clearEnd)}
+      >
+        <HugeiconsIcon icon={Cancel01Icon} size={14} strokeWidth={2} />
+        Clear {onCount} {onCount === 1 ? "filter" : "filters"}
+      </button>
+    ) : null
+
   const toolbar = (
     <>
+      {clearAll("start")}
       {facets.includes("look") ? (
         <FilterSelect label="Look" allLabel="All looks" total={count("look", () => true)} value={state.look} onChange={(v) => update("look", v)} options={looks} />
       ) : null}
@@ -199,17 +220,6 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
       ) : null}
       {facets.includes("density") && densities.length > 1 ? (
         <FilterPills label="Density" value={state.density} onChange={(v) => update("density", v)} options={densities} />
-      ) : null}
-      {active ? (
-        <button
-          type="button"
-          onClick={() => {
-            for (const f of facets) if (f !== "q" && f !== "color") update(f, ALL)
-          }}
-          {...stylex.props(styles.clear)}
-        >
-          Clear filters
-        </button>
       ) : null}
     </>
   )
@@ -259,6 +269,7 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
         toolbar={toolbar}
         toolbarEnd={
           <>
+            {clearAll("end")}
             <p {...stylex.props(styles.showing)} aria-live="polite">
               {shown.length} {shown.length === 1 ? "component" : "components"}
             </p>
@@ -364,21 +375,29 @@ const styles = stylex.create({
     letterSpacing: "-0.01em",
   },
   sectionCount: { fontSize: 13, fontWeight: 400, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
+  // Solid, beside the count it changes: easy to find, and pinned with the row as the grid scrolls.
   clear: {
     flexShrink: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
     height: 32,
-    paddingInline: 10,
+    paddingLeft: 10,
+    paddingRight: 14,
     borderWidth: 0,
     borderRadius: 999,
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
-    color: "var(--k-muted)",
+    backgroundColor: "var(--k-text)",
+    color: "var(--k-canvas)",
     font: "inherit",
     fontSize: 13,
-    textDecoration: "underline",
-    textDecorationColor: "var(--k-line-strong)",
-    textUnderlineOffset: 4,
+    fontWeight: 500,
+    whiteSpace: "nowrap",
     cursor: "pointer",
+    ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
   },
+  // Wide screens show it at the right, by the count; narrow ones, whose row scrolls sideways, first.
+  clearStart: { display: { default: "none", "@media (max-width: 859px)": "inline-flex" } },
+  clearEnd: { display: { default: "inline-flex", "@media (max-width: 859px)": "none" } },
   empty: {
     display: "flex",
     flexDirection: "column",

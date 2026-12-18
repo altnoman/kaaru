@@ -306,7 +306,7 @@ function Controls({
           <span {...stylex.props(styles.chip, dock && styles.chipDock)}>
             <span {...stylex.props(styles.chipDot)} style={{ backgroundColor: chosen.hex }} />
             <span {...stylex.props(dock && styles.chipLabelDock)}>{chosen.label}</span>
-            <button type="button" onClick={() => onColor("all")} aria-label={`Remove ${chosen.label}`} {...stylex.props(styles.chipX)}>
+            <button type="button" onClick={() => onColor("all")} aria-label={`Remove ${chosen.label}`} data-tip="Remove color" {...stylex.props(styles.chipX)}>
               <HugeiconsIcon icon={Cancel01Icon} size={13} strokeWidth={1.8} />
             </button>
           </span>
@@ -338,7 +338,7 @@ function Controls({
           ) : null}
         </span>
         {query ? (
-          <button type="button" onClick={() => onQuery("")} aria-label="Clear search" {...stylex.props(styles.clear, dock && styles.clearDock)}>
+          <button type="button" onClick={() => onQuery("")} aria-label="Clear search" data-tip="" {...stylex.props(styles.clear, dock && styles.clearDock)}>
             <HugeiconsIcon icon={Cancel01Icon} size={dock ? 15 : 16} strokeWidth={1.7} />
           </button>
         ) : dock && !focused ? (
@@ -355,6 +355,7 @@ function Controls({
         aria-expanded={panel === "image"}
         aria-controls={popId}
         aria-label="Search by image"
+        data-tip="Search by image"
         {...stylex.props(styles.colorButton, dock && styles.colorButtonDock, dock && styles.imageButtonDock, panel === "image" && styles.buttonOn)}
       >
         <HugeiconsIcon icon={ScanImageIcon} size={dock ? 18 : 22} strokeWidth={1.6} />
@@ -366,6 +367,7 @@ function Controls({
         aria-expanded={panel === "color"}
         aria-controls={popId}
         aria-label="Search by color"
+        data-tip="Search by color"
         {...stylex.props(styles.colorButton, dock && styles.colorButtonDock, panel === "color" && styles.buttonOn)}
       >
         <span {...stylex.props(styles.wheel, dock && styles.wheelDock)} />
@@ -449,7 +451,7 @@ function ColorPanel({
               type="button"
               disabled={!count && !on}
               aria-pressed={on}
-              title={`${s.label} · ${count}`}
+              data-tip={`${s.label} · ${count}`}
               aria-label={`${s.label}, ${count} ${count === 1 ? "component" : "components"}`}
               onClick={() => onPick(on ? "all" : s.id)}
               {...stylex.props(styles.dot)}
@@ -524,6 +526,37 @@ function ColorPanel({
   )
 }
 
+/**
+ * Two small pictures, one tilted behind the other: a screenshot of a dashboard in front and a
+ * color swatch behind, the two things the search reads from an image.
+ */
+function DropArt() {
+  return (
+    <span aria-hidden {...stylex.props(styles.art)}>
+      <span {...stylex.props(styles.artBack)} />
+      <span {...stylex.props(styles.artFront)}>
+        <span {...stylex.props(styles.artSide)}>
+          <span {...stylex.props(styles.artDot)} />
+          <span {...stylex.props(styles.artLine)} />
+          <span {...stylex.props(styles.artLine)} />
+          <span {...stylex.props(styles.artLine)} />
+        </span>
+        <span {...stylex.props(styles.artMain)}>
+          <span {...stylex.props(styles.artHead)} />
+          <span {...stylex.props(styles.artBars)}>
+            {[40, 70, 55, 90, 64].map((h, i) => (
+              <span key={i} {...stylex.props(styles.artBar, i === 3 && styles.artBarOn)} style={{ height: `${h}%` }} />
+            ))}
+          </span>
+        </span>
+      </span>
+      <span {...stylex.props(styles.artBadge)}>
+        <HugeiconsIcon icon={ImageUpload01Icon} size={14} strokeWidth={1.8} />
+      </span>
+    </span>
+  )
+}
+
 /** Drop, paste or choose an image; its main color and light or dark become the filters. */
 function ImagePanel({ onImage }: { onImage: (r: { hex: string | null; theme: "light" | "dark" }) => void }) {
   const [over, setOver] = useState(false)
@@ -574,7 +607,7 @@ function ImagePanel({ onImage }: { onImage: (r: { hex: string | null; theme: "li
       }}
       {...stylex.props(styles.drop, over && styles.dropOver)}
     >
-      <HugeiconsIcon icon={ImageUpload01Icon} size={28} strokeWidth={1.4} {...stylex.props(styles.dropIcon)} />
+      <DropArt />
       <p {...stylex.props(styles.dropTitle)}>Find components that look like an image</p>
       <p {...stylex.props(styles.dropText)}>
         Drag and drop or paste an image here, or{" "}
@@ -766,12 +799,13 @@ const styles = stylex.create({
     backgroundImage: "conic-gradient(#e5484d, #ffb224, #f5d90a, #30a46c, #05a2c2, #3e63dd, #ab4aba, #e5484d)",
   },
   wheelDock: { width: 18, height: 18 },
+  // Panels open under the whole search row, from the field's left edge to the last button.
   popover: {
     position: "absolute",
     top: "calc(100% + 8px)",
+    left: 0,
     right: 0,
     zIndex: 15,
-    width: "min(400px, calc(100vw - 24px))",
     padding: 16,
     borderWidth: 1,
     borderStyle: "solid",
@@ -785,9 +819,8 @@ const styles = stylex.create({
   popoverDock: {
     position: { default: "absolute", [PHONE]: "fixed" },
     top: { default: "calc(100% + 8px)", [PHONE]: 64 },
-    left: { default: "auto", [COMPACT]: 0, [PHONE]: 12 },
-    right: { default: 0, [COMPACT]: "auto", [PHONE]: 12 },
-    width: { default: "min(400px, calc(100vw - 24px))", [PHONE]: "auto" },
+    left: { default: 0, [PHONE]: 12 },
+    right: { default: 0, [PHONE]: 12 },
   },
   popTitle: { margin: 0, marginBottom: 12, fontSize: 13, color: "var(--k-muted)" },
   swatches: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(84px, 1fr))", gap: 4 },
@@ -837,7 +870,7 @@ const styles = stylex.create({
   buttonOn: { backgroundColor: "var(--k-fill-hover)", borderColor: "var(--k-line-strong)" },
   // In the bar, image search waits for a wider screen; the hero always has it.
   imageButtonDock: { display: { default: "inline-grid", [COMPACT]: "none" } },
-  popoverWide: { width: "min(680px, calc(100vw - 24px))", padding: 8 },
+  popoverWide: { padding: 8 },
   dots: { display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 14 },
   dot: {
     display: "inline-grid",
@@ -854,7 +887,7 @@ const styles = stylex.create({
   dotFill: { display: "inline-grid", placeItems: "center", width: 24, height: 24, borderRadius: 999 },
   area: {
     position: "relative",
-    height: 180,
+    height: 200,
     borderRadius: 14,
     overflow: "hidden",
     cursor: "crosshair",
@@ -950,7 +983,7 @@ const styles = stylex.create({
     alignItems: "center",
     textAlign: "center",
     gap: 6,
-    paddingBlock: 48,
+    paddingBlock: 56,
     paddingInline: 20,
     borderWidth: 1.5,
     borderStyle: "dashed",
@@ -973,4 +1006,51 @@ const styles = stylex.create({
   },
   dropNote: { margin: 0, marginTop: 6, fontSize: 12, color: "var(--k-faint)" },
   dropError: { margin: 0, marginTop: 6, fontSize: 13, color: "var(--k-text)" },
+  art: { position: "relative", display: "block", width: 132, height: 96, marginBottom: 18 },
+  artBack: {
+    position: "absolute",
+    right: 8,
+    top: 2,
+    width: 68,
+    height: 68,
+    borderRadius: 14,
+    transform: "rotate(9deg)",
+    backgroundImage: "linear-gradient(135deg, #ff8a3d 0%, #e5484d 55%, #ab4aba 100%)",
+  },
+  artFront: {
+    position: "absolute",
+    left: 6,
+    bottom: 0,
+    width: 84,
+    height: 70,
+    display: "flex",
+    gap: 4,
+    padding: 5,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "var(--k-line-strong)",
+    backgroundColor: "var(--k-canvas)",
+    transform: "rotate(-7deg)",
+  },
+  artSide: { display: "flex", flexDirection: "column", gap: 4, width: 18, padding: 3, borderRadius: 6, backgroundColor: "var(--k-fill)" },
+  artDot: { width: 7, height: 7, borderRadius: 999, backgroundColor: "#3e63dd", marginBottom: 2 },
+  artLine: { height: 3, borderRadius: 2, backgroundColor: "var(--k-line-strong)" },
+  artMain: { flex: 1, display: "flex", flexDirection: "column", gap: 5, minWidth: 0 },
+  artHead: { height: 6, width: "60%", borderRadius: 3, backgroundColor: "var(--k-line-strong)" },
+  artBars: { flex: 1, display: "flex", alignItems: "flex-end", gap: 3, paddingInline: 2 },
+  artBar: { flex: 1, borderRadius: 2, backgroundColor: "var(--k-line-strong)" },
+  artBarOn: { backgroundColor: "#3e63dd" },
+  artBadge: {
+    position: "absolute",
+    right: 0,
+    bottom: 4,
+    display: "grid",
+    placeItems: "center",
+    width: 28,
+    height: 28,
+    borderRadius: 999,
+    backgroundColor: "var(--k-text)",
+    color: "var(--k-canvas)",
+  },
 })

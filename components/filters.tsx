@@ -99,6 +99,7 @@ export function ColumnToggle({ value, onChange }: { value: number; onChange: (n:
           type="button"
           aria-pressed={value === n}
           aria-label={`${n} per row`}
+          data-tip=""
           onClick={() => onChange(n)}
           {...stylex.props(styles.segmentButton, value === n && styles.segmentOn)}
         >

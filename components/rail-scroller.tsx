@@ -135,6 +135,7 @@ export function RailScroller({ children }: { children: ReactNode }) {
           onPointerLeave={stop}
           onBlur={stop}
           aria-label="Scroll the list back to the top"
+          data-tip="Back to the top · rest here to scroll up"
           {...stylex.props(styles.up, rolling === -1 && styles.hintRolling)}
         >
           <HugeiconsIcon icon={ArrowUp01Icon} size={16} strokeWidth={1.6} />

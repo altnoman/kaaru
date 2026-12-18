@@ -65,7 +65,7 @@ function CopyOne({ id }: { id: string }) {
     }
   }
   return (
-    <button type="button" onClick={copy} aria-label={done ? `Copied the command for ${id}` : `Copy the add command for ${id}`} {...stylex.props(styles.iconButton, done && styles.iconDone)}>
+    <button type="button" onClick={copy} aria-label={done ? `Copied the command for ${id}` : `Copy the add command for ${id}`} data-tip={done ? "Copied" : "Copy add command"} {...stylex.props(styles.iconButton, done && styles.iconDone)}>
       <HugeiconsIcon icon={done ? Tick02Icon : Copy01Icon} size={15} strokeWidth={1.6} />
     </button>
   )
@@ -204,7 +204,7 @@ export function Collection() {
                   </Link>
                   <span {...stylex.props(styles.rowActions)}>
                     <CopyOne id={id} />
-                    <button type="button" onClick={() => remove(id)} aria-label={`Remove ${id}`} {...stylex.props(styles.iconButton)}>
+                    <button type="button" onClick={() => remove(id)} aria-label={`Remove ${id}`} data-tip="Remove" {...stylex.props(styles.iconButton)}>
                       <HugeiconsIcon icon={Cancel01Icon} size={15} strokeWidth={1.6} />
                     </button>
                   </span>

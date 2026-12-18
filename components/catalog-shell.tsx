@@ -1,3 +1,4 @@
+import { Tooltips } from "./tooltips"
 import * as stylex from "@stylexjs/stylex"
 
 import { FlyingHover } from "./flying-hover"
@@ -19,6 +20,7 @@ export function CatalogShell({ children, section }: Props) {
       <TopBar section={section} />
       <main {...stylex.props(styles.main)}>{children}</main>
       <Toaster />
+      <Tooltips />
       <FlyingHover />
     </div>
   )
