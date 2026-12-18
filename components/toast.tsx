@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { AlertCircleIcon, Tick02Icon } from "@hugeicons/core-free-icons"
@@ -13,6 +13,11 @@ const SHOW_MS = 2200
 const LEAVE_MS = 200
 // At most this many at once; a burst of copies replaces the oldest.
 const MAX = 3
+// The deck at rest: each older toast sits this far above the one in front, a little smaller.
+const PEEK = 10
+const SHRINK = 0.05
+// Fanned out on hover or focus, with this much air between them.
+const GAP = 8
 
 type Tone = "done" | "error"
 type Action = { label: string; run: () => void }
@@ -43,6 +48,12 @@ export function Toaster() {
   const [popover, setPopover] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const next = useRef(1)
+  // Fanned out while the pointer or focus is on the deck; the timers wait until it's left.
+  const [open, setOpen] = useState(false)
+  const held = useRef(false)
+  held.current = open
+  const nodes = useRef(new Map<number, HTMLLIElement>())
+  const [sizes, setSizes] = useState<Record<number, { w: number; h: number }>>({})
 
   useEffect(() => {
     setPopover(typeof HTMLElement !== "undefined" && "showPopover" in HTMLElement.prototype)
@@ -76,8 +87,13 @@ export function Toaster() {
           el.showPopover()
         } catch {}
       }
-      later(() => setItems((list) => list.map((x) => (x.id === id ? { ...x, leaving: true } : x))), stay)
-      later(() => setItems((list) => list.filter((x) => x.id !== id)), stay + LEAVE_MS)
+      // While the deck is open the toast waits, and goes a moment after it's left.
+      const leave = () => {
+        if (held.current) return later(leave, 800)
+        setItems((list) => list.map((x) => (x.id === id ? { ...x, leaving: true } : x)))
+        later(() => setItems((list) => list.filter((x) => x.id !== id)), LEAVE_MS)
+      }
+      later(leave, stay)
     }
     listeners.add(add)
     return () => {
@@ -85,6 +101,25 @@ export function Toaster() {
       timers.forEach((t) => window.clearTimeout(t))
     }
   }, [])
+
+  // Each toast's own size, read after layout, to stack and fan them out exactly.
+  useLayoutEffect(() => {
+    const next: Record<number, { w: number; h: number }> = {}
+    let changed = false
+    for (const t of items) {
+      const el = nodes.current.get(t.id)
+      if (!el) continue
+      const w = el.offsetWidth
+      const h = el.scrollHeight
+      next[t.id] = { w, h }
+      if (sizes[t.id]?.w !== w || sizes[t.id]?.h !== h) changed = true
+    }
+    if (changed || Object.keys(sizes).length !== Object.keys(next).length) setSizes(next)
+  })
+
+  useEffect(() => {
+    if (!items.length) setOpen(false)
+  }, [items.length])
 
   useEffect(() => {
     const el = ref.current
@@ -94,27 +129,68 @@ export function Toaster() {
     } catch {}
   }, [items.length])
 
+  // Newest first: index 0 is the one in front.
+  const order = [...items].reverse()
+  const deckW = Math.max(0, ...order.map((t) => sizes[t.id]?.w ?? 0))
+  const deckH = order.length
+    ? open
+      ? order.reduce((sum, t) => sum + (sizes[t.id]?.h ?? 40), 0) + GAP * (order.length - 1)
+      : (sizes[order[0].id]?.h ?? 40) + PEEK * (order.length - 1)
+    : 0
+
   return (
     <div ref={ref} popover={popover ? "manual" : undefined} {...stylex.props(styles.layer)}>
-      <ol role="status" aria-live="polite" {...stylex.props(styles.stack)}>
-        {items.map((t) => (
-          <li key={t.id} {...stylex.props(styles.toast, t.leaving && styles.leaving)}>
-            <HugeiconsIcon icon={t.tone === "error" ? AlertCircleIcon : Tick02Icon} size={15} strokeWidth={t.tone === "error" ? 1.8 : 2} />
-            <span {...stylex.props(styles.message)}>{t.message}</span>
-            {t.action ? (
-              <button
-                type="button"
-                onClick={() => {
-                  t.action?.run()
-                  setItems((list) => list.filter((x) => x.id !== t.id))
-                }}
-                {...stylex.props(styles.action)}
-              >
-                {t.action.label}
-              </button>
-            ) : null}
-          </li>
-        ))}
+      {/* A deck: the newest in front, older ones tucked behind it, fanned out on hover or focus. */}
+      <ol
+        role="status"
+        aria-live="polite"
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onFocus={() => setOpen(true)}
+        onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOpen(false)}
+        {...stylex.props(styles.stack, styles.deck(deckW, deckH))}
+      >
+        {order.map((t, i) => {
+          const size = sizes[t.id]
+          const front = sizes[order[0].id]?.h ?? 40
+          const y = open ? -order.slice(0, i).reduce((sum, x) => sum + (sizes[x.id]?.h ?? 40) + GAP, 0) : -i * PEEK
+          const scale = open ? 1 : 1 - i * SHRINK
+          const behind = !open && i > 0
+          return (
+            <li
+              key={t.id}
+              ref={(el) => {
+                if (el) nodes.current.set(t.id, el)
+                else nodes.current.delete(t.id)
+              }}
+              aria-hidden={behind || undefined}
+              {...stylex.props(
+                styles.toast,
+                // Each card further back is a little fainter, so the pile reads at a glance.
+                styles.place(y, scale, MAX - i, behind ? front : size ? size.h : null, behind ? 1 - i * 0.28 : 1),
+                t.leaving && styles.leaving,
+              )}
+            >
+              <span {...stylex.props(styles.inner, behind && styles.innerHidden)}>
+                <HugeiconsIcon icon={t.tone === "error" ? AlertCircleIcon : Tick02Icon} size={15} strokeWidth={t.tone === "error" ? 1.8 : 2} />
+                <span {...stylex.props(styles.message)}>{t.message}</span>
+                {t.action ? (
+                  <button
+                    type="button"
+                    tabIndex={behind ? -1 : undefined}
+                    onClick={() => {
+                      t.action?.run()
+                      setItems((list) => list.filter((x) => x.id !== t.id))
+                    }}
+                    {...stylex.props(styles.action)}
+                  >
+                    {t.action.label}
+                  </button>
+                ) : null}
+              </span>
+            </li>
+          )
+        })}
       </ol>
     </div>
   )
@@ -138,24 +214,33 @@ const styles = stylex.create({
     pointerEvents: "none",
     zIndex: 60,
   },
+  // Sized to the deck, centered, so hovering anywhere on it (gaps included) keeps it open.
   stack: {
+    position: "relative",
     listStyle: "none",
-    margin: 0,
+    marginBlock: 0,
+    marginInline: "auto",
     padding: 0,
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: 8,
+    pointerEvents: "auto",
+    transitionProperty: "height",
+    transitionDuration: "200ms",
+    transitionTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)",
   },
+  deck: (w: number, h: number) => ({ width: w, height: h }),
   // Flat and inverted, so it reads on any card without a shadow.
   toast: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: 8,
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    marginInline: "auto",
+    width: "max-content",
+    overflow: "hidden",
+    transformOrigin: "50% 100%",
     maxWidth: "calc(100vw - 32px)",
     minHeight: 40,
-    paddingInline: 16,
-    paddingBlock: 10,
+    paddingInline: 0,
+    paddingBlock: 0,
     // A pill on one line; a long message wraps to a second line with rounded corners.
     borderRadius: 20,
     backgroundColor: "var(--k-text)",
@@ -166,10 +251,31 @@ const styles = stylex.create({
     animationName: { default: rise, [REDUCED]: "none" },
     animationDuration: "220ms",
     animationTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)",
-    transitionProperty: "opacity, transform",
-    transitionDuration: `${LEAVE_MS}ms`,
+    transitionProperty: "opacity, transform, height",
+    transitionDuration: "220ms",
+    transitionTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)",
   },
-  leaving: { opacity: 0, transform: { default: "translateY(4px)", [REDUCED]: "none" } },
+  place: (y: number, scale: number, z: number, h: number | null, fade: number) => ({
+    transform: `translateY(${y}px) scale(${scale})`,
+    zIndex: z,
+    opacity: fade,
+    height: h == null ? "auto" : h,
+  }),
+  // The content row; behind the front toast it fades so only the card's edge shows.
+  inner: {
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+    minHeight: 40,
+    paddingInline: 16,
+    paddingBlock: 10,
+    boxSizing: "border-box",
+    transitionProperty: "opacity",
+    transitionDuration: "160ms",
+  },
+  innerHidden: { opacity: 0 },
+  // A plain fade: the deck already owns each toast's position.
+  leaving: { opacity: 0 },
   message: { minWidth: 0, lineHeight: "20px", textWrap: "balance" },
   action: {
     flexShrink: 0,

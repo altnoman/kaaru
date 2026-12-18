@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-18
 
+- Toasts stack as a deck: the newest in front, up to two older ones tucked behind it, smaller and fainter; hover or focus fans them out and holds them until you leave.
 - Toasts no longer pile up: saving and removing the same part in a row shows one note that updates in place, and a repeated message replaces itself.
 - Saved page: a New folder button sits before the ⋯ menu and opens the name field right under it; on phones it is an icon, and the whole row fits at 375px.
 - Saved page has one home per job: the pinned row holds the Folder pill, a ⋯ menu (New folder, Rename, Delete with Undo, Remove empty folders, Clear all with a confirm), the count and Copy; the folder cards and the gray command box are gone, and the grid starts right under the row.
