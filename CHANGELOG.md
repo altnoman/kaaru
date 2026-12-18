@@ -32,7 +32,9 @@ Kaaru changes in two ways, and this file keeps them apart.
 - Reads the live catalog at https://kaaru-components-lib.vercel.app.
 - Apache-2.0.
 
-### 2026-12-18 · Site
+## Site
+
+### 2026-12-18
 
 - Searching a look's name (such as "dialplan") shows that look's card first, above its components.
 - The side list scrolls itself to the page you're on, so the current link is always in view.
