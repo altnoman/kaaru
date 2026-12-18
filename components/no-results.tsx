@@ -8,6 +8,8 @@ import { ArrowUpRight01Icon, GithubIcon } from "@hugeicons/core-free-icons"
 import { GlassArt } from "./glass-art"
 
 const REPO = "https://github.com/rakibulism/kaaru"
+/** How to send a component in, for people who'd rather build it than wait. */
+export const CONTRIBUTE = `${REPO}/blob/main/CONTRIBUTING.md#send-in-a-component`
 
 // Searches known to land on plenty, offered when a search finds nothing. Shown only if they
 // still find something under the current filters.
@@ -174,7 +176,13 @@ export function RequestCard({ title, text, href, secondary, flush = false }: { t
       </span>
       <div {...stylex.props(styles.requestBody)}>
         <p {...stylex.props(styles.requestTitle)}>{title}</p>
-        <p {...stylex.props(styles.requestText)}>{text}</p>
+        <p {...stylex.props(styles.requestText)}>
+          {text}{" "}
+          <a href={CONTRIBUTE} target="_blank" rel="noreferrer" {...stylex.props(styles.requestInline)}>
+            Or build it and send it in
+          </a>
+          .
+        </p>
       </div>
       <div {...stylex.props(styles.requestActions)}>
         <a href={href} target="_blank" rel="noreferrer" data-tip="Opens a new GitHub issue" onClick={() => track("requested", { what: title.slice(0, 100) })} {...stylex.props(styles.requestButton)}>
@@ -257,6 +265,7 @@ const styles = stylex.create({
   requestBody: { flex: "1 1 260px", minWidth: 0, display: "flex", flexDirection: "column", gap: 2 },
   requestTitle: { margin: 0, fontSize: 16, lineHeight: "22px", fontWeight: 500, overflowWrap: "anywhere" },
   requestText: { margin: 0, fontSize: 13, lineHeight: "19px", opacity: 0.72 },
+  requestInline: { color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 },
   requestActions: { display: "flex", alignItems: "center", gap: 16 },
   requestButton: {
     display: "inline-flex",
