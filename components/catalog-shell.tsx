@@ -4,6 +4,9 @@ import * as stylex from "@stylexjs/stylex"
 import { FlyingHover } from "./flying-hover"
 import { Toaster } from "./toast"
 import { ConfirmHost } from "./confirm"
+import { AccountSync } from "./account/account-sync"
+import { NotifyPrompt } from "./notify-prompt"
+import { Sounds } from "./sounds"
 import { TopBar } from "./top-bar"
 
 const PHONE = "@media (max-width: 639px)"
@@ -24,6 +27,9 @@ export function CatalogShell({ children, section }: Props) {
       <ConfirmHost />
       <Tooltips />
       <FlyingHover />
+      <AccountSync />
+      <Sounds />
+      <NotifyPrompt />
     </div>
   )
 }

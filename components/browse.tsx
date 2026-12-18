@@ -5,6 +5,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
+import { track } from "@/lib/account"
 import { IMAGE, isImage, matchesColor, SWATCHES } from "@/lib/colors"
 import { onModelProgress, partName, readVisual, setPartTitles, type Named, type Reading } from "@/lib/visual-search"
 import { singular } from "@/lib/visual-shared.mjs"
@@ -237,11 +238,21 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
       if (token !== readToken.current) return
       setVisual((v) => ({ status: "done", reading, pick: 0, guess: null, progress: null, textProgress: v?.textProgress ?? null }))
       setAutoQuery(reading.found[0]?.name ?? null)
+      // Only what was found goes in the activity log, never the picture.
+      if (reading.text !== "reading") track("image-searched", { found: reading.found[0]?.name ?? reading.named?.name ?? "" })
     }).catch(() => {
       if (token !== readToken.current) return
       setVisual({ status: "failed", pick: 0, guess: null, progress: null })
     })
   }
+
+  // A search goes in the activity log once typing stops.
+  useEffect(() => {
+    const q = state.q === ALL ? "" : state.q.trim()
+    if (q.length < 2) return
+    const t = setTimeout(() => track("searched", { q: q.slice(0, 100) }), 1500)
+    return () => clearTimeout(t)
+  }, [state.q])
 
   const pickFound = (k: number) => {
     const f = visual?.reading?.found[k]
@@ -493,7 +504,7 @@ function withArticle(n: Named) {
  */
 function NotInKaaru({ named, onPart }: { named: Named; onPart: (id: string) => void }) {
   const what = withArticle(named)
-  const body = `Image search read my image as ${what}, and Kaaru doesn't have one.\n\nWhat I need it for:\n\nA link to something like it:\n`
+  const body = `Image search read my image as ${what}, and Kaaru doesn't have one.`
   return (
     <div {...stylex.props(styles.notIn)}>
       <p {...stylex.props(styles.notInTitle)}>
@@ -586,7 +597,7 @@ function VisualStatus({ visual, onPick, onGuess, onPart }: { visual: Visual; onP
           <p {...stylex.props(styles.visual, styles.visualText)}>
             Also in it, not in Kaaru yet: {missing.join(", ")}.{" "}
             <a
-              href={requestHref(missing.join(", "), `Image search found these in my screen, and Kaaru doesn't have them: ${missing.join(", ")}.\n\nWhat I need them for:\n`)}
+              href={requestHref(missing.join(", "), `Image search found these in my screen, and Kaaru doesn't have them: ${missing.join(", ")}.`)}
               target="_blank"
               rel="noreferrer"
               {...stylex.props(styles.inlineLink)}

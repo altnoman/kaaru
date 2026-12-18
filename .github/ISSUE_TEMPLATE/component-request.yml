@@ -1,0 +1,41 @@
+name: Component request
+description: Ask for a part Kaaru doesn't have yet, or a new look for one it does.
+title: "Component request: "
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for asking. Requests shape what Kaaru adds next. If you have a Kaaru account with GitHub linked and a public profile, this request shows on it.
+  - type: input
+    id: part
+    attributes:
+      label: What part do you need?
+      description: Name it by what it is, like "date picker", "pricing table" or "stepper".
+      placeholder: date picker
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What is it for?
+      description: The screen it goes in and what people do with it there.
+      placeholder: A booking page where people pick a check-in and check-out date.
+    validations:
+      required: true
+  - type: input
+    id: look
+    attributes:
+      label: Look to match
+      description: The Kaaru look it should come in first, if you have one in mind. Leave empty if any look works.
+      placeholder: Tieline
+  - type: textarea
+    id: reference
+    attributes:
+      label: Something like it
+      description: Paste or drop a screenshot, or a link to one. Leave out anything private.
+  - type: textarea
+    id: context
+    attributes:
+      label: How you found the gap
+      description: Filled in when you request from the Kaaru site.

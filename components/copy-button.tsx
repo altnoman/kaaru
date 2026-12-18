@@ -5,6 +5,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons"
 
+import { track } from "@/lib/account"
 import { toast } from "./toast"
 
 type Props = {
@@ -27,6 +28,7 @@ export function CopyButton({ text, label, done = "Copied", variant = "quiet", to
       await navigator.clipboard.writeText(text)
       setCopied(true)
       toast(toastMessage)
+      track("copied", { what: (label ?? text).slice(0, 80) })
       setTimeout(() => setCopied(false), 1600)
     } catch {
       setCopied(false)

@@ -4,8 +4,12 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Bookmark01Icon, BookmarkCheck01Icon } from "@hugeicons/core-free-icons"
 
+import { accountNow, refreshAccount, signInHref, track } from "@/lib/account"
 import { openCollection, useCollection } from "@/lib/collection"
 import { toast } from "./toast"
+
+/** A part someone tried to save while signed out; it's saved once they sign in. */
+export const PENDING_SAVE = "kaaru-pending-save"
 
 type Props = { id: string; name: string; variant?: "tile" | "pill" }
 
@@ -17,12 +21,27 @@ export function SaveButton({ id, name, variant = "tile" }: Props) {
     <button
       type="button"
       aria-pressed={saved}
+      data-sound={saved ? "delete" : "save"}
       data-tip={variant === "tile" ? (saved ? "Remove from collection" : "Save to collection") : undefined}
       aria-label={variant === "tile" ? (saved ? `Remove ${name} from your collection` : `Save ${name} to your collection`) : undefined}
-      onClick={(e) => {
+      onClick={async (e) => {
         e.preventDefault()
         e.stopPropagation()
+        // Saving lives in an account: signed out, it asks to sign in and saves the part after.
+        if (accountNow() === undefined) await refreshAccount()
+        if (accountNow() === undefined) {
+          toast("Couldn't reach Kaaru to save that. Check your connection and try again.", "error", undefined, "save-offline")
+          return
+        }
+        if (!accountNow()) {
+          try {
+            sessionStorage.setItem(PENDING_SAVE, JSON.stringify({ id, name }))
+          } catch {}
+          toast(`Sign in to save ${name}`, "done", { label: "Sign in", run: () => location.assign(signInHref()) }, "sign-in-to-save")
+          return
+        }
         toggle(id)
+        track(saved ? "unsaved" : "saved", { id })
         if (saved) toast(`Removed ${name} from your collection`, "done", undefined, `part:${id}`)
         else toast(`Saved ${name}`, "done", { label: "Add to folder", run: () => openCollection(id) }, `part:${id}`)
       }}

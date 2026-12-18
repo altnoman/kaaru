@@ -1,0 +1,45 @@
+name: Something isn't working
+description: A component, page, the MCP server or the kaaru command doesn't do what it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Leave out your email, phone, passwords and anything else private. For account or privacy questions, email kaaru@rakibulism.space instead.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is it?
+      options:
+        - A component (its look or its code)
+        - The Kaaru site
+        - Sign-in or my account
+        - The MCP server
+        - The kaaru command (npx kaaru)
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page, component or command
+      description: A link to the page or component, or the command you ran.
+      placeholder: https://kaaru.rakibulism.space/sidebar/tieline
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Add a screenshot if it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser or setup
+      description: Browser and device, light or dark theme; or your agent and MCP client.
+      placeholder: Safari on iPhone, dark theme

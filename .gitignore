@@ -10,3 +10,6 @@ next-env.d.ts
 app/stylex.css
 *.log
 .cache/
+
+# Helper agents work in their own checkouts here.
+.claude/worktrees/
