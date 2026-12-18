@@ -14,7 +14,7 @@ import { ErrorArt, useMatchArt } from "./error-art"
 const PHONE = "@media (max-width: 639px)"
 
 // Route words that name a section, not a component; they would match every look or file.
-const ROUTE = new Set(["r", "looks"])
+const ROUTE = new Set(["r", "looks", "u"])
 // Bits of a URL that say nothing about which component was meant.
 const NOISE = new Set(["json", "html", "htm", "php", "tsx", "jsx", "index", "www", "page", "pages", "kaaru", "look"])
 // Enough for any real address; a pasted paragraph stays cheap to read and short to show.
@@ -338,6 +338,9 @@ export function NotFoundView() {
   // The address is only known in the browser: the page is built once for every missing path.
   const mounted = useSyncExternalStore(noop, () => true, () => false)
   const pathname = mounted ? (routerPath && routerPath !== "/_not-found" ? routerPath : window.location.pathname) : null
+  // /u/<username>: a profile that's private, renamed or never existed.
+  const profile = pathname ? /^\/u\/([^/]+)\/?$/.exec(pathname)?.[1] : undefined
+  const shownProfile = profile ? decode(profile) : undefined
   const [entries, setEntries] = useState<Entry[] | null>(null)
   const [failed, setFailed] = useState(false)
 
@@ -346,12 +349,13 @@ export function NotFoundView() {
   }, [])
 
   const { best, more, sure, fixed } = useMemo<Suggestion>(
-    () => (entries && pathname ? suggest(entries, pathname) : { more: [], sure: false, fixed: "" }),
+    // A missing profile isn't a mistyped component: matching its username to parts would only mislead.
+    () => (entries && pathname && !profile ? suggest(entries, pathname) : { more: [], sure: false, fixed: "" }),
     [entries, pathname],
   )
   const art = useMatchArt(best ? { href: best.href, sure } : null)
   const parsed = useMemo(() => (pathname ? segmentsOf(pathname) : null), [pathname])
-  const query = parsed ? wordsOf(parsed.segs).join(" ") : ""
+  const query = parsed && !profile ? wordsOf(parsed.segs).join(" ") : ""
   // Search opens with words that find something: the address's own, else the names they were
   // matched to ("gage" → "gauge"), else nothing typed at all.
   const search = useMemo(() => {
@@ -362,7 +366,7 @@ export function NotFoundView() {
   const loading = !entries && !failed
   // Hold the card's place only while a match is still possible. With a match, the line under it
   // is the same height as this one, so only "Other matches" (for unsure matches) moves anything.
-  const mayMatch = !parsed || query.length > 0 || parsed.route === "looks"
+  const mayMatch = !profile && (!parsed || query.length > 0 || parsed.route === "looks")
 
   // An agent's guessed file path under /r/ that resolves to one component gets that file's address.
   const file = parsed?.route === "r" && sure && best?.kind === "variant" ? `/r${best.href}.json` : null
@@ -390,12 +394,21 @@ export function NotFoundView() {
         This page doesn&apos;t exist
       </h1>
       <p {...stylex.props(styles.subtitle)}>
-        {pathname ? (
+        {profile ? (
           <>
-            Nothing lives at <code {...stylex.props(styles.path)}>{decode(pathname)}</code>.{" "}
+            There&apos;s no public profile at <code {...stylex.props(styles.path)}>@{shownProfile}</code>. It may be private, or the
+            username may have changed.
           </>
-        ) : null}
-        The link may be old, or the address may have a typo.
+        ) : (
+          <>
+            {pathname ? (
+              <>
+                Nothing lives at <code {...stylex.props(styles.path)}>{decode(pathname)}</code>.{" "}
+              </>
+            ) : null}
+            The link may be old, or the address may have a typo.
+          </>
+        )}
       </p>
 
       <p aria-live="polite" {...stylex.props(styles.hidden)}>
