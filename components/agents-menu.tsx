@@ -127,10 +127,10 @@ export function AgentsMenu() {
       </button>
 
       <div id={panelId} {...stylex.props(styles.panel, open && styles.panelOpen)}>
-        <ul {...stylex.props(styles.list)}>
+        <ul data-hover-group="" {...stylex.props(styles.list)}>
           {AGENT_FILES.map((l) => (
             <li key={l.href}>
-              <a href={l.href} data-agent-link onClick={() => setOpen(false)} {...stylex.props(styles.item)}>
+              <a href={l.href} data-agent-link data-hover-item="" onClick={() => setOpen(false)} {...stylex.props(styles.item)}>
                 <span {...stylex.props(styles.row)}>
                   <span {...stylex.props(styles.label)}>{l.label}</span>
                   <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={1.7} {...stylex.props(styles.arrow)} />
@@ -215,7 +215,8 @@ const styles = stylex.create({
     paddingBlock: 10,
     paddingInline: 12,
     borderRadius: 12,
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)", ":focus-visible": "var(--k-fill)" },
+    // Hover is the flying highlight (components/flying-hover.tsx); keyboard focus keeps a fill.
+    backgroundColor: { default: "transparent", ":focus-visible": "var(--k-fill)" },
     color: "var(--k-text)",
     textDecoration: "none",
     outlineOffset: { default: 2, ":focus-visible": -2 },
