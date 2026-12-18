@@ -14,9 +14,13 @@ type Props = {
   variant?: "quiet" | "solid"
   /** What the toast says once it's copied. */
   toastMessage?: string
+  /** On phones show only the icon, as in a crowded toolbar row; the label stays its name. */
+  iconOnPhone?: boolean
 }
 
-export function CopyButton({ text, label, done = "Copied", variant = "quiet", toastMessage = "Copied to clipboard" }: Props) {
+const PHONE = "@media (max-width: 639px)"
+
+export function CopyButton({ text, label, done = "Copied", variant = "quiet", toastMessage = "Copied to clipboard", iconOnPhone }: Props) {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try {
@@ -30,14 +34,23 @@ export function CopyButton({ text, label, done = "Copied", variant = "quiet", to
     }
   }
   return (
-    <button type="button" onClick={copy} {...stylex.props(styles.button, variant === "solid" && styles.solid)}>
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={iconOnPhone ? (copied ? done : label) : undefined}
+      {...stylex.props(styles.button, variant === "solid" && styles.solid, iconOnPhone && styles.iconOnPhone)}
+    >
       <HugeiconsIcon icon={copied ? Tick02Icon : Copy01Icon} size={16} strokeWidth={1.6} />
-      <span aria-live="polite">{copied ? done : label}</span>
+      <span aria-live="polite" {...stylex.props(iconOnPhone && styles.phoneHidden)}>
+        {copied ? done : label}
+      </span>
     </button>
   )
 }
 
 const styles = stylex.create({
+  iconOnPhone: { width: { default: "auto", [PHONE]: 36 }, paddingInline: { default: 14, [PHONE]: 0 }, justifyContent: "center" },
+  phoneHidden: { display: { default: "inline", [PHONE]: "none" } },
   button: {
     display: "inline-flex",
     alignItems: "center",

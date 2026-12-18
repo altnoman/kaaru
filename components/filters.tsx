@@ -24,6 +24,7 @@ export function FilterSelect({
   options,
   groups,
   search,
+  keepEmpty,
 }: {
   label: string
   allLabel: string
@@ -34,9 +35,11 @@ export function FilterSelect({
   groups?: OptionGroup[]
   /** Placeholder of a search field at the top of the list. */
   search?: string
+  /** Leave options with a zero count choosable, as for an empty folder. */
+  keepEmpty?: boolean
 }) {
   const on = value !== ALL
-  const toList = (o: Option): ListOption => ({ ...o, disabled: !o.count && o.value !== value })
+  const toList = (o: Option): ListOption => ({ ...o, disabled: !keepEmpty && !o.count && o.value !== value })
   const list: ListGroup[] = [
     { options: [{ value: ALL, label: allLabel, count: total }, ...(options ?? []).map(toList)] },
     ...(groups ?? []).map((g) => ({ label: g.label, options: g.options.map(toList) })),

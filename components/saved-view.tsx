@@ -4,12 +4,13 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowDown01Icon, Bookmark01Icon, Search01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon } from "@hugeicons/core-free-icons"
+import { Bookmark01Icon, Search01Icon, Folder01Icon, FolderAddIcon, FolderLibraryIcon } from "@hugeicons/core-free-icons"
 
 import { byRecent, collectionCommand, matchFolders, useCollection, useFolders } from "@/lib/collection"
 import { CopyButton } from "./copy-button"
 import { FolderChecklist } from "./folder-checklist"
-import { Listbox } from "./listbox"
+import { FilterSelect } from "./filters"
+import { RailLayout } from "./rail-layout"
 import { toast } from "./toast"
 
 const PHONE = "@media (max-width: 639px)"
@@ -114,7 +115,7 @@ function EmptyFolder() {
  * The Saved page: folders across the top, one add command for what's open, and the saved parts
  * as full tiles. Everything lives in this browser, so it renders after the page loads.
  */
-export function SavedView({ tiles }: { tiles: { id: string; name: string; node: ReactNode }[] }) {
+export function SavedView({ rail, tiles }: { rail: ReactNode; tiles: { id: string; name: string; node: ReactNode }[] }) {
   const { ids, clear } = useCollection()
   const { folders: stored, create, rename, remove, removeMany, restore } = useFolders()
   // Latest used first everywhere, so the folder you just made or filled is the one in reach.
@@ -137,10 +138,16 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
   // Newest first, as a saved list is read.
   const list = [...shown].reverse().filter((id) => byId.has(id))
 
-  if (!ready) return <div {...stylex.props(styles.placeholder)} />
+  if (!ready)
+    return (
+      <RailLayout rail={rail}>
+        <div {...stylex.props(styles.placeholder)} />
+      </RailLayout>
+    )
 
   if (ids.length === 0) {
     return (
+      <RailLayout rail={rail}>
       <div {...stylex.props(styles.empty, styles.emptyWide)}>
         <EmptyFolder />
         <div {...stylex.props(styles.emptyBody)}>
@@ -153,10 +160,53 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
           </Link>
         </div>
       </div>
+      </RailLayout>
     )
   }
 
+  const command = collectionCommand(shown)
+
   return (
+    <RailLayout
+      rail={rail}
+      // The same pinned row as the component pages: a pill to switch folders, and at the end the
+      // count and the one action, so both stay in reach however far the grid scrolls.
+      toolbar={
+        <FilterSelect
+          label="Folder"
+          allLabel="All saved"
+          total={ids.length}
+          value={folder ? folder.id : "all"}
+          onChange={(v) => {
+            setView(v)
+            setNaming(null)
+          }}
+          keepEmpty
+          search={folders.length >= 6 ? `Search ${folders.length} folders` : undefined}
+          groups={
+            folders.length
+              ? [{ label: "Folders", options: folders.map((f) => ({ value: f.id, label: f.name, count: f.ids.filter((id) => ids.includes(id)).length })) }]
+              : []
+          }
+        />
+      }
+      toolbarEnd={
+        <>
+          <p {...stylex.props(styles.showing)} aria-live="polite">
+            {shown.length} {shown.length === 1 ? "part" : "parts"}
+          </p>
+          {shown.length ? (
+            <CopyButton
+              text={command}
+              label={folder ? "Copy command" : `Copy all ${shown.length}`}
+              iconOnPhone
+              variant="solid"
+              toastMessage={folder ? `Copied the command for ${folder.name}` : `Copied the command for all ${shown.length}`}
+            />
+          ) : null}
+        </>
+      }
+    >
     <div {...stylex.props(styles.root)}>
       {/* Many folders: find one by name, and clear out the ones with nothing in them. */}
       {many ? (
@@ -259,8 +309,6 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
         </button>
       ) : null}
 
-      {/* Pinned under the top bar on a solid backdrop, so the folder switch and Copy stay in reach. */}
-      <div {...stylex.props(styles.pin)}>
       <div {...stylex.props(styles.bar)}>
         <div {...stylex.props(styles.barHead)}>
           {folder && naming === "rename" ? (
@@ -273,29 +321,7 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
               }}
             />
           ) : (
-            <Listbox
-              label="Folder"
-              value={view}
-              onChange={(v) => {
-                setView(v)
-                setNaming(null)
-              }}
-              search={folders.length >= 6 ? `Search ${folders.length} folders` : undefined}
-              groups={[
-                { options: [{ value: "all", label: "All saved", count: ids.length }] },
-                ...(folders.length
-                  ? [{ label: "Folders", options: folders.map((f) => ({ value: f.id, label: f.name, count: f.ids.filter((id) => ids.includes(id)).length })) }]
-                  : []),
-              ]}
-              triggerStyle={styles.barTitle}
-            >
-              {({ open }) => (
-                <>
-                  <span {...stylex.props(styles.barTitleText)}>{folder ? folder.name : "All saved"}</span>
-                  <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.8} {...stylex.props(styles.chevron, open && styles.chevronOpen)} />
-                </>
-              )}
-            </Listbox>
+            <h2 {...stylex.props(styles.barTitle)}>{folder ? folder.name : "All saved"}</h2>
           )}
           <span {...stylex.props(styles.barActions)}>
             {folder ? (
@@ -324,17 +350,10 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
           </span>
         </div>
         {shown.length ? (
-          <div {...stylex.props(styles.command)}>
-            <code {...stylex.props(styles.code)}>{collectionCommand(shown)}</code>
-            <CopyButton
-              text={collectionCommand(shown)}
-              label={folder ? `Copy ${shown.length} ${shown.length === 1 ? "part" : "parts"}` : `Copy all ${shown.length}`}
-              variant="solid"
-              toastMessage={folder ? `Copied the command for ${folder.name}` : `Copied the command for all ${shown.length}`}
-            />
-          </div>
+          <code tabIndex={0} aria-label="Add command" {...stylex.props(styles.code)}>
+            {command}
+          </code>
         ) : null}
-      </div>
       </div>
 
       {folder && list.length === 0 ? (
@@ -353,6 +372,7 @@ export function SavedView({ tiles }: { tiles: { id: string; name: string; node: 
         </ul>
       )}
     </div>
+    </RailLayout>
   )
 }
 
@@ -454,35 +474,9 @@ const styles = stylex.create({
   },
   bar: { display: "flex", flexDirection: "column", gap: { default: 12, [PHONE]: 6 }, padding: { default: 16, [PHONE]: 12 }, borderRadius: 18, backgroundColor: "var(--k-fill)" },
   barHead: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  pin: {
-    position: "sticky",
-    // Just under the sticky top bar (72px, 56px on phones), and under it in stacking order.
-    top: { default: 72, [PHONE]: 56 },
-    zIndex: 10,
-    marginBlock: -8,
-    paddingBlock: 8,
-    backgroundColor: "var(--k-canvas)",
-  },
-  barTitle: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: 6,
-    minWidth: 0,
-    height: 36,
-    marginLeft: -10,
-    paddingInline: 10,
-    borderWidth: 0,
-    borderRadius: 999,
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill-hover)" },
-    color: "var(--k-text)",
-    font: "inherit",
-    fontSize: 18,
-    fontWeight: 500,
-    cursor: "pointer",
-  },
-  barTitleText: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-  chevron: { flexShrink: 0, color: "var(--k-muted)", transitionProperty: "transform", transitionDuration: "150ms" },
-  chevronOpen: { transform: "rotate(180deg)" },
+  barTitle: { margin: 0, minWidth: 0, fontSize: 18, fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  // Phones read the count off the Folder pill and keep the row short enough for Copy.
+  showing: { display: { default: "block", [PHONE]: "none" }, margin: 0, fontSize: 13, color: "var(--k-muted)", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" },
   barActions: { display: "inline-flex", alignItems: "center", gap: 2, marginRight: -8 },
   textButton: {
     height: 32,
@@ -496,7 +490,6 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
     cursor: "pointer",
   },
-  command: { display: "flex", flexWrap: "nowrap", alignItems: "center", gap: { default: 12, [PHONE]: 8 } },
   code: {
     flex: "1 1 auto",
     minWidth: 0,
