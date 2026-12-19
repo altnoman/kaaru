@@ -14,7 +14,7 @@ Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/
 
 MCP: connect `https://kaaru.rakibulism.space/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru.rakibulism.space/connect
 
-Library version 2026.12.18: 536 variants in 67 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.19: 536 variants in 67 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
