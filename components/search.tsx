@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowUpRight01Icon, Search01Icon } from "@hugeicons/core-free-icons"
+import { ArrowDown02Icon, ArrowTurnBackwardIcon, ArrowUp02Icon, ArrowUpRight01Icon, Search01Icon } from "@hugeicons/core-free-icons"
 
 import { loadEntries, OPEN_SEARCH, rank, type Entry } from "@/lib/search-index"
 import { track } from "@/lib/account"
@@ -150,7 +150,6 @@ export function Search() {
               spellCheck={false}
               {...stylex.props(styles.input)}
             />
-            <kbd {...stylex.props(styles.kbd, styles.esc)}>Esc</kbd>
           </div>
 
           <p {...stylex.props(styles.status)} aria-live="polite">
@@ -183,6 +182,11 @@ export function Search() {
                   <span {...stylex.props(styles.context)}>{r.context}</span>
                   <span {...stylex.props(styles.title)}>{r.title}</span>
                   <span {...stylex.props(styles.meta)}>{r.meta}</span>
+                  {i === active ? (
+                    <kbd aria-hidden {...stylex.props(styles.key, styles.rowKey)}>
+                      <HugeiconsIcon icon={ArrowTurnBackwardIcon} size={13} strokeWidth={1.8} />
+                    </kbd>
+                  ) : null}
                 </div>
                 <p {...stylex.props(styles.detail)}>{r.detail}</p>
               </li>
@@ -198,6 +202,33 @@ export function Search() {
               }}
             />
           ) : null}
+
+          {/* What the keys do, for anyone with a keyboard; touch screens hide it. */}
+          <div aria-hidden {...stylex.props(styles.foot)}>
+            {results.length ? (
+              <>
+                <span {...stylex.props(styles.hint)}>
+                  <kbd {...stylex.props(styles.key)}>
+                    <HugeiconsIcon icon={ArrowUp02Icon} size={13} strokeWidth={1.8} />
+                  </kbd>
+                  <kbd {...stylex.props(styles.key)}>
+                    <HugeiconsIcon icon={ArrowDown02Icon} size={13} strokeWidth={1.8} />
+                  </kbd>
+                  Move
+                </span>
+                <span {...stylex.props(styles.hint)}>
+                  <kbd {...stylex.props(styles.key)}>
+                    <HugeiconsIcon icon={ArrowTurnBackwardIcon} size={13} strokeWidth={1.8} />
+                  </kbd>
+                  Open
+                </span>
+              </>
+            ) : null}
+            <span {...stylex.props(styles.hint, styles.hintEnd)}>
+              <kbd {...stylex.props(styles.key, styles.keyWide)}>Esc</kbd>
+              Close
+            </span>
+          </div>
         </div>
       </dialog>
     </>
@@ -306,13 +337,6 @@ const styles = stylex.create({
     fontSize: 12,
     color: "var(--k-faint)",
   },
-  esc: {
-    display: "inline-flex",
-    height: 24,
-    paddingInline: 8,
-    borderRadius: 999,
-    backgroundColor: "var(--k-fill)",
-  },
   dialog: {
     width: "min(640px, calc(100vw - 24px))",
     maxWidth: "none",
@@ -368,6 +392,48 @@ const styles = stylex.create({
     cursor: "pointer",
   },
   optionOn: { backgroundColor: "var(--k-fill)" },
+  // Keycaps: the same soft pill as Esc in the field, sized to sit in a line of 12px text.
+  key: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    minWidth: 22,
+    height: 22,
+    paddingInline: 5,
+    borderRadius: 6,
+    backgroundColor: "var(--k-fill)",
+    color: "var(--k-muted)",
+    fontFamily: "inherit",
+    fontSize: 11,
+    fontWeight: 500,
+    lineHeight: 1,
+  },
+  keyWide: { paddingInline: 7 },
+  // The highlighted row shows what Enter does to it; touch screens have no Enter to point at.
+  rowKey: {
+    alignSelf: "center",
+    // Taller than the 12px line it sits in: let it overhang so the highlighted row keeps its height.
+    minWidth: 20,
+    height: 20,
+    marginBlock: -4,
+    backgroundColor: "var(--k-canvas)",
+    display: { default: "inline-flex", "@media (hover: none)": "none" },
+  },
+  foot: {
+    display: { default: "flex", "@media (hover: none)": "none" },
+    alignItems: "center",
+    gap: 18,
+    flexShrink: 0,
+    paddingInline: 18,
+    height: 44,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: "var(--k-line)",
+    fontSize: 12,
+    color: "var(--k-faint)",
+  },
+  hint: { display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" },
+  hintEnd: { marginLeft: "auto" },
   line: { display: "flex", alignItems: "baseline", gap: 8, minWidth: 0 },
   context: { fontSize: 12, color: "var(--k-muted)", whiteSpace: "nowrap", flexShrink: 0 },
   title: { fontSize: 14, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
