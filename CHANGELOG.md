@@ -34,6 +34,10 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ## Site
 
+### 2026-12-19
+
+- Sign up with an email, a phone number or a Google, GitHub, LinkedIn or X account. Fingerprint, face and authenticator sign-in are added from your account and sign you in from then on, so the same person no longer ends up with a second account.
+
 ### 2026-12-18
 
 - Kaaru accounts: sign up with your name and an email or phone number, a fingerprint, your face, an authenticator app, or your Google, GitHub, Microsoft, LinkedIn, Facebook, X, Discord or GitLab account, then add the rest from your account. Any of them signs you in next time, and a password resets with a fingerprint, face or authenticator code instead of an emailed code.

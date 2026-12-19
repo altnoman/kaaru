@@ -1,30 +1,27 @@
 "use server"
 
-import { randomUUID } from "node:crypto"
 import { cookies } from "next/headers"
 import { z } from "zod"
-import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server"
+import type { AuthenticationResponseJSON } from "@simplewebauthn/server"
 
 import { log } from "@/lib/server/activity"
 import { failed, locked, LOCKED_MESSAGE } from "@/lib/server/attempts"
 import { hashPassword, sign, verifySigned } from "@/lib/server/secrets"
 import { ticketFor } from "@/lib/server/session"
-import { checkCode, newAuthenticator } from "@/lib/server/totp"
+import { checkCode } from "@/lib/server/totp"
 import {
   createUser,
   findByIdentifier,
   getPasskeys,
-  getUser,
   isEmail,
   isUniqueError,
   normalizeEmail,
   normalizePhone,
   updateUser,
 } from "@/lib/server/users"
-import { authenticationOptions, existingPasskeys, registrationOptions, storePasskey, verifyAuthentication, verifyRegistration } from "@/lib/server/webauthn"
+import { authenticationOptions, verifyAuthentication } from "@/lib/server/webauthn"
 import { lastNameField, nameField, passwordField, problem, type Result } from "./validate"
 
-const PENDING = "kaaru-pending"
 const RESET = "kaaru-reset"
 const cookieOpts = (seconds: number) => ({ httpOnly: true, sameSite: "strict" as const, secure: process.env.NODE_ENV === "production", path: "/", maxAge: seconds })
 
@@ -62,68 +59,8 @@ export async function signUpWithPassword(input: {
   }
 }
 
-/** Step 1 of signing up with fingerprint or face: the options the device needs. */
-export async function passkeySignUpOptions(input: { firstName: string; lastName: string }, deviceKeys: string[] = []) {
-  const v = names.safeParse(input)
-  if (!v.success) return problem(v.error)
-  const id = randomUUID()
-  const jar = await cookies()
-  jar.set(PENDING, sign({ id, ...v.data }, 5 * 60 * 1000, "pending"), cookieOpts(300))
-  const display = `${v.data.firstName} ${v.data.lastName}`
-  const options = await registrationOptions("sign-up", { id, name: display, display }, deviceKeys)
-  return { ok: true as const, options }
-}
-
-/** Step 2: the device made the passkey; the account is created with it. */
-export async function passkeySignUpFinish(response: RegistrationResponseJSON, label: string): Promise<Result<{ ticket: string; handle: string }>> {
-  const jar = await cookies()
-  const pending = verifySigned<{ id: string; firstName: string; lastName: string }>(jar.get(PENDING)?.value, "pending")
-  jar.delete(PENDING)
-  if (!pending) return { ok: false, error: "That took too long. Start again." }
-  const key = await verifyRegistration("sign-up", response)
-  if (!key || key.userId !== pending.id) return { ok: false, error: "Your device didn't confirm it. Try again." }
-  await createUser({ id: pending.id, firstName: pending.firstName, lastName: pending.lastName })
-  await storePasskey(key, cleanLabel(label))
-  await log(pending.id, "signed-up", { method: "passkey", label: cleanLabel(label) })
-  const u = await getUser(pending.id)
-  return { ok: true, ticket: ticketFor(pending.id), handle: u!.handle }
-}
-
-/** Step 1 of signing up with an authenticator app: a key to scan. */
-export async function authenticatorSignUpStart(input: { firstName: string; lastName: string }) {
-  const v = names.safeParse(input)
-  if (!v.success) return problem(v.error)
-  const a = await newAuthenticator(`${v.data.firstName} ${v.data.lastName}`)
-  const jar = await cookies()
-  jar.set(PENDING, sign({ ...v.data, sealed: a.sealed }, 15 * 60 * 1000, "pending-totp"), cookieOpts(900))
-  return { ok: true as const, qr: a.qr, key: a.base32 }
-}
-
-/** Step 2: the first code from the app proves it's set up; the account is created. */
-export async function authenticatorSignUpFinish(code: string): Promise<Result<{ ticket: string; handle: string }>> {
-  const jar = await cookies()
-  const pending = verifySigned<{ firstName: string; lastName: string; sealed: string }>(jar.get(PENDING)?.value, "pending-totp")
-  if (!pending) return { ok: false, error: "That took too long. Start again." }
-  if (!checkCode(pending.sealed, code)) return { ok: false, error: "That code didn't match. Use the newest one in the app.", field: "code" }
-  jar.delete(PENDING)
-  const id = await createUser({ firstName: pending.firstName, lastName: pending.lastName, totpSecret: pending.sealed })
-  await log(id, "signed-up", { method: "authenticator" })
-  const u = await getUser(id)
-  return { ok: true, ticket: ticketFor(id), handle: u!.handle }
-}
-
-/** Options to sign in with a passkey; the device offers the passkeys it has for Kaaru. */
-export async function passkeySignInOptions(deviceKeys: string[] = []) {
-  return authenticationOptions("sign-in", undefined, deviceKeys)
-}
-
-/**
- * Of the Kaaru passkeys a device says it holds, the ones that still belong to an account. Sign-up
- * uses it to send someone who already has an account on this device to sign in instead.
- */
-export async function passkeysOnDevice(ids: string[]): Promise<string[]> {
-  if (!Array.isArray(ids)) return []
-  return (await existingPasskeys(ids)).map((k) => k.id)
+export async function passkeySignInOptions() {
+  return authenticationOptions("sign-in")
 }
 
 // Password reset: no codes by text or email. The person proves it's them with their passkey or
@@ -179,4 +116,3 @@ export async function resetSetPassword(password: string): Promise<Result<{ ticke
   return { ok: true, ticket: ticketFor(r.uid) }
 }
 
-const cleanLabel = (s: string) => (s.trim() || "Passkey").slice(0, 40)

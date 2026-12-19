@@ -21,27 +21,3 @@ export function deviceUnlock(): Unlock {
   if (/Windows/.test(ua)) return { label: "Windows Hello", noun: "your face, fingerprint or PIN", icon: FaceIdIcon }
   return ANY_UNLOCK
 }
-
-// The Kaaru passkeys this device holds, by credential id (not secret: it only names the key).
-// A passkey stays on the device after signing out, so sign-up can tell someone they already
-// have an account here instead of making a second one.
-const KEY = "kaaru-passkeys"
-
-export function knownPasskeys(): string[] {
-  try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? "[]")
-    return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 20) : []
-  } catch {
-    return []
-  }
-}
-
-function save(ids: string[]) {
-  try {
-    if (ids.length) localStorage.setItem(KEY, JSON.stringify(ids.slice(-20)))
-    else localStorage.removeItem(KEY)
-  } catch {}
-}
-
-export const rememberPasskey = (id: string) => save([...knownPasskeys().filter((x) => x !== id), id])
-export const forgetPasskeys = (ids: string[]) => save(knownPasskeys().filter((x) => !ids.includes(x)))
