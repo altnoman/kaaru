@@ -7,7 +7,7 @@ import { Key01Icon, SecurityCheckIcon } from "@hugeicons/core-free-icons"
 
 import { passkeySignInOptions } from "@/lib/actions/auth"
 import { useAccount } from "@/lib/account"
-import { ANY_UNLOCK, deviceUnlock, rememberPasskey, type Unlock } from "@/lib/device-passkey"
+import { ANY_UNLOCK, deviceUnlock, type Unlock } from "@/lib/device-passkey"
 import { AuthFrame, Button, Field, FormError, Methods, Note, TextLink } from "./form"
 import type { OAuthId } from "@/lib/oauth-providers"
 import { oauthMessage, ProviderButtons } from "./provider-buttons"
@@ -50,9 +50,7 @@ export function SignIn({ next: rawNext, error: oauthError, provider, providers, 
     try {
       const options = await passkeySignInOptions()
       const response = await startAuthentication({ optionsJSON: options })
-      const e = await credentialSignIn("passkey", { response: JSON.stringify(response) })
-      if (!e) rememberPasskey(response.id)
-      done(e)
+      done(await credentialSignIn("passkey", { response: JSON.stringify(response) }))
     } catch (e) {
       done(passkeyError(e))
     }

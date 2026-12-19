@@ -23,7 +23,7 @@ import {
 } from "@/lib/actions/account"
 import { OAUTH, OAUTH_NAME, type OAuthId } from "@/lib/oauth-providers"
 import { refreshAccount, type Me } from "@/lib/account"
-import { ANY_UNLOCK, deviceUnlock, forgetPasskeys, rememberPasskey, type Unlock } from "@/lib/device-passkey"
+import { ANY_UNLOCK, deviceUnlock, type Unlock } from "@/lib/device-passkey"
 import { Field, FormError, guessCountry, Note, PhoneField } from "./form"
 import { Row, Section, SmallButton } from "./settings-ui"
 import { passkeyError, passkeysWork } from "./shared"
@@ -111,10 +111,7 @@ export function MethodsSection({ me, taken, providers }: { me: Me; taken?: OAuth
       if (!o.ok) return fail(o)
       const response = await startRegistration({ optionsJSON: o.options })
       const r = await addPasskeyFinish(response, label)
-      if (r.ok) {
-        rememberPasskey(response.id)
-        await done(`${label} added`)
-      }
+      if (r.ok) await done(`${label} added`)
       else fail(r)
     } catch (e) {
       fail({ error: passkeyError(e), field: "passkey" })
@@ -125,10 +122,7 @@ export function MethodsSection({ me, taken, providers }: { me: Me; taken?: OAuth
     const yes = await confirmAction({ title: `Remove ${label}?`, body: "This device won't sign you in with it any more. You can add it again later.", confirm: "Remove" })
     if (!yes) return
     const r = await removePasskey(id)
-    if (r.ok) {
-      forgetPasskeys([id])
-      await done(`${label} removed`)
-    }
+    if (r.ok) await done(`${label} removed`)
     else toast(r.error, "error")
   }
 
