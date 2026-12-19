@@ -23,6 +23,7 @@ import {
 } from "@/lib/actions/account"
 import { OAUTH, OAUTH_NAME, type OAuthId } from "@/lib/oauth-providers"
 import { refreshAccount, type Me } from "@/lib/account"
+import { ANY_UNLOCK, deviceUnlock, forgetPasskeys, rememberPasskey, type Unlock } from "@/lib/device-passkey"
 import { Field, FormError, guessCountry, Note, PhoneField } from "./form"
 import { Row, Section, SmallButton } from "./settings-ui"
 import { passkeyError, passkeysWork } from "./shared"
@@ -44,10 +45,12 @@ export function MethodsSection({ me, taken, providers }: { me: Me; taken?: OAuth
   const [totp, setTotp] = useState<{ qr: string; key: string } | null>(null)
   const [code, setCode] = useState("")
   const [canPasskey, setCanPasskey] = useState(true)
+  const [unlock, setUnlock] = useState<Unlock>(ANY_UNLOCK)
 
   useEffect(() => {
     setCountry(guessCountry())
     setCanPasskey(passkeysWork())
+    setUnlock(deviceUnlock())
   }, [])
   useEffect(() => {
     if (!taken) return
@@ -99,15 +102,19 @@ export function MethodsSection({ me, taken, providers }: { me: Me; taken?: OAuth
     } else fail(r)
   }
 
-  const addPasskey = async (label: "Fingerprint" | "Face") => {
+  const addPasskey = async () => {
+    const label = unlock.label
     setError({})
-    setBusy(label)
+    setBusy("passkey")
     try {
       const o = await addPasskeyOptions()
       if (!o.ok) return fail(o)
       const response = await startRegistration({ optionsJSON: o.options })
       const r = await addPasskeyFinish(response, label)
-      if (r.ok) await done(`${label} added`)
+      if (r.ok) {
+        rememberPasskey(response.id)
+        await done(`${label} added`)
+      }
       else fail(r)
     } catch (e) {
       fail({ error: passkeyError(e), field: "passkey" })
@@ -118,7 +125,10 @@ export function MethodsSection({ me, taken, providers }: { me: Me; taken?: OAuth
     const yes = await confirmAction({ title: `Remove ${label}?`, body: "This device won't sign you in with it any more. You can add it again later.", confirm: "Remove" })
     if (!yes) return
     const r = await removePasskey(id)
-    if (r.ok) await done(`${label} removed`)
+    if (r.ok) {
+      forgetPasskeys([id])
+      await done(`${label} removed`)
+    }
     else toast(r.error, "error")
   }
 
@@ -221,21 +231,20 @@ export function MethodsSection({ me, taken, providers }: { me: Me; taken?: OAuth
 
       <Row
         title="Fingerprint and face"
-        value={me.passkeys.length ? `${me.passkeys.length} added. Your fingerprint or face never leaves your device.` : "Sign in with a touch or a glance, and reset your password without a code."}
+        value={
+          me.passkeys.length
+            ? `${me.passkeys.length} added. Your fingerprint or face never leaves your device.`
+            : `Sign in with ${unlock.label} on this device, and reset your password without a code. Your device picks face or fingerprint.`
+        }
         actions={
           canPasskey ? (
-            <>
-              <SmallButton onClick={() => addPasskey("Fingerprint")} disabled={!!busy}>
-                Add fingerprint
-              </SmallButton>
-              <SmallButton onClick={() => addPasskey("Face")} disabled={!!busy}>
-                Add face
-              </SmallButton>
-            </>
+            <SmallButton onClick={addPasskey} disabled={!!busy}>
+              Add {unlock.label}
+            </SmallButton>
           ) : null
         }
       >
-        {!canPasskey ? <Note>This browser can&apos;t add fingerprint or face sign-in.</Note> : null}
+        {!canPasskey ? <Note>This browser can&apos;t add {unlock.label}.</Note> : null}
         {error.passkey ? <FormError>{error.passkey}</FormError> : null}
         {me.passkeys.map((k) => (
           <div key={k.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>

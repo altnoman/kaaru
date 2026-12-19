@@ -3,17 +3,18 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { startAuthentication } from "@simplewebauthn/browser"
-import { FaceIdIcon, FingerPrintIcon, Key01Icon, SecurityCheckIcon } from "@hugeicons/core-free-icons"
+import { Key01Icon, SecurityCheckIcon } from "@hugeicons/core-free-icons"
 
 import { passkeySignInOptions } from "@/lib/actions/auth"
 import { useAccount } from "@/lib/account"
+import { ANY_UNLOCK, deviceUnlock, rememberPasskey, type Unlock } from "@/lib/device-passkey"
 import { AuthFrame, Button, Field, FormError, Methods, Note, TextLink } from "./form"
 import type { OAuthId } from "@/lib/oauth-providers"
 import { oauthMessage, ProviderButtons } from "./provider-buttons"
 import { credentialSignIn, passkeyError, passkeysWork, safeNext } from "./shared"
 import { guessCountry } from "./form"
 
-type Method = "password" | "fingerprint" | "face" | "authenticator"
+type Method = "password" | "device" | "authenticator"
 
 export function SignIn({ next: rawNext, error: oauthError, provider, providers, art }: { next?: string; error?: string; provider?: string; providers: OAuthId[]; art?: React.ReactNode }) {
   const next = safeNext(rawNext)
@@ -27,7 +28,12 @@ export function SignIn({ next: rawNext, error: oauthError, provider, providers, 
   const [error, setError] = useState<string | null>(() => oauthMessage(oauthError, provider))
   const [canPasskey, setCanPasskey] = useState(true)
 
-  useEffect(() => setCanPasskey(passkeysWork()), [])
+  const [unlock, setUnlock] = useState<Unlock>(ANY_UNLOCK)
+
+  useEffect(() => {
+    setCanPasskey(passkeysWork())
+    setUnlock(deviceUnlock())
+  }, [])
   useEffect(() => {
     if (me) router.replace(next)
   }, [me, next, router])
@@ -44,7 +50,9 @@ export function SignIn({ next: rawNext, error: oauthError, provider, providers, 
     try {
       const options = await passkeySignInOptions()
       const response = await startAuthentication({ optionsJSON: options })
-      done(await credentialSignIn("passkey", { response: JSON.stringify(response) }))
+      const e = await credentialSignIn("passkey", { response: JSON.stringify(response) })
+      if (!e) rememberPasskey(response.id)
+      done(e)
     } catch (e) {
       done(passkeyError(e))
     }
@@ -53,7 +61,7 @@ export function SignIn({ next: rawNext, error: oauthError, provider, providers, 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
-    if (method === "fingerprint" || method === "face") return withPasskey()
+    if (method === "device") return withPasskey()
     if (!identifier.trim()) return setError("Enter your email, phone number, username or account ID.")
     setBusy(true)
     const country = guessCountry()
@@ -61,7 +69,7 @@ export function SignIn({ next: rawNext, error: oauthError, provider, providers, 
     else done(await credentialSignIn("totp", { identifier, code, country }))
   }
 
-  const device = method === "fingerprint" || method === "face"
+  const device = method === "device"
 
   return (
     <AuthFrame
@@ -86,21 +94,16 @@ export function SignIn({ next: rawNext, error: oauthError, provider, providers, 
         }}
         options={[
           { id: "password", label: "Password", icon: Key01Icon },
-          { id: "fingerprint", label: "Fingerprint", icon: FingerPrintIcon },
-          { id: "face", label: "Face", icon: FaceIdIcon },
+          { id: "device", label: unlock.label, icon: unlock.icon },
           { id: "authenticator", label: "Authenticator", icon: SecurityCheckIcon },
         ]}
       />
       <form onSubmit={submit} noValidate style={{ display: "contents" }}>
         {device ? (
           canPasskey ? (
-            <Note>
-              {method === "fingerprint"
-                ? "Your device asks for your fingerprint, then signs you in. No name or password needed."
-                : "Your device asks to see your face, then signs you in. No name or password needed."}
-            </Note>
+            <Note>Your device asks for {unlock.noun}, then signs you in. No name or password needed.</Note>
           ) : (
-            <Note>This browser can't use fingerprint or face sign-in. Use another way, or open Kaaru in a current browser.</Note>
+            <Note>This browser can&apos;t use {unlock.label}. Use another way, or open Kaaru in a current browser.</Note>
           )
         ) : (
           <>
@@ -141,8 +144,8 @@ export function SignIn({ next: rawNext, error: oauthError, provider, providers, 
           </>
         )}
         <FormError>{error}</FormError>
-        <Button type="submit" busy={busy} disabled={device && !canPasskey} icon={method === "fingerprint" ? FingerPrintIcon : method === "face" ? FaceIdIcon : undefined} data-sound="button">
-          {device ? `Sign in with ${method === "face" ? "face" : "fingerprint"}` : "Sign in"}
+        <Button type="submit" busy={busy} disabled={device && !canPasskey} icon={device ? unlock.icon : undefined} data-sound="button">
+          {device ? `Sign in with ${unlock.label}` : "Sign in"}
         </Button>
       </form>
       <ProviderButtons next={next} providers={providers} />
