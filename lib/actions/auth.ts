@@ -21,7 +21,7 @@ import {
   normalizePhone,
   updateUser,
 } from "@/lib/server/users"
-import { authenticationOptions, registrationOptions, storePasskey, verifyAuthentication, verifyRegistration } from "@/lib/server/webauthn"
+import { authenticationOptions, existingPasskeys, registrationOptions, storePasskey, verifyAuthentication, verifyRegistration } from "@/lib/server/webauthn"
 import { lastNameField, nameField, passwordField, problem, type Result } from "./validate"
 
 const PENDING = "kaaru-pending"
@@ -63,14 +63,14 @@ export async function signUpWithPassword(input: {
 }
 
 /** Step 1 of signing up with fingerprint or face: the options the device needs. */
-export async function passkeySignUpOptions(input: { firstName: string; lastName: string }) {
+export async function passkeySignUpOptions(input: { firstName: string; lastName: string }, deviceKeys: string[] = []) {
   const v = names.safeParse(input)
   if (!v.success) return problem(v.error)
   const id = randomUUID()
   const jar = await cookies()
   jar.set(PENDING, sign({ id, ...v.data }, 5 * 60 * 1000, "pending"), cookieOpts(300))
   const display = `${v.data.firstName} ${v.data.lastName}`
-  const options = await registrationOptions("sign-up", { id, name: display, display })
+  const options = await registrationOptions("sign-up", { id, name: display, display }, deviceKeys)
   return { ok: true as const, options }
 }
 
@@ -113,8 +113,17 @@ export async function authenticatorSignUpFinish(code: string): Promise<Result<{ 
 }
 
 /** Options to sign in with a passkey; the device offers the passkeys it has for Kaaru. */
-export async function passkeySignInOptions() {
-  return authenticationOptions("sign-in")
+export async function passkeySignInOptions(deviceKeys: string[] = []) {
+  return authenticationOptions("sign-in", undefined, deviceKeys)
+}
+
+/**
+ * Of the Kaaru passkeys a device says it holds, the ones that still belong to an account. Sign-up
+ * uses it to send someone who already has an account on this device to sign in instead.
+ */
+export async function passkeysOnDevice(ids: string[]): Promise<string[]> {
+  if (!Array.isArray(ids)) return []
+  return (await existingPasskeys(ids)).map((k) => k.id)
 }
 
 // Password reset: no codes by text or email. The person proves it's them with their passkey or

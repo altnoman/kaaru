@@ -7,6 +7,7 @@ import * as stylex from "@stylexjs/stylex"
 import type { OAuthId } from "@/lib/oauth-providers"
 
 import { confirmAction } from "@/components/confirm"
+import { forgetPasskeys } from "@/lib/device-passkey"
 import { PageHead } from "@/components/page-head"
 import { toast } from "@/components/toast"
 import { deleteAccount } from "@/lib/actions/account"
@@ -47,7 +48,10 @@ export function AccountPage({ taken, providers }: { taken?: OAuthId; providers: 
       confirm: "Delete account",
     })
     if (!yes) return
+    const ids = me?.passkeys.map((k) => k.id) ?? []
     const r = await deleteAccount()
+    // The device keeps its passkeys; forget them here so sign-up no longer points to this account.
+    if (r.ok) forgetPasskeys(ids)
     if (!r.ok) return toast(r.error, "error")
     await signOut({ redirect: false })
     await refreshAccount()

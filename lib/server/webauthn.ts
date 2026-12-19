@@ -10,7 +10,7 @@ import {
   type RegistrationResponseJSON,
 } from "@simplewebauthn/server"
 
-import { now, run } from "./db"
+import { all, now, run } from "./db"
 import { sign, verifySigned } from "./secrets"
 import { getPasskey, getPasskeys, type PasskeyRow } from "./users"
 
@@ -48,9 +48,11 @@ const transportsOf = (k: PasskeyRow) => (k.transports ? (JSON.parse(k.transports
  * Options to make a new passkey (fingerprint, face or the device's screen lock). `userId` is the
  * new or existing account's id; `name` is what the device shows for it.
  */
-export async function registrationOptions(purpose: "sign-up" | "add", user: { id: string; name: string; display: string }) {
+export async function registrationOptions(purpose: "sign-up" | "add", user: { id: string; name: string; display: string }, deviceKeys: string[] = []) {
   const { rpID } = await site()
-  const existing = purpose === "add" ? await getPasskeys(user.id) : []
+  // Adding: the account's own keys. Signing up: Kaaru keys this device says it holds, so the device
+  // refuses to make a second account's passkey next to one it already has.
+  const existing = purpose === "add" ? await getPasskeys(user.id) : await existingPasskeys(deviceKeys)
   const options = await generateRegistrationOptions({
     rpName: "Kaaru",
     rpID,
@@ -93,10 +95,20 @@ export async function storePasskey(k: { userId: string; id: string; publicKey: s
   ])
 }
 
-/** Options to sign in with a passkey. For a reset, only that account's passkeys are offered. */
-export async function authenticationOptions(purpose: "sign-in" | "reset", userId?: string) {
+/** Which of these passkey ids still belong to an account; ids of deleted keys drop out. */
+export async function existingPasskeys(ids: string[]) {
+  const clean = ids.filter((x) => typeof x === "string" && x.length > 0 && x.length <= 512).slice(0, 20)
+  if (!clean.length) return [] as PasskeyRow[]
+  return all<PasskeyRow>(`SELECT * FROM passkeys WHERE id IN (${clean.map(() => "?").join(",")})`, clean)
+}
+
+/**
+ * Options to sign in with a passkey. For a reset, only that account's passkeys are offered; given
+ * device keys, only those (the device's own account), else any passkey the device has for Kaaru.
+ */
+export async function authenticationOptions(purpose: "sign-in" | "reset", userId?: string, deviceKeys: string[] = []) {
   const { rpID } = await site()
-  const keys = userId ? await getPasskeys(userId) : []
+  const keys = userId ? await getPasskeys(userId) : await existingPasskeys(deviceKeys)
   const options = await generateAuthenticationOptions({
     rpID,
     userVerification: "required",
